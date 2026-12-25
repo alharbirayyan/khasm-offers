@@ -120,7 +120,7 @@ def nahdi(browser, shop, bot):
             if not strips:
                 continue
             title, cat = shop["parts"][name]
-            out.append({"id": f"nahdi-{name}-{strips[0][0].split('/')[-2][:8]}", "shop": shop["name"], "title": title, "cat": cat, "pdf": None, "strips": strips, "url": url,
+            out.append({"id": f"nahdi-{name}-{strips[0][0].split('/')[-2][:8]}", "shop": shop["name"], "title": title, "cat": cat, "pdf": None, "online": True, "strips": strips, "url": url,
                         "pages": sum(n for _, n in strips), "starts": None, "ends": None, "cities": None, "cover": cover if cover.startswith("https://") else None})
     finally:
         ctx.close()
