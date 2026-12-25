@@ -1,0 +1,82 @@
+"""Visit each shop's offers pages, politely, and write data/offers.json."""
+import json, pathlib, sys, time
+from datetime import datetime, timedelta, timezone
+
+from playwright.sync_api import sync_playwright
+from protego import Protego
+
+from .merge import merge
+from .flyers import FLYERS, find
+from .shops import SHOPS
+
+OUT = pathlib.Path(__file__).resolve().parent.parent / "data" / "offers.json"
+BOT = "KhasmOffersBot"
+PAUSE = 6  # seconds between pages of one shop
+RIYADH = timezone(timedelta(hours=3))
+
+
+def visit(browser, shop, today, pause=PAUSE):
+    base = browser.new_page().evaluate("navigator.userAgent")
+    ctx = browser.new_context(user_agent=f"{base} {BOT}/0.1", locale="en-SA", timezone_id="Asia/Riyadh")
+    found = {}
+    try:
+        res = ctx.request.get(shop["robots"], timeout=30000)
+        if not res.ok:
+            print(f"{shop['name']}: could not read robots.txt ({res.status}), skipped")
+            return []
+        rules = Protego.parse(res.text())
+        page = ctx.new_page()
+        for url in shop["pages"]:
+            if not rules.can_fetch(url, BOT):
+                print(f"  not allowed by robots.txt: {url}")
+                continue
+            try:
+                answer = page.goto(url, wait_until="domcontentloaded", timeout=60000)
+                if answer and answer.status in (401, 403, 429):
+                    print(f"{shop['name']}: the shop refused us ({answer.status}), stopped")
+                    break  # a refusal is an answer: do not try to get round it
+                page.wait_for_selector(shop["wait"], state="attached", timeout=30000)
+                page.wait_for_timeout(2000)
+                cards = page.evaluate(shop["script"])
+                good = [o for o in (shop["parser"](c, today) for c in cards) if o]
+                found.update({o["id"]: o for o in good})
+                print(f"  {len(good)} offers from {len(cards)} cards: {url}")
+            except Exception as e:
+                print(f"  failed: {url}: {str(e).splitlines()[0]}")
+            time.sleep(max(pause, rules.crawl_delay(BOT) or 0))
+    finally:
+        ctx.close()
+    return list(found.values())
+
+
+def main():
+    now = datetime.now(RIYADH)
+    old = json.loads(OUT.read_text("utf-8")) if OUT.exists() else {}
+    found, flyers = {}, {}
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        for shop in SHOPS:
+            print(shop["name"])
+            try:
+                found[shop["name"]] = visit(browser, shop, now.date())
+            except Exception as e:
+                print(f"{shop['name']} failed: {str(e).splitlines()[0]}")
+                found[shop["name"]] = []
+        for shop in FLYERS:
+            try:
+                flyers[shop["name"]] = find(browser, shop, BOT)
+            except Exception as e:
+                print(f"{shop['name']} flyer failed: {str(e).splitlines()[0]}")
+        browser.close()
+    data = merge(old, found, now, flyers)
+    for shop in SHOPS + FLYERS:  # the app loads each logo from the shop
+        data["shops"].setdefault(shop["name"], {})["logo"] = shop["logo"]
+    OUT.parent.mkdir(exist_ok=True)
+    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    print({k: v["count"] for k, v in data["shops"].items()}, "offers saved")
+    if not any(found.values()) and not any(flyers.values()):
+        sys.exit("No shop could be read this time. The earlier offers were kept.")
+
+
+if __name__ == "__main__":
+    main()
