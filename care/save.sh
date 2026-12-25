@@ -1,11 +1,13 @@
 #!/bin/sh
 # sh care/save.sh care/imc.txt care/sag-spa.txt   Saves the checked files, then sends them to the app.
+# sh care/save.sh                                 Only sends the results of the reports.
 set -e
 cd "$(dirname "$0")/.."
-git add care data/arabic.json data/logos.json data/sections.json && { git diff --cached --quiet || git commit -qm "Check clinics, salons, spas and restaurants"; }
+git add care data/arabic.json data/logos.json data/sections.json data/reports.json && { git diff --cached --quiet || git commit -qm "Check clinics, salons, spas and restaurants"; }
 for try in 1 2 3; do
   git pull -q --rebase                       # the shop updater also saves here
-  python3 -m collector.care "$@"
+  if [ $# -gt 0 ]; then python3 -m collector.care "$@"; fi
+  python3 -m collector.reports apply
   git add data/offers.json && git commit -qm "Update clinic, salon and spa offers"
   if git push -q; then echo "Saved and sent"; exit 0; fi
   git reset -q --hard HEAD~1                 # someone saved first: take theirs and do it again

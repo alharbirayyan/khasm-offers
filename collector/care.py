@@ -108,9 +108,10 @@ def main(args):
     data["offers"].sort(key=lambda o: (o["shop"], o["now"] / (o["was"] or o["now"]), o["id"]))
     for s in data["shops"]:
         data["shops"][s]["count"] = sum(o["shop"] == s for o in data["offers"])
-    from . import arabic, logos, sections
+    from . import arabic, logos, reports, sections
     arabic.fill(data)
     sections.fill(data)
+    reports.fill(data)
     logos.fill(data)
     if logos.missing(data):
         print("  no logo yet, add them to data/logos.json:", ", ".join(logos.missing(data)))
