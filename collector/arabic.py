@@ -1,5 +1,5 @@
 """Arabic names. From the shop's own Arabic page when it has one, otherwise from data/arabic.json, which Claude writes."""
-import json, pathlib, re
+import collections, json, pathlib, re
 from urllib.parse import unquote, urlparse
 
 from .parse import BIDI
@@ -9,7 +9,8 @@ SWAP = {"IKEA": ("/sa/en/", "/sa/ar/"), "eXtra": ("/en-sa/", "/ar-sa/"), "Panda"
         "Alkhunaizan": ("/en/", "/ar/"), "Whites Pharmacy": ("/en-sa/", "/ar-sa/"), "Faces": ("/en/", "/ar/"), "Arabian Oud": ("/en/", "/ar/"), "Reef Perfumes": ("/en/", "/ar/"),
         "Decathlon": ("/en/", "/"), "Sun & Sand Sports": ("en-sa.", "ar-sa."), "Burger King": ("/en/", "/ar/"), "Mumzworld": ("/sa-en/", "/sa-ar/"), "eyewa": ("/sa-en/", "/sa-ar/")}
 LETTER = re.compile(r"[\u0621-\u064a]")
-BADGE = re.compile(r"أضف|السلة|خصم|وفر|توصيل|شحن|ضريبة|ر\.س|ريال|السعر|متبقي|تقييم|الأكثر|اشتر|مجان|قسط|دفعات|كاش|المخزون|نفد|حصري|تسوق|المفضلة|جرّب|جرب|قارن|كود|افتراضي|قائمة|إزالة|تخفيض")
+BADGE = re.compile(r"أضف|السلة|خصم|وفر|توصيل|شحن|ضريبة|ر\.س|ريال|السعر|متبقي|تقييم|الأكثر|اشتر|مجان|قسط|دفعات|كاش|المخزون|نفد|حصري|تسوق|المفضلة|جرّب|جرب|قارن|كود|افتراضي|قائمة|إزالة|تخفيض|بسرعة البرق|آخر قطع|وصل حديث|الأفضل مبيع")
+WAIT = re.compile(r"جاري (?:ال)?تحميل")
 
 
 def has_arabic(text):
@@ -30,17 +31,21 @@ def codes(url, img):
     return out
 
 
-def name_of(card):
-    tidy = lambda x: re.sub(r"\s+", " ", BIDI.sub("", x)).strip()
+def tidy(text):
+    return re.sub(r"\s+", " ", BIDI.sub("", text)).strip()
+
+
+def name_of(card, labels=()):
+    """The product's Arabic name. labels: texts that stand on many cards, such as a brand or "best seller"."""
     if "t" not in card:  # IKEA and eXtra: one text for the whole card
         if has_arabic(card.get("name")):
             return re.sub(r"\.?, ", "، ", tidy(card["name"])).strip(" .")[:120]
-        text = re.sub(r"^(?:قارن|الأكثر مبيعاً|جديد|منتج جديد|آخر فرصة للشراء|استخدم كود \S+|صفقات \S+ \S+|صفقات \S+|عرض خاص|حصري|\s)+", "", tidy(card["text"]))
-        head = re.split(r"\s*(?:﷼|ر\.س|SAR|\u20c1|⃁|\d\.\d \( ?\d|[\d,.]+ رس\b)", text)[0].strip(" ,،")
+        text = re.sub(r"^(?:قارن|الأكثر مبيعاً|جديد|منتج جديد|آخر فرصة للشراء|استخدم (?:ال)?كود \S+|صفقات \S+ \S+|صفقات \S+|عرض خاص|حصري|\s)+", "", tidy(card["text"]))
+        head = re.split(r"\s*(?:﷼|ر\.س|SAR|\u20c1|⃁|\d(?:\.\d)? \( ?\d|[\d,.]+ رس\b)", text)[0].strip(" ,،")
         return head if has_arabic(head) and 6 <= len(head) <= 160 else None
     live = [tidy(x) for x in card["t"] if not x.startswith("~")]
     for group in ([tidy(a) for a in card.get("alts", [])], live):
-        good = [x for x in group if has_arabic(x) and 6 <= len(x) <= 160 and not (len(x) < 45 and BADGE.search(x))]
+        good = [x for x in group if has_arabic(x) and 6 <= len(x) <= 160 and x not in labels and not WAIT.search(x) and not (len(x) < 45 and BADGE.search(x))]
         if good:
             return re.sub(r"^Buy \w+(?: \w+)? (.+) at Eyewa$", r"نظارة \1", good[0])[:120]
     return None
@@ -54,16 +59,24 @@ def agrees(english, arabic):
 
 def learn(cards, offers):
     """Adds "ar" to the offers whose product is on the Arabic page."""
-    names, unsure = {}, set()
+    names, unsure, on = {}, set(), collections.defaultdict(set)
     for c in cards:
-        n = name_of(c)
+        for x in {tidy(x) for x in c.get("t", []) + c.get("alts", [])}:
+            on[x].add(c.get("url"))
+    labels = {x for x, urls in on.items() if len(urls) > 2}
+    for c in cards:
+        n = name_of(c, labels)
+        if not n and (n := name_of(c)) and not n.startswith("نظارة "):  # glasses: only the brand is in Arabic
+            n = None
         for k in codes(c.get("url"), c.get("img")) if n else ():
             if names.setdefault(k, n) != n:
                 unsure.add(k)  # one picture for two products
     done = 0
     for o in offers:
         n = next((names[k] for k in sorted(codes(o["url"], o.get("img")), reverse=True) if k in names and k not in unsure), None)
-        if n and agrees(o["name"], n):
+        if n and n.startswith("نظارة ") and (m := re.search(r"^\S+ (.+?)(?: Polarized)? (?:sun)?glasses$", o["name"])):
+            n += " " + m[1]
+        if n and agrees(o["name"], n) and (" " in n or len(o["name"].split()) < 5):  # one word is only the brand
             o["ar"] = n
             done += 1
     return done

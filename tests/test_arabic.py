@@ -16,6 +16,14 @@ class Arabic(unittest.TestCase):
         self.assertEqual([x.get("ar") for x in o], ["بيض طازج 30 حبة", None])
         self.assertFalse(agrees("360 Black", "عطر أسود 364"))
 
+    def test_labels_are_not_names(self):
+        o = [{"name": f"Philips blender {i} speeds with jar", "url": f"https://x.sa/en/p/b-100000{i}", "img": None} for i in range(4)]
+        learn([{"url": f"https://x.sa/ar/p/b-100000{i}", "img": None, "t": ["الأكثر طلبًا الآن", "فيليبس", f"خلاط فيليبس {i} سرعات"] if i else ["الأكثر طلبًا الآن", "جاري تحميل التفاصيل"]} for i in range(4)], o)
+        self.assertEqual([x.get("ar") for x in o], [None, "خلاط فيليبس 1 سرعات", "خلاط فيليبس 2 سرعات", "خلاط فيليبس 3 سرعات"])
+        o = [{"name": f"BlackOut {m} sunglasses", "url": f"https://x.sa/en/{m}", "img": None} for m in ("Edgar", "Naomi", "Winona")]
+        learn([{"url": x["url"], "img": None, "t": [], "alts": ["Buy BlackOut Style بلاك أوت at Eyewa"]} for x in o], o)
+        self.assertEqual(o[0]["ar"], "نظارة بلاك أوت Edgar")
+
     def test_fill_and_list(self):
         d = fill({"offers": [{"name": "Tea", "note": "Women only"}], "shops": {"Panda": {}}, "flyers": []}, {"names": {"Tea": "شاي"}, "notes": {"Women only": "للنساء فقط"}, "shops": {"Panda": "بنده"}})
         self.assertEqual((d["offers"][0]["ar"], d["offers"][0]["noteAr"], d["shops"]["Panda"]["ar"]), ("شاي", "للنساء فقط", "بنده"))

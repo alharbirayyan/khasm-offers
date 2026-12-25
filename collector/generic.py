@@ -98,7 +98,7 @@ def read(card, shop, cat, page, where="online", brand=False, note=None):
         now = good.pop()
     if not 0 < now < was or now / was < 0.08:
         return None
-    names = [x for x in live if words(x) >= 3 and not re.search(r"wishlist|^no brand$|^virtual try on$|^buy \d get \d", x, re.I) and not (len(x) < 26 and BADGE.search(x)) and number(x) is None and not SIZE.match(x)]
+    names = [x for x in live if words(x) >= 3 and not re.search(r"wishlist|^loading|^no brand$|^virtual try on$|^buy \d get \d", x, re.I) and not (len(x) < 26 and BADGE.search(x)) and number(x) is None and not SIZE.match(x)]
     alts = [a.strip() for a in card.get("alts", []) if a.strip() in names and " " in a.strip()]  # one word is often only the brand
     if not names:
         return None
