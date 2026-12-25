@@ -66,7 +66,7 @@ def ikea(card, today):
 def extra(card, today):
     text = clean(card["text"])
     pid = re.search(r"/p/(\d+)", card["url"])
-    m = re.search(r"([\d,]+(?:\.\d+)?) ?Incl\. VAT ?([\d,]+(?:\.\d+)?) ?Save ?\D{0,3}?([\d,]+(?:\.\d+)?) ([\d.]+) ?% ?Off", text)
+    m = re.search(r"([\d,]+(?:\.\d+)?) ?Incl\. VAT ?([\d,]+(?:\.\d+)?) ?Save ?\D{0,6}?([\d,]+(?:\.\d+)?) ([\d.]+) ?% ?Off", text)
     if not pid or not m or "not for sale" in text.lower():
         return None
     now, was, save, pct = map(num, m.groups())

@@ -32,6 +32,8 @@ class Parsing(unittest.TestCase):
         o = parse.extra(EX, T)
         self.assertEqual((o["now"], o["was"], o["where"]), (979, 1399, "online"))
         self.assertIsNone(parse.extra(dict(EX, text=EX["text"] + " (Not for Sale)"), T))
+        sar = parse.extra(dict(EX, text="LENOVO SAR 3599 Incl. VAT 4299 Save SAR 700 16.28% Off"), T)
+        self.assertEqual((sar["now"], sar["was"]), (3599, 4299))
         self.assertIsNone(parse.extra(dict(EX, text=EX["text"].replace("1399", "2399")), T))
 
 

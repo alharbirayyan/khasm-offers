@@ -1,6 +1,6 @@
 # Khasm offer collector
 
-Reads the public offers pages of IKEA Saudi Arabia and eXtra four times a day, finds Othaim's current weekly flyer, and writes `data/offers.json`, which the Khasm app shows.
+Reads the public offers pages of IKEA Saudi Arabia and eXtra four times a day, and writes `data/offers.json`, which the Khasm app shows.
 
 ## Run it free on GitHub
 
@@ -27,7 +27,7 @@ It then runs by itself. GitHub may start a run late when it is busy.
 
 ## Flyers
 
-The collector finds each new flyer and the app opens it from the shop. Items can be tapped only where `data/offers.json` holds an offer with that flyer's `flyer`, `page` and `box`. These were read by hand for 23 to 29 December 2026. A new flyer needs its items read again.
+Othaim's website refuses GitHub's servers (error 403), so its flyers are not updated by the scheduled job. The collector does not try to get round that. Items can be tapped only where `data/offers.json` holds an offer with that flyer's `flyer`, `page` and `box`. These were read by hand for 23 to 29 December 2026. A new flyer needs its items read again.
 
 ## Before a public launch
 

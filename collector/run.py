@@ -52,6 +52,13 @@ def visit(browser, shop, today, pause=PAUSE):
     return list(found.values())
 
 
+def pack(data):
+    """One offer on each line: small for phones, and each change is easy to see on GitHub."""
+    line = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+    parts = [line(k) + ":" + ("[\n" + ",\n".join(map(line, v)) + "\n]" if isinstance(v, list) else line(v)) for k, v in data.items()]
+    return "{" + ",\n".join(parts) + "}\n"
+
+
 def main():
     now = datetime.now(RIYADH)
     old = json.loads(OUT.read_text("utf-8")) if OUT.exists() else {}
@@ -75,7 +82,7 @@ def main():
     for shop in SHOPS + FLYERS:  # the app loads each logo from the shop
         data["shops"].setdefault(shop["name"], {})["logo"] = shop["logo"]
     OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    OUT.write_text(pack(data), "utf-8")
     print({k: v["count"] for k, v in data["shops"].items()}, "offers saved")
     if not any(found.values()) and not any(flyers.values()):
         sys.exit("No shop could be read this time. The earlier offers were kept.")
