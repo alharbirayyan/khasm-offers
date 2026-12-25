@@ -31,6 +31,10 @@ Each `care/*.txt` file holds the offers from one source, read by eye from its pu
 - Do not read Othaim's website here: it refuses the updater, and its permission is still to be asked.
 - Do not change anything outside `care/*.txt` and what `save.sh` saves.
 
+## Certificates of flyer websites
+
+The shop updater tests the website of each flyer with the list of trusted authorities that the app carries (`collector/app_roots.pem`). If the app could not open it, the flyer gets `"outside": true` and the app opens the shop's own page instead. If a flyer in `data/offers.json` has a `pdf` or `strips` and also `"outside": true`, say in your report which shop it is and that the app may need a new certificate list. Never add a certificate that a website offers, and never switch the check off.
+
 ## Format
 
     @Shop|Section|City|https://page|end date or empty|condition or empty

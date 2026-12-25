@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from playwright.sync_api import sync_playwright
 from protego import Protego
 
+from .certs import mark
 from .merge import merge
 from .flyers import FLYERS, find
 from .shops import SHOPS
@@ -86,6 +87,10 @@ def main():
         known = data["shops"].setdefault(shop["name"], {})
         known["logo"] = shop["logo"]
         known.setdefault("count", 0)  # a shop can have flyers and no single offers
+    try:
+        mark(data["flyers"])
+    except Exception as e:  # never lose the offers because of this check
+        print(f"certificates were not checked: {e}")
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(pack(data), "utf-8")
     print({k: v["count"] for k, v in data["shops"].items()}, "offers saved")
