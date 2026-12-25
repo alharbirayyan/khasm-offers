@@ -11,10 +11,12 @@ def join(saved, mine):
     hand = [o for o in saved["offers"] if o.get("hand")]
     offers = hand + [o for o in mine["offers"] if not o.get("hand")]
     offers.sort(key=lambda o: (o["shop"], o["now"] / (o["was"] or o["now"]), o["id"]))
+    auto = {f["shop"] for f in mine["flyers"]} - {o["shop"] for o in hand}
+    flyers = [f for f in saved["flyers"] if f["shop"] not in auto] + [f for f in mine["flyers"] if f["shop"] in auto]
     shops = {**mine["shops"], **{s: saved["shops"][s] for s in {o["shop"] for o in hand} if s in saved["shops"]}}
     for s in shops:
         shops[s]["count"] = sum(o["shop"] == s for o in offers)
-    return {"version": 1, "updated": max(saved["updated"], mine["updated"]), "shops": shops, "flyers": saved["flyers"], "offers": offers}
+    return {"version": 1, "updated": max(saved["updated"], mine["updated"]), "shops": shops, "flyers": flyers, "offers": offers}
 
 
 if __name__ == "__main__":

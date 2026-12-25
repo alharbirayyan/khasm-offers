@@ -1,5 +1,7 @@
 """Find each shop's current flyer. Only its address is saved: the app opens the shop's own file."""
 import re
+from email.utils import parsedate_to_datetime
+
 from protego import Protego
 
 O = "https://www.othaimmarkets.com"
@@ -52,3 +54,95 @@ def find(browser, shop, bot):
         ctx.close()
     print(f"{shop['name']}: {len(out)} current flyer(s)")
     return list(out.values())
+
+
+def _open(browser, shop, bot):
+    """A page that behaves by the shop's rules: the second value opens an address, or returns None if it is not allowed."""
+    ua = f"{browser.new_page().evaluate('navigator.userAgent')} {bot}/0.1"
+    ctx = browser.new_context(user_agent=ua, locale="en-SA")
+    res = ctx.request.get(shop["robots"], timeout=30000)
+    if not res.ok and res.status not in (404, 410):
+        print(f"{shop['name']}: could not read robots.txt ({res.status}), flyers skipped")
+        return ctx, lambda url: None
+    text = res.text() if res.ok else ""
+    rules, page = Protego.parse("" if "<html" in text[:300].lower() else text), ctx.new_page()
+
+    def go(url):
+        if not rules.can_fetch(url, bot):
+            print(f"{shop['name']}: not allowed: {url}")
+            return None
+        answer = page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        if answer and answer.status >= 400:
+            raise RuntimeError(f"{url} answered {answer.status}")
+        page.wait_for_timeout(5000)
+        return page
+    return ctx, go
+
+
+def farm(browser, shop, bot):
+    """One PDF for each group of regions. We want the ones that name Riyadh, the Eastern or the Western region."""
+    ctx, go = _open(browser, shop, bot)
+    out = []
+    try:
+        page = go(shop["index"])
+        for pdf, words, pic in page.evaluate("""() => [...document.querySelectorAll('a[href*="/PDF/"]')].map(a => { const d = a.closest('div'), i = d.parentElement.querySelector('img'); return [a.href, d.innerText, i ? i.src : '']; })""") if page else []:
+            cities = [c for c, w in (("Riyadh", "riyadh"), ("Jeddah", "western"), ("Dammam", "eastern")) if w in words.lower()]
+            if not cities:
+                continue
+            head = ctx.request.fetch(pdf, method="HEAD", timeout=60000)
+            when = head.headers.get("last-modified", "")
+            stamp = parsedate_to_datetime(when).strftime("%Y%m%d") if when else "x"  # the same address can get a new file
+            number = re.match(r"\d+", pdf.split("/")[-1])
+            out.append({"id": f"farm-{number[0] if number else 'x'}-{stamp}", "shop": shop["name"], "title": "Weekly offers", "cat": "Grocery", "pdf": pdf, "url": shop["index"],
+                        "pages": None, "starts": None, "ends": None, "cities": None if len(cities) == 3 else cities, "cover": pic if pic.startswith("https://") else None})
+    finally:
+        ctx.close()
+    print(f"{shop['name']}: {len(out)} current flyer(s)")
+    return out
+
+
+def nahdi(browser, shop, bot):
+    """Four magazines. Each one is a few very tall pictures, with the pages one under the other."""
+    ctx, go = _open(browser, shop, bot)
+    out = []
+    try:
+        page = go(shop["index"])
+        links = page.evaluate("""() => [...document.querySelectorAll('a[href$="-flyer"]')].map(a => [a.href, (a.querySelector('img') || {}).src || '']).filter(x => x[1])""") if page else []
+        for url, cover in dict(links).items():
+            name = url.split("/")[-1].removesuffix("-flyer")
+            if name not in shop["parts"] or not go(url):
+                continue
+            for _ in range(8):
+                page.mouse.wheel(0, 3000)
+                page.wait_for_timeout(500)
+            pics = page.evaluate("() => [...document.images].filter(i => i.naturalHeight > 2.5 * i.naturalWidth && i.naturalWidth > 700).map(i => [i.src, i.naturalWidth, i.naturalHeight])")
+            strips = [[src, max(1, round(h / w / 1.4142))] for src, w, h in pics if src.startswith("https://")]
+            if not strips:
+                continue
+            title, cat = shop["parts"][name]
+            out.append({"id": f"nahdi-{name}-{strips[0][0].split('/')[-2][:8]}", "shop": shop["name"], "title": title, "cat": cat, "pdf": None, "strips": strips, "url": url,
+                        "pages": sum(n for _, n in strips), "starts": None, "ends": None, "cities": None, "cover": cover if cover.startswith("https://") else None})
+    finally:
+        ctx.close()
+    print(f"{shop['name']}: {len(out)} current flyer(s)")
+    return out
+
+
+def outside(browser, shop, bot):
+    """A leaflet that opens only on the shop's own page: the app shows a card that leads there."""
+    ctx, go = _open(browser, shop, bot)
+    try:
+        ok = go(shop["index"]) is not None
+    finally:
+        ctx.close()
+    print(f"{shop['name']}: {'leaflet is there' if ok else 'no leaflet'}")
+    return [{"id": f"{shop['name'].lower()}-leaflet", "shop": shop["name"], "title": "National leaflet", "cat": "Grocery", "pdf": None, "outside": True, "url": shop["index"],
+             "pages": None, "starts": None, "ends": None, "cities": None, "cover": None}] if ok else []
+
+
+FLYERS += [
+    {"name": "Farm Superstores", "find": farm, "logo": None, "robots": "https://www.farm.com.sa/robots.txt", "index": "https://www.farm.com.sa/en/Offers_Regions/2"},
+    {"name": "Nahdi Pharmacy", "find": nahdi, "logo": None, "robots": "https://www.nahdionline.com/robots.txt", "index": "https://www.nahdionline.com/en-sa/clp/promo-flyer",
+     "parts": {"beauty": ("Beauty offers", "Beauty"), "pc": ("Personal care offers", "Pharmacy"), "wellness": ("Health offers", "Pharmacy"), "mom-baby": ("Mother and baby offers", "Pharmacy")}},
+    {"name": "Panda", "find": outside, "logo": None, "robots": "https://leaflet.panda.sa/robots.txt", "index": "https://leaflet.panda.sa/index-1.html"},
+]

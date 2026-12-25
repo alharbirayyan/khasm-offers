@@ -9,7 +9,7 @@ from datetime import date, datetime
 
 from .run import OUT, RIYADH, pack
 
-CATS, CITIES = ("Health care", "Lady care", "Dining"), ("Riyadh", "Jeddah", "Dammam", "All")
+CATS, CITIES = ("Health care", "Lady care", "Dining", "Grocery"), ("Riyadh", "Jeddah", "Dammam", "All")
 slug = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 
 
@@ -83,6 +83,9 @@ def put(data, src, offers, flyer, stamp, fewer=False):
     for i in old.keys() - {o["id"] for o in offers}:
         print(f"  gone: {old[i]['shop']}, {old[i]['name']}")
     gone = {o["flyer"] for o in old.values() if o.get("flyer")}
+    if flyer:  # what the updater knows about it, such as its cover, is kept
+        known = next((f for f in data["flyers"] if f["id"] == flyer["id"]), {})
+        flyer = {**known, **{k: v for k, v in flyer.items() if v is not None}, "cities": flyer["cities"]}
     data["flyers"] = [f for f in data["flyers"] if f["id"] not in gone and (not flyer or f["id"] != flyer["id"])] + ([flyer] if flyer else [])
     data["offers"] = [o for o in data["offers"] if o.get("src") != src] + offers
     for s in {o["shop"] for o in offers}:

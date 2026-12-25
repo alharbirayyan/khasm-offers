@@ -77,7 +77,7 @@ def main():
                 found[shop["name"]] = []
         for shop in FLYERS:
             try:
-                flyers[shop["name"]] = find(browser, shop, BOT)
+                flyers[shop["name"]] = shop.get("find", find)(browser, shop, BOT)
             except Exception as e:
                 print(f"{shop['name']} flyer failed: {str(e).splitlines()[0]}")
         browser.close()
