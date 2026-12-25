@@ -1,4 +1,4 @@
-# Weekly check: clinics, salons and spas
+# Weekly check: clinics, salons, spas and restaurants
 
 Each `care/*.txt` file holds the offers from one source, read by eye from its public pages. The Khasm app (Riyadh, Jeddah, Dammam) shows them under **Health care** and **Lady care**.
 
@@ -19,6 +19,7 @@ Each `care/*.txt` file holds the offers from one source, read by eye from its pu
 | yarmouk | https://ymp.com.sa/ar/offers (loads slowly; the offers are posters, open each one) |
 | sag-spa | https://sag4spa.com/packages and https://sag4spa.com/offers |
 | cobone | https://www.cobone.com/en/deals/beauty-spa-riyadh, -jeddah and -dammam. Women's offers only, sold in our three cities |
+| papa-johns | https://www.papajohns.sa/offers |
 | chiffon | https://chiffon-ksa.com/branches/rayan.html links the current flyer (a PDF, last time https://www.chiffon.salon/bf/d1.pdf) |
 
 ## Rules
@@ -35,7 +36,7 @@ Each `care/*.txt` file holds the offers from one source, read by eye from its pu
     @Shop|Section|City|https://page|end date or empty|condition or empty
     Offer name|price|old price or empty|https://its own page, or empty|its own end date, or empty
 
-Section is `Health care` or `Lady care`. City is `Riyadh`, `Jeddah` or `Dammam`. Dates are `2026-12-31`.
+Section is `Health care`, `Lady care` or `Dining`. City is `Riyadh`, `Jeddah`, `Dammam` or `All` (all branches). Dates are `2026-12-31`.
 
 A flyer has one line above its shop line, then a line for each page, and each item has its place on the page:
 

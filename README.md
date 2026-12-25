@@ -1,6 +1,6 @@
 # Khasm offer collector
 
-Reads the public offers pages of IKEA Saudi Arabia and eXtra four times a day, and writes `data/offers.json`, which the Khasm app shows.
+Reads the public offers pages of 14 shops (IKEA, eXtra, Panda, Tamimi Markets, BlackBox, Almanea, Alkhunaizan, Whites, Faces, Arabian Oud, Reef, Decathlon, Sun & Sand Sports, Burger King) four times a day, and writes `data/offers.json`, which the Khasm app shows.
 
 ## Run it free on GitHub
 

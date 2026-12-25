@@ -21,10 +21,10 @@ def visit(browser, shop, today, pause=PAUSE):
     found = {}
     try:
         res = ctx.request.get(shop["robots"], timeout=30000)
-        if not res.ok:
+        if not res.ok and res.status not in (404, 410):  # no such file means no limits
             print(f"{shop['name']}: could not read robots.txt ({res.status}), skipped")
             return []
-        rules = Protego.parse(res.text())
+        rules = Protego.parse(res.text() if res.ok else "")
         page = ctx.new_page()
         for url in shop["pages"]:
             if not rules.can_fetch(url, BOT):
@@ -36,7 +36,10 @@ def visit(browser, shop, today, pause=PAUSE):
                     print(f"{shop['name']}: the shop refused us ({answer.status}), stopped")
                     break  # a refusal is an answer: do not try to get round it
                 page.wait_for_selector(shop["wait"], state="attached", timeout=30000)
-                page.wait_for_timeout(2000)
+                page.wait_for_timeout(shop.get("settle", 2000))
+                for _ in range(shop.get("scroll", 0)):  # some pages show more offers as you go down
+                    page.mouse.wheel(0, 1500)
+                    page.wait_for_timeout(700)
                 cards = page.evaluate(shop["script"])
                 good = [o for o in (shop["parser"](c, today) for c in cards) if o]
                 found.update({o["id"]: o for o in good})

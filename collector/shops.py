@@ -1,5 +1,5 @@
 """One entry for each shop. To add a shop: check its robots.txt and terms, then add its pages, a script and a parser."""
-from . import parse
+from . import generic, parse
 
 # Finds each product heading, then climbs to the smallest block that also holds its price.
 IKEA_JS = r"""() => [...document.querySelectorAll('main h3 a[href*="/p/"]')].map(a => {
@@ -42,4 +42,36 @@ SHOPS = [
      "robots": "https://www.extra.com/robots.txt", "wait": 'main a[href*="/p/"]',
      "script": EXTRA_JS, "parser": parse.extra,
      "pages": ["https://www.extra.com/en-sa/last-piece-deals/cp/8019", "https://www.extra.com/en-sa/hot-deals/cp/8016"]},
+]
+
+
+# Sun & Sand Sports writes both prices in a label on each product.
+SPORT_JS = r"""() => [...document.querySelectorAll('[data-product-name][data-gtm-enhanced-ecommerce-impression]')].map(e => {
+  const d = JSON.parse(e.dataset.gtmEnhancedEcommerceImpression), a = e.querySelector('a[href*=".html"]'), i = [...e.querySelectorAll('img')].find(i => /^http/.test(i.src || i.dataset.src || ''));
+  const t = [d.item_brand || '', e.dataset.productName, String(d.price), '~' + d.item_original_price].filter(x => x);
+  return {url: a ? a.href : '', img: i ? i.src || i.dataset.src : '', alts: [e.dataset.productName], t, text: t.join(' '), name: ''};
+})"""
+
+
+def shop(name, cat, *pages, scroll=8, script=generic.JS, **k):
+    """A shop whose pages the general reader understands. Its logo is inside the app."""
+    root = "/".join(pages[0].split("/")[:3])
+    return {"name": name, "logo": None, "robots": root + "/robots.txt", "wait": "img", "settle": 6000, "scroll": scroll, "script": script, "pages": list(pages),
+            "parser": lambda card, today: generic.read(card, name, cat, pages[0], **k)}
+
+
+SHOPS += [
+    shop("Panda", "Grocery", "https://www.panda.sa/en/plp?collection=discounted&title_en=Weekly+Offers", scroll=25),
+    shop("Tamimi Markets", "Grocery", "https://www.tamimimarkets.com/deals", "https://www.tamimimarkets.com/tag/Weekly%20offers", scroll=15, brand=True),
+    shop("BlackBox", "Electronics", "https://www.blackbox.com.sa/en/offer-under-199-sr-c-645", "https://www.blackbox.com.sa/en/offer-under-499-sr-c-601",
+         "https://www.blackbox.com.sa/en/offer-under-999-sr-c-602", "https://www.blackbox.com.sa/en/offer-under-1999-sr-c-603"),
+    shop("Almanea", "Electronics", "https://www.almanea.sa/en/end-of-year-offers-c-7747", "https://www.almanea.sa/en/offers-less-than-299-sar-c-7802"),
+    shop("Alkhunaizan", "Electronics", "https://www.alkhunaizan.sa/en/offers-c-492", "https://www.alkhunaizan.sa/en/home-appliances-offers-c-493"),
+    shop("Whites Pharmacy", "Pharmacy", "https://www.whites.sa/en-sa/weekend-offers/", "https://www.whites.sa/en-sa/last-chance-offers/", "https://www.whites.sa/en-sa/whites-best-deals/"),
+    shop("Faces", "Beauty", "https://www.faces.sa/en/beauty-sale", brand=True),
+    shop("Arabian Oud", "Perfume", "https://sa.arabianoud.com/en/offers", "https://sa.arabianoud.com/en/special-offers/c1373424038"),
+    shop("Reef Perfumes", "Perfume", "https://sa.reefperfumes.com/en/offers"),
+    shop("Decathlon", "Sports", "https://decathlon.com.sa/en/collections/eoss-2026", brand=True),
+    shop("Sun & Sand Sports", "Sports", "https://en-sa.sssports.com/sale", script=SPORT_JS, brand=True),
+    shop("Burger King", "Dining", "https://www.burgerking.com.sa/en/offers", where="all", note="Sign in to My Burger King to unlock it"),
 ]

@@ -9,7 +9,7 @@ from datetime import date, datetime
 
 from .run import OUT, RIYADH, pack
 
-CATS, CITIES = ("Health care", "Lady care"), ("Riyadh", "Jeddah", "Dammam")
+CATS, CITIES = ("Health care", "Lady care", "Dining"), ("Riyadh", "Jeddah", "Dammam", "All")
 slug = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 
 
@@ -39,7 +39,7 @@ def read(text, src, today, stamp):
             need(len(head) == 6, "a shop line has 6 parts")
             need(head[1] in CATS and head[2] in CITIES and head[3].startswith("https://"), "unknown section or city, or a wrong link")
             if flyer:
-                flyer.update(shop=head[0], cities=[head[2]])
+                flyer.update(shop=head[0], cities=None if head[2] == "All" else [head[2]])
         elif line[0] == "=":
             page = int(line[1:])
             need(flyer and 1 <= page <= flyer["pages"], "no such page")
@@ -54,7 +54,7 @@ def read(text, src, today, stamp):
                 date.fromisoformat(ends)
                 need(ends >= today, "this offer has ended")
             o = dict(id=f"{slug(head[0])}-{slug(head[2])}-{slug(f[0])}", shop=head[0], name=f[0], cat=head[1], now=now, was=was, ends=ends,
-                     where="all", cities=[head[2]], note=head[5] or None, url=head[3], img=None, hand=True, src=src, seen=stamp, first=stamp)
+                     where="all", cities=None if head[2] == "All" else [head[2]], note=head[5] or None, url=head[3], img=None, hand=True, src=src, seen=stamp, first=stamp)
             if flyer:
                 box = [float(x) for x in f[3].split()]
                 need(page and len(box) == 4 and min(box) >= 0 and box[0] + box[2] <= 1.001 and box[1] + box[3] <= 1.001 and min(box[2:]) > 0.005, "the box must be 4 parts of the page, 0 to 1")

@@ -1,0 +1,17 @@
+@Papa Johns|Dining|All|https://www.papajohns.sa/offers||At participating restaurants, some deals online only
+Solo Meal: small pizza, potato wedges and a soft drink|30
+Papa family meal: 2 medium pizzas, 8 poppers, wedges, 1 L drink|89
+Papa gatherings: 3 medium pizzas, 12 poppers, wedges, 2.25 L drink|119
+Champions meal, with sides and drink|99
+Burger Pizza meal, with sides and drink|89
+Super Deal Trio: 3 medium pizzas|60
+Duo: 2 medium pizzas|60
+Trio: 3 medium pizzas|90
+Quattro: 4 medium pizzas|120
+Duo: 2 large pizzas|80
+Trio: 3 large pizzas|120
+Quattro: 4 large pizzas|160
+Takeaway: buy a large pizza, get a medium one free|45
+@Papa Johns|Dining|All|https://www.papajohns.sa/offers||Tuesdays only, at participating restaurants
+Buy 1 large pizza, get 1 large free|45
+Buy 1 medium pizza, get 1 medium free|35
