@@ -36,7 +36,7 @@ JS = r"""() => {
   return cards;
 }"""
 
-CUR = r"(?:SAR|SR|ر\.س\.?|ريال|﷼|\u20c1|⃁|€)"
+CUR = r"(?:SAR|SR|ر\.س\.?|ريال|﷼|\u20c1|⃁|€|ê)"
 PRICE = re.compile(rf"^(?:from |now )?{CUR}? ?(\d[\d,]*(?:\.\d+)?) ?{CUR}?$", re.I)
 SIZE = re.compile(r"^\d+(\.\d+)? ?(x ?\d+ ?)?(g|gm|gms|kg|ml|l|ltr|pieces?|pcs|pack|sheets?|rolls?|tablets?|capsules?)\.?$", re.I)
 BADGE = re.compile(r"add to|cart|quick view|delivery|cash ?back|best seller|exclusive|free |promotion|regular price|sale price|\bsave\b|\boff\b|and more|savings|installment|payment|discount|in stock|sold|colou?rs?$|tax|before|أضف|خصم|الأفضل|شراء|مجان|جديد|^new$|star\d", re.I)
@@ -98,7 +98,7 @@ def read(card, shop, cat, page, where="online", brand=False, note=None):
         now = good.pop()
     if not 0 < now < was or now / was < 0.08:
         return None
-    names = [x for x in live if words(x) >= 3 and not re.search("wishlist|^no brand$", x, re.I) and not (len(x) < 26 and BADGE.search(x)) and number(x) is None and not SIZE.match(x)]
+    names = [x for x in live if words(x) >= 3 and not re.search(r"wishlist|^no brand$|^virtual try on$|^buy \d get \d", x, re.I) and not (len(x) < 26 and BADGE.search(x)) and number(x) is None and not SIZE.match(x)]
     alts = [a.strip() for a in card.get("alts", []) if a.strip() in names and " " in a.strip()]  # one word is often only the brand
     if not names:
         return None

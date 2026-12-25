@@ -1,4 +1,6 @@
 """One entry for each shop. To add a shop: check its robots.txt and terms, then add its pages, a script and a parser."""
+import re
+
 from . import generic, parse
 
 # Finds each product heading, then climbs to the smallest block that also holds its price.
@@ -74,4 +76,41 @@ SHOPS += [
     shop("Decathlon", "Sports", "https://decathlon.com.sa/en/collections/eoss-2026", brand=True),
     shop("Sun & Sand Sports", "Sports", "https://en-sa.sssports.com/sale", script=SPORT_JS, brand=True),
     shop("Burger King", "Dining", "https://www.burgerking.com.sa/en/offers", where="all", note="Sign in to My Burger King to unlock it"),
+]
+
+
+# Mumzworld writes each digit group of a price in its own piece, so a card is read as a whole.
+KIDS_JS = r"""() => {
+  const cut = e => /line-through/.test(getComputedStyle(e).textDecorationLine), flat = e => e.textContent.replace(/\s+/g, '').replace(/^\D+/, '');
+  const old = [...document.querySelectorAll('body *')].filter(e => cut(e) && /\d/.test(e.textContent) && e.textContent.length < 40 && !(e.parentElement && cut(e.parentElement)));
+  const seen = new Set(), out = [];
+  for (const e of old) {
+    let x = e;
+    while (x.parentElement && !(x.querySelector('img[alt]') && (x.matches('a[href]') || x.querySelector('a[href]') || x.closest('a[href]')))) x = x.parentElement;
+    if (seen.has(x) || x.tagName === 'BODY' || old.filter(k => x.contains(k)).map(flat).filter((v, i, a) => a.indexOf(v) === i).length > 1) continue;
+    seen.add(x);
+    const now = [...x.querySelectorAll('*')].filter(k => !e.contains(k) && !k.contains(e) && /^\s*(ê|SAR|⃁)\s*\d[\d.,\s]*$/.test(k.textContent))[0];
+    const a = x.matches('a[href]') ? x : x.closest('a[href]') || x.querySelector('a[href]'), i = [...x.querySelectorAll('img[alt]')].filter(i => i.alt.length > 5).sort((p, q) => q.clientWidth * q.clientHeight - p.clientWidth * p.clientHeight)[0];
+    if (!now || !i) continue;
+    const t = [i.alt, 'SAR ' + flat(now), '~SAR ' + flat(e)];
+    out.push({url: a ? a.href : '', img: i.currentSrc || i.src, alts: [i.alt], t, text: t.join(' '), name: ''});
+  }
+  return out;
+}"""
+
+
+def glasses(card, today):
+    """eyewa: the model comes first, then the brand."""
+    t = [x for x in card["t"] if not re.match(r"(?i)virtual try on|buy \d get \d", x)]
+    names = [x for x in t if generic.words(x) >= 2 and not x.startswith("~") and generic.number(x) is None and "%" not in x]
+    if len(names) < 2:
+        return None
+    name = f"{names[1]} {names[0].title() if names[0].isupper() else names[0]} sunglasses"
+    free = any(re.match(r"(?i)buy 1 get 1", x) for x in card["t"])
+    return generic.read({**card, "t": [name] + [x for x in t if x not in names], "alts": []}, "eyewa", "Eyewear", "https://eyewa.com/sa-en/mega-deals.html", note="Buy 1 get 1 free with code B1G1" if free else None)
+
+
+SHOPS += [
+    shop("Mumzworld", "Kids", "https://www.mumzworld.com/sa-en/c/sale", "https://www.mumzworld.com/sa-en/c/toys-learning", script=KIDS_JS, scroll=12),
+    {**shop("eyewa", "Eyewear", "https://eyewa.com/sa-en/mega-deals.html"), "parser": glasses},
 ]

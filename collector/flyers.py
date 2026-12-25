@@ -1,6 +1,7 @@
 """Find each shop's current flyer. Only its address is saved: the app opens the shop's own file."""
 import re
 from email.utils import parsedate_to_datetime
+from urllib.parse import unquote
 
 from protego import Protego
 
@@ -128,6 +129,39 @@ def nahdi(browser, shop, bot):
     return out
 
 
+def alwafa(browser, shop, bot):
+    """Each branch has its own page with one PDF. Branches with the very same file share one flyer."""
+    ctx, go = _open(browser, shop, bot)
+    out = {}
+    try:
+        page = go(shop["index"])
+        places = page.evaluate("""() => [...document.querySelectorAll('a[href*="/offer/"]')].map(a => { let e = a; for (let i = 0; i < 6 && e && !e.querySelector('img[src*="/uploads/store/"]'); i++) e = e.parentElement; const m = e && e.querySelector('img[src*="/uploads/store/"]'); return [a.href, m ? m.alt : '']; }).filter(x => x[1])""") if page else []
+        for url, name in dict(places).items():
+            branch, city = next((v for k, v in shop["branches"].items() if k in name.lower()), (None, None))
+            page = go(url) if branch else None
+            if not page:
+                continue
+            html = page.content()
+            for link in dict.fromkeys(page.evaluate("""() => [...document.querySelectorAll('a[href]')].map(a => a.href).filter(h => /^https:..alwafahyper.com.offers.\\d+$/.test(h))""")):
+                ends = re.search(r"ending on (\d{4}-\d\d-\d\d)", unquote(html))
+                cover = re.search(r"uploads/offer/[\w.-]+", html)
+                page = go(link)
+                pdf = page.evaluate("() => (document.querySelector('a[href*=\"/uploads/offer_gallery/\"][href$=\".pdf\"]') || {}).href || ''") if page else ""
+                if not pdf:
+                    continue
+                size = ctx.request.fetch(pdf, method="HEAD", timeout=60000).headers.get("content-length", "0")
+                i = f"alwafa-{(ends[1] if ends else 'x').replace('-', '')}-{size}"
+                if i in out:
+                    out[i]["branches"].append(branch)
+                    continue
+                out[i] = {"id": i, "shop": shop["name"], "title": "Offers", "cat": "Grocery", "pdf": pdf, "url": link, "pages": None, "starts": None, "ends": ends[1] if ends else None,
+                          "cities": [city], "branches": [branch], "cover": f"https://alwafahyper.com/{cover[0]}" if cover else None}
+    finally:
+        ctx.close()
+    print(f"{shop['name']}: {len(out)} current flyer(s): {[f['branches'] for f in out.values()]}")
+    return list(out.values())
+
+
 def outside(browser, shop, bot):
     """A leaflet that opens only on the shop's own page: the app shows a card that leads there."""
     ctx, go = _open(browser, shop, bot)
@@ -136,8 +170,8 @@ def outside(browser, shop, bot):
     finally:
         ctx.close()
     print(f"{shop['name']}: {'leaflet is there' if ok else 'no leaflet'}")
-    return [{"id": f"{shop['name'].lower()}-leaflet", "shop": shop["name"], "title": "National leaflet", "cat": "Grocery", "pdf": None, "outside": True, "url": shop["index"],
-             "pages": None, "starts": None, "ends": None, "cities": None, "cover": None}] if ok else []
+    return [{"id": f"{shop['name'].lower().replace(' ', '-')}-leaflet", "shop": shop["name"], "title": shop.get("title", "National leaflet"), "cat": "Grocery", "pdf": None, "outside": True, "url": shop["index"],
+             "pages": None, "starts": None, "ends": None, "cities": shop.get("cities"), "cover": None}] if ok else []
 
 
 FLYERS += [
@@ -145,4 +179,10 @@ FLYERS += [
     {"name": "Nahdi Pharmacy", "find": nahdi, "logo": None, "robots": "https://www.nahdionline.com/robots.txt", "index": "https://www.nahdionline.com/en-sa/clp/promo-flyer",
      "parts": {"beauty": ("Beauty offers", "Beauty"), "pc": ("Personal care offers", "Pharmacy"), "wellness": ("Health offers", "Pharmacy"), "mom-baby": ("Mother and baby offers", "Pharmacy")}},
     {"name": "Panda", "find": outside, "logo": None, "robots": "https://leaflet.panda.sa/robots.txt", "index": "https://leaflet.panda.sa/index-1.html"},
+]
+FLYERS += [
+    {"name": "Alwafa Hypermarket", "find": alwafa, "logo": None, "robots": "https://alwafahyper.com/robots.txt", "index": "https://alwafahyper.com/offers",
+     "branches": {"qasr": ("Qasr Mall", "Riyadh"), "khurais": ("Khurais Mall", "Riyadh"), "exit 16": ("Exit 16", "Riyadh"), "shola": ("Shola", "Riyadh"),
+                  "faisalya": ("Faisalya", "Dammam"), "seiko": ("Seiko", "Dammam")}},
+    {"name": "Al Raya", "find": outside, "logo": None, "title": "Weekly offers", "robots": "https://www.alraya.com.sa/robots.txt", "index": "https://www.alraya.com.sa/offers"},
 ]

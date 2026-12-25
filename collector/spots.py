@@ -251,3 +251,54 @@ def cards(img):
 def read_cards(images):
     out = {str(n): cards(i) for n, i in enumerate(images, 1)}
     return {n: b for n, b in out.items() if b}
+
+
+def tags(img):
+    """Price tags of Alwafa: the old price on a yellow band, right above the new price on red. On its yellow cards: a red pill above big red numbers."""
+    k = 1000 / img.shape[1]
+    im = cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
+    H, w = im.shape[:2]
+    h, s, v = cv2.split(cv2.cvtColor(im, cv2.COLOR_BGR2HSV))
+    red = (((h > 172) | (h < 6)) & (s > 150) & (v > 150)).astype(np.uint8)
+    yellow = ((h > 22) & (h < 34) & (s > 150) & (v > 190)).astype(np.uint8)
+    blue = ((h > 100) & (h < 118) & (s > 150) & (v > 70)).astype(np.uint8)
+    n, _, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(red, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)))
+    out = []
+    for a, b, c, e, area in st[1:]:
+        if b < H * .1 or b > H * .935:
+            continue
+        if 58 <= c <= 105 and 34 <= e <= 62 and area > c * e * .55:
+            band = yellow[max(0, b - 18):b, a:a + c]
+            if band.mean(1).max() > .45:
+                right = a + c
+                side = blue[max(0, b - 20):b + e, right + 6:right + 110].mean(0) > .45
+                if side[:60].sum() > 18:  # a second price for members of its rewards club, on blue
+                    right += 8 + int(np.flatnonzero(side).max())
+                out.append((a / w, (b - 18) / H, min(1, right / w), (b + e) / H))
+        elif 38 <= c <= 82 and 10 <= e <= 22 and area > c * e * .5:
+            below = red[b + e + 3:b + e + 50, max(0, a - 60):a + c]
+            wall = yellow[b:b + e + 40, max(0, a - 140):min(w, a + c + 25)]
+            if below.size and below.mean() > .25 and yellow[b - 60:b + e + 130, max(0, a - 20):min(w, a + c + 25)].mean() > .22:
+                out.append((max(0, a - 60) / w, b / H, (a + c) / w, (b + e + 52) / H))
+    return out
+
+
+def tag_cards(img):
+    """A box for each tag. The tag is at the bottom right of the item, with the name below it."""
+    t = sorted(tags(img), key=lambda q: (q[1], q[0]))
+    out = []
+    for q in t:
+        same = [o for o in t if o is not q and abs(o[3] - q[3]) < .07]
+        x1 = min(1, q[2] + .018)
+        x0 = max([o[2] + .02 for o in same if o[2] < q[0] + .02] + [.005])
+        x0 = max(x0, x1 - .36)
+        over = [o[3] + .045 for o in t if o[3] < q[1] - .05 and o[0] < x1 and o[2] > x0]
+        y0 = max(over + [.16, q[3] - .27])
+        y1 = min(1, q[3] + .047)
+        out.append([round(float(z), 3) for z in (x0, y0, x1 - x0, y1 - y0)])
+    return out
+
+
+def read_tags(images):
+    out = {str(n): tag_cards(i) for n, i in enumerate(images, 1)}
+    return {n: b for n, b in out.items() if b}

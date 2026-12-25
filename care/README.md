@@ -19,6 +19,9 @@ Each `care/*.txt` file holds the offers from one source, read by eye from its pu
 | yarmouk | https://ymp.com.sa/ar/offers (loads slowly; the offers are posters, open each one) |
 | sag-spa | https://sag4spa.com/packages and https://sag4spa.com/offers |
 | cobone | https://www.cobone.com/en/deals/beauty-spa-riyadh, -jeddah and -dammam. Women's offers only, sold in our three cities |
+| cobone-dining | https://www.cobone.com/en/deals/food-dining-riyadh, -jeddah and -dammam. Restaurants, cafes and hotel buffets in our three cities only (skip Makkah, Abha, Jazan, Taif and Al Ahsa, and shisha). Section Dining |
+| cobone-kids | https://www.cobone.com/en/deals/activities-riyadh, -jeddah and -dammam. Play places and family fun in our three cities only (skip courses, gyms, tours and other cities). Section Kids |
+| alwafa | https://alwafahyper.com/offers, the PDF of the Exit 16, Khurais Mall and Shola branches. The updater finds the flyers by itself. Type the main pages only when there is a new flyer, with the id that `data/offers.json` gives it |
 | papa-johns | https://www.papajohns.sa/offers |
 | chiffon | https://chiffon-ksa.com/branches/rayan.html links the current flyer (a PDF, last time https://www.chiffon.salon/bf/d1.pdf) |
 
@@ -40,7 +43,7 @@ The shop updater tests the website of each flyer with the list of trusted author
     @Shop|Section|City|https://page|end date or empty|condition or empty
     Offer name|price|old price or empty|https://its own page, or empty|its own end date, or empty
 
-Section is `Health care`, `Lady care` or `Dining`. City is `Riyadh`, `Jeddah`, `Dammam` or `All` (all branches). Dates are `2026-12-31`.
+Section is `Health care`, `Lady care`, `Dining`, `Kids` or `Grocery`. City is `Riyadh`, `Jeddah`, `Dammam` or `All` (all branches). Dates are `2026-12-31`.
 
 A flyer has one line above its shop line, then a line for each page, and each item has its place on the page:
 

@@ -3,7 +3,7 @@
 Add a line for each shop that you try, with the date, so that it is not tried again too soon. A shop that refuses us is not tried again unless the user says that it gave permission. Try the "could not read prices" ones again after about two months.
 
 ## In the app
-IKEA, eXtra, Panda, Tamimi Markets, BlackBox, Almanea, Alkhunaizan, Whites Pharmacy, Faces, Arabian Oud, Reef Perfumes, Decathlon, Sun & Sand Sports, Burger King, Papa Johns, Othaim (flyers sent by the user), IMC Hospital, First Clinic, Saudi German Hospital, Mazaya Clinics, Al Yarmouk Clinic, SAG Spa, Chiffon Salon, and the salons on Cobone.
+IKEA, eXtra, Panda, Tamimi Markets, BlackBox, Almanea, Alkhunaizan, Whites Pharmacy, Faces, Arabian Oud, Reef Perfumes, Decathlon, Sun & Sand Sports, Burger King, Papa Johns, Othaim (flyers sent by the user), IMC Hospital, First Clinic, Saudi German Hospital, Mazaya Clinics, Al Yarmouk Clinic, SAG Spa, Chiffon Salon, the salons, restaurants and kids' places on Cobone, Farm Superstores, Nahdi, Alwafa Hypermarket, Mumzworld and eyewa. As cards that open the shop's own page: Panda, Al Raya and Carrefour.
 
 ## Refused us (2026-12-25)
 Othaim's website, Al-Dawaa, Centrepoint, Max, Home Centre, HomeBox, H&M, Mothercare, Bath & Body Works, Nice One, Golden Scent, Redtag, SWSG, KFC, Pizza Hut, Hardee's, McDonald's, LuLu, Jarir, Spar (sparksa.com), and Cobone's pages from the updater.
@@ -16,3 +16,9 @@ Starbucks, Barn's, dr.CAFE, Kyan, Kudu, Herfy, Al Tazaj, Al Romansiah, Shawarmer
 
 ## Did not open, or a wrong address (2026-12-25)
 Carrefour, Noon, Subway, Manuel, Al Raya, Mark & Save, Sarawat, Midas, Abdul Samad Al Qurashi, Little Caesars, Maestro Pizza, Tim Hortons, Half Million, Dunkin, AlBaik, Deraah, Toys R Us.
+
+## Tried on 2026-12-25, second round
+- **Flyer page is there but empty that day:** Mark & Save (https://saudi.markandsave.com/promotion/, branches Khurais Riyadh, Al Khobar, Flamingo Jeddah). Try again every week.
+- **No website found, only social media:** Hala Market, Ramez, Aljazera, Manuel, Mama Noura (site has only the menu).
+- **Website without offers:** Matajer (matajer.com, a directory of online shops, not ready yet), Nana, City Flower, Miniso, Shawaya House, Barn's, Burgerizzr, Subway, Maestro Pizza, Chuck E. Cheese (its offers are on Cobone), Bounce, FirstCry, Toys R Us.
+- **Refused us:** United Pharmacy, Babyshop, Baskin Robbins, Dunkin, Herfy, Faby Land, KidZania's own site.
