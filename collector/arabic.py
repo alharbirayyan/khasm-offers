@@ -40,7 +40,7 @@ def name_of(card, labels=()):
     if "t" not in card:  # IKEA and eXtra: one text for the whole card
         if has_arabic(card.get("name")):
             return re.sub(r"\.?, ", "، ", tidy(card["name"])).strip(" .")[:120]
-        text = re.sub(r"^(?:قارن|الأكثر مبيعاً|جديد|منتج جديد|آخر فرصة للشراء|استخدم (?:ال)?كود \S+|صفقات \S+ \S+|صفقات \S+|عرض خاص|حصري|\s)+", "", tidy(card["text"]))
+        text = re.sub(r"^(?:قارن|الأكثر مبيعاً|جديد|منتج جديد|آخر فرصة للشراء|استخدم (?:ال)?كود \S+|\d+ دفعات مع \S+|صفقات \S+ \S+|صفقات \S+|عرض خاص|حصري|\s)+", "", tidy(card["text"]))
         head = re.split(r"\s*(?:﷼|ر\.س|SAR|\u20c1|⃁|\d(?:\.\d)? \( ?\d|[\d,.]+ رس\b)", text)[0].strip(" ,،")
         return head if has_arabic(head) and 6 <= len(head) <= 160 else None
     live = [tidy(x) for x in card["t"] if not x.startswith("~")]
@@ -76,7 +76,7 @@ def learn(cards, offers):
         n = next((names[k] for k in sorted(codes(o["url"], o.get("img")), reverse=True) if k in names and k not in unsure), None)
         if n and n.startswith("نظارة ") and (m := re.search(r"^\S+ (.+?)(?: Polarized)? (?:sun)?glasses$", o["name"])):
             n += " " + m[1]
-        if n and agrees(o["name"], n) and (" " in n or len(o["name"].split()) < 5):  # one word is only the brand
+        if n and agrees(o["name"], n) and (len(o["name"].split()) < 5 or len(n.split()) > (3 if re.search(r"\d", o["name"]) and not re.search(r"\d", n) else 1)):  # else it is only the brand
             o["ar"] = n
             done += 1
     return done
