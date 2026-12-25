@@ -8,7 +8,8 @@ Each `care/*.txt` file holds the offers from one source, read by eye from its pu
 2. Save only the files you fully checked today: `sh care/save.sh care/imc.txt care/sag-spa.txt`. A file you name is stamped "checked today" in the app, so never name one you could not read. Unnamed files keep their old offers for two weeks after their last check.
 3. The script refuses a file with a wrong line or with under half of last week's offers. Fix the file. Use `--fewer` only when you saw that the source really has that few.
 4. Arabic: `python3 -m collector.arabic` lists the names, shops and conditions that have no Arabic yet. Add them to `data/arabic.json` (under names, shops and notes; the English text exactly as printed, then the Arabic), at most 200 in one run, food and clinic names first. Use the usual Saudi words, the brand as the brand writes it in Arabic, the same numbers as in the English, and `جم`, `كجم`, `مل`, `لتر`, `حبات` for sizes. For a flyer, copy the Arabic printed in it. Do this before saving, because the save command also saves this file.
-5. Read what it prints (price changed, new, gone) and look again at anything odd.
+5. Logos: every shop gets its logo together with its offers. `python3 -m collector.logos` lists the shops that have none. On a Cobone offer page, the logo is the picture whose alt text is the shop's name (not "slider image thumbnail"). Add its address to `shops` in `data/logos.json` under the shop's exact name. Use only the shop's own logo: never one that shows another branch or city, a photo, or a guess. If the page shows none, look on the shop's own website; if there is none either, add the name to `none` and the app shows the shop's first letters. Do this before saving, because the save command also saves this file.
+6. Read what it prints (price changed, new, gone) and look again at anything odd.
 
 ## Sources
 
