@@ -21,7 +21,10 @@ def find(browser, shop, bot):
         res = ctx.new_page().goto(shop["robots"], timeout=30000)
         rules = Protego.parse(res.text()) if res.ok else None
         page = ctx.new_page()
-        if not rules or not rules.can_fetch(shop["index"], bot):
+        if not rules:
+            print(f"{shop['name']}: could not read robots.txt ({res.status}), flyers skipped")
+            return []
+        if not rules.can_fetch(shop["index"], bot):
             print(f"{shop['name']}: flyers not allowed, skipped")
             return []
         page.goto(shop["index"], wait_until="domcontentloaded", timeout=60000)
