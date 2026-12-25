@@ -1,4 +1,4 @@
-# Weekly check: clinics, salons, spas and restaurants
+# Check at 4 am and 4 pm: clinics, salons, spas and restaurants
 
 Each `care/*.txt` file holds the offers from one source, read by eye from its public pages. The Khasm app (Riyadh, Jeddah, Dammam) shows them under **Health care** and **Lady care**.
 

@@ -2,7 +2,7 @@
 # sh care/save.sh care/imc.txt care/sag-spa.txt   Saves the checked files, then sends them to the app.
 set -e
 cd "$(dirname "$0")/.."
-git add care && { git diff --cached --quiet || git commit -qm "Weekly check: clinics, salons and spas"; }
+git add care && { git diff --cached --quiet || git commit -qm "Check clinics, salons, spas and restaurants"; }
 for try in 1 2 3; do
   git pull -q --rebase                       # the shop updater also saves here
   python3 -m collector.care "$@"
