@@ -3,7 +3,7 @@
 Add a line for each shop that you try, with the date, so that it is not tried again too soon. A shop that refuses us is not tried again unless the user says that it gave permission. Try the "could not read prices" ones again after about two months.
 
 ## In the app
-IKEA, eXtra, Panda, Tamimi Markets, BlackBox, Almanea, Alkhunaizan, Whites Pharmacy, Faces, Arabian Oud, Reef Perfumes, Decathlon, Sun & Sand Sports, Burger King, Papa Johns, Othaim (flyers sent by the user), IMC Hospital, First Clinic, Saudi German Hospital, Mazaya Clinics, Al Yarmouk Clinic, SAG Spa, Chiffon Salon, the salons, restaurants and kids' places on Cobone, Farm Superstores, Nahdi, Alwafa Hypermarket, Mumzworld and eyewa. As cards that open the shop's own page: Panda, Al Raya and Carrefour.
+IKEA, eXtra, Panda, Tamimi Markets, BlackBox, Almanea, Alkhunaizan, Whites Pharmacy, Faces, Arabian Oud, Reef Perfumes, Decathlon, Sun & Sand Sports, Burger King, Papa Johns, Othaim (flyers sent by the user), IMC Hospital, First Clinic, Saudi German Hospital, Mazaya Clinics, Al Yarmouk Clinic, SAG Spa, Chiffon Salon, the salons, restaurants and kids' places on Cobone, Farm Superstores, Nahdi, Alwafa Hypermarket, Mumzworld and eyewa. As cards that open the shop's own page: Panda, Al Raya and Carrefour. New sections: Petzone, Alwsam Gold, Aziz Jewelry, flyadeal, Mobily, stc, Yammak, Gold's Gym Jeddah, car dealers on Motory.
 
 ## Refused us (2026-12-25)
 Othaim's website, Al-Dawaa, Centrepoint, Max, Home Centre, HomeBox, H&M, Mothercare, Bath & Body Works, Nice One, Golden Scent, Redtag, SWSG, KFC, Pizza Hut, Hardee's, McDonald's, LuLu, Jarir, Spar (sparksa.com), and Cobone's pages from the updater.
@@ -22,3 +22,10 @@ Carrefour, Noon, Subway, Manuel, Al Raya, Mark & Save, Sarawat, Midas, Abdul Sam
 - **No website found, only social media:** Hala Market, Ramez, Aljazera, Manuel, Mama Noura (site has only the menu).
 - **Website without offers:** Matajer (matajer.com, a directory of online shops, not ready yet), Nana, City Flower, Miniso, Shawaya House, Barn's, Burgerizzr, Subway, Maestro Pizza, Chuck E. Cheese (its offers are on Cobone), Bounce, FirstCry, Toys R Us.
 - **Refused us:** United Pharmacy, Babyshop, Baskin Robbins, Dunkin, Herfy, Faby Land, KidZania's own site.
+
+## Tried on 2026-12-26, new sections
+- **Refused us:** Lazurde, Swarovski, PitStop Arabia, flyadeal and Motory from the updater (their pages open in Claude's page reader), Fitness Time (offers page).
+- **No prices could be read:** Damas, Pet Arabia, Petsy, Speero, GymNation, Zain home plans, Salam, stc home internet, Naf Gold (blog only).
+- **Did not open, or a wrong address:** Pandora, Jawhara, Aleef, AutoHub, PureGym.
+- **Left out on purpose:** home cleaning websites with only a mobile number and no company number (BeClean, Cleaner4me and similar), coupon websites, tobacco and shisha.
+- **Normal prices, no offer:** Maharah.

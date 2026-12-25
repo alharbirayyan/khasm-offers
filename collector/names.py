@@ -12,6 +12,28 @@ TECH = ("eXtra", "BlackBox", "Almanea", "Alkhunaizan")
 ASK = ("The shop's list does not say what is inside. Look at its page before you buy", "قائمة المتجر لا تذكر محتويات المجموعة. راجع صفحته قبل الشراء")
 
 
+# Gold shops write only Arabic. The English name is made from what the piece is, its karat and its number.
+PIECE = [(r"نصف طقم", "half set"), (r"أطقم|طقم", "set"), (r"خواتم|خاتم", "ring"), (r"دبل[ةه]|محبس", "wedding band"), (r"توينز", "twin rings"), (r"[إأا]?سوا?ر[ةه]?|[أا]ساور", "bracelet"), (r"بناجر|بنجر[ةه]|غوايش", "bangle"),
+         (r"خلخال", "anklet"), (r"شوكر", "choker"), (r"عقد|سلسال|سلسل[ةه]|قلاد[ةه]", "necklace"), (r"تعليق[ةه]|دلاي[ةه]", "pendant"), (r"حلق|أقراط|قرط|تراجي", "earrings"), (r"كف", "hand chain"), (r"سبيك[ةه]|سبائك", "bar"), (r"جنيه|ليرة", "coin"), (r"بروش", "brooch"), (r"ساع[ةه]", "watch")]
+
+
+def jewel(ar):
+    """'خاتم الماس ذهب عيار 18' -> 'Diamond ring, 18 karat gold'. None if the piece is not known."""
+    kinds = list(dict.fromkeys(en for pattern, en in PIECE if re.search(rf"(?:^|\s|و){'(?:ال)?'}(?:{pattern})(?:\s|$|،|,)", ar)))
+    if not kinds:
+        return None
+    if "half set" in kinds:
+        kinds = [k for k in kinds if k != "set"]
+    if "set" in kinds or "half set" in kinds:
+        kinds = [k for k in kinds if "set" in k]
+    stone = next((en for word, en in (("الماس", "diamond"), ("ألماس", "diamond"), ("لؤلؤ", "pearl"), ("زمرد", "emerald"), ("ياقوت", "ruby"), ("زركون", "zircon")) if word in ar), "")
+    color = "white gold" if "أبيض" in ar else "rose gold" if re.search("وردي|روز", ar) else "gold" if "ذهب" in ar or re.search(r"عيار", ar) else "silver" if "فض" in ar else ""
+    karat, code = re.search(r"عيار\s*(\d+)", ar), re.search(r"\b([A-Z]{1,3}-?\d{2,})\b", ar, re.I)
+    name = " ".join(x for x in ("Italian" if re.search("[إاأ]يطالي", ar) else "", stone, " and ".join(kinds[:2])) if x)
+    made = " ".join(x for x in (f"{karat[1]} karat" if karat else "", color) if x)
+    return ", ".join(x for x in (name[0].upper() + name[1:], made, code and code[1].upper()) if x)
+
+
 def listed():
     return json.loads(LIST.read_text("utf-8")) if LIST.exists() else {}
 
@@ -19,6 +41,8 @@ def listed():
 def clear(shop, name, ar):
     """Returns (name, Arabic name, True if it is a small extra, (note, Arabic note) or None)."""
     n = name
+    if shop in ("Alwsam Gold", "Aziz Jewelry"):
+        return jewel(n) or n, ar or n, False, None
     if shop in TECH:
         m = re.search(r"\bframe\b", n, re.I) and re.search(r"\bbezel\b", n, re.I) and re.search(r"(\d{2,3})", n)
         if m:

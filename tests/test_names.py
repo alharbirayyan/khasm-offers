@@ -9,6 +9,11 @@ NOW = datetime(2026, 12, 26, 4, 0, tzinfo=timezone(timedelta(hours=3)))
 
 
 class Names(unittest.TestCase):
+    def test_gold(self):
+        self.assertEqual(clear("Alwsam Gold", "أسوارة ذهب عيار 18 - G1860", None)[:2], ("Bracelet, 18 karat gold, G1860", "أسوارة ذهب عيار 18 - G1860"))
+        self.assertEqual(clear("Aziz Jewelry", "خاتم الماس ذهب عيار 18", None)[0], "Diamond ring, 18 karat gold")
+        self.assertEqual(clear("Alwsam Gold", "شيء غير معروف", None)[0], "شيء غير معروف")
+
     def test_rules(self):
         en, ar, small, _ = clear("eXtra", 'Samsung, TV Frame 65", Bezel White', "سامسونج، إطار تلفزيون 65 بوصة، أبيض")
         self.assertEqual((en, small), ('Frame only, no TV: Samsung 65", white', True))

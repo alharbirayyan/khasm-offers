@@ -5,7 +5,9 @@ Claude can correct single items in data/sections.json ("fix": exact name, then s
 import json, pathlib, re
 
 LIST = pathlib.Path(__file__).resolve().parent.parent / "data" / "sections.json"
-SECTIONS = {"Grocery", "Health care", "Lady care", "Clothes", "Perfume", "Beauty", "Electronics", "Home", "Sports", "Pharmacy", "Dining", "Kids", "Eyewear"}
+SECTIONS = {"Grocery", "Health care", "Lady care", "Clothes", "Perfume", "Beauty", "Electronics", "Home", "Sports", "Pharmacy", "Dining", "Kids", "Eyewear",
+            "Cars", "Travel", "Gyms", "Mobile & internet", "Pets", "Jewellery", "Home services"}
+SERVICES = {"Health care", "Lady care", "Dining", "Kids", "Cars", "Travel", "Gyms", "Mobile & internet", "Jewellery", "Home services"}
 rule = lambda words: re.compile(rf"\b(?:{words})\b", re.I)
 
 BABY = rule(r"diapers?|baby (?:pants|lotion|bath|shampoo|soft|body powder|washing|wipes|oil|cream)|bebecom|johnson's (?:baby|gentle wipes|shiny drops)|(?:kids|children's|spiderman)\b.*tooth(?:paste|brush)|"
@@ -29,6 +31,8 @@ GEAR = rule(r"swimming|swim|helmet|boxing|racket|ball|bike")
 GLASSES = rule(r"sun ?glasses|eyeglasses|contact lenses|reading glasses")
 CHILD_ROOM = re.compile(r"\b(?:children's|child(?:ren)?|doll[’']s|cot|toy storage|toy)\b|^(?:KURA|SNIGLAR|BUSUNGE|SUNDVIK|TROFAST|SLÄKT|SMÅGÖRA|SMÅSTAD|FLISAT|MAMMUT|STUVA)\b", re.I)
 CAMP = rule(r"camping")
+PET = rule(r"(?:cat|dog|puppy|kitten|pet|bird|fish) (?:food|litter|treats?|snacks?|bed|toys?|shampoo|collar)|whiskas|friskies|pedigree|sheba|fancy feast|cutey cat")
+CAR = rule(r"engine oil|motor oil|car (?:shampoo|wax|polish|vacuum|battery|seat covers?|air freshener|freshener|perfume|tint)|ty(?:re|re) inflator|tire inflator|jump starter|dash ?cam")
 
 
 def listed():
@@ -40,8 +44,16 @@ def section(o, fix=None):
     name, shop, cat = o.get("raw") or o["name"], o["shop"], o["cat"]
     if fix and name in fix:
         return fix[name]
-    if o.get("hand") and cat in ("Health care", "Lady care", "Dining", "Kids") and shop not in ("Farm Superstores", "Alwafa Hypermarket"):
+    if o.get("hand") and cat in SERVICES and shop not in ("Farm Superstores", "Alwafa Hypermarket"):
         return cat
+    if shop == "Petzone":
+        return "Pets"
+    if shop in ("Alwsam Gold", "Aziz Jewelry"):
+        return "Jewellery"
+    if PET.search(name):
+        return "Pets"
+    if CAR.search(name):
+        return "Cars"
     if shop == "IKEA":
         return "Kids" if CHILD_ROOM.search(name) else "Home"
     if shop == "Mumzworld":  # everything for a baby or a child stays together, also its shampoo

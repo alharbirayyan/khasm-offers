@@ -9,7 +9,7 @@ from datetime import date, datetime
 
 from .run import OUT, RIYADH, pack
 
-CATS, CITIES = ("Health care", "Lady care", "Dining", "Grocery", "Kids"), ("Riyadh", "Jeddah", "Dammam", "All")
+CATS, CITIES = ("Health care", "Lady care", "Dining", "Grocery", "Kids", "Cars", "Travel", "Gyms", "Mobile & internet", "Pets", "Jewellery", "Home services"), ("Riyadh", "Jeddah", "Dammam", "All")
 slug = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 
 

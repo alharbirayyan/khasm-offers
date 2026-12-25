@@ -8,7 +8,9 @@ CASES = [("Mumzworld", "Kids", "Dyson V11 Extra Absolute Cordless Vacuum with 2-
          ("Farm Superstores", "Grocery", "Comfort fabric conditioner, 2.9 L", "Home"), ("Farm Superstores", "Grocery", "Pantene shampoo, 375 ml", "Beauty"), ("Tamimi Markets", "Grocery", "Arm & Hammer Pure Baking Soda", "Grocery"),
          ("Whites Pharmacy", "Pharmacy", "Pantogar Vegan 90 Capsules", "Pharmacy"), ("Whites Pharmacy", "Pharmacy", "Tom Ford Ombre Leather Unisex Eau De Parfum 100Ml", "Perfume"), ("Faces", "Beauty", "Lancôme Monsieur Big Mascara", "Beauty"),
          ("Decathlon", "Sports", "DECATHLON Silicone swimming cap", "Sports"), ("Sun & Sand Sports", "Sports", "New Balance Men's 530 Shoe", "Clothes"), ("IKEA", "Home", "UTTER, Children's table, in/outdoor/white", "Kids"),
-         ("BlackBox", "Electronics", "Jimmy Hair Dryer 1600W, Digital Motor", "Beauty"), ("Alkhunaizan", "Electronics", "LG Dryer Condenser Heat Pump 8 kg", "Electronics"), ("Papa Johns", "Dining", "Kids pizza meal", "Dining")]
+         ("BlackBox", "Electronics", "Jimmy Hair Dryer 1600W, Digital Motor", "Beauty"), ("Alkhunaizan", "Electronics", "LG Dryer Condenser Heat Pump 8 kg", "Electronics"), ("Papa Johns", "Dining", "Kids pizza meal", "Dining"),
+         ("Othaim", "Grocery", "Whiskas cat food with tuna, 12 x 80 g", "Pets"), ("Petzone", "Pets", "Trixie Coat Conditioning Dog Shampoo, 250 ml", "Pets"), ("Othaim", "Home", "Car shampoo, 1 L", "Cars"), ("Mumzworld", "Kids", "Joie car seat", "Kids"),
+         ("Alwsam Gold", "Jewellery", "ساعة ذهب عيار 18", "Jewellery"), ("eXtra", "Electronics", "Samsung Galaxy Watch, gold", "Electronics")]
 
 
 class Sections(unittest.TestCase):

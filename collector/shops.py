@@ -113,4 +113,7 @@ def glasses(card, today):
 SHOPS += [
     shop("Mumzworld", "Kids", "https://www.mumzworld.com/sa-en/c/sale", "https://www.mumzworld.com/sa-en/c/toys-learning", script=KIDS_JS, scroll=12),
     {**shop("eyewa", "Eyewear", "https://eyewa.com/sa-en/mega-deals.html"), "parser": glasses},
+    shop("Petzone", "Pets", *["https://petzone.com/ksa/en/category/offers-ksa.html" + (f"?p={n}" if n > 1 else "") for n in range(1, 11)]),
+    shop("Alwsam Gold", "Jewellery", "https://alwsamgold.com/offers", scroll=60),
+    shop("Aziz Jewelry", "Jewellery", "https://azizjewelry.com/ar/offers", scroll=25),
 ]
