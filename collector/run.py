@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from playwright.sync_api import sync_playwright
 from protego import Protego
 
+from . import arabic
 from .areas import add_areas
 from .certs import mark
 from .merge import merge
@@ -82,8 +83,9 @@ def main():
                 flyers[shop["name"]] = shop.get("find", find)(browser, shop, BOT)
             except Exception as e:
                 print(f"{shop['name']} flyer failed: {str(e).splitlines()[0]}")
+        data = arabic.fill(merge(old, found, now, flyers))
+        arabic.from_shops(browser, SHOPS, data["offers"], visit, now.date())
         browser.close()
-    data = merge(old, found, now, flyers)
     add_areas(data["flyers"], BOT)
     for shop in SHOPS + FLYERS:  # the app loads each logo from the shop
         known = data["shops"].setdefault(shop["name"], {})
@@ -93,6 +95,7 @@ def main():
         mark(data["flyers"])
     except Exception as e:  # never lose the offers because of this check
         print(f"certificates were not checked: {e}")
+    arabic.fill(data)
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(pack(data), "utf-8")
     print({k: v["count"] for k, v in data["shops"].items()}, "offers saved")

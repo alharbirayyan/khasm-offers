@@ -108,6 +108,8 @@ def main(args):
     data["offers"].sort(key=lambda o: (o["shop"], o["now"] / (o["was"] or o["now"]), o["id"]))
     for s in data["shops"]:
         data["shops"][s]["count"] = sum(o["shop"] == s for o in data["offers"])
+    from . import arabic
+    arabic.fill(data)
     OUT.write_text(pack(data), "utf-8")
 
 
