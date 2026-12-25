@@ -1,4 +1,4 @@
-@Courtyard by Marriott Diplomatic Quarter|Gyms|Riyadh|https://www.cobone.com/en/deals/wellness-riyadh||Voucher sold by Cobone
+@Courtyard Riyadh Diplomatic Quarter|Gyms|Riyadh|https://www.cobone.com/en/deals/wellness-riyadh||Voucher sold by Cobone
 Gym, 1 day, men only|138|173|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-courtyard-marriott-diplomatic/211533
 Gym, 1 month, men only|828|1035|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-courtyard-marriott-diplomatic/211533
 Gym, 3 months, men only|2199|2760|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-courtyard-marriott-diplomatic/211533
@@ -44,7 +44,7 @@ Gym and pool, 1 day|159|345|https://www.cobone.com/en/deals/wellness-riyadh/pool
 @Heart of Champions|Gyms|Riyadh|https://www.cobone.com/en/deals/wellness-riyadh||Voucher sold by Cobone
 Boxing classes, 1 month, age 8 and up|349|500|https://www.cobone.com/en/deals/wellness-riyadh/1-boxing-classes-heart-of-champions/202727
 Boxing classes, 4 months, age 8 and up|1299|1500|https://www.cobone.com/en/deals/wellness-riyadh/1-boxing-classes-heart-of-champions/202727
-@Warwick Al Safa Jeddah|Gyms|Jeddah|https://www.cobone.com/en/deals/jeddah||Voucher sold by Cobone
+@Warwick Hotel Al Safa|Gyms|Jeddah|https://www.cobone.com/en/deals/jeddah||Voucher sold by Cobone
 Gym day pass with wellness area, up to 3 hours|50|75|https://www.cobone.com/en/deals/jeddah/gym-day-pass-wellness-access-at-warwick-safa/218733
 @Body Action Gym|Gyms|Jeddah|https://www.cobone.com/en/deals/jeddah||Voucher sold by Cobone
 1 hour with a bodybuilding coach|20|30|https://www.cobone.com/en/deals/jeddah/1-bodybuilder-steam-bath-session-at-body-action/186840

@@ -1,4 +1,4 @@
-@Elegance Soma|Jewellery|All|https://www.cobone.com/en/deals/jewellery-riyadh||Voucher sold by Cobone
+@Elegance Soma|Jewellery|All|https://www.cobone.com/en/deals/jewellery-riyadh||Voucher sold by Cobone. Delivery costs extra, about 39 SAR
 Natural pearl necklace|149|920|https://www.cobone.com/en/deals/jewellery-riyadh/necklace-elegance-soma/170799
 Freshwater pearl set, design 1|239|899|https://www.cobone.com/en/deals/jewellery-riyadh/pearl-set/187913
 Freshwater pearl set, design 2|369|999|https://www.cobone.com/en/deals/jewellery-riyadh/natural-pearls-set-elegance-soma/144539
@@ -13,7 +13,7 @@ Pearl set and "Mom" necklace|492|1299|https://www.cobone.com/en/deals/jewellery-
 Leopard jewellery set|399|899|https://www.cobone.com/en/deals/jewellery-riyadh/leopard-jewellery-set-elegance-soma/171658
 Heritage jewellery set|289|799|https://www.cobone.com/en/deals/jewellery-riyadh/elegance-soma-set/171668
 Zircon jewellery set|599|1099|https://www.cobone.com/en/deals/jewellery-riyadh/elegance-soma-set-zircon/173536
-@Dazzling Jewellery|Jewellery|All|https://www.cobone.com/en/deals/jewellery-riyadh||Voucher sold by Cobone
+@Dazzling Jewellery|Jewellery|All|https://www.cobone.com/en/deals/jewellery-riyadh||Voucher sold by Cobone. Delivery costs extra, about 39 SAR
 Rose and Swarovski crystal set|333|999|https://www.cobone.com/en/deals/jewellery-riyadh/rose-swarovski-set-dazzling-jewelry/146568
 Swarovski crystal set|279|1360|https://www.cobone.com/en/deals/jewellery-riyadh/swarovski-set-dazzling-jewelry/195022
 Heart-shaped set|199|599|https://www.cobone.com/en/deals/jewellery-riyadh/heartshape-set-dazzling-jewellery/179410
@@ -23,14 +23,14 @@ Colourful pearl set|377|999|https://www.cobone.com/en/deals/jewellery-riyadh/col
 Sparkling stone set|339|998|https://www.cobone.com/en/deals/jewellery-riyadh/sparkling-stone-set-dazzling-jewellery/195021
 Natural pearl set, gold plated|288|1089|https://www.cobone.com/en/deals/jewellery-riyadh/gold-plated-pearl-silver-dazzling-jewelry/160290
 Freshwater pearl set|319|999|https://www.cobone.com/en/deals/jewellery-riyadh/beauty-pearl-set-dazzling-jewelry/141673
-@Luxurious Jewelry|Jewellery|All|https://www.cobone.com/en/deals/jewellery-riyadh||Voucher sold by Cobone
+@Luxurious Jewelry|Jewellery|All|https://www.cobone.com/en/deals/jewellery-riyadh||Voucher sold by Cobone. Delivery costs extra, about 39 SAR
 Sunflower set, rhodium plated|179|499|https://www.cobone.com/en/deals/jewellery-riyadh/sunflower-set-silver-luxurious-jewelry/145154
 Mela necklace and earrings set|179|499|https://www.cobone.com/en/deals/jewellery-riyadh/necklace-earrings-luxurious-jewelry/156096
-@Luxury Jewelery|Jewellery|All|https://www.cobone.com/en/deals/jewellery-riyadh||Voucher sold by Cobone
+@Luxury Jewelery|Jewellery|All|https://www.cobone.com/en/deals/jewellery-riyadh||Voucher sold by Cobone. Delivery costs extra, about 39 SAR
 Zircon evening set|260|380|https://www.cobone.com/en/deals/jewellery-riyadh/zircon-evening-set/189013
-@Glimira Crystal|Jewellery|All|https://www.cobone.com/en/deals/jewellery-riyadh||Voucher sold by Cobone
+@Glimira Crystal|Jewellery|All|https://www.cobone.com/en/deals/jewellery-riyadh||Voucher sold by Cobone. Delivery costs extra, about 39 SAR
 Luna Swarovski crystal set|333|1330|https://www.cobone.com/en/deals/jewellery-riyadh/luna-collection-swarovski-set-glimira-crystal/219836
-@Z Fashion|Jewellery|All|https://www.cobone.com/en/deals/jewellery-riyadh||Voucher sold by Cobone
+@Z Fashion|Jewellery|All|https://www.cobone.com/en/deals/jewellery-riyadh||Voucher sold by Cobone. Delivery costs extra, about 39 SAR
 Pearl set, 5 pieces|399|1200|https://www.cobone.com/en/deals/jewellery-riyadh/fresh-water-pearl-set-z-fashion/165782
 Crystal set|199|899|https://www.cobone.com/en/deals/jewellery-riyadh/crystal-set-zfashion/157465
 Necklace, white gold plated|99|600|https://www.cobone.com/en/deals/jewellery-riyadh/white-gold-plated-necklace-zfashion/157327

@@ -10,7 +10,7 @@ Front paint protection film, 10-year warranty|666|1050|https://www.cobone.com/en
 @Al Barrak Center|Cars|Riyadh|https://www.cobone.com/en/deals/auto-riyadh||Voucher sold by Cobone
 Full car inspection|119|150|https://www.cobone.com/en/deals/auto-riyadh/1-car-inspection-al-barrak-center/201651
 @Quad X Car Care|Cars|Riyadh|https://www.cobone.com/en/deals/auto-riyadh||Voucher sold by Cobone. Price for a small car, larger cars can cost more
-Car polishing|329|500|https://www.cobone.com/en/deals/auto-riyadh/1-car-polishing-quad-car-care/206473
+Inside polishing with nano ceramic|329|500|https://www.cobone.com/en/deals/auto-riyadh/1-car-polishing-quad-car-care/206473
 Headlight polishing, wash and nano|159|450|https://www.cobone.com/en/deals/auto-riyadh/1-headlight-polish-wash-nano-quad-x-car-care/206481
 @Arrow Control|Cars|Riyadh|https://www.cobone.com/en/deals/auto-riyadh||Voucher sold by Cobone. Price for a small car, larger cars can cost more
 Car protection package, economy|649|1450|https://www.cobone.com/en/deals/auto-riyadh/1-economy-package-arrow-control/225134
@@ -22,7 +22,7 @@ Nano, window tint and detailing|1099|3400|https://www.cobone.com/en/deals/auto-r
 Front paint protection film package|1230|2100|https://www.cobone.com/en/deals/auto-riyadh/car-front-protection-more-tint-address/207627
 Windshield protection film|259|499|https://www.cobone.com/en/deals/auto-riyadh/front-glass-protection-tint-address-center/207623
 @Mask Pro|Cars|Riyadh|https://www.cobone.com/en/deals/auto-riyadh||Voucher sold by Cobone. Price for a small car, larger cars can cost more
-Car care package, 12 services|699|2400|https://www.cobone.com/en/deals/auto-riyadh/1-twelve-services-car-mask-pro/210134
+Front protection package, 12 services|699|2400|https://www.cobone.com/en/deals/auto-riyadh/1-twelve-services-car-mask-pro/210134
 Full car window tint|770|2200|https://www.cobone.com/en/deals/auto-riyadh/1-car-tinting-mask-pro/210136
 Lights protection film|299|805|https://www.cobone.com/en/deals/auto-riyadh/lights-protection-at-mask-pro/210133
 @Crystal Film|Cars|Riyadh|https://www.cobone.com/en/deals/auto-riyadh||Voucher sold by Cobone. Price for a small car, larger cars can cost more
@@ -30,7 +30,8 @@ Outside polishing|149|350|https://www.cobone.com/en/deals/auto-riyadh/1-crystal-
 Car wax coating|49|100|https://www.cobone.com/en/deals/auto-riyadh/1-crystal-film-car-wax-coating/222247
 Windshield protection film|149|400|https://www.cobone.com/en/deals/auto-riyadh/crystal-film-windshield-protection/213668
 @Solar Controller|Cars|Riyadh|https://www.cobone.com/en/deals/auto-riyadh||Voucher sold by Cobone. Price for a small car, larger cars can cost more
-Headlight polishing and protection|49|150|https://www.cobone.com/en/deals/auto-riyadh/1-headlights-detailing-protection-solar-controller/146757
+Headlight and taillight cleaning|49|150|https://www.cobone.com/en/deals/auto-riyadh/1-headlights-detailing-protection-solar-controller/146757
+Headlight and taillight detailing and protection|259|800|https://www.cobone.com/en/deals/auto-riyadh/1-headlights-detailing-protection-solar-controller/146757
 Full window tint and car wash|599|1800|https://www.cobone.com/en/deals/auto-riyadh/full-car-tinting-solar-controller/119415
 Outside car care package|299|750|https://www.cobone.com/en/deals/auto-riyadh/exterior-car-care-solar-controller/120629
 Nano ceramic paint protection|899|3200|https://www.cobone.com/en/deals/auto-riyadh/1-nano-ceramic-solar-controller/146759
@@ -46,14 +47,14 @@ Golden car care package|2499|5300|https://www.cobone.com/en/deals/auto-riyadh/1-
 @Smart Polish Pro|Cars|Riyadh|https://www.cobone.com/en/deals/auto-riyadh||Voucher sold by Cobone. Price for a small car, larger cars can cost more
 Outside detailing and 4 protection layers|733|2950|https://www.cobone.com/en/deals/auto-riyadh/1-exterior-detailing-smart-polish-pro/210399
 @Zone Car Center|Cars|Riyadh|https://www.cobone.com/en/deals/auto-riyadh||Voucher sold by Cobone. Price for a small car, larger cars can cost more
-Polishing and waxing|199|330|https://www.cobone.com/en/deals/auto-riyadh/car-detailing-packages-at-zone-car/189035
+Outside polishing and wax|199|330|https://www.cobone.com/en/deals/auto-riyadh/car-detailing-packages-at-zone-car/189035
 XPEL American window tint|549|1050|https://www.cobone.com/en/deals/auto-riyadh/xpel-tinting-at-zone-car/189037
 @3M Auto Pioneer|Cars|Riyadh|https://www.cobone.com/en/deals/auto-riyadh||Voucher sold by Cobone. Price for a small car, larger cars can cost more
 Windshield protection film|149||https://www.cobone.com/en/deals/auto-riyadh/windshield-shield-3m-auto-pioneer/220585
 Headlight polishing and protection|199|890|https://www.cobone.com/en/deals/auto-riyadh/headlights-care-3m-auto-pioneer/220586
 Full car window tint|549||https://www.cobone.com/en/deals/auto-riyadh/1-tinting-3m-auto-pioneer/220583
 @Black Care|Cars|Riyadh|https://www.cobone.com/en/deals/auto-riyadh||Voucher sold by Cobone. Price for a small car, larger cars can cost more
-Full car paint protection film|4499|9000|https://www.cobone.com/en/deals/auto-riyadh/1-ppf-full-film-black-care/209619
+Full car paint protection film, glossy|4499|9000|https://www.cobone.com/en/deals/auto-riyadh/1-ppf-full-film-black-care/209619
 @Sun Shield|Cars|Riyadh|https://www.cobone.com/en/deals/auto-riyadh||Voucher sold by Cobone. Price for a small car, larger cars can cost more
 Full car window tint|449|1400|https://www.cobone.com/en/deals/auto-riyadh/sun-shield-riyadh-tinting-window/216770
 @Ghost One Car Care|Cars|Riyadh|https://www.cobone.com/en/deals/auto-riyadh||Voucher sold by Cobone. Price for a small car, larger cars can cost more
@@ -62,10 +63,6 @@ Full car window tint|449|1200|https://www.cobone.com/en/deals/auto-riyadh/car-ti
 Brake pads fitting, front or rear, not European cars (no parts)|69|250|https://www.cobone.com/en/deals/auto-jeddah/1-brake-pads-replacement-sae-center/178445
 Brake pads fitting, front or rear, European cars (no parts)|99|350|https://www.cobone.com/en/deals/auto-jeddah/1-brake-pads-replacement-sae-center/178445
 Full computer check, European, American, Lexus and Infiniti cars|20||https://www.cobone.com/en/deals/auto-jeddah/car-computer-checkup-sae-center/149560
-@Ziebart|Cars|Jeddah|https://www.cobone.com/en/deals/auto-jeddah||Voucher sold by Cobone. Price for a small car, larger cars can cost more
-Headlight protection and more|299|500|https://www.cobone.com/en/deals/auto-jeddah/headlight-protection-ziebart-ksa/207661
-Nano ceramic paint protection|1020|1700|https://www.cobone.com/en/deals/auto-jeddah/nano-ceramic-ziebart-ksa/207660
-Heat insulation window tint|1372|2287|https://www.cobone.com/en/deals/auto-jeddah/tinting-ziebart-ksa/207659
 @Car Pro|Cars|Jeddah|https://www.cobone.com/en/deals/auto-jeddah||Voucher sold by Cobone. Price for a small car, larger cars can cost more
 Nano ceramic window tint|175|700|https://www.cobone.com/en/deals/auto-jeddah/full-tinting-car-pro/224333
 Full car care package|899|2400|https://www.cobone.com/en/deals/auto-jeddah/1-full-car-care-package-carpro/203657
@@ -86,10 +83,14 @@ Front paint protection film|1999|4600|https://www.cobone.com/en/deals/auto-jedda
 Full window tint and protection|599|1300|https://www.cobone.com/en/deals/auto-jeddah/johnson-sari-street-alrabwah/206134
 Full window tint, wash, tyre shine and fragrance|499|1400|https://www.cobone.com/en/deals/auto-jeddah/johnson-sari-street-alrabwah/223442
 @Johnson Souq 7|Cars|Jeddah|https://www.cobone.com/en/deals/auto-jeddah||Voucher sold by Cobone. Price for a small car, larger cars can cost more
-Paint protection film, small cars|5500|8800|https://www.cobone.com/en/deals/auto-jeddah/small-cars-ppf-johnson-souq-7/225962
+Full car paint protection film|5500|8800|https://www.cobone.com/en/deals/auto-jeddah/small-cars-ppf-johnson-souq-7/225962
+Full car window tint|595|1150|https://www.cobone.com/en/deals/auto-jeddah/small-cars-ppf-johnson-souq-7/225962
+Protection, window tint and nano ceramic|1499|2200|https://www.cobone.com/en/deals/auto-jeddah/small-cars-ppf-johnson-souq-7/225962
 @3M Al Safa|Cars|Jeddah|https://www.cobone.com/en/deals/auto-jeddah||Voucher sold by Cobone. Price for a small car, larger cars can cost more
 Headlight polishing and more|96|250|https://www.cobone.com/en/deals/auto-jeddah/national-day-headlight-polishing-at-3m-al-safa/221037
-Inside and outside polishing with nano coating|349|650|https://www.cobone.com/en/deals/auto-jeddah/1-interior-and-exterior-polishing-and/224578
+Outside polishing|349|650|https://www.cobone.com/en/deals/auto-jeddah/1-interior-and-exterior-polishing-and/224578
+Outside polishing with nano ceramic, 3 layers|499|850|https://www.cobone.com/en/deals/auto-jeddah/1-interior-and-exterior-polishing-and/224578
+Inside and outside polishing with nano ceramic, 3 layers|749|1200|https://www.cobone.com/en/deals/auto-jeddah/1-interior-and-exterior-polishing-and/224578
 @Elite Touch|Cars|Jeddah|https://www.cobone.com/en/deals/auto-jeddah||Voucher sold by Cobone. Price for a small car, larger cars can cost more
 Window tint and nano ceramic|599|3500|https://www.cobone.com/en/deals/auto-jeddah/tinting-nano-ceramic-elite-touch/186776
 Inside and outside detailing|192|450|https://www.cobone.com/en/deals/auto-jeddah/1-car-detailing-package-elite-touch/220261
@@ -114,7 +115,7 @@ Outside car wash package|115|230|https://www.cobone.com/en/deals/auto-jeddah/1-e
 @Bin Saeed for Cars|Cars|Jeddah|https://www.cobone.com/en/deals/auto-jeddah||Voucher sold by Cobone. Price for a small car, larger cars can cost more
 Full car window tint|499|1200|https://www.cobone.com/en/deals/auto-jeddah/1-full-tinting-bin-saeed-for-cars-small-vehicle/183178
 @Diamond Care|Cars|Dammam|https://www.cobone.com/en/deals/auto-dammam||Voucher sold by Cobone. Price for a small car, larger cars can cost more
-Inside and outside polishing|299|888|https://www.cobone.com/en/deals/auto-dammam/1-diamond-care-external-internal-polishing/219365
+Inside and outside polishing with nano ceramic|299|888|https://www.cobone.com/en/deals/auto-dammam/1-diamond-care-external-internal-polishing/219365
 Window tint, nano ceramic and polishing|449|1200|https://www.cobone.com/en/deals/auto-dammam/1-diamond-care-tinting/219367
 @Nano Tek Al Khobar|Cars|Dammam|https://www.cobone.com/en/deals/auto-dammam||Voucher sold by Cobone. Price for a small car, larger cars can cost more
 Heat insulation window tint|349|1400|https://www.cobone.com/en/deals/auto-dammam/1-nano-tek-tinting/225767
@@ -123,16 +124,17 @@ Polishing and inside care|395|600|https://www.cobone.com/en/deals/auto-dammam/1-
 Luxury car wash|39|69|https://www.cobone.com/en/deals/auto-dammam/1-the-wash-club-car-wash/205732
 Full car paint protection film|5999|10000|https://www.cobone.com/en/deals/auto-dammam/the-wash-club-paint-protection-car/205736
 @Ziebart|Cars|Dammam|https://www.cobone.com/en/deals/auto-dammam||Voucher sold by Cobone. Price for a small car, larger cars can cost more
-Headlight protection and more|299|500|https://www.cobone.com/en/deals/auto-dammam/headlight-protection-ksa/207644
-Nano ceramic paint protection|1020|1700|https://www.cobone.com/en/deals/auto-dammam/nano-ceramic-ziebart-ksa/207657
-Heat insulation window tint|1372|2287|https://www.cobone.com/en/deals/auto-dammam/tinting-ziebart-ksa/207656
+Protection for headlights, door edges, handles and mirrors|299|500|https://www.cobone.com/en/deals/auto-dammam/headlight-protection-ksa/207644
+Nano ceramic paint protection|1020|1700|https://www.cobone.com/en/deals/auto-dammam/nano-ceramic-ksa/207626
+Heat insulation window tint|1372|2287|https://www.cobone.com/en/deals/auto-dammam/tinting-ziebart-ksa/207622
 @Al Ailani Center For Cars|Cars|Dammam|https://www.cobone.com/en/deals/auto-dammam||Voucher sold by Cobone. Price for a small car, larger cars can cost more
 American heat insulation window tint|399|1200|https://www.cobone.com/en/deals/auto-dammam/1-tinting-nano-protection-al-ailani-center-cars/225524
 Full car protection and window tint|6495|13000|https://www.cobone.com/en/deals/auto-dammam/1-tinting-protection-al-ailani-center-cars/225528
 Front quarter protection and nano|1195|2400|https://www.cobone.com/en/deals/auto-dammam/1-al-ailani-center-cars-protection/225526
 Inside and outside polishing|249|1200|https://www.cobone.com/en/deals/auto-dammam/1-polishing-nano-ceramic-al-ailani-center-for-cars/226304
 @Transparent Protection Corporation|Cars|Dammam|https://www.cobone.com/en/deals/auto-dammam||Voucher sold by Cobone. Price for a small car, larger cars can cost more
-Headlight polishing and more|45|100|https://www.cobone.com/en/deals/auto-dammam/1-headlight-polish-transparent-protection/205385
+Headlight polishing|45|100|https://www.cobone.com/en/deals/auto-dammam/1-headlight-polish-transparent-protection/205385
+Headlight and rim polishing|85|200|https://www.cobone.com/en/deals/auto-dammam/1-headlight-polish-transparent-protection/205385
 Nano ceramic paint protection, 3 layers|499|1000|https://www.cobone.com/en/deals/auto-dammam/1-3-layers-nano-ceramic-transparent-protection/205392
 Full car window tint|549|1200|https://www.cobone.com/en/deals/auto-dammam/1-car-tinting-transparent-protection-corporation/205390
 Full car wax|79|150|https://www.cobone.com/en/deals/auto-dammam/transparent-protection/205384
@@ -150,4 +152,6 @@ Nano ceramic window tint|450|900|https://www.cobone.com/en/deals/auto-dammam/spe
 @Ghost One Car Care|Cars|Dammam|https://www.cobone.com/en/deals/auto-dammam||Voucher sold by Cobone. Price for a small car, larger cars can cost more
 Full car window tint|449|1200|https://www.cobone.com/en/deals/auto-dammam/car-tinting-at-ghost-one/186870
 @Vedlem Car|Cars|Dammam|https://www.cobone.com/en/deals/auto-dammam||Voucher sold by Cobone. Price for a small car, larger cars can cost more
+American nano ceramic window tint|599|1100|https://www.cobone.com/en/deals/auto-dammam/vedlem-car-window-tinting/219243
+@Vedlem Car|Cars|Riyadh|https://www.cobone.com/en/deals/auto-riyadh||Voucher sold by Cobone. Price for a small car, larger cars can cost more
 American nano ceramic window tint|599|1100|https://www.cobone.com/en/deals/auto-dammam/vedlem-car-window-tinting/219243
