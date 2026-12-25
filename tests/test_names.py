@@ -11,8 +11,8 @@ NOW = datetime(2026, 12, 26, 4, 0, tzinfo=timezone(timedelta(hours=3)))
 class Names(unittest.TestCase):
     def test_rules(self):
         en, ar, small, _ = clear("eXtra", 'Samsung, TV Frame 65", Bezel White', "سامسونج، إطار تلفزيون 65 بوصة، أبيض")
-        self.assertEqual((en, small), ('Only the frame around a 65" Samsung TV, white (no TV)', True))
-        self.assertIn("بدون التلفزيون", ar)
+        self.assertEqual((en, small), ('Frame only, no TV: Samsung 65", white', True))
+        self.assertIn("بدون تلفزيون", ar)
         same = [("eXtra", "HUAWEI WATCH Ultimate 2 with Black Fluoroelastomer strap, 46MM, Black"), ("Alkhunaizan", "LG TV UHD-4K 55 Inch Smart 60 Hz HDR10, Frameless WebOS System"), ("Arabian Oud", "Musk Reed Diffuser 145ml"), ("BlackBox", "Braun TexStyle 1 Steam Iron 2000W, Cable 1.9m")]
         for shop, n in same:
             self.assertEqual(clear(shop, n, "x")[::2], (n, False), n)

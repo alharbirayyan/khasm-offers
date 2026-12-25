@@ -23,13 +23,13 @@ def clear(shop, name, ar):
         m = re.search(r"\bframe\b", n, re.I) and re.search(r"\bbezel\b", n, re.I) and re.search(r"(\d{2,3})", n)
         if m:
             c = next((c for c in COLOR if re.search(rf"\b{c}\b", n, re.I)), None)
-            return (f'Only the frame around a {m[1]}" Samsung TV{", " + c if c else ""} (no TV)', f"الإطار الخارجي فقط لتلفزيون سامسونج {m[1]} بوصة{'، ' + COLOR[c] if c else ''} (بدون التلفزيون)", True, None)
+            return f'Frame only, no TV: Samsung {m[1]}"{", " + c if c else ""}', f"إطار فقط بدون تلفزيون: سامسونج {m[1]} بوصة{'، ' + COLOR[c] if c else ''}", True, None
         if re.search(r"\b(?:strap|feather band|watch band|fitnessloop\w*)\b", n, re.I) and not re.search(r"\bwith\b.*strap", n, re.I):
             return f"Watch strap only: {n}", ar and f"سوار فقط بدون الساعة: {ar}", True, None
         if re.search(r"\breplacement filter\b", n, re.I):
             return "Filter only: " + re.sub(r"\breplacement filter\s*", "", n, flags=re.I), ar and f"فلتر فقط بدون الجهاز: {ar}", True, None
         if re.search(r"\b(?:tv|television)\b.*\bwall mount\b", n, re.I):
-            return f"{n} (no TV)", ar and f"{ar} (بدون التلفزيون)", True, None
+            return f"Wall mount only, no TV: {n}", ar and f"حامل فقط بدون تلفزيون: {ar}", True, None
         m = re.match(r"(\w+) curly hair (\d+) ?mm", n, re.I)
         if m:
             return f"{m[1]} hair curler {m[2]}mm" + n[m.end():], ar, False, None
@@ -53,13 +53,13 @@ def clear(shop, name, ar):
     if shop == "IKEA":
         m = re.match(r"([^,]+), Cover for (.+)", n)
         if m:
-            return f"{m[1]}, Cover only for {m[2]} (no sofa)", ar and f"{ar} (الغطاء فقط بدون الكنبة)", True, None
+            return f"Cover only, no sofa: {m[1]}, {m[2]}", ar and f"غطاء فقط بدون الكنبة: {ar}", True, None
         if re.match(r"TROFAST, Frame\b", n):
             return n.replace("Frame", "Empty storage frame", 1) + " (no boxes)", ar and f"{ar} (بدون الصناديق)", False, None
         if re.match(r"[^,]+, Frame, .*\d+x\d+ cm$", n):
             return n.replace(", Frame,", ", Picture frame,", 1), ar, False, None
         if re.match(r"[^,]+, Table top\b", n):
-            return n + " (no legs)", ar and f"{ar} (بدون الأرجل)", True, None
+            return f"Table top only, no legs: {n}", ar and f"سطح فقط بدون أرجل: {ar}", True, None
         if re.match(r"[^,]+, Floor lamp base\b", n):
             return n + " (no lampshade)", ar and f"{ar} (بدون غطاء المصباح)", False, None
         if re.search(r"\b(?:insert|refill|cover cap|clip-on handle|hook|cushion pad)\b", n, re.I):
