@@ -1,32 +1,32 @@
 @Toyota Abdul Latif Jameel|Cars|All|https://ksa.motory.com/en/cars-offers/|2026-12-31|Monthly payment with finance, as shown on Motory. Ask the dealer for the total price and the last payment
-Toyota Yaris 2026, from 1195 SAR a month, 5 payments free|1195||https://ksa.motory.com/en/cars-offers/alj-finance-2026-yaris-from-1195-sarmo-5-installments-on-us-5163/
-Toyota Raize 2026, from 1238 SAR a month, 4 payments free|1238||https://ksa.motory.com/en/cars-offers/alj-finance-2026-raize-from-1238-sarmo-4-installments-on-us-5164/
-Toyota Corolla 2026, from 1489 SAR a month, 5 payments free|1489||https://ksa.motory.com/en/cars-offers/alj-finance-2026-corolla-from-1489-sarmo-5-installments-on-us-5159/
-Toyota Veloz 2026, from 1538 SAR a month, 3 payments free|1538||https://ksa.motory.com/en/cars-offers/alj-finance-2026-veloz-from-1538-sarmo-3-installments-on-us-5165/
-Toyota Urban Cruiser 2027, from 1551 SAR a month, 3 payments free|1551||https://ksa.motory.com/en/cars-offers/alj-finance-2027-urban-cruiser-from-1551-sarmo-3-installments-on-us-5162/
-Toyota Innova 2026, from 2338 SAR a month, 2 payments free|2338||https://ksa.motory.com/en/cars-offers/alj-finance-2026-innova-from-2338-sarmo-2-installments-on-us-5161/
-Toyota Fortuner 2026, from 2351 SAR a month, 2 payments free|2351||https://ksa.motory.com/en/cars-offers/alj-finance-2026-fortuner-from-2351-sarmo-2-installments-on-us-5160/
+Monthly payment: Toyota Yaris 2026, 5 payments free|1195||https://ksa.motory.com/en/cars-offers/alj-finance-2026-yaris-from-1195-sarmo-5-installments-on-us-5163/
+Monthly payment: Toyota Raize 2026, 4 payments free|1238||https://ksa.motory.com/en/cars-offers/alj-finance-2026-raize-from-1238-sarmo-4-installments-on-us-5164/
+Monthly payment: Toyota Corolla 2026, 5 payments free|1489||https://ksa.motory.com/en/cars-offers/alj-finance-2026-corolla-from-1489-sarmo-5-installments-on-us-5159/
+Monthly payment: Toyota Veloz 2026, 3 payments free|1538||https://ksa.motory.com/en/cars-offers/alj-finance-2026-veloz-from-1538-sarmo-3-installments-on-us-5165/
+Monthly payment: Toyota Urban Cruiser 2027, 3 payments free|1551||https://ksa.motory.com/en/cars-offers/alj-finance-2027-urban-cruiser-from-1551-sarmo-3-installments-on-us-5162/
+Monthly payment: Toyota Innova 2026, 2 payments free|2338||https://ksa.motory.com/en/cars-offers/alj-finance-2026-innova-from-2338-sarmo-2-installments-on-us-5161/
+Monthly payment: Toyota Fortuner 2026, 2 payments free|2351||https://ksa.motory.com/en/cars-offers/alj-finance-2026-fortuner-from-2351-sarmo-2-installments-on-us-5160/
 @Hyundai Naghi|Cars|All|https://ksa.motory.com/en/cars-offers/|2026-12-31|Monthly payment with finance, as shown on Motory. Ask the dealer for the total price and the last payment
-Hyundai Venue 2027, from 999 SAR a month, no down payment|999||https://ksa.motory.com/en/cars-offers/year-end-hyundai-venue-2027-offer-from-999-sarmo-0-down-payment-5158/
-Hyundai Tucson 2027, from 1399 SAR a month, no down payment|1399||https://ksa.motory.com/en/cars-offers/year-end-hyundai-tucson-2027-offer-from-1399-sarmo-0-down-payment-5157/
-Hyundai Santa Fe 2026, from 1759 SAR a month, no down payment|1759||https://ksa.motory.com/en/cars-offers/year-end-hyundai-santa-fe-2026-offer-from-1759-sarmo-0-down-payment-5155/
-Hyundai Kona 2026, from 1129 SAR a month, no down payment|1129||https://ksa.motory.com/en/cars-offers/year-end-hyundai-kona-2026-offer-from-1129-sarmo-0-down-payment-5153/
-Hyundai Grand i10 2026, from 749 SAR a month, no down payment|749||https://ksa.motory.com/en/cars-offers/year-end-hyundai-grand-i10-2026-offer-from-749-sarmo-0-down-payment-5152/
-Hyundai Elantra 2026, from 1099 SAR a month, no down payment|1099||https://ksa.motory.com/en/cars-offers/year-end-hyundai-elantra-2026-offer-from-1099-sarmo-0-down-payment-5151/
-Hyundai Accent 2026, from 929 SAR a month, no down payment|929||https://ksa.motory.com/en/cars-offers/year-end-hyundai-accent-2026-offer-from-929-sarmo-0-down-payment-5148/
+Monthly payment: Hyundai Venue 2027, no down payment|999||https://ksa.motory.com/en/cars-offers/year-end-hyundai-venue-2027-offer-from-999-sarmo-0-down-payment-5158/
+Monthly payment: Hyundai Tucson 2027, no down payment|1399||https://ksa.motory.com/en/cars-offers/year-end-hyundai-tucson-2027-offer-from-1399-sarmo-0-down-payment-5157/
+Monthly payment: Hyundai Santa Fe 2026, no down payment|1759||https://ksa.motory.com/en/cars-offers/year-end-hyundai-santa-fe-2026-offer-from-1759-sarmo-0-down-payment-5155/
+Monthly payment: Hyundai Kona 2026, no down payment|1129||https://ksa.motory.com/en/cars-offers/year-end-hyundai-kona-2026-offer-from-1129-sarmo-0-down-payment-5153/
+Monthly payment: Hyundai Grand i10 2026, no down payment|749||https://ksa.motory.com/en/cars-offers/year-end-hyundai-grand-i10-2026-offer-from-749-sarmo-0-down-payment-5152/
+Monthly payment: Hyundai Elantra 2026, no down payment|1099||https://ksa.motory.com/en/cars-offers/year-end-hyundai-elantra-2026-offer-from-1099-sarmo-0-down-payment-5151/
+Monthly payment: Hyundai Accent 2026, no down payment|929||https://ksa.motory.com/en/cars-offers/year-end-hyundai-accent-2026-offer-from-929-sarmo-0-down-payment-5148/
 @Mitsubishi Alesayi|Cars|All|https://ksa.motory.com/en/cars-offers/|2026-12-31|Monthly payment with finance, as shown on Motory. Ask the dealer for the total price and the last payment
-Mitsubishi Outlander 2027, from 1377 SAR a month|1377||https://ksa.motory.com/en/cars-offers/winter-offers-on-mitsubishi-outlander-2027-from-1377-sarmo-5118/
-Mitsubishi Destinator 2027, from 1188 SAR a month|1188||https://ksa.motory.com/en/cars-offers/winter-offers-on-mitsubishi-destinator-2027-from-1188-sarmo-5117/
+Monthly payment: Mitsubishi Outlander 2027|1377||https://ksa.motory.com/en/cars-offers/winter-offers-on-mitsubishi-outlander-2027-from-1377-sarmo-5118/
+Monthly payment: Mitsubishi Destinator 2027|1188||https://ksa.motory.com/en/cars-offers/winter-offers-on-mitsubishi-destinator-2027-from-1188-sarmo-5117/
 @Honda Abdullah Hashim|Cars|All|https://ksa.motory.com/en/cars-offers/|2026-12-31|Monthly payment with finance, as shown on Motory. Ask the dealer for the total price and the last payment
-Honda cars, from 815 SAR a month|815||https://ksa.motory.com/en/cars-offers/year-end-offers-on-honda-cars-from-815-sarmo-cash-discounts-5116/
+Monthly payment: Honda cars|815||https://ksa.motory.com/en/cars-offers/year-end-offers-on-honda-cars-from-815-sarmo-cash-discounts-5116/
 @Haval and Tank ADMC|Cars|All|https://ksa.motory.com/en/cars-offers/|2026-12-31|Monthly payment with finance, as shown on Motory. Ask the dealer for the total price and the last payment
-Haval Jolion 2027, from 909 SAR a month, no down payment|909||https://ksa.motory.com/en/cars-offers/year-end-offers-on-haval-jolion-2027-from-909-sarmo-with-0-down-payment-5108/
-Haval Jolion Max, from 1099 SAR a month, no down payment|1099||https://ksa.motory.com/en/cars-offers/year-end-offers-on-haval-jolion-max-from-1099-sarmo-with-0-down-payment-5110/
-Haval H6 2027, from 1355 SAR a month, no down payment|1355||https://ksa.motory.com/en/cars-offers/year-end-offers-on-haval-h6-2027-from-1355-sarmo-with-0-down-payment-5104/
-Haval H7 2027, from 1444 SAR a month, no down payment|1444||https://ksa.motory.com/en/cars-offers/year-end-offers-on-haval-h7-2027-from-1444-sarmo-with-0-down-payment-5105/
-GWM Poer 2.4T pickup 2027, from 1655 SAR a month, no down payment|1655||https://ksa.motory.com/en/cars-offers/year-end-offers-on-poer-24t-2027-from-1655-sarmo-with-0-down-payment-5111/
-GWM Tank 300 2027, from 2100 SAR a month, no down payment|2100||https://ksa.motory.com/en/cars-offers/year-end-offers-on-gwm-tank-300-2027-from-2100-sarmo-with-0-down-payment-5112/
-GWM Tank 500 2027, from 2515 SAR a month, no down payment|2515||https://ksa.motory.com/en/cars-offers/year-end-offers-on-gwm-tank-500-2027-from-2515-sarmo-with-0-down-payment-5114/
-GWM Tank 700 2027, from 3339 SAR a month, no down payment|3339||https://ksa.motory.com/en/cars-offers/year-end-offers-on-gwm-tank-700-2027-from-3339-sarmo-with-0-down-payment-5115/
+Monthly payment: Haval Jolion 2027, no down payment|909||https://ksa.motory.com/en/cars-offers/year-end-offers-on-haval-jolion-2027-from-909-sarmo-with-0-down-payment-5108/
+Monthly payment: Haval Jolion Max, no down payment|1099||https://ksa.motory.com/en/cars-offers/year-end-offers-on-haval-jolion-max-from-1099-sarmo-with-0-down-payment-5110/
+Monthly payment: Haval H6 2027, no down payment|1355||https://ksa.motory.com/en/cars-offers/year-end-offers-on-haval-h6-2027-from-1355-sarmo-with-0-down-payment-5104/
+Monthly payment: Haval H7 2027, no down payment|1444||https://ksa.motory.com/en/cars-offers/year-end-offers-on-haval-h7-2027-from-1444-sarmo-with-0-down-payment-5105/
+Monthly payment: GWM Poer 2.4T pickup 2027, no down payment|1655||https://ksa.motory.com/en/cars-offers/year-end-offers-on-poer-24t-2027-from-1655-sarmo-with-0-down-payment-5111/
+Monthly payment: GWM Tank 300 2027, no down payment|2100||https://ksa.motory.com/en/cars-offers/year-end-offers-on-gwm-tank-300-2027-from-2100-sarmo-with-0-down-payment-5112/
+Monthly payment: GWM Tank 500 2027, no down payment|2515||https://ksa.motory.com/en/cars-offers/year-end-offers-on-gwm-tank-500-2027-from-2515-sarmo-with-0-down-payment-5114/
+Monthly payment: GWM Tank 700 2027, no down payment|3339||https://ksa.motory.com/en/cars-offers/year-end-offers-on-gwm-tank-700-2027-from-3339-sarmo-with-0-down-payment-5115/
 @Suzuki Najeeb Auto|Cars|All|https://ksa.motory.com/en/cars-offers/|2026-12-31|Monthly payment with finance, as shown on Motory. Ask the dealer for the total price and the last payment
-Suzuki Dzire 2027, from 691 SAR a month|691||https://ksa.motory.com/en/cars-offers/year-end-offer-on-suzuki-dzire-2027-starting-from-sar-691-monthly-5088/
+Monthly payment: Suzuki Dzire 2027|691||https://ksa.motory.com/en/cars-offers/year-end-offer-on-suzuki-dzire-2027-starting-from-sar-691-monthly-5088/
