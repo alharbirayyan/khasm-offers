@@ -1,0 +1,59 @@
+@Courtyard by Marriott Diplomatic Quarter|Gyms|Riyadh|https://www.cobone.com/en/deals/wellness-riyadh||Voucher sold by Cobone
+Gym, 1 day, men only|138|173|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-courtyard-marriott-diplomatic/211533
+Gym, 1 month, men only|828|1035|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-courtyard-marriott-diplomatic/211533
+Gym, 3 months, men only|2199|2760|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-courtyard-marriott-diplomatic/211533
+Gym, 6 months, men only|3440|4301|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-courtyard-marriott-diplomatic/211533
+Gym, 1 year, men only|5290|6613|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-courtyard-marriott-diplomatic/211533
+@Novotel Riyadh Al Anoud|Gyms|Riyadh|https://www.cobone.com/en/deals/wellness-riyadh||Voucher sold by Cobone
+Gym and pool, 1 month, women only|375|750|https://www.cobone.com/en/deals/wellness-riyadh/1-health-club-membership-novotel-al-anoud/211134
+Gym and pool, 3 months, women only|900|2000|https://www.cobone.com/en/deals/wellness-riyadh/1-health-club-membership-novotel-al-anoud/211134
+@Mercure Riyadh Al Anoud|Gyms|Riyadh|https://www.cobone.com/en/deals/wellness-riyadh||Voucher sold by Cobone
+Gym, 1 month, women only|575|750|https://www.cobone.com/en/deals/wellness-riyadh/1-health-club-membership-mercure-anoud-hotel/217777
+Gym, 3 months, women only|900|2000|https://www.cobone.com/en/deals/wellness-riyadh/1-health-club-membership-mercure-anoud-hotel/217777
+@Nova M Hotel Edge by Rotana|Gyms|Riyadh|https://www.cobone.com/en/deals/wellness-riyadh||Voucher sold by Cobone
+Gym and pool, 1 day|80|100|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-pool-access-or-membership-nova-hotel/223902
+Gym and pool, 1 month|350|500|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-pool-access-or-membership-nova-hotel/223902
+Gym and pool, 3 months|980|1400|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-pool-access-or-membership-nova-hotel/223902
+@Edge Riyadh Al Rabie by Rotana|Gyms|Riyadh|https://www.cobone.com/en/deals/wellness-riyadh||Voucher sold by Cobone
+Gym and pool, 1 day|80|100|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-pool-access-or-membership-at-edge-riyadh/223904
+Gym and pool, 1 month|420|600|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-pool-access-or-membership-at-edge-riyadh/223904
+Gym and pool, 3 months|1120|1600|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-pool-access-or-membership-at-edge-riyadh/223904
+@Braira Al Wazarat|Gyms|Riyadh|https://www.cobone.com/en/deals/wellness-riyadh||Voucher sold by Cobone
+Gym, 1 day, men only|79|125|https://www.cobone.com/en/deals/wellness-riyadh/1-one-day-gym-access-braira-al-wazarat/180923
+Gym, 1 month, 12 visits, men only|299|450|https://www.cobone.com/en/deals/wellness-riyadh/1-one-day-gym-access-braira-al-wazarat/180923
+@H Care, Mena Al Nasiriah|Gyms|Riyadh|https://www.cobone.com/en/deals/wellness-riyadh||Voucher sold by Cobone
+Gym, 3 months, men only|649|850|https://www.cobone.com/en/deals/wellness-riyadh/1-3-6-month-gym-membership-h-care/220732
+Gym, 6 months, men only|1099|1380|https://www.cobone.com/en/deals/wellness-riyadh/1-3-6-month-gym-membership-h-care/220732
+@H Care, Holiday Inn Al Qasr|Gyms|Riyadh|https://www.cobone.com/en/deals/wellness-riyadh||Voucher sold by Cobone
+Gym, 1 month, men only|329|415|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-men-h-care-holiday-inn/220701
+Gym, 3 months, men only|649|850|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-men-h-care-holiday-inn/220701
+Gym, 6 months, men only|1099|1380|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-men-h-care-holiday-inn/220701
+@H Care, Holiday Inn Al Qasr|Gyms|Riyadh|https://www.cobone.com/en/deals/wellness-riyadh||Voucher sold by Cobone
+Gym, 1 month, women only|329|415|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-women-h-care-holiday-inn/220695
+Gym, 3 months, women only|649|850|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-women-h-care-holiday-inn/220695
+Gym, 6 months, women only|1099|1380|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-women-h-care-holiday-inn/220695
+@H Care, Novotel Suites Olaya|Gyms|Riyadh|https://www.cobone.com/en/deals/wellness-riyadh||Voucher sold by Cobone
+Gym, 1 month, women only|329|415|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-women-hcare-novotel-suites/220610
+Gym, 3 months, women only|599|850|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-women-hcare-novotel-suites/220610
+@Strong Body Al Malaz|Gyms|Riyadh|https://www.cobone.com/en/deals/wellness-riyadh||Voucher sold by Cobone
+Gym, 1 month, men only|249|320|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-strong-body/159092
+Gym, 3 months, men only|499|900|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-strong-body/159092
+Gym, 1 year, men only|1449|2000|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-strong-body/159092
+@Riyadh Marriott Hotel|Gyms|Riyadh|https://www.cobone.com/en/deals/wellness-riyadh||Voucher sold by Cobone
+Gym and pool, 1 day|159|345|https://www.cobone.com/en/deals/wellness-riyadh/pool-and-gym-access-at-riyadh-marriott/226027
+@Heart of Champions|Gyms|Riyadh|https://www.cobone.com/en/deals/wellness-riyadh||Voucher sold by Cobone
+Boxing classes, 1 month, age 8 and up|349|500|https://www.cobone.com/en/deals/wellness-riyadh/1-boxing-classes-heart-of-champions/202727
+Boxing classes, 4 months, age 8 and up|1299|1500|https://www.cobone.com/en/deals/wellness-riyadh/1-boxing-classes-heart-of-champions/202727
+@Warwick Al Safa Jeddah|Gyms|Jeddah|https://www.cobone.com/en/deals/jeddah||Voucher sold by Cobone
+Gym day pass with wellness area, up to 3 hours|50|75|https://www.cobone.com/en/deals/jeddah/gym-day-pass-wellness-access-at-warwick-safa/218733
+@Body Action Gym|Gyms|Jeddah|https://www.cobone.com/en/deals/jeddah||Voucher sold by Cobone
+1 hour with a bodybuilding coach|20|30|https://www.cobone.com/en/deals/jeddah/1-bodybuilder-steam-bath-session-at-body-action/186840
+Steam bath session|30|40|https://www.cobone.com/en/deals/jeddah/1-bodybuilder-steam-bath-session-at-body-action/186840
+1 hour with a coach and a steam bath|40|70|https://www.cobone.com/en/deals/jeddah/1-bodybuilder-steam-bath-session-at-body-action/186840
+@Voco Al Khobar|Gyms|Dammam|https://www.cobone.com/en/deals/wellness-dammam||Voucher sold by Cobone
+Gym, 1 month, women only|349|600|https://www.cobone.com/en/deals/wellness-dammam/voco-spa-for-women-sports-club-membership-1month/166561
+Gym, 3 months, women only|950|1700|https://www.cobone.com/en/deals/wellness-dammam/voco-spa-for-women-sports-club-membership-1month/166561
+Gym, 1 month, men only|349|600|https://www.cobone.com/en/deals/wellness-dammam/1-voco-gym-for-men-membership-1month/166563
+@H Care, Holiday Inn Al Khobar|Gyms|Dammam|https://www.cobone.com/en/deals/wellness-dammam||Voucher sold by Cobone
+Gym, 3 months, men only|650|850|https://www.cobone.com/en/deals/wellness-dammam/1-hcare-gym-membership-holiday-inn-alkhobar/119004
+Gym, 8 months, men only|1525|2100|https://www.cobone.com/en/deals/wellness-dammam/1-hcare-gym-membership-holiday-inn-alkhobar/119004

@@ -1,0 +1,19 @@
+@flyadeal|Travel|Riyadh|https://www.flyadeal.com/flights/en-sa/||Lowest fare the airline showed in the last 2 days. It can change, and bags can cost extra
+Flight Riyadh to Jeddah, one way, 7 Feb 2027|249||https://www.flyadeal.com/flights/en-sa/
+Flight Riyadh to Abha, one way, 11 Feb 2027|239||https://www.flyadeal.com/flights/en-sa/
+Flight Riyadh to Madinah, one way, 10 Feb 2027|209||https://www.flyadeal.com/flights/en-sa/
+Flight Riyadh to Cairo, one way, 16 Jan 2027|409||https://www.flyadeal.com/flights/en-sa/
+Flight Riyadh to Istanbul, one way, 30 Jan 2027|459||https://www.flyadeal.com/flights/en-sa/
+Flight Riyadh to Dubai, one way, 9 Feb 2027|329||https://www.flyadeal.com/flights/en-sa/
+Flight Riyadh to Sialkot, one way, 13 Feb 2027|709||https://www.flyadeal.com/flights/en-sa/
+Flight Riyadh to Hyderabad, one way, 21 Jan 2027|598||https://www.flyadeal.com/flights/en-sa/
+@flyadeal|Travel|Jeddah|https://www.flyadeal.com/flights/en-sa/||Lowest fare the airline showed in the last 2 days. It can change, and bags can cost extra
+Flight Jeddah to Riyadh, one way, 19 Feb 2027|249||https://www.flyadeal.com/flights/en-sa/
+Flight Jeddah to Dammam, one way, 6 Feb 2027|220||https://www.flyadeal.com/flights/en-sa/
+Flight Jeddah to Abha, one way, 4 Feb 2027|209||https://www.flyadeal.com/flights/en-sa/
+Flight Jeddah to Cairo, one way, 23 Jan 2027|429||https://www.flyadeal.com/flights/en-sa/
+Flight Jeddah to Istanbul, one way, 25 Jan 2027|499||https://www.flyadeal.com/flights/en-sa/
+@flyadeal|Travel|Dammam|https://www.flyadeal.com/flights/en-sa/||Lowest fare the airline showed in the last 2 days. It can change, and bags can cost extra
+Flight Dammam to Jeddah, one way, 4 Feb 2027|220||https://www.flyadeal.com/flights/en-sa/
+Flight Dammam to Madinah, one way, 5 Feb 2027|209||https://www.flyadeal.com/flights/en-sa/
+Flight Dammam to Cairo, one way, 19 Jan 2027|449||https://www.flyadeal.com/flights/en-sa/
