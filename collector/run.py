@@ -83,7 +83,9 @@ def main():
         browser.close()
     data = merge(old, found, now, flyers)
     for shop in SHOPS + FLYERS:  # the app loads each logo from the shop
-        data["shops"].setdefault(shop["name"], {})["logo"] = shop["logo"]
+        known = data["shops"].setdefault(shop["name"], {})
+        known["logo"] = shop["logo"]
+        known.setdefault("count", 0)  # a shop can have flyers and no single offers
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(pack(data), "utf-8")
     print({k: v["count"] for k, v in data["shops"].items()}, "offers saved")
