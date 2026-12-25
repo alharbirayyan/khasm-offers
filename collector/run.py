@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from playwright.sync_api import sync_playwright
 from protego import Protego
 
-from . import arabic, logos
+from . import arabic, logos, sections
 from .areas import add_areas
 from .certs import mark
 from .merge import merge
@@ -98,6 +98,7 @@ def main():
     except Exception as e:  # never lose the offers because of this check
         print(f"certificates were not checked: {e}")
     arabic.fill(data)
+    sections.fill(data)
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(pack(data), "utf-8")
     print({k: v["count"] for k, v in data["shops"].items()}, "offers saved")
