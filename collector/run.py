@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from playwright.sync_api import sync_playwright
 from protego import Protego
 
+from .areas import add_areas
 from .certs import mark
 from .merge import merge
 from .flyers import FLYERS, find
@@ -83,6 +84,7 @@ def main():
                 print(f"{shop['name']} flyer failed: {str(e).splitlines()[0]}")
         browser.close()
     data = merge(old, found, now, flyers)
+    add_areas(data["flyers"], BOT)
     for shop in SHOPS + FLYERS:  # the app loads each logo from the shop
         known = data["shops"].setdefault(shop["name"], {})
         known["logo"] = shop["logo"]
