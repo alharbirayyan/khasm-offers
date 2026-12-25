@@ -123,5 +123,5 @@ if __name__ == "__main__":
     d = fill(json.loads(OUT.read_text("utf-8")))
     have = json.loads(LIST.read_text("utf-8"))
     known = {**have["notes"]}
-    print(json.dumps({"names": sorted({o["name"] for o in d["offers"] if not o.get("ar")}), "shops": sorted(n for n in d["shops"] if n not in have["shops"]),
+    print(json.dumps({"names": sorted({o.get("raw") or o["name"] for o in d["offers"] if not o.get("ar")}), "shops": sorted(n for n in d["shops"] if n not in have["shops"]),
                       "notes": sorted({o["note"] for o in d["offers"] if o.get("note") and o["note"] not in known and not re.match(r"When you buy \d", o["note"])} | {f["title"] for f in d["flyers"] if f["title"] not in known})}, ensure_ascii=False, indent=1))

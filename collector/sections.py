@@ -37,7 +37,7 @@ def listed():
 
 def section(o, fix=None):
     """The section of one offer. Services (clinics, salons, restaurants, play places) keep the one they were typed with."""
-    name, shop, cat = o["name"], o["shop"], o["cat"]
+    name, shop, cat = o.get("raw") or o["name"], o["shop"], o["cat"]
     if fix and name in fix:
         return fix[name]
     if o.get("hand") and cat in ("Health care", "Lady care", "Dining", "Kids") and shop not in ("Farm Superstores", "Alwafa Hypermarket"):

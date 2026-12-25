@@ -1,0 +1,111 @@
+"""Clear names. Says when an offer is only a part or an accessory, and what a short name is.
+
+Rules for kinds of items that come back, and data/names.json for single items: {"shop's own name": {"en": .., "ar": .., "note": ..}}.
+The shop's own name stays in "raw" (and its Arabic in "rawAr"), so that the next visit still recognises the item.
+"""
+import json, pathlib, re
+
+LIST = pathlib.Path(__file__).resolve().parent.parent / "data" / "names.json"
+COLOR = {"white": "أبيض", "brown": "بني", "black": "أسود", "beige": "بيج", "teak": "تيك", "gold": "ذهبي", "silver": "فضي", "grey": "رمادي", "red": "أحمر", "blue": "أزرق"}
+SMALL = re.compile(r"\b(?:cable|charger|charging and data|adapter|adapte|converter|hub to|extension (?:cord|socket)|electrical plug|power extension|sleeve|carry bag|car mount|phone mount|batteries|\bpen\b|memory card|mouse)\b", re.I)
+TECH = ("eXtra", "BlackBox", "Almanea", "Alkhunaizan")
+ASK = ("The shop's list does not say what is inside. Look at its page before you buy", "قائمة المتجر لا تذكر محتويات المجموعة. راجع صفحته قبل الشراء")
+
+
+def listed():
+    return json.loads(LIST.read_text("utf-8")) if LIST.exists() else {}
+
+
+def clear(shop, name, ar):
+    """Returns (name, Arabic name, True if it is a small extra, (note, Arabic note) or None)."""
+    n = name
+    if shop in TECH:
+        m = re.search(r"\bframe\b", n, re.I) and re.search(r"\bbezel\b", n, re.I) and re.search(r"(\d{2,3})", n)
+        if m:
+            c = next((c for c in COLOR if re.search(rf"\b{c}\b", n, re.I)), None)
+            return (f'Only the frame around a {m[1]}" Samsung TV{", " + c if c else ""} (no TV)', f"الإطار الخارجي فقط لتلفزيون سامسونج {m[1]} بوصة{'، ' + COLOR[c] if c else ''} (بدون التلفزيون)", True, None)
+        if re.search(r"\b(?:strap|feather band|watch band|fitnessloop\w*)\b", n, re.I) and not re.search(r"\bwith\b.*strap", n, re.I):
+            return f"Watch strap only: {n}", ar and f"سوار فقط بدون الساعة: {ar}", True, None
+        if re.search(r"\breplacement filter\b", n, re.I):
+            return "Filter only: " + re.sub(r"\breplacement filter\s*", "", n, flags=re.I), ar and f"فلتر فقط بدون الجهاز: {ar}", True, None
+        if re.search(r"\b(?:tv|television)\b.*\bwall mount\b", n, re.I):
+            return f"{n} (no TV)", ar and f"{ar} (بدون التلفزيون)", True, None
+        m = re.match(r"(\w+) curly hair (\d+) ?mm", n, re.I)
+        if m:
+            return f"{m[1]} hair curler {m[2]}mm" + n[m.end():], ar, False, None
+        return n, ar, bool(SMALL.search(n)) and not re.search(r"\b(?:earbuds|power bank|watch|headphones|vacuum|fan|station|iron)\b", n, re.I), None
+    if shop == "Arabian Oud":
+        m = re.fullmatch(r"(.+?) (\d+) ?ml", n)
+        if m and not re.search(r"diffuser|collection|candle|gift|cologne|perfume| x$|\bx\b", n, re.I):
+            a = ar and re.sub(r"\s*[,،]?\s*\d+ ?مل$", "", ar)
+            return f"{m[1]} perfume, {m[2]} ml", a and f"{'' if a.startswith('عطر') else 'عطر '}{a}، {m[2]} مل", False, None
+        m = re.fullmatch(r"(.+?) (2|4) x (\d+) ?ml", n)
+        if m:
+            a = ar and re.sub(r"\s*\d+ × \d+ مل$", "", ar)
+            return f"{m[1]}, {m[2]} perfumes of {m[3]} ml", a and f"{a}، {m[2]} عطور × {m[3]} مل", False, None
+        if re.search(r"\btola\b", n, re.I) and "oil" not in n.lower():
+            size = {"1/4": 3, "1/2": 6, "1": 12}.get((re.search(r"(1/4|1/2|1) tola", n, re.I) or [0, ""])[1])
+            return f"{n} (perfume oil{f', about {size} ml' if size else ''})", ar and f"{ar} (زيت عطري{f'، حوالي {size} مل' if size else ''})", False, None
+        if re.match(r"(?:dokho+n|mabsoos)\b", n, re.I) and "incense" not in n.lower():
+            return f"{n} (incense)", ar and f"{ar} (بخور)", False, None
+    if shop == "Reef Perfumes" and re.search(r"\b(?:bundle|collection|box)$|^باقة|^secret garden$", n, re.I):
+        return (n if n.startswith("باقة") else f"{n} (a Reef set)"), ar and f"{ar} (طقم من ريف)", False, ASK
+    if shop == "IKEA":
+        m = re.match(r"([^,]+), Cover for (.+)", n)
+        if m:
+            return f"{m[1]}, Cover only for {m[2]} (no sofa)", ar and f"{ar} (الغطاء فقط بدون الكنبة)", True, None
+        if re.match(r"TROFAST, Frame\b", n):
+            return n.replace("Frame", "Empty storage frame", 1) + " (no boxes)", ar and f"{ar} (بدون الصناديق)", False, None
+        if re.match(r"[^,]+, Frame, .*\d+x\d+ cm$", n):
+            return n.replace(", Frame,", ", Picture frame,", 1), ar, False, None
+        if re.match(r"[^,]+, Table top\b", n):
+            return n + " (no legs)", ar and f"{ar} (بدون الأرجل)", True, None
+        if re.match(r"[^,]+, Floor lamp base\b", n):
+            return n + " (no lampshade)", ar and f"{ar} (بدون غطاء المصباح)", False, None
+        if re.search(r"\b(?:insert|refill|cover cap|clip-on handle|hook|cushion pad)\b", n, re.I):
+            return n, ar, True, None
+    return n, ar, False, None
+
+
+def fill(data, known=None, arabic=None):
+    known = known if known is not None else listed()
+    if arabic is None:
+        from .arabic import LIST as words
+        arabic = json.loads(words.read_text("utf-8")).get("names", {}) if words.exists() else {}
+    for o in data["offers"]:
+        raw = o.pop("raw", None)
+        ar = arabic.get(raw or o["name"]) or (o.pop("rawAr", None) if raw else o.get("ar"))
+        o.pop("rawAr", None)
+        name = raw or o["name"]
+        en, new, small, note = clear(o["shop"], name, ar)
+        if name in known:
+            k = known[name]
+            en, new, note = k.get("en", en), k.get("ar", new), (k["note"], k.get("noteAr")) if k.get("note") else note
+            small = k.get("small", small)
+        o["name"] = en[:140]
+        if new:
+            o["ar"] = new[:160]
+        else:
+            o.pop("ar", None)
+        if en != name or (new or None) != (ar or None):
+            o["raw"] = name
+            if ar:
+                o["rawAr"] = ar
+        o.pop("small", None)
+        if small:
+            o["small"] = True
+        if note and not o.get("note"):
+            o["note"] = note[0]
+        if note and o.get("note") == note[0] and note[1]:
+            o["noteAr"] = note[1]
+    return data
+
+
+if __name__ == "__main__":
+    # The names as the app shows them, only for items that came after the last reading (data/sections.json, "seen").
+    from .run import OUT
+    from .sections import listed as sections
+    seen = sections().get("seen", "")
+    for o in fill(json.loads(OUT.read_text("utf-8")))["offers"]:
+        if o.get("first", "") > seen:
+            print(o["shop"], "|", o["name"], "|", o.get("ar", "no Arabic yet"), "|", o["now"], "was", o["was"])

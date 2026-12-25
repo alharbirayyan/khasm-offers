@@ -18,7 +18,7 @@ def merge(old, found, now, flyers=None):
         shops[shop] = info
         for o in items:
             b = before.get(o["id"], {})
-            offers[o["id"]] = dict(o, seen=stamp, first=b.get("first", stamp), **({"ar": b["ar"]} if b.get("ar") and b.get("name") == o.get("name") else {}))
+            offers[o["id"]] = dict(o, seen=stamp, first=b.get("first", stamp), **({"ar": b.get("rawAr") or b["ar"]} if (b.get("rawAr") or b.get("ar") and "raw" not in b) and b.get("raw", b.get("name")) == o.get("name") else {}))
     books = {f["id"]: f for f in old.get("flyers", [])}
     for shop, items in (flyers or {}).items():
         if items:  # the shop's page shows only what is current, so anything else is over
