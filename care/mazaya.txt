@@ -1,0 +1,15 @@
+@Mazaya Clinics|Health care|Dammam|https://mazayaclinics.net/en/offers-en/||December offer
+Laser, one area, women (face, underarm or bikini)|77||https://mazayaclinics.net/en/product/december-womens-laser-offers/
+Laser, beard, men|77||https://mazayaclinics.net/en/product/december-mens-laser-offers/
+Laser, underarm, men|77||https://mazayaclinics.net/en/product/december-mens-laser-offers/
+Elegance package: full body laser and HydraFacial|477||https://mazayaclinics.net/en/product/elegance-and-smoothness-package-december-offers/
+Carbon laser session|127||https://mazayaclinics.net/en/product/december-dermatology-skin-care-offers/
+Teeth cleaning|99||https://mazayaclinics.net/en/product/december-dental-offers/
+Teeth filling, starting price|120||https://mazayaclinics.net/en/product/december-dental-offers/
+Teeth whitening|349||https://mazayaclinics.net/en/product/december-dental-offers/
+Root canal, starting price|349||https://mazayaclinics.net/en/product/december-dental-offers/
+Women's clinic visit with ultrasound|86||https://mazayaclinics.net/en/product/december-obstetrics-gynecology-offers/
+@Mazaya Clinics|Health care|Dammam|https://mazayaclinics.net/en/offers-en/||
+Braces, 6 month package|1499||https://mazayaclinics.net/en/product/orthodontic-offers/
+Braces, 1 year package|1999||https://mazayaclinics.net/en/product/orthodontic-offers/
+Internal medicine visit with blood count (CBC)|49||https://mazayaclinics.net/en/product/internal-medicine-consultation-cbc-test-offer/

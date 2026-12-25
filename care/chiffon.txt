@@ -1,0 +1,64 @@
+!chiffon-d1|Offers flyer|https://www.chiffon.salon/bf/d1.pdf|https://chiffon-ksa.com/|8|2026-12-19|2026-12-30
+@Chiffon Salon|Lady care|Riyadh|https://chiffon-ksa.com/branches/rayan.html|2026-12-30|Al Rayan branch, Saturday to Wednesday. Women only
+=2
+Hair styling and soft makeup, short hair|238|322|0.1491 0.334 0.7036 0.0301
+Hair styling and soft makeup, medium hair|272|368|0.1491 0.3673 0.7036 0.0301
+Hair styling and soft makeup, long hair|323|437|0.1491 0.4017 0.7036 0.0301
+Hair styling and soft makeup, very long hair|357|483|0.1491 0.435 0.7036 0.0311
+Contour makeup with royal lashes|232|313|0.1491 0.5016 0.7036 0.1235
+Crystal Moroccan bath and 30 minute massage|244|330|0.1491 0.6488 0.7036 0.1246
+Royal Moroccan bath, classic nails and hand polish|286|387|0.1491 0.797 0.7036 0.1504
+=3
+Deep skin cleaning|136|184|0.1491 0.3394 0.7036 0.0451
+Vitamin C skin cleaning|187|253|0.1491 0.3931 0.7036 0.0451
+Face threading or wax|34|46|0.1491 0.4468 0.7036 0.0451
+Eyebrow bleaching and tint|34|46|0.1491 0.5005 0.7036 0.0451
+Lash lift|255|345|0.1491 0.5532 0.7036 0.044
+Brow lift with tint|221|299|0.1491 0.6047 0.7036 0.044
+Layered haircut|51|69|0.1491 0.6574 0.7036 0.043
+Boy cut or haircut outline|85|115|0.1491 0.7078 0.7036 0.0419
+Hot stone massage, 60 minutes|185|250|0.1491 0.7583 0.7036 0.0408
+Wood massage, 60 minutes|185|250|0.1491 0.8067 0.7036 0.044
+=4
+Hair color, short hair|155|210|0.1491 0.3244 0.7036 0.044
+Hair color, medium hair|202|273|0.1491 0.3759 0.7036 0.044
+Hair color, above medium hair|280|378|0.1491 0.4275 0.7036 0.044
+Hair color, long hair|357|483|0.1491 0.4791 0.7036 0.044
+Hair color, very long hair|435|588|0.1491 0.5306 0.7036 0.044
+Hair rinse, short hair|124|168|0.1491 0.5822 0.7036 0.044
+Hair rinse, medium hair|170|230|0.1491 0.6337 0.7036 0.044
+Hair rinse, long hair|218|294|0.1491 0.6853 0.7036 0.044
+Hair color, short roots|62|84|0.1491 0.7368 0.7036 0.044
+Hair color, long roots|124|168|0.1491 0.7884 0.7036 0.043
+Olaplex hair protection|47|63|0.1491 0.8389 0.7036 0.044
+=5
+Russian manicure and pedicure|89|120|0.1491 0.2965 0.7036 0.0397
+Royal manicure and pedicure|111|150|0.1491 0.3383 0.7036 0.0397
+Wavy blow-dry, short hair|68|92|0.1491 0.4554 0.7036 0.0397
+Wavy blow-dry, medium hair|85|115|0.1491 0.4973 0.7036 0.0387
+Wavy blow-dry, above medium hair|102|138|0.1491 0.5381 0.7036 0.0387
+Wavy blow-dry, long hair|136|184|0.1491 0.5789 0.7036 0.0387
+Wavy blow-dry, very long hair|187|253|0.1491 0.6208 0.7036 0.0387
+Volume blow-dry, short hair|68|92|0.1491 0.7304 0.7036 0.0397
+Volume blow-dry, medium hair|85|115|0.1491 0.7723 0.7036 0.0387
+Volume blow-dry, above medium hair|102|138|0.1491 0.8131 0.7036 0.0387
+Volume blow-dry, long hair|136|184|0.1491 0.8539 0.7036 0.0397
+Volume blow-dry, very long hair|187|253|0.1491 0.8958 0.7036 0.0387
+=6
+Nashi argan hair treatment, short hair|136|184|0.1491 0.4006 0.7036 0.0397
+Nashi argan hair treatment, medium hair|187|253|0.1491 0.4425 0.7036 0.0387
+Nashi argan hair treatment, long hair|233|315|0.1491 0.4834 0.7036 0.0397
+Anti-frizz hair treatment, short hair|187|253|0.1491 0.6284 0.7036 0.0397
+Anti-frizz hair treatment, medium hair|332|449|0.1491 0.6702 0.7036 0.0387
+Anti-frizz hair treatment, long hair|420|567|0.1491 0.7111 0.7036 0.0397
+=7
+Protein hair treatment, short hair|255|345|0.1491 0.3684 0.7036 0.0387
+Protein hair treatment, medium hair|326|440|0.1491 0.4092 0.7036 0.0387
+Protein hair treatment, above medium hair|396|535|0.1491 0.4501 0.7036 0.0387
+Protein hair treatment, long hair|466|630|0.1491 0.4909 0.7036 0.0387
+Protein hair treatment, very long hair|537|725|0.1491 0.5317 0.7036 0.0397
+Caviar hair treatment, short hair|481|650|0.1491 0.6488 0.7036 0.0387
+Caviar hair treatment, medium hair|537|725|0.1491 0.6896 0.7036 0.0387
+Caviar hair treatment, above medium hair|592|800|0.1491 0.7304 0.7036 0.0387
+Caviar hair treatment, long hair|648|875|0.1491 0.7712 0.7036 0.0387
+Caviar hair treatment, very long hair|703|950|0.1491 0.812 0.7036 0.0387

@@ -1,0 +1,7 @@
+@SAG Spa|Lady care|Riyadh|https://sag4spa.com/packages||Women only
+Bride package: royal hammam, massage, head spa, nails, face mask|1200|1410
+SAG package: royal hammam, spa nails, 60 minute massage|1050|1160
+Wellness package: 90 minute massage, spa nails|660|740
+Rest package: hammam, nails, 45 minute massage|650|750
+Pamper package: massage, head spa, blow-dry, face mask|520|620
+Elegance package: head spa, nails, blow-dry|360|460

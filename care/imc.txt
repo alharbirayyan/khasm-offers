@@ -1,0 +1,93 @@
+@IMC Hospital|Health care|Jeddah|https://imcoffers.com/|2026-12-31|Cash price, not with insurance
+Men's health check-up, 5 items|599|1204
+4D pregnancy ultrasound|275|550
+Laser hair removal, full body, 3 sessions, no retouch|1100|2100
+Cardiac Health 2 package, 5 items|1499|2825
+Diabetes campaign package, 12 items|1313|2429
+E-Eye dry eye treatment, one session, both eyes|399|700
+Laser hair removal, full body, one session, no retouch|400|700
+Prostate check, 6 items|799|1288
+Dental implant placement, simple|3150|4500
+Smartee clear aligner|7700|11000
+Laser hair removal, bikini and underarm, 3 sessions|500|700
+General check-up, women above 40, 23 items|5239|6985
+Heart health package, 7 items|2249|2999
+Diabetes and insulin resistance tests, 5 items|176|235
+Women's health physiotherapy, 10 sessions|3187.5|4250||2027-03-05
+General check-up, men below 40, 20 items|3701|4935
+Cataract removal with lens (phaco)|9293|12390
+General check-up, women below 40, 21 items|3938|5250
+SMILE eye surgery, both eyes|6080|8000
+Femto LASIK promo, laser eye surgery, both eyes|6080|8000
+FemtoLasik, both eyes|4620|6000
+Hydra facial with deep clean|350|450
+Normal delivery, no follow up|7995|10000
+Penile implant, prosthesis not included|14700|18375
+Pregnancy care, first trimester, 9 items|2240|2800
+Pregnancy care, second trimester, 5 items|1760|2200
+Pregnancy care, third trimester, 5 items|1600|2000
+Cesarean delivery, no follow up|13995|17325
+Repeat cesarean delivery, no follow up|14995|18375
+Gastric bypass (Roux-en-Y), 1 day stay|28050|33000
+Mini gastric bypass|31450|37000
+Gastric sleeve, 1 day|19550|23000
+Plastic surgery consultation, Dr. Shaddad Awad|340|400
+@First Clinic|Health care|Jeddah|https://imcoffers.com/|2026-12-31|Cash price, not with insurance
+Teeth scaling (gross scaling)|150|600
+Gum treatment, adults|100|291
+Fractional laser|400|900
+Laser hair removal, chin, men|100|200
+Shock wave physiotherapy session|100|200
+Laser hair removal, full body, 3 sessions, no retouch|1100|2100
+Laser hair removal, full body, one session, no retouch|400|700
+Home teeth bleaching|550|900
+Pico laser, small area|500|800
+Scaling, root planing and polishing, one quadrant|200|300
+Panoramic dental X-ray|200|300
+Dental implant placement|3000|4500
+Gum treatment, children up to 15|200|300
+Surgical exposure of an impacted tooth|1000|1461
+Zoom teeth bleaching|850|1200
+Laser hair removal, bikini and underarm, 3 sessions|500|700
+Pulpotomy, final filling not included|400|550
+Face mesotherapy with derma pen, 3 sessions|1750|2400
+Matrix Pro face, one tip|1100|1500
+Night guard, soft and hard|1100|1500
+Dives lip rejuvenation, 3 sessions|1200|1600
+Permanent composite filling, four surfaces|600|800
+Emsella chair, one session|300|400
+Skin booster|1300|1700
+Physiotherapy treatment|200|260
+Hydra facial with deep clean|350|450
+Implant crown|3500|4500
+PRP Classic, 3 sessions|2100|2700
+Prefabricated post and core|800|1000
+Emsella chair, 6 sessions|1600|2000
+Dental bone graft with collagen membrane|2000|2500
+Impacted tooth removal, soft tissue|1200|1500
+Impacted tooth removal, full bone|1600|2000
+Hydra facial with mask|400|500
+Cold peel, small area|400|500
+Porcelain crown, ceramic|2000|2500
+Root canal retreatment, bicuspid|1600|2000
+Smartee aligner, first payment|4000|5000
+Night guard|800|1000
+Botox for sweating|1600|2000
+Root canal, molar|1600|2000
+Stainless steel crown, baby tooth|400|500
+3D dental scan|400|500
+Emax crown|2400|3000
+Filler, 2 ml|2100|2600
+Hair mesotherapy, 3 ml, 3 sessions|1100|1350
+Root canal retreatment, front tooth|1500|1800
+Exosome session|1000|1200
+Botox for wrinkles|1000|1200
+Laser hair removal, bikini and underarm, one session|250|300
+Root canal, two canals|1500|1800
+Root canal retreatment, molar|2100|2500
+Filler, 1 ml|1100|1300
+Matrix Pro, face and neck|1700|2000
+Crystal Pro, middle area|1500|1750
+PRP Gold with HA|1200|1400
+Hyalual skin booster|1200|1400
+Crystal Pro, small area|900|999

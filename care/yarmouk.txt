@@ -1,0 +1,9 @@
+@Al Yarmouk Clinic|Health care|Riyadh|https://ymp.com.sa/ar/offers||
+Cholesterol and fats package with doctor visit|80
+Liver health package with doctor visit|60
+Health check: blood count, ferritin, ECG, doctor visit|70
+Diabetes package: HbA1c, sugar test, doctor visit|60
+Roaccutane follow-up tests|90
+Zirconia teeth offer|499|650
+Dentist visit and teeth cleaning|99|180
+Basic check: doctor, sugar test, blood count|80|135
