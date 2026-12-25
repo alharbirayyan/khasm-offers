@@ -14,7 +14,7 @@ ASK = ("The shop's list does not say what is inside. Look at its page before you
 
 # Gold shops write only Arabic. The English name is made from what the piece is, its karat and its number.
 PIECE = [(r"نصف طقم", "half set"), (r"أطقم|طقم", "set"), (r"خواتم|خاتم", "ring"), (r"دبل[ةه]|محبس", "wedding band"), (r"توينز", "twin rings"), (r"[إأا]?سوا?ر[ةه]?|[أا]ساور", "bracelet"), (r"بناجر|بنجر[ةه]|غوايش", "bangle"),
-         (r"خلخال", "anklet"), (r"شوكر", "choker"), (r"عقد|سلسال|سلسل[ةه]|قلاد[ةه]", "necklace"), (r"تعليق[ةه]|دلاي[ةه]", "pendant"), (r"حلق|أقراط|قرط|تراجي", "earrings"), (r"كف", "hand chain"), (r"سبيك[ةه]|سبائك", "bar"), (r"جنيه|ليرة", "coin"), (r"بروش", "brooch"), (r"ساع[ةه]", "watch")]
+         (r"خلخال", "anklet"), (r"شوكر", "choker"), (r"عقد|سلسال|سلسل[ةه]|قلاد[ةه]", "necklace"), (r"تعليق[ةه]|دلاي[ةه]", "pendant"), (r"حلق|أقراط|قرط|تراجي", "earrings"), (r"كف", "hand chain"), (r"سبيك[ةه]|سبائك", "bar"), (r"جنيه|ليرة", "coin"), (r"بروش", "brooch"), (r"سبح[ةه]", "prayer beads"), (r"ساع[ةه]", "watch")]
 
 
 def jewel(ar):
