@@ -1,1 +1,20 @@
-{"rows": 0, "open": {}, "confirmed": {}, "gone": {}, "price": {}, "log": []}
+{
+"rows": 1,
+"open": {},
+"confirmed": {
+"extra-100300892": "2026-12-26T01:09:17+03:00"
+},
+"gone": {},
+"price": {},
+"log": [
+{
+"id": "extra-100300892",
+"why": [
+"ended"
+],
+"count": 1,
+"result": "still",
+"at": "2026-12-26T01:09:17+03:00"
+}
+]
+}
