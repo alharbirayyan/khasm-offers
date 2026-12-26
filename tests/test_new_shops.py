@@ -15,7 +15,7 @@ class NewShops(unittest.TestCase):
 
     def test_aldo(self):
         fit = "📦 Not sure about fit? We offer FREE returns in store."
-        self.assertEqual(self.got("Aldo", "1", "2", "Deandryaa - Shoulder Bag", fit, "195 SAR", "~339 SAR", "Sale", "Low stock"), ("Deandryaa - Shoulder Bag", 195, 339))
+        self.assertEqual(self.got("Aldo", "1", "2", "Pompoms - Socks", fit, "Please select a Size", "195 SAR", "~339 SAR", "Sale", "Low stock"), ("Pompoms - Socks", 195, 339))
         self.assertIsNone(self.got("Aldo", "1", "Mmelinda - Cross Body", "165 SAR", "~299 SAR", "Sale", "Sold out"))
 
     def test_meead(self):

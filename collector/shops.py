@@ -135,7 +135,7 @@ SHOPS += [
 
 def bags_and_shoes(card, today):
     """Aldo: a line about returns stands beside the name, and the page still shows what is sold out."""
-    t = [x for x in card["t"] if not re.search(r"(?i)not sure about fit|free returns", x)]
+    t = [x for x in card["t"] if not re.search(r"(?i)not sure about fit|free returns|select a size", x)]
     if any(re.fullmatch(r"(?i)\s*sold out\s*", x) for x in t):
         return None
     o = generic.read({**card, "t": t, "alts": [a for a in card.get("alts", []) if a in t]}, "Aldo", "Clothes", ALDO[0])
