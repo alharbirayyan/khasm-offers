@@ -39,6 +39,7 @@ Each `care/*.txt` file holds the offers from one source, read by eye from its pu
 | cobone-courses | https://www.cobone.com/en/deals/activities-riyadh and -jeddah. Courses and classes only. Section Courses |
 | perks | Discounts with a bank card or a code, with their own format (below). The banks' websites do not answer Claude's browser and their saved copies can be a year old, so **check this file once a week, on Sundays at 4 am only**: search for new pages of alrajhibank.com.sa, alahli.com, sab.com, riyadbank.com, stcbank.com.sa and d360.com (WebSearch in extended mode shows their current text with the end date). Ended ones leave the app by themselves on their end date |
 | alwafa | https://alwafahyper.com/offers, the PDF of the Exit 16, Khurais Mall and Shola branches. The updater finds the flyers by itself. Type the main pages only when there is a new flyer, with the id that `data/offers.json` gives it |
+| dominos | The Offers part of https://store.dominos.sa/en/makkah/jeddah/domino-s-pizza-domynoz-bytza-238 |
 | papa-johns | https://www.papajohns.sa/offers |
 | chiffon | https://chiffon-ksa.com/branches/rayan.html links the current flyer (a PDF, last time https://www.chiffon.salon/bf/d1.pdf) |
 

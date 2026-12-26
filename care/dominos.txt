@@ -1,0 +1,11 @@
+@Domino's|Dining|All|https://store.dominos.sa/en/makkah/jeddah/domino-s-pizza-domynoz-bytza-238||Order online. As shown on the Jeddah branch's page
+Large pizza, each, when you buy 2 or more|29
+New Yorker pizza, each, when you buy 2 or more|39
+Medium pizza or side, each, when you buy 3 or more items|20
+3 medium pizzas, 3 sides and a 1 L drink|104
+3 large pizzas, 4 sides and a 2.25 L drink|129
+4 crunchy folds, 4 sauces and 4 cans of drink|88
+Small pizza or crunchy fold, wedges, chicken kickers, sauce and a drink|32
+Pasta or stuffed cheesy bread, wedges, chicken kickers, sauce and a drink|39
+Small pizza or crunchy fold, kickers wedges, sauce and a drink|37
+Small pizza or crunchy fold, beef wedges, sauce and a drink|37

@@ -2391,7 +2391,17 @@
 "Diabetes tests: HbA1c, fasting sugar, cholesterol, kidney, liver": "باقة السكر: التراكمي، الصائم، الكوليسترول، الدهون، وظائف الكلى، إنزيم الكبد",
 "General or hair health tests: blood count, ferritin, vitamins D and B12": "باقة الصحة العامة أو صحة الشعر: صورة الدم، الفيريتين، فيتامين د وب12",
 "Stomach tests: blood count and H. pylori stool test": "باقة صحة الجهاز الهضمي: صورة الدم وتحليل جرثومة المعدة في البراز",
-"Women's clinic visit with ultrasound, morning": "كشف نسائية مع السونار، الفترة الصباحية"
+"Women's clinic visit with ultrasound, morning": "كشف نسائية مع السونار، الفترة الصباحية",
+"Large pizza, each, when you buy 2 or more": "بيتزا كبيرة، للواحدة عند شراء 2 أو أكثر",
+"New Yorker pizza, each, when you buy 2 or more": "بيتزا نيويوركر، للواحدة عند شراء 2 أو أكثر",
+"Medium pizza or side, each, when you buy 3 or more items": "بيتزا وسط أو طبق جانبي، للواحد عند شراء 3 أصناف أو أكثر",
+"3 medium pizzas, 3 sides and a 1 L drink": "3 بيتزا وسط و3 أطباق جانبية ومشروب 1 لتر",
+"3 large pizzas, 4 sides and a 2.25 L drink": "3 بيتزا كبيرة و4 أطباق جانبية ومشروب 2.25 لتر",
+"4 crunchy folds, 4 sauces and 4 cans of drink": "4 كرنشي فولد و4 صوصات و4 علب مشروب",
+"Small pizza or crunchy fold, wedges, chicken kickers, sauce and a drink": "بيتزا صغيرة أو كرنشي فولد مع ودجز وتشيكن كيكرز وصوص ومشروب",
+"Pasta or stuffed cheesy bread, wedges, chicken kickers, sauce and a drink": "باستا أو خبز محشو بالجبن مع ودجز وتشيكن كيكرز وصوص ومشروب",
+"Small pizza or crunchy fold, kickers wedges, sauce and a drink": "بيتزا صغيرة أو كرنشي فولد مع كيكرز ودجز وصوص ومشروب",
+"Small pizza or crunchy fold, beef wedges, sauce and a drink": "بيتزا صغيرة أو كرنشي فولد مع بيف ودجز وصوص ومشروب"
 },
 "shops": {
 "1000 Burger": "1000 برجر",
@@ -2684,7 +2694,7 @@
 "Choices": "تشويسز",
 "Keeta": "كيتا",
 "Golden Scent": "قولدن سنت",
-"Domino's": "دومينوز",
+"Domino's": "دومينوز بيتزا",
 "Nice One": "نايس ون",
 "Lolivo": "لوليفو",
 "Haseel": "حصيل",
@@ -2863,6 +2873,7 @@
 "Voucher sold by Cobone. Adults and children, 12 pm to 5 pm": "قسيمة تباع عبر كوبون. للكبار والأطفال، من 12 ظهرًا إلى 5 مساءً",
 "The clinic decides the number of sessions after a check-up": "تُحدَّد عدد الجلسات المناسبة بعد التقييم في العيادة",
 "Mornings only": "الفترة الصباحية فقط",
-"Price in the Ninja delivery app. It can differ between branches, and delivery can cost extra": "السعر في تطبيق نينجا للتوصيل. قد يختلف بين الفروع، وقد تكون للتوصيل رسوم إضافية"
+"Price in the Ninja delivery app. It can differ between branches, and delivery can cost extra": "السعر في تطبيق نينجا للتوصيل. قد يختلف بين الفروع، وقد تكون للتوصيل رسوم إضافية",
+"Order online. As shown on the Jeddah branch's page": "اطلب عبر الإنترنت. كما يظهر في صفحة فرع جدة"
 }
 }
