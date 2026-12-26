@@ -15,11 +15,13 @@ def join(saved, mine):
     offers = hand + [o for o in mine["offers"] if not o.get("hand")]
     offers.sort(key=lambda o: (o["shop"], o["now"] / (o["was"] or o["now"]), o["id"]))
     auto = {f["shop"] for f in mine["flyers"]} - {o["shop"] for o in hand}
-    flyers = [f for f in saved["flyers"] if f["shop"] not in auto] + [f for f in mine["flyers"] if f["shop"] in auto]
+    have, run = {f["id"] for f in saved["flyers"]}, max((f.get("seen") or "" for f in mine["flyers"]), default="")
+    new = [f for f in mine["flyers"] if f["shop"] not in auto and f["id"] not in have and run and f.get("seen") == run]  # a shop with a hand-read flyer can have other flyers too
+    flyers = [f for f in saved["flyers"] if f["shop"] not in auto] + new + [f for f in mine["flyers"] if f["shop"] in auto]
     shops = {**mine["shops"], **{s: saved["shops"][s] for s in {o["shop"] for o in hand if o.get("src") not in late} if s in saved["shops"]}}
     for s in shops:
         shops[s]["count"] = sum(o["shop"] == s for o in offers)
-    return {"version": 1, "updated": max(saved["updated"], mine["updated"]), "shops": shops, "flyers": flyers, "offers": offers, **({"perks": saved["perks"]} if "perks" in saved else {})}
+    return {**saved, **mine, "version": 1, "updated": max(saved["updated"], mine["updated"]), "shops": shops, "flyers": flyers, "offers": offers, **({"perks": saved["perks"]} if "perks" in saved else {})}
 
 
 if __name__ == "__main__":

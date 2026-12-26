@@ -17,3 +17,11 @@ class Join(unittest.TestCase):
         mine = {"updated": "2", "shops": {}, "flyers": [], "offers": [o("a", 40, "2", "imc"), o("b", 60, "2", "x")]}
         r = join(saved, mine)
         self.assertEqual(({x["id"]: x["now"] for x in r["offers"]}, r["perks"]), ({"a": 40, "b": 50}, [1]))
+
+    def test_nothing_is_lost(self):
+        o = lambda i, shop, **k: dict(id=i, shop=shop, now=5, was=10, **k)
+        f = lambda i, shop, seen: dict(id=i, shop=shop, seen=seen)
+        saved = {"updated": "1", "shops": {}, "flyers": [f("f1", "Farm", "1")], "offers": [o("a", "Farm", hand=True, src="farm", seen="3")], "perks": [1]}
+        mine = {"updated": "2", "shops": {}, "flyers": [f("f1", "Farm", "2"), f("f2", "Farm", "2"), f("old", "Farm", "0"), f("c", "City", "2")], "offers": [], "perks": [], "events": [7], "places": {"near": []}}
+        r = join(saved, mine)
+        self.assertEqual(([x["id"] for x in r["flyers"]], r["events"], r["places"], r["perks"]), (["f1", "f2", "c"], [7], {"near": []}, [1]))
