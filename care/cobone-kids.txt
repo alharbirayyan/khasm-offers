@@ -54,8 +54,9 @@ One round of bowling|34|45|https://www.cobone.com/en/deals/activities-riyadh/1-o
 2 hours of play|49|70|https://www.cobone.com/en/deals/activities-riyadh/two-hour-admission-happy-for-entertainment/162176|
 @Mama GiGi|Kids|Riyadh|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
 Indoor play and drop off|55|89|https://www.cobone.com/en/deals/activities-riyadh/1-mama-gigi-mondays/181333|
-@Spears Theater Arts|Kids|Riyadh|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
-Art classes for young children|180|300|https://www.cobone.com/en/deals/activities-riyadh/1-early-years-art-classes-spears-theater/186450|
+@Spears Theater Arts|Courses|Riyadh|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
+4 music and movement classes, ages 2 to 5, with a parent|180|300|https://www.cobone.com/en/deals/activities-riyadh/1-early-years-art-classes-spears-theater/186450|
+4 acting, dance and singing classes, ages 6 to 17|576|960|https://www.cobone.com/en/deals/activities-riyadh/1-early-years-art-classes-spears-theater/186450|
 @Unknown Room|Kids|Riyadh|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
 60-minute challenge, 1 person|117|185|https://www.cobone.com/en/deals/activities-riyadh/1-unknown-room-riyadh-1-person/222076|
 @Unknown Room|Kids|Dammam|https://www.cobone.com/en/deals/activities-dammam||Voucher sold by Cobone

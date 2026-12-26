@@ -1,0 +1,80 @@
+# Discounts with a bank card or a code. Only from the bank's or the shop's own page. See care/README.md
+Abdulwahab Mirza Library|Books||15%|SNB15|SNB|2027-07-20|SNB cards from Mastercard, on the website|https://www.alahli.com/en/offers/mirza
+Baytonia|Home||15%|SNB15|SNB|2027-05-06|From 5,000 SAR, not on discounted items|https://www.alahli.com/en/offers/baytonia
+VIA Mon|Clothes||15%|SNB15|SNB|2026-12-31|SNB cards from Mastercard, on the website|https://www.alahli.com/en/offers/via-mon
+GLAM MODA|Clothes||15%|SNB15|SNB|2026-12-31|SNB cards from Mastercard, on the website|https://www.alahli.com/en/offers/glam-moda
+Namu|Dining||15%||SNB|2027-01-01|SNB cards from Mastercard. Tell the cashier before you pay|https://www.alahli.com/en/offers/namu
+Wafi Gourmet|Dining||15%||SNB|2027-01-01|SNB cards from Mastercard. Tell the cashier before you pay|https://www.alahli.com/en/offers/wafi-gourmet
+Mohalla|Dining||15%||SNB|2027-01-01|SNB cards from Mastercard. Tell the cashier before you pay|https://www.alahli.com/en/offers/mohalla
+Tashas|Dining||10%||SNB|2027-01-01|Credit cards only|https://www.alahli.com/en/offers/tashas
+Osmanly Restaurant|Dining||10%||SNB|2026-12-31|SNB cards from Mastercard. Tell the cashier before you pay|https://www.alahli.com/en/offers/osmanly
+Myazu|Dining|Riyadh,Jeddah|20%||SNB|2026-12-31|Credit cards only, Saturday to Thursday, 1 pm to 8 pm|https://www.alahli.com/en/dining-offers/myazu
+Signor Sassi|Dining|Riyadh|20%||SNB|2026-12-31|Credit cards only, Sunday to Thursday, 1 pm to 8 pm|https://www.alahli.com/en/dining-offers/signor-sassi
+Agio|Dining||20%||SNB|2026-12-31|Credit cards only, Sunday to Thursday, 1 pm to 8 pm|https://www.alahli.com/en/dining-offers/agio
+Aromi, Waldorf Astoria|Dining|Jeddah|15%||SNB|2026-12-31|Credit cards only, not on the buffet|https://www.alahli.com/en/dining-offers/aromi-waldorf-astoria
+Fez, Movenpick|Dining||15%||SNB|2026-12-31|Credit cards only, Sunday to Thursday|https://www.alahli.com/en/dining-offers/fez-movenpick-restaurant
+Cova|Dining|Riyadh|10%||SNB|2027-01-31|Lunch and dinner inside the restaurant. Tell the cashier before you pay|https://www.alahli.com/en/offers/cova
+IL Migliore|Dining||10%||SNB|2027-12-31||https://www.alahli.com/en/offers/il-migliore
+Ewaa Hotels|Travel||up to 25%|SNB20|SNB|2027-04-06|20% with SNB20 for Wessam Platinum, 25% with SNB25 for Elite|https://www.alahli.com/en/offers/ewaa-hotels-group
+Al Fardan|Jewellery||25%||SNB|2026-12-31|Wessam customers only|https://www.alahli.com/en/offers/al-fardan
+Noble & Fresh|||10%|SAB10|SAB|2027-05-01|Not on public holidays|https://www.sab.com/en/personal/compare-credit-cards/credit-card-special-offers/shopping/noble-fresh-tc/
+Advanced Closets|Home||20%||SAB|2027-06-20|Ask for the discount before you pay, with the plastic card|https://www.sab.com/en/personal/compare-credit-cards/credit-card-special-offers/shopping/advanced-closets-tc/
+Creative Closets|Home||20%||SAB|2027-06-01|Ask for the discount before you pay, with the plastic card|https://www.sab.com/en/personal/compare-credit-cards/credit-card-special-offers/shopping/creative-closets-tc/
+La-Z-Boy|Home||30%||SAB|2027-06-25|Ask for the discount before you pay, with the plastic card|https://www.sab.com/en/personal/compare-credit-cards/credit-card-special-offers/shopping/la-z-boy-tc/
+Fold|||10%|SAB10|SAB|2027-10-01|Not with Apple Pay, mada Pay or Samsung Pay|https://www.sab.com/en/personal/compare-credit-cards/credit-card-special-offers/shopping/fold-tc/
+One Shot|||15%|SAB15|SAB|2027-09-01|Not with Apple Pay, mada Pay or Samsung Pay|https://www.sab.com/en/personal/compare-credit-cards/credit-card-special-offers/lifestyle/one-shot-tc/
+Nabataty|Flowers & gifts||15%|SAB15|SAB|2027-12-01|Not with Apple Pay, mada Pay or Samsung Pay|https://www.sab.com/en/personal/compare-credit-cards/credit-card-special-offers/shopping/nabataty-tc/
+The Blue Age|||20%|SAB20|SAB|2027-05-01|New collection only|https://www.sab.com/en/personal/compare-credit-cards/credit-card-special-offers/shopping/the-blue-age-tc/
+Bloom & Cove|||15%|SAB15|SAB|2027-06-20|From 250 SAR|https://www.sab.com/en/personal/compare-credit-cards/credit-card-special-offers/shopping/bloom-cove-tc/
+Mahara Karting|Kids|Dammam|20%||SAB|2027-06-01|Not on public holidays|https://www.sab.com/en/personal/compare-credit-cards/credit-card-special-offers/lifestyle/mahara-karting-tc0/
+Rose Maison|||10%||SAB|2027-08-10|Ask for the discount before you pay, with the plastic card|https://www.sab.com/en/personal/compare-credit-cards/credit-card-special-offers/dining-groceries/
+Jayla|Flowers & gifts||25%|SAB|SAB|2026-12-31||https://www.sab.com/en/personal/compare-credit-cards/credit-card-special-offers/dining-groceries/
+Salud|||15%|SAB15|SAB|2026-12-31||https://www.sab.com/en/personal/compare-credit-cards/credit-card-special-offers/all-offers/
+Airalo|Mobile & internet||20%|SAB|SAB|2026-12-31|200 SAR off at most|https://www.sab.com/en/personal/compare-credit-cards/credit-card-special-offers/shopping/airalo/
+Almatar|Travel||10%|SAB10|SAB|2026-12-31|Money back on hotels. For flights 5% with SAB5|https://www.sab.com/en/personal/compare-credit-cards/credit-card-special-offers/all-offers/
+Airalo|Mobile & internet||20%|ARB20|Al Rajhi Bank|2026-12-31|20 US dollars off at most|https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Summer-offers/Airalo
+Crowne Plaza Al Takhassusi|Travel|Riyadh|up to 25%||Al Rajhi Bank|2026-12-31|25% on the restaurant, gym and pool, 20% on rooms|https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Travel-and-Entertainment/Crowne-Plaza-Riyadh
+1Pass|Gyms||up to 30%|ARB|Al Rajhi Bank|2026-12-31|30% on 12 months, 20% on 6 months|https://www.alrajhibank.com.sa/en/Business/Offers/Seasonal-Offers/1Pass
+Ajzaa|Home||7%||Al Rajhi Bank|2026-12-31|From 10,000 SAR|https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Furniture-and-Home-Appliances/Ajzaa
+Stily|Cars||30%||Al Rajhi Bank|2026-12-31|On the main services, credit and prepaid cards|https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Car-Services/Stily
+Artistry|Home||7%||Al Rajhi Bank|2026-12-31|From 3,000 SAR, 1,500 SAR off at most|https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Furniture-and-Home-Appliances/Artistry
+Skill Court Academy|Sports||40%||Al Rajhi Bank|2026-12-31||https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Others/Skill-Court-Academy
+FARFETCH|Clothes||up to 500 SAR||Al Rajhi Bank|2026-12-31|50 SAR off from 1,000 SAR, 200 off from 2,000, 500 off from 3,500|https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Fashion-and-Cosmetics/farfetch
+Six Flags and Aquarabia Qiddiya|Kids|Riyadh|15%||Al Rajhi Bank|2026-12-31|Tickets on their website or app, not with Apple Pay|https://aquarabiaqiddiyacity.com/en/Alrajhi-Bank-Offer
+N.BAR|Lady care|Riyadh|20%||Al Rajhi Bank|2027-02-11|From 200 SAR, not on public holidays|https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Fashion-and-Cosmetics/N-Bar
+My Town|Kids||20%||Al Rajhi Bank|2027-05-14|On the second ticket, on Wednesdays|https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Travel-and-Entertainment/My-Town
+Xtreme Jump|Kids||20%||Al Rajhi Bank|2027-05-14|On Wednesdays, not with Apple Pay|https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Travel-and-Entertainment/Xtreme-Jump
+Al Manakha Rotana, Madinah|Travel||up to 20%||Al Rajhi Bank|2027-04-11|20% on rooms booked on its website, 15% on food|https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Travel-and-Entertainment/Al-Manakha-Rotana-Al-Madinah
+Almatar|Travel||10%|ARB10H|Al Rajhi Bank|2026-12-31|On hotels. For flights 5% with ARB5F|https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Travel-and-Entertainment/almatar
+Madareem Hotel|Travel|Riyadh|15%|ARB15|Al Rajhi Bank|2026-12-30|On its website|https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Travel-and-Entertainment/Madareem-Hotel
+Darent|Travel||up to 15%|ARB15|Al Rajhi Bank|2027-03-31|15% with ARB15 for Privilege, 10% with ARB10 for Prime and Plus|https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Travel-and-Entertainment/Darent
+Fayendra|||25%||Riyad Bank|2027-06-15|Diamond and Gold customers, in the branches|https://www.riyadbank.com/fayendra
+Hemah|Home services||up to 25%|RB2026|Riyad Bank|2027-02-04|25% on hourly workers with the code in its app, 15% on live-in workers|https://www.riyadbank.com/hemah
+Choices|Dining||up to 25%||Riyad Bank|2027-03-04|Inside the restaurant, with the plastic card|https://www.riyadbank.com/choices
+Keeta|Dining||50 SAR||Riyad Bank|2027-01-02|From 100 SAR on Fridays and Saturdays, Mastercard credit cards|https://www.riyadbank.com/keeta-campaign
+Golden Scent|Perfume||10%|STCB|STC Bank|2027-12-27|50 SAR off at most, not on beauty products|https://stcbank.com.sa/en/web/guest/w/golden-scent
+Almatar|Travel||10%|STCB10|STC Bank|2026-12-31|On hotels. For flights 5% with STCB5|https://stcbank.com.sa/en/web/guest/w/almatar-offer
+Domino's|Dining||25%||STC Bank|2027-12-27|See the bank's page: some shops need a code|https://stcbank.com.sa/en/offers
+Nice One|Beauty||15%||STC Bank|2027-12-27|See the bank's page: some shops need a code|https://stcbank.com.sa/en/offers
+Lolivo|Dining|Riyadh|30%||STC Bank|2027-12-27|See the bank's page: some shops need a code|https://stcbank.com.sa/en/offers
+Haseel|Grocery||30%||STC Bank|2027-12-27|On fruits and vegetables. See the bank's page: some shops need a code|https://stcbank.com.sa/en/offers
+alShiaka|Clothes||15%||STC Bank|2027-12-27|See the bank's page: some shops need a code|https://stcbank.com.sa/en/offers
+Mur Clinic|Health care||20%||STC Bank|2027-12-27|See the bank's page: some shops need a code|https://stcbank.com.sa/en/offers
+Mokab|||10%||STC Bank|2027-12-27|See the bank's page: some shops need a code|https://stcbank.com.sa/en/offers
+Ocean Spa|Lady care||20%||STC Bank|2027-12-27|See the bank's page: some shops need a code|https://stcbank.com.sa/en/offers
+Golden Firewood|Home||up to 10%||STC Bank|2027-12-27|See the bank's page: some shops need a code|https://stcbank.com.sa/en/offers
+Black Knight|||15%||STC Bank|2027-12-27|See the bank's page: some shops need a code|https://stcbank.com.sa/en/offers
+SHEIN|Clothes||20%|BD360|D360 Bank|2026-12-31|Not with Tabby or Tamara|https://d360.com/en/offers/shein-offer
+Airalo|Mobile & internet||20%|D360|D360 Bank|2027-04-30|7 US dollars off at most each time|https://d360.com/en/offers/airalo-offer
+Arrow|Clothes||15%|D360|D360 Bank|2027-03-01|On its website|https://d360.com/en/offers/arrow-offer
+Yelo|Cars||10%|D360|D360 Bank|2027-08-19|Car rental in its app or website, with 1 more hour and 30 more km|https://d360.com/en/offers/yelo-offer
+Sarabeth's|Dining||15%||D360 Bank|2027-01-31|Not in delivery apps|https://d360.com/en/offers/sarabeths-offer
+Bayaz|Dining||10%||D360 Bank|2027-01-31|Not in delivery apps|https://d360.com/en/offers/bayaz-offer
+Sugar Jar|Dining||10%||D360 Bank|2027-01-31|Not in delivery apps|https://d360.com/en/offers/sugarjar-offer
+L Douh|Dining||10%||D360 Bank|2027-01-31|Not in delivery apps|https://d360.com/en/offers/ldouh-offer
+Shamalat|Dining||10%||D360 Bank|2027-01-31|Not in delivery apps|https://d360.com/en/offers/shamalat-offer
+Natural Touch|||15%||D360 Bank|2027-03-24||https://d360.com/en/offers/naturaltouch-offer
+Naf Gold|Jewellery||100 SAR|N100|||On your first order|https://nafgold.com/
+eyewa|Eyewear||Buy 1 get 1 free|B1G1|||On the glasses in its mega deals|https://eyewa.com/sa-en/mega-deals.html
+Accor hotels, Makkah and Madinah|Travel||50%||||On the second room, for families with a child up to 15 years old|https://makkah-madinah.accor.com/offers/family-stays-in-makkah-and-madinah/
+Conrad Jabal Omar, Makkah|Travel||up to 20%||||The Hilton Sale, on rooms. Prices change by date|https://www.hilton.com/en/hotels/makcici-conrad-jabal-omar-makkah/offers/
