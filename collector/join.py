@@ -8,15 +8,18 @@ from .run import OUT, pack
 
 
 def join(saved, mine):
-    hand = [o for o in saved["offers"] if o.get("hand")]
+    newest = lambda d: {s: max(o.get("seen", "") for o in d["offers"] if o.get("hand") and o.get("src") == s) for s in {o.get("src") for o in d["offers"] if o.get("hand")}}
+    theirs, ours = newest(saved), newest(mine)  # collector/watch.py renews some of the care files too: the later reading of each file counts
+    late = {s for s in ours if ours[s] > theirs.get(s, "")}
+    hand = [o for o in saved["offers"] if o.get("hand") and o.get("src") not in late] + [o for o in mine["offers"] if o.get("hand") and o.get("src") in late]
     offers = hand + [o for o in mine["offers"] if not o.get("hand")]
     offers.sort(key=lambda o: (o["shop"], o["now"] / (o["was"] or o["now"]), o["id"]))
     auto = {f["shop"] for f in mine["flyers"]} - {o["shop"] for o in hand}
     flyers = [f for f in saved["flyers"] if f["shop"] not in auto] + [f for f in mine["flyers"] if f["shop"] in auto]
-    shops = {**mine["shops"], **{s: saved["shops"][s] for s in {o["shop"] for o in hand} if s in saved["shops"]}}
+    shops = {**mine["shops"], **{s: saved["shops"][s] for s in {o["shop"] for o in hand if o.get("src") not in late} if s in saved["shops"]}}
     for s in shops:
         shops[s]["count"] = sum(o["shop"] == s for o in offers)
-    return {"version": 1, "updated": max(saved["updated"], mine["updated"]), "shops": shops, "flyers": flyers, "offers": offers}
+    return {"version": 1, "updated": max(saved["updated"], mine["updated"]), "shops": shops, "flyers": flyers, "offers": offers, **({"perks": saved["perks"]} if "perks" in saved else {})}
 
 
 if __name__ == "__main__":

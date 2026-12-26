@@ -95,10 +95,14 @@ def put(data, src, offers, flyer, stamp, fewer=False):
 
 
 def main(args):
-    from . import arabic, logos, match, names, perks, photos, reports, sections
+    from . import perks
     now = datetime.now(RIYADH)
     stamp, data = now.isoformat(timespec="seconds"), json.loads(OUT.read_text("utf-8"))
-    files = [pathlib.Path(a) for a in args if a != "--fewer"]
+    files = [pathlib.Path(a) for a in args if not a.startswith("--")]
+    from .watch import PAGES
+    auto = [f.stem for f in files if f.stem in PAGES]
+    if auto and "--hand" not in args:
+        sys.exit(f"Nothing was saved. The updater reads {', '.join(auto)} by itself: leave it out, or add --hand if a person corrected it because the updater cannot read it")
     if not files:
         sys.exit("Name the files that were checked today, such as care/imc.txt")
     try:
@@ -110,7 +114,13 @@ def main(args):
             put(data, f.stem, *read(f.read_text("utf-8"), f.stem, now.date().isoformat(), stamp), stamp, "--fewer" in args)
     except ValueError as e:
         sys.exit(f"Nothing was saved. {e}")
-    data["updated"] = stamp
+    finish(data, now)
+
+
+def finish(data, now):
+    """Everything that is worked out from the offers, then saves."""
+    from . import arabic, logos, match, names, perks, photos, reports, sections
+    data["updated"] = now.isoformat(timespec="seconds")
     perks.fill(data, now.date().isoformat(), arabic.words())
     arabic.fill(data)
     data["offers"].sort(key=lambda o: (o["shop"], o["now"] / (o["was"] or o["now"]), o["id"]))

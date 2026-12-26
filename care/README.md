@@ -5,7 +5,7 @@ Each `care/*.txt` file holds the offers from one source, read by eye from its pu
 ## Steps
 
 1. For each source below, open its pages and compare them with its file. Correct the file: prices, new offers, ended offers, end dates.
-2. Save only the files you fully checked today: `sh care/save.sh care/imc.txt care/sag-spa.txt`. A file you name is stamped "checked today" in the app, so never name one you could not read. Unnamed files keep their old offers for two weeks after their last check.
+2. Save only the files you fully checked today: `sh care/save.sh care/mazaya.txt care/papa-johns.txt`. A file you name is stamped "checked today" in the app, so never name one you could not read. Unnamed files keep their old offers for two weeks after their last check.
 3. The script refuses a file with a wrong line or with under half of last week's offers. Fix the file. Use `--fewer` only when you saw that the source really has that few.
 4. Arabic: `python3 -m collector.arabic` lists the names, shops and conditions that have no Arabic yet. Add them to `data/arabic.json` (under names, shops and notes; the English text exactly as printed, then the Arabic), at most 200 in one run, food and clinic names first. Use the usual Saudi words, the brand as the brand writes it in Arabic, the same numbers as in the English, and `جم`, `كجم`, `مل`, `لتر`, `حبات` for sizes. For a flyer, copy the Arabic printed in it. Do this before saving, because the save command also saves this file.
 5. Logos: every shop gets its logo together with its offers. `python3 -m collector.logos` lists the shops that have none. On a Cobone offer page, the logo is the picture whose alt text is the shop's name (not "slider image thumbnail"). Add its address to `shops` in `data/logos.json` under the shop's exact name. Use only the shop's own logo: never one that shows another branch or city, a photo, or a guess. Look at the picture itself: Cobone reuses file names such as `logo.webp`, so the file can show another company. If the page shows none, look on the shop's own website; if there is none either, add the name to `none` and the app shows the shop's first letters. Do this before saving, because the save command also saves this file.
@@ -18,11 +18,11 @@ Each `care/*.txt` file holds the offers from one source, read by eye from its pu
 
 | File | Pages |
 |---|---|
-| imc | https://imcoffers.com/ (IMC Hospital and First Clinic; press "Load more offers" until all are shown; skip Makkah) |
+| imc | Read by the updater, see below. https://imcoffers.com/ (IMC Hospital and First Clinic; press "Load more offers" until all are shown; skip Makkah) |
 | saudi-german | https://dammam.saudigermanhealth.com/en/offers and the same for riyadh and jeddah. More pages: /en/offers/2 and so on. Skip Haj, Aseer and other cities |
 | mazaya | https://mazayaclinics.net/en/offers-en/ and each offer's own page |
 | yarmouk | https://ymp.com.sa/ar/offers (loads slowly; the offers are posters, open each one) |
-| sag-spa | https://sag4spa.com/packages and https://sag4spa.com/offers |
+| sag-spa | Read by the updater, see below. https://sag4spa.com/packages and https://sag4spa.com/offers |
 | cobone | https://www.cobone.com/en/deals/beauty-spa-riyadh, -jeddah and -dammam. Women's offers only, sold in our three cities |
 | cobone-dining | https://www.cobone.com/en/deals/food-dining-riyadh, -jeddah and -dammam. Restaurants, cafes and hotel buffets in our three cities only (skip Makkah, Abha, Jazan, Taif and Al Ahsa, and shisha). Section Dining |
 | cobone-kids | https://www.cobone.com/en/deals/activities-riyadh, -jeddah and -dammam. Play places and family fun in our three cities only (skip courses, gyms, tours and other cities). Section Kids |
@@ -31,7 +31,7 @@ Each `care/*.txt` file holds the offers from one source, read by eye from its pu
 | cobone-travel | https://www.cobone.com/en/deals/global/travels-sa. Hotels in our three cities, Al Khobar and Dhahran. Section Travel |
 | cobone-jewellery | https://www.cobone.com/en/deals/jewellery-riyadh. Section Jewellery |
 | motory | https://ksa.motory.com/en/cars-offers/ and ?page=2 to 8. Only offers that show a monthly payment. "6 days left" gives the end date; if the copy of a page is old, skip that page |
-| golds-gym | https://www.ggjeddah.com/ |
+| golds-gym | Read by the updater, see below. https://www.ggjeddah.com/ |
 | flyadeal | https://www.flyadeal.com/flights/en-sa/ Only flights from Riyadh, Jeddah and Dammam. Prices and dates change every day, so replace them all |
 | mobile | The pages in the file. Mobily's fibre pages change often: write only what the page shows today |
 | home-services | https://www.yammak.com/riyadh-maid-service, /jeddah-maid-service, /riyadh-ac-service-repair and /riyadh-professional-sofa-cleaning |
@@ -40,6 +40,14 @@ Each `care/*.txt` file holds the offers from one source, read by eye from its pu
 | alwafa | https://alwafahyper.com/offers, the PDF of the Exit 16, Khurais Mall and Shola branches. The updater finds the flyers by itself. Type the main pages only when there is a new flyer, with the id that `data/offers.json` gives it |
 | papa-johns | https://www.papajohns.sa/offers |
 | chiffon | https://chiffon-ksa.com/branches/rayan.html links the current flyer (a PDF, last time https://www.chiffon.salon/bf/d1.pdf) |
+
+## Pages that the updater reads by itself
+
+`python -m collector.watch` runs on GitHub after the updater, twice a day, and reads **imc**, **sag-spa** and **golds-gym**: their pages fill themselves in slowly, so Claude's page reader can see them empty. Do not open these three and do not name them in `save.sh` (it refuses them). Only look at `checked` for IMC Hospital, First Clinic, SAG Spa and Gold's Gym Jeddah in `data/offers.json`. If it is more than a day old, the page changed: read the step "Read the pages that fill themselves in slowly" in the last run of `collect.yml` on GitHub, and tell the user.
+
+- `data/watch.json` holds our plain name for each offer. For IMC the key is the offer's code and clinic, then the page's own words and our name. A new offer comes into the app under the clinic's own words at once: add its plain name here, and its Arabic in `data/arabic.json`.
+- SAG Spa: a new package, or one with other things inside, is not taken until its name is here. Gold's Gym: only the yearly home rate is read.
+- If the page stays unreadable and a person read it, correct the care file and save with `python3 -m collector.care care/imc.txt --hand`.
 
 ## Reports from people who use the app
 

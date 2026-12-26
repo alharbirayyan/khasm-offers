@@ -20,7 +20,12 @@ jobs:
       - run: pip install -r requirements.txt
       - run: playwright install --with-deps chromium
       - run: python -m unittest discover -s tests -t .
-      - run: python -m collector.run
+      - id: shops
+        run: python -m collector.run
+      - name: Read the pages that fill themselves in slowly (IMC, SAG Spa, Gold's Gym)
+        if: always() && steps.shops.outcome != 'skipped'
+        timeout-minutes: 10
+        run: python -m collector.watch
       - name: Save the offers
         if: always()
         run: |
