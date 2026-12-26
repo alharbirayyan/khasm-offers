@@ -10,7 +10,10 @@ from .areas import add_areas
 from .certs import mark
 from .merge import merge
 from .flyers import FLYERS, find
+from .ninja import PLACES
 from .shops import SHOPS
+
+SHOPS = SHOPS + PLACES
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "data" / "offers.json"
 BOT = "KhasmOffersBot"
@@ -74,10 +77,10 @@ def main():
         for shop in SHOPS:
             print(shop["name"])
             try:
-                found[shop["name"]] = visit(browser, shop, now.date())
+                found[shop["name"]] = found.get(shop["name"], []) + visit(browser, shop, now.date())
             except Exception as e:
                 print(f"{shop['name']} failed: {str(e).splitlines()[0]}")
-                found[shop["name"]] = []
+                found.setdefault(shop["name"], [])
         for shop in FLYERS:
             try:
                 flyers[shop["name"]] = shop.get("find", find)(browser, shop, BOT)

@@ -70,7 +70,7 @@ def from_shops(browser, shops, infos, today, bot):
     inside = listed().get("in_app", [])
     for s in shops:
         info = infos[s["name"]]
-        if info.get("logo") or s["name"] in inside or info.get("logoTried", "") > str(today - timedelta(days=7)):
+        if info.get("logo") or s.get("ninja") or s["name"] in inside or info.get("logoTried", "") > str(today - timedelta(days=7)):
             continue
         url = (s.get("pages") or [s.get("index")])[0]
         ctx = browser.new_context(user_agent=f"{browser.new_page().evaluate('navigator.userAgent')} {bot}/0.1", locale="en-SA", timezone_id="Asia/Riyadh")

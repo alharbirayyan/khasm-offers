@@ -107,16 +107,24 @@ def fill(data, listed=None):
     return data
 
 
+def meal_names(card):
+    """A meal's name and what is in it, as in the English list."""
+    from .ninja import title
+    return {**card, "alts": [title(card)], "t": []}
+
+
 def from_shops(browser, shops, offers, visit, today):
     """Opens a shop's Arabic pages only when one of its offers has no Arabic name yet."""
     for s in shops:
         need = [o for o in offers if o["shop"] == s["name"] and not o.get("ar") and not o.get("hand")]
-        if s["name"] not in SWAP or not need:
+        if s.get("ninja"):
+            need = [o for o in need if o["url"].startswith(tuple(p + "/" for p in s["pages"]))]
+        if s["name"] not in SWAP and not s.get("ninja") or not need:
             continue
-        a, b = SWAP[s["name"]]
+        a, b = ("/sa/en/", "/sa/ar/") if s.get("ninja") else SWAP[s["name"]]
         cards = []
         try:
-            visit(browser, {**s, "pages": [u.replace(a, b, 1) for u in s["pages"]], "parser": lambda c, _: cards.append(c)}, today)
+            visit(browser, {**s, "pages": [u.replace(a, b, 1) for u in s["pages"]], "join": None, "parser": lambda c, _: cards.append(meal_names(c) if s.get("ninja") else c)}, today)
             print(f"{s['name']}: {learn(cards, need)} of {len(need)} new Arabic names")
         except Exception as e:  # the English name is shown until next time
             print(f"{s['name']}: no Arabic names: {str(e).splitlines()[0][:150]}")

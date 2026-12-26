@@ -16,6 +16,8 @@ JS = r"""() => {
   const cut = e => /line-through/.test(getComputedStyle(e).textDecorationLine), here = location.pathname.split('/').pop();
   const clean = s => (s || '').replace(/[\u200e\u200f\u202a-\u202e]/g, '').replace(/\s+/g, ' ').trim(), branch = clean(document.title) + ' | ' + clean([...document.querySelectorAll('h1,h2,p,span')].slice(0, 60).map(e => e.children.length ? '' : e.textContent).join(' | '));
   const old = [...document.querySelectorAll('body *')].filter(e => cut(e) && /\d/.test(e.textContent) && e.textContent.length < 25 && !(e.parentElement && cut(e.parentElement)));
+  let head = document.querySelector('h1'), logo = '';
+  for (let i = 0; i < 6 && head && !logo; i++, head = head.parentElement) logo = ([...head.querySelectorAll('img')].map(i => i.currentSrc || i.src).find(s => /\/restaurants\//.test(s) && !/cover/i.test(s)) || '');
   const out = [], seen = new Set();
   for (const e of old) {
     const a = e.closest('a[href]') || (() => { let x = e; for (let i = 0; i < 9 && x; i++, x = x.parentElement) { const l = x.querySelectorAll('a[href]'); if (l.length) return new Set([...l].map(y => y.href)).size === 1 ? l[0] : null; } return null; })();
@@ -25,7 +27,7 @@ JS = r"""() => {
     const w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT), t = [];
     while (w.nextNode()) { const s = clean(w.currentNode.data); if (s && !e.contains(w.currentNode) && !/^(STYLE|SCRIPT)$/.test(w.currentNode.parentElement.tagName) && !t.includes(s)) t.push(s); }
     const h = clean((x.querySelector('h1,h2,h3,h4,h5,h6') || {}).textContent), i = [...x.querySelectorAll('img')].map(i => i.currentSrc || i.src).find(s => /^https:/.test(s) && !/\.svg|icon|badge/i.test(s));
-    out.push({url: a.href, img: i || '', title: h, t: [...t, '~' + clean(e.textContent)], alts: [], text: t.join(' '), name: '', branch});
+    out.push({url: a.href, img: i || '', title: h, t: [...t, '~' + clean(e.textContent)], alts: [], text: t.join(' '), name: '', branch, logo});
   }
   return out;
 }"""
@@ -96,5 +98,64 @@ def join(offers):
 def place(name, cat, *branches):
     """branches: 'kudu-23087' or ('kudu-23087', 'Riyadh') when the page does not say the city."""
     known = {b[0]: b[1] for b in branches if isinstance(b, tuple)}
-    return {"name": name, "logo": None, "robots": "https://ananinja.com/robots.txt", "wait": "img", "settle": 5000, "scroll": 10, "script": JS, "join": join, "ninja": True,
-            "pages": [HOME + (b[0] if isinstance(b, tuple) else b) for b in branches], "parser": lambda card, today: meal(card, name, cat, known)}
+    entry = {}
+
+    def parser(card, today):
+        o = meal(card, name, cat, known)
+        if o and card.get("logo", "").startswith("https://"):  # the restaurant's own logo stands beside its name
+            entry["logo"] = re.sub(r"([?&]w=)\d+", r"\g<1>256", card["logo"])
+        return o
+    entry.update({"name": name, "logo": None, "robots": "https://ananinja.com/robots.txt", "wait": "img", "settle": 5000, "scroll": 10, "script": JS, "join": join, "ninja": True,
+            "pages": [HOME + (b[0] if isinstance(b, tuple) else b) for b in branches], "parser": parser})
+    return entry
+
+
+R, J, D = "Riyadh", "Jeddah", "Dammam"
+# The number at the end of an address is one branch. If a restaurant gives no offers for a week, find its page again on the list of restaurants.
+PLACES = [
+    place("KFC", "Dining", ("kfc-12073", R), ("kfc-12323", D)),
+    place("Kudu", "Dining", ("kudu-23087", R), ("kudu-2481", R)),
+    place("Al Tazaj", "Dining", ("al-tazaj-5921", R), ("al-tazaj-8524", J)),
+    place("Burger King", "Dining", ("burger-king-1958", R)),
+    place("Maestro Pizza", "Dining", ("maestro-pizza-32514", R)),
+    place("Piatto", "Dining", ("piatto-5671", R), ("piatto-5707", J)),
+    place("Pizza Hut", "Dining", ("pizza-hut-6187", R)),
+    place("Little Caesars", "Dining", ("little-caesars-3531", R)),
+    place("Lorenzo Pizza", "Dining", ("lorenzo-pizza-9561", R)),
+    place("Luigi", "Dining", ("luigi-24166", R)),
+    place("Sbarro", "Dining", ("sbarro-40590", R)),
+    place("Popeyes", "Dining", ("popeyes-38269", R)),
+    place("Texas Chicken", "Dining", ("texas-chicken-2144", R)),
+    place("Wingstop", "Dining", ("wingstop-36255", R)),
+    place("Hardee's", "Dining", ("hardee-s-6100", R)),
+    place("Shawarmer", "Dining", ("shawarmer-43837", R)),
+    place("Shawarma Classic", "Dining", ("shawarma-classic-26494", R), ("shawarma-classic-24738", J)),
+    place("Shawarma House", "Dining", ("shawarma-house-36330", R)),
+    place("Mama Noura", "Dining", ("mama-noura-52876", R)),
+    place("Burgerizzr", "Dining", ("burgerizzr-50941", R)),
+    place("Section B", "Dining", ("section-b-1053", R)),
+    place("Jan Burger", "Dining", ("jan-burger-1896", R)),
+    place("MrBeast Burger", "Dining", ("mrbeast-burger-62775", R)),
+    place("Shake Shack", "Dining", ("shake-shack-56978", R)),
+    place("Steak 'n Shake", "Dining", ("steak-shake-42771", R)),
+    place("Applebee's", "Dining", ("applebee-s-12", R)),
+    place("Subway", "Dining", ("subway-28814", R)),
+    place("Quiznos", "Dining", ("quiznos-sub-51401", R)),
+    place("Charleys", "Dining", ("charleys-philly-steak-6986", R)),
+    place("Canton", "Dining", ("canton-5366", R)),
+    place("Dunkin", "Dining", ("dunkin-22079", R)),
+    place("Krispy Kreme", "Dining", ("krispy-kreme-doughnuts-6359", R)),
+    place("Cinnabon", "Dining", ("cinnabon-12592", R)),
+    place("Baskin Robbins", "Dining", ("baskin-robbins-17543", R)),
+    place("Cold Stone Creamery", "Dining", ("cold-stone-creamery-43325", R)),
+    place("Tim Hortons", "Dining", ("tim-hortons-9747", R)),
+    place("Caribou Coffee", "Dining", ("caribou-coffee-2891", R)),
+    place("Costa Coffee", "Dining", ("costa-coffee-33380", R)),
+    place("Half Million", "Dining", ("half-million-74132", R)),
+    place("Java Cafe", "Dining", ("java-cafe-73805", R)),
+    place("Anoosh", "Dining", ("anoosh-607", R)),
+    place("Munch Bakery", "Dining", ("munch-bakery-2141", R)),
+    place("Saadeddin", "Dining", ("saadeddin-7820", R)),
+    place("Diet Center", "Dining", ("diet-center-12823", R)),
+    place("Wardh", "Flowers & gifts", ("wardh-17931", R)),
+]

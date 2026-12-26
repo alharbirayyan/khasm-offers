@@ -50,6 +50,10 @@ Each `care/*.txt` file holds the offers from one source, read by eye from its pu
 - SAG Spa: a new package, or one with other things inside, is not taken until its name is here. Gold's Gym: only the yearly home rate is read.
 - If the page stays unreadable and a person read it, correct the care file and save with `python3 -m collector.care care/imc.txt --hand`.
 
+## Restaurants in the Ninja delivery app
+
+The updater reads about 45 restaurants from Ninja's public website (`collector/ninja.py`, robots.txt allows it). Each address there is one branch, and its number can change. Once a week, on Saturdays: if a restaurant of `PLACES` has no offers in `data/offers.json`, find its page again on https://ananinja.com/sa/en/restaurants or its cuisine pages and correct the number. Branches in Jeddah, Dammam and Al Khobar are welcome (their page title says the city). Do not use 3rooodnews.net: its robots.txt refuses AI readers.
+
 ## Reports from people who use the app
 
 In the app, anyone can report an offer (it ended, the price is wrong, wrong section, wrong photo or name, something else). The reports arrive in a private-by-link sheet; its address is in the scheduled task, not here. A report never removes an offer: only a new look at the shop does. One look is enough, however many people reported it.
