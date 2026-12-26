@@ -77,7 +77,7 @@ def meal(card, shop, cat, known):
     name, city = title(card), city_of(card, m[1], known)
     if len(name) < 3 or not city or GENERAL.match(name):  # it does not say what you get
         return None
-    img = card["img"] if card["img"].startswith("https://") and len(card["img"]) < 400 else None
+    img = re.sub(r"([?&]w=)\d+", r"\g<1>640", card["img"]) if card["img"].startswith("https://") and len(card["img"]) < 400 else None  # the list shows a tiny picture
     key = re.sub(r"[^\w]+", "-", f"{m[1].rsplit('-', 1)[-1]}-{m[2]}".lower()).strip("-")[-70:]
     return {"id": f"{re.sub(r'[^a-z0-9]+', '-', shop.lower()).strip('-')}-{key}", "shop": shop, "name": name, "cat": cat, "now": tidy(now[0]), "was": tidy(was),
             "ends": None, "where": "online", "url": f"{HOME}{m[1]}/{m[2]}", "img": img, "note": NOTE, "cities": [city]}
