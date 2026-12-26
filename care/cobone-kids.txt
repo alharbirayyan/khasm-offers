@@ -10,7 +10,7 @@ Soft play, full day|35|50|https://www.cobone.com/en/deals/activities-jeddah/full
 Entry ticket|19|25|https://www.cobone.com/en/deals/activities-riyadh/1-billy-beez-ksa-access/218792|
 @Adventure World|Kids|Jeddah,Dammam,Al Ahsa,Al Khafji,Hafr Al Batin,An Nuayriyah,Yanbu,Hail,Arar,Al Qurayyat,Jazan,Baljurashi|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
 150 SAR game card|75|150|https://www.cobone.com/en/deals/activities-riyadh/1-game-card-adventure-world/206520|
-@My Town|Kids|All|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
+@My Town|Kids|Riyadh|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
 Play area, full day|65|79|https://www.cobone.com/en/deals/activities-riyadh/full-day-access-my-town-play-area/223394|
 @Bob's Famous|Kids|Riyadh,Jeddah,Dammam,Al Khobar|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
 Bowling|59|85|https://www.cobone.com/en/deals/activities-riyadh/bowling-bobs-famous-sala-entertainment/156263|

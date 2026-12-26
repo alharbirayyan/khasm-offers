@@ -1,7 +1,7 @@
 @Petromin Express|Cars|All|https://www.cobone.com/en/deals/auto-riyadh||Voucher sold by Cobone. The total: 6 or 9 SAR to Cobone, the rest at the branch
 Mineral oil change, 4 L, with oil filter|85|151|https://www.cobone.com/en/deals/auto-riyadh/1-mineral-synthetic-oil-petromin-express/220250
 Synthetic oil change, 4 L, with oil filter|188|319|https://www.cobone.com/en/deals/auto-riyadh/1-mineral-synthetic-oil-petromin-express/220250
-@3M Care Style|Cars|All|https://www.cobone.com/en/deals/auto-riyadh||Voucher sold by Cobone. Price for a small car, larger cars can cost more
+@3M Care Style|Cars|Riyadh,Jeddah|https://www.cobone.com/en/deals/auto-riyadh||Voucher sold by Cobone. Price for a small car, larger cars can cost more
 Full car window tint and more|695|2340|https://www.cobone.com/en/deals/auto-riyadh/car-tinting-3m-care-style/206402
 Front paint protection film|950|3000|https://www.cobone.com/en/deals/auto-riyadh/front-panel-protection-3m-care-style/206403
 @Smart Car Care|Cars|Riyadh|https://www.cobone.com/en/deals/auto-riyadh||Voucher sold by Cobone. Price for a small car, larger cars can cost more

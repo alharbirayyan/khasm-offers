@@ -63,7 +63,7 @@ def main(args):
         from .run import OUT
         data, home = json.loads(OUT.read_text("utf-8")), {c: r for r, (_, cs) in REGIONS.items() for c, _ in cs}
         near = lambda c: next((g for g in NEAR if c in g), [c]) + [home[c]]
-        rows = [(sum(bool(o["cities"]) and any(x in o["cities"] for x in near(c)) for o in data["offers"]), sum(bool(f["cities"]) and any(x in f["cities"] for x in near(c)) for f in data["flyers"]), c) for c in CITY]
+        rows = [(sum(bool(o.get("cities")) and any(x in o["cities"] for x in near(c)) for o in data["offers"]), sum(bool(f.get("cities")) and any(x in f["cities"] for x in near(c)) for f in data["flyers"]), c) for c in CITY]
         for n, f, c in sorted(rows):
             print(f"{c} ({home[c]}): {n} offers of its own, {f} flyers")
 
