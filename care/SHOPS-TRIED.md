@@ -36,3 +36,12 @@ Carrefour, Noon, Subway, Manuel, Al Raya, Mark & Save, Sarawat, Midas, Abdul Sam
 - **No prices could be read:** FNP, Rufoof, Neelwafurat, Little Flora, Bloom & Cove.
 - **Did not open, or a wrong address:** Jamalon, Obeikan, Virgin Megastore, Al Mutanabi.
 - **Banks:** their websites do not answer Claude's browser, and Riyad Bank, ANB, BSF, Aljazira and Albilad do not answer its page reader.
+
+## Tried on 2026-12-26, weekly search
+- **Can be added, waiting for the user's answer:** Aldo (https://aldo.com.sa/en/collections/sale-women, 16 read; some names are read as "Not sure about fit?", correct this first), Baylasan shoes (https://baylasan.com.sa/categories/1773953/عروض-بيلسان-الكبرى, 24), Alshiaka men's clothes (https://alshiaka.com/en/offers, 15), Abaya Sadeem (https://abayasadeem.com/en/offers, 15), Electroon (https://electroon.sa/-/c2124320077, 14), Meead Roastery (https://store.meead.sa/shop/?orderby=popularity, 13; prices are read 100 times too high, 39,20 as 3920, correct this first), Qava coffee (https://qavashop.com/en/coffee/coffee-beans-deals, 19, mostly about 5% off), Dar Al Inayah clinic in Riyadh (https://dar-alinayah.com/offers/, by eye, about 45 prices on its home page, no old prices). The currency of Alshiaka, Abaya Sadeem, Aldo and Electroon was not checked on an item's own page: do it before adding.
+- **Small, by eye:** Laser Polyclinic Jeddah (https://laserpolyclinicsa.com/offers/, 2 offers), Ram Clinics (https://ramclinics.net/page/offers, 15 prices, no old prices, Riyadh and Madinah).
+- **Prices read, but perhaps not in riyals or without VAT when opened from abroad:** Beauty Care (beautycare.sa, may be in euros), Riyadh Roaster (arriyadhroaster.com), Sout Roastery (in dollars), 93 Coffee (1 offer).
+- **Left out on purpose:** RKS (rks.com.sa, a copy of a Sony controller is among its offers).
+- **Refused us:** Styli, Ounass, Mamas & Papas, Foot Locker, Woody, Yafco (its rules page could not be read).
+- **No prices could be read:** Nike, Under Armour, Charles & Keith, Marks & Spencer, Gahwa Store, Baytonia, Kafarat Plus, Mihyar (1 offer), Dar Al Amirat.
+- **Did not open:** Namshi (timed out).
