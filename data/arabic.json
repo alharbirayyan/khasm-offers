@@ -2459,7 +2459,12 @@
 "Goody Pasta Penne Lisce No. 11, 450g": "قودي مكرونة بيني رقم 11، 450 جم",
 "Goody Pasta Pipe Rings No. 16, 450g": "قودي مكرونة حلقات رقم 16، 450 جم",
 "Lusine Potato Burger Buns, 6 Pieces": "لوزين خبز برجر بالبطاطس، 6 حبات",
-"Rainbow Milk Evaporated Low Fat, 170g": "رينبو حليب مبخر قليل الدسم، 170 جم"
+"Rainbow Milk Evaporated Low Fat, 170g": "رينبو حليب مبخر قليل الدسم، 170 جم",
+"New Year's Eve dinner buffet, 1 adult, 6:30 pm to 1 am": "بوفيه عشاء ليلة رأس السنة، شخص بالغ، من 6:30 مساءً إلى 1 صباحاً",
+"New Year's Eve dinner buffet, 1 person, from 8 pm": "بوفيه عشاء ليلة رأس السنة، شخص واحد، من 8 مساءً",
+"New Year's Day breakfast, 1 adult, 6:30 am to 1 pm": "إفطار يوم رأس السنة، شخص بالغ، من 6:30 صباحاً إلى 1 ظهراً",
+"New Year's Eve dinner buffet, 1 adult, 7:30 pm to 1 am": "بوفيه عشاء ليلة رأس السنة، شخص بالغ، من 7:30 مساءً إلى 1 صباحاً",
+"Festive dinner on 31 December, New Year's Eve, 1 adult, 9 pm to 1 am": "عشاء احتفالي 31 ديسمبر، ليلة رأس السنة، شخص بالغ، من 9 مساءً إلى 1 صباحاً"
 },
 "shops": {
 "1000 Burger": "1000 برجر",
@@ -2831,7 +2836,10 @@
 "Diet Center": "دايت سنتر",
 "Wardh": "ورده",
 "Courtyard by Marriott Diplomatic Quarter": "كورتيارد ماريوت الحي الدبلوماسي",
-"Warwick Al Safa Jeddah": "وارويك الصفا جدة"
+"Warwick Al Safa Jeddah": "وارويك الصفا جدة",
+"Novotel Riyadh Sahafa": "نوفوتيل الرياض الصحافة",
+"DoubleTree Riyadh Financial District": "دبل تري الرياض الحي المالي",
+"Hilton Al Khobar King Fahd Causeway": "هيلتون الخبر جسر الملك فهد"
 },
 "notes": {
 "Al Rayan branch, Saturday to Wednesday. Women only": "فرع الريان، من السبت إلى الأربعاء. للنساء فقط",
