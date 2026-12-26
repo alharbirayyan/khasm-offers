@@ -5,6 +5,8 @@ One line for each: Shop|Section or empty|City or empty|Discount|Code or empty|Ba
 import re
 from datetime import date
 
+from . import cities as places
+
 BANKS = ("Al Rajhi Bank", "SNB", "SAB", "Riyad Bank", "Alinma Bank", "STC Bank", "D360 Bank", "Bank Albilad", "Bank Aljazira", "ANB", "BSF")
 
 
@@ -20,8 +22,11 @@ def read(text, today):
                 raise ValueError(f"perks line {no}: {why}: {line[:120]}")
         need(len(f) == 9, "a line has 9 parts")
         shop, cat, city, off, code, bank, ends, note, url = f
-        cities = [c.strip() for c in city.split(",") if c.strip()]
-        need(shop and (not cat or cat in SECTIONS) and set(cities) <= {"Riyadh", "Jeddah", "Dammam"}, "wrong shop, section or city")
+        try:
+            cities = places.read(city) or []
+        except ValueError as e:
+            need(False, e)
+        need(shop and (not cat or cat in SECTIONS), "wrong shop or section")
         need(re.fullmatch(r"(?:up to )?(?:\d{1,2}%|\d{2,4} SAR)|Buy \d get \d free", off), "the discount is like 15%, up to 25% or 100 SAR")
         need((not bank or bank in BANKS) and (bank or code or note), "unknown bank")
         need(url.startswith("https://"), "links must start with https://")

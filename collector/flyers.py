@@ -5,14 +5,16 @@ from urllib.parse import unquote
 
 from protego import Protego
 
+from . import cities as places
+
 O = "https://www.othaimmarkets.com"
 FLYERS = [{"name": "Othaim",
            "logo": "https://www.othaimmarkets.com/api/svgurl/l7jj78cw6vpe/5rvw3PGe0yeQuH85lj0yN9/2fe5bacdedc98cdade9acbea0b3b144c/othaim-logo.svg",
            "robots": O + "/robots.txt", "index": O + "/offers", "link": 'a[href*="/pdfOffers/"]',
            # Othaim gives central, northern, eastern and southern branches one flyer, and western branches another.
-           "regions": {"central": ["Riyadh", "Dammam"], "western": ["Jeddah"]},
+           "regions": {"central": places.of(["central", "eastern", "northern", "southern"]), "western": places.of(["western"])},
            "titles": {"weekly-promotions": "Weekly flyer", "corner-promotions": "Corner flyer", "fresh-promotions": "Fresh flyer"},
-           "cities": {"weekly-promotions": "ask", "corner-promotions": ["Riyadh", "Dammam"]}}]
+           "cities": {"weekly-promotions": "ask", "corner-promotions": places.of(["central", "eastern", "northern", "southern"])}}]
 
 
 def find(browser, shop, bot):
@@ -80,14 +82,26 @@ def _open(browser, shop, bot):
     return ctx, go
 
 
+def farm_places(words):
+    """'Riyadh - Eastern Region - Western - Arar' -> regions and cities. 'Riyadh' alone is its region when regions stand beside it."""
+    out = []
+    names = [x.strip() for x in re.split(r"\s+-\s+|,|\n", words) if x.strip()]
+    wide = any(re.search(r"region|western|eastern|southern", x, re.I) for x in names)
+    for x in names:
+        part = next((p for p in places.PARTS if re.match(p + r"\b", x, re.I)), None)
+        city = places.known(x)
+        out += places.of([part]) if part else ["Riyadh Region"] if city == "Riyadh" and wide else [city] if city else []
+    return list(dict.fromkeys(out))
+
+
 def farm(browser, shop, bot):
-    """One PDF for each group of regions. We want the ones that name Riyadh, the Eastern or the Western region."""
+    """One PDF for each group of regions and cities. The page names them under each cover."""
     ctx, go = _open(browser, shop, bot)
     out = []
     try:
         page = go(shop["index"])
         for pdf, words, pic in page.evaluate("""() => [...document.querySelectorAll('a[href*="/PDF/"]')].map(a => { const d = a.closest('div'), i = d.parentElement.querySelector('img'); return [a.href, d.innerText, i ? i.src : '']; })""") if page else []:
-            cities = [c for c, w in (("Riyadh", "riyadh"), ("Jeddah", "western"), ("Dammam", "eastern")) if w in words.lower()]
+            cities = farm_places(words)
             if not cities:
                 continue
             head = ctx.request.fetch(pdf, method="HEAD", timeout=60000)
@@ -95,9 +109,12 @@ def farm(browser, shop, bot):
             stamp = parsedate_to_datetime(when).strftime("%Y%m%d") if when else "x"  # the same address can get a new file
             number = re.match(r"\d+", pdf.split("/")[-1])
             out.append({"id": f"farm-{number[0] if number else 'x'}-{stamp}", "shop": shop["name"], "title": "Weekly offers", "cat": "Grocery", "pdf": pdf, "url": shop["index"],
-                        "pages": None, "starts": None, "ends": None, "cities": None if len(cities) == 3 else cities, "cover": pic if pic.startswith("https://") else None})
+                        "pages": None, "starts": None, "ends": None, "cities": cities, "cover": pic if pic.startswith("https://") else None})
     finally:
         ctx.close()
+    for f in out:  # a region with its own flyer does not take the national one
+        others = {c for g in out if g is not f for c in g["cities"]}
+        f["cities"] = [c for c in f["cities"] if c.removesuffix(" Region") not in others or not c.endswith(" Region")]
     print(f"{shop['name']}: {len(out)} current flyer(s)")
     return out
 
@@ -174,6 +191,36 @@ def outside(browser, shop, bot):
              "pages": None, "starts": None, "ends": None, "cities": shop.get("cities"), "cover": None}] if ok else []
 
 
+def city_flower(browser, shop, bot):
+    """Each branch has a tile with its city and one PDF. Branches with the same PDF share one flyer."""
+    ctx, go = _open(browser, shop, bot)
+    out = {}
+    try:
+        page = go(shop["index"])
+        for link, city, cover, big in page.evaluate("""() => [...document.querySelectorAll('.cfk-tile')].map(t => { const i = t.querySelector('img'), g = t.closest('.cfk-offers'), h = [...g.querySelectorAll('.cfk-heading')].filter(x => x.compareDocumentPosition(t) & 4).pop(); return [(t.querySelector('a[href*="cf-flyer-download"]') || {}).href || '', (t.querySelector('.cfk-name') || {}).innerText || '', i ? i.src : '', /hyper/i.test(h ? h.innerText : '')]; })""") if page else []:
+            number, stamp = re.search(r"flyer=(\d+)", link), re.search(r"flyer-cover-\d+-(\d{10})", cover)
+            city = next((c for c in (places.known(x) for x in (city, re.split(r"\s*-\s|,|-\s| OPP", city)[0], city.replace("-", " ").split(",")[0], city.replace("-", " ")[:8])) if c), None)
+            if not number or not city:
+                print(f"  left out: {city!r} {link}")
+                continue
+            i = f"city-flower-{number[1]}-{stamp[1] if stamp else 'x'}"
+            if i not in out:
+                out[i] = {"id": i, "shop": shop["name"], "title": "Hypermarket offers" if big else "Department store offers", "cat": "Home" if not big else "Grocery", "pdf": link, "url": shop["index"], "pages": None,
+                          "starts": None, "ends": None, "cities": [], "cover": cover if cover.startswith("https://") else None}
+            if city not in out[i]["cities"]:
+                out[i]["cities"].append(city)
+    finally:
+        ctx.close()
+    print(f"{shop['name']}: {len(out)} current flyer(s): {[f['cities'] for f in out.values()]}")
+    return list(out.values())
+
+
+def card(browser, shop, bot):
+    """A shop whose website does not take the updater: the app only shows a card that opens the shop's own page."""
+    return [{"id": f"{shop['name'].lower().replace(' ', '-')}-page", "shop": shop["name"], "title": shop["title"], "cat": "Grocery", "pdf": None, "outside": True, "url": shop["index"],
+             "pages": None, "starts": None, "ends": None, "cities": shop["cities"], "cover": None}]
+
+
 FLYERS += [
     {"name": "Farm Superstores", "find": farm, "logo": None, "robots": "https://www.farm.com.sa/robots.txt", "index": "https://www.farm.com.sa/en/Offers_Regions/2"},
     {"name": "Nahdi Pharmacy", "find": nahdi, "logo": None, "robots": "https://www.nahdionline.com/robots.txt", "index": "https://www.nahdionline.com/en-sa/clp/promo-flyer",
@@ -183,6 +230,10 @@ FLYERS += [
 FLYERS += [
     {"name": "Alwafa Hypermarket", "find": alwafa, "logo": None, "robots": "https://alwafahyper.com/robots.txt", "index": "https://alwafahyper.com/offers",
      "branches": {"qasr": ("Qasr Mall", "Riyadh"), "khurais": ("Khurais Mall", "Riyadh"), "exit 16": ("Exit 16", "Riyadh"), "shola": ("Shola", "Riyadh"),
-                  "faisalya": ("Faisalya", "Dammam"), "seiko": ("Seiko", "Dammam")}},
+                  "faisalya": ("Faisalya", "Dammam"), "seiko": ("Seiko", "Dammam"), "hassa": ("Al Hassa", "Al Ahsa")}},
     {"name": "Al Raya", "find": outside, "logo": None, "title": "Weekly offers", "robots": "https://www.alraya.com.sa/robots.txt", "index": "https://www.alraya.com.sa/offers"},
+]
+FLYERS += [
+    {"name": "City Flower", "find": city_flower, "logo": None, "robots": "https://cityflowerksa.com/robots.txt", "index": "https://cityflowerksa.com/offers/"},
+    {"name": "Abraj Hypermarket", "find": card, "logo": None, "title": "Offers of 3 branches", "cities": ["Makkah"], "index": "https://abrajhypermarket.com/"},
 ]

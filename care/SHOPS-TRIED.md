@@ -44,3 +44,9 @@ Carrefour, Noon, Subway, Manuel, Al Raya, Mark & Save, Sarawat, Midas, Abdul Sam
 - **Refused us:** Styli, Ounass, Mamas & Papas, Foot Locker, Woody, Yafco (its rules page could not be read).
 - **No prices could be read:** Nike, Under Armour, Charles & Keith, Marks & Spencer, Gahwa Store, Baytonia, Kafarat Plus, Mihyar (1 offer), Dar Al Amirat.
 - **Did not open:** Namshi (timed out).
+
+## Tried on 2026-12-26, all cities
+- **In the app now:** City Flower (flyers of 18 cities, read by the updater), Farm's flyer for the south, Alwafa Al Ahsa, Cobone's other cities, Saudi German in Makkah, Madinah, Khamis Mushait and Hail, Refine Clinics (Unaizah), Al Nukhba Dental (Buraidah), a card for Abraj Hypermarket (Makkah).
+- **Refused the updater, but their pages open in Claude's page reader:** refine.sa, abrajhypermarket.com.
+- **The page does not say the branch:** Al Jawdah Clinics (aljawdahclinics.sa, 6 offers; Jeddah, Makkah, Madinah or Tabuk).
+- **Copies of other shops' flyers, not used:** alsoouq.com, saudi-offers.net, ksaexpats.com, wowdeals.me, ilofo.com.

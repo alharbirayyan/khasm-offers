@@ -1,5 +1,5 @@
 !farm-335-20261222|Year-end offers|https://www.farm.com.sa/PDF/Offers/Ar/335%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9.pdf|https://www.farm.com.sa/en/Offers_Regions/2|68|2026-12-23|2026-12-29
-@Farm Superstores|Grocery|All|https://www.farm.com.sa/en/Offers_Regions/2|2026-12-29|While stock lasts
+@Farm Superstores|Grocery|Riyadh Region,Eastern Region,Makkah Region,Madinah Region,Asir Region,Al Baha Region,Arar,Sakaka|https://www.farm.com.sa/en/Offers_Regions/2|2026-12-29|While stock lasts
 =1
 Dirat Alkhair sella rice or Abu Sunbulatain mazza rice, 10 kg|52.99|83.99|0.0267 0.4444 0.2300 0.1518
 Shams sunflower oil, 2 x 1.5 L|32.99|46.99|0.2667 0.4444 0.2287 0.1518

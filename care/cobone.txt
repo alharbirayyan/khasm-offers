@@ -24,9 +24,9 @@ Hair care|120|200|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-hair-blow-
 5 beauty services|96|150|https://www.cobone.com/en/deals/beauty-spa-jeddah/7-services-skicare-haircare-rmoosh-alreem/221632
 @Lava Salon and Spa|Lady care|Jeddah|https://www.cobone.com/en/deals/beauty-spa-jeddah||Voucher sold by Cobone
 Spa packages for women|499|1000|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lava-spa-packages-at-lava-salon-and-spa-women/198254
-@Active Plus, Sofitel Al Khobar|Lady care|Dammam|https://www.cobone.com/en/deals/beauty-spa-dammam||Voucher sold by Cobone
+@Active Plus, Sofitel Al Khobar|Lady care|Al Khobar|https://www.cobone.com/en/deals/beauty-spa-dammam||Voucher sold by Cobone
 Massage or Moroccan bath for women|149|288|https://www.cobone.com/en/deals/beauty-spa-dammam/massage-moroccan-bath-women-sofitel-al-khobar/215422
-@Kempinski Al Othman, Al Khobar|Lady care|Dammam|https://www.cobone.com/en/deals/beauty-spa-dammam||Voucher sold by Cobone
+@Kempinski Al Othman, Al Khobar|Lady care|Al Khobar|https://www.cobone.com/en/deals/beauty-spa-dammam||Voucher sold by Cobone
 Ladies massage and jacuzzi|250|400|https://www.cobone.com/en/deals/beauty-spa-dammam/back-massage-kempinski-alothman-hotel/217020
 Ladies spa packages|550|810|https://www.cobone.com/en/deals/beauty-spa-dammam/1-spa-package-women-kempinski-alothman-hotel/217017
 @Radisson Blu Resort Dammam|Lady care|Dammam|https://www.cobone.com/en/deals/beauty-spa-dammam||Voucher sold by Cobone

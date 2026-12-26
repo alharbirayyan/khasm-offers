@@ -41,6 +41,9 @@ def imc(text, names, today):
         end = re.search(r"(\d+) ([A-Za-z]{3})[a-z]* (\d{4})$", c["days"])
         end = date(int(end[3]), MONTHS[end[2].lower()], int(end[1])).isoformat()
         now, was = number(c["now"]), number(c["was"] or "0")
+        far = re.search(r"Makkah|Mecca", c["clinic"])
+        if far:
+            out.setdefault(c["clinic"], [])
         if c["clinic"] not in out or not now < was < now * 7 or end < today:
             print(f"  left out: {c['name']}, {c['clinic']}, {c['now']} was {c['was']}")
             continue
@@ -55,7 +58,7 @@ def imc(text, names, today):
         seen.add((c["clinic"], name))
         out[c["clinic"]].append(f"{name}|{plain(now)}|{plain(was)}||{end}")
     heads = {"IMC": "IMC Hospital", "First Clinic": "First Clinic"}
-    return "\n".join("\n".join([f"@{heads[k]}|Health care|Jeddah|https://imcoffers.com/||Cash price, not with insurance"] + v) for k, v in out.items() if v)
+    return "\n".join("\n".join([f"@{heads.get(k, "IMC Hospital Makkah")}|Health care|{"Jeddah" if k in heads else "Makkah"}|https://imcoffers.com/||Cash price, not with insurance"] + v) for k, v in out.items() if v)
 
 
 def sag(text, names, today):

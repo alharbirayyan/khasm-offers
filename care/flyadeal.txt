@@ -4,7 +4,7 @@ Flight Riyadh to Abha, one way|239||https://www.flyadeal.com/flights/en-sa/
 Flight Riyadh to Madinah, one way|209||https://www.flyadeal.com/flights/en-sa/
 Flight Riyadh to Cairo, one way|409||https://www.flyadeal.com/flights/en-sa/
 Flight Riyadh to Istanbul, one way|459||https://www.flyadeal.com/flights/en-sa/
-Flight Riyadh to Dubai, one way|339||https://www.flyadeal.com/flights/en-sa/
+Flight Riyadh to Dubai, one way|329||https://www.flyadeal.com/flights/en-sa/
 Flight Riyadh to Sialkot, one way|709||https://www.flyadeal.com/flights/en-sa/
 Flight Riyadh to Hyderabad, one way|598||https://www.flyadeal.com/flights/en-sa/
 @flyadeal|Travel|Jeddah|https://www.flyadeal.com/flights/en-sa/||Lowest fare on one date in the next weeks. It can change, and bags can cost extra
@@ -17,3 +17,9 @@ Flight Jeddah to Istanbul, one way|499||https://www.flyadeal.com/flights/en-sa/
 Flight Dammam to Jeddah, one way|220||https://www.flyadeal.com/flights/en-sa/
 Flight Dammam to Madinah, one way|209||https://www.flyadeal.com/flights/en-sa/
 Flight Dammam to Cairo, one way|449||https://www.flyadeal.com/flights/en-sa/
+@flyadeal|Travel|Abha,Khamis Mushait|https://www.flyadeal.com/flights/en-sa/||Lowest fare on one date in the next weeks. It can change, and bags can cost extra
+Flight Abha to Riyadh, one way|239||https://www.flyadeal.com/flights/en-sa/
+Flight Abha to Jeddah, one way|189||https://www.flyadeal.com/flights/en-sa/
+Flight Abha to Cairo, one way|415||https://www.flyadeal.com/flights/en-sa/
+@flyadeal|Travel|Madinah|https://www.flyadeal.com/flights/en-sa/||Lowest fare on one date in the next weeks. It can change, and bags can cost extra
+Flight Madinah to Cairo, one way|379||https://www.flyadeal.com/flights/en-sa/

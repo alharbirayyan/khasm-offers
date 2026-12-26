@@ -61,10 +61,8 @@ Breakfast buffet|49|90|https://www.cobone.com/en/deals/food-dining-riyadh/1-brea
 New Year's Eve dinner buffet|159|265|https://www.cobone.com/en/deals/food-dining-riyadh/1-festive-dinner-buffet-doubletree-hilton/225228|2026-12-31
 @Holiday Inn Izdihar|Dining|Riyadh|https://www.cobone.com/en/deals/food-dining-riyadh||Voucher sold by Cobone
 International dinner buffet|105|212|https://www.cobone.com/en/deals/food-dining-riyadh/1-dinner-buffet-holiday-inn-izdihar/215760|
-@Olive Garden|Dining|Riyadh|https://www.cobone.com/en/deals/food-dining-riyadh||Voucher sold by Cobone
+@Olive Garden|Dining|Riyadh,Jeddah,Abha|https://www.cobone.com/en/deals/food-dining-riyadh||Voucher sold by Cobone
 Lunch or dinner meal|89|112|https://www.cobone.com/en/deals/food-dining-riyadh/lunch-dinner-set-menu-olive-garden-restaurant/208042|
-@Olive Garden|Dining|Jeddah|https://www.cobone.com/en/deals/food-dining-jeddah||Voucher sold by Cobone
-Lunch or dinner meal|89|112|https://www.cobone.com/en/deals/food-dining-jeddah/lunch-dinner-set-menu-olive-garden-restaurant/208042|
 @voco Jeddah Gate|Dining|Jeddah|https://www.cobone.com/en/deals/food-dining-jeddah||Voucher sold by Cobone
 Dinner buffet|156|196|https://www.cobone.com/en/deals/food-dining-jeddah/1-dinner-buffet-voco-jeddah-gate/204348|
 @The Venue Jeddah Corniche|Dining|Jeddah|https://www.cobone.com/en/deals/food-dining-jeddah||Voucher sold by Cobone
@@ -122,55 +120,55 @@ Pasta day|35|49|https://www.cobone.com/en/deals/food-dining-jeddah/pasta-day-blu
 Breakfast buffet|38|86|https://www.cobone.com/en/deals/food-dining-jeddah/1-breakfast-buffet-comfort-hotel-jeddah-adult/183429|
 @Centro Shaheen Jeddah|Dining|Jeddah|https://www.cobone.com/en/deals/food-dining-jeddah||Voucher sold by Cobone
 International dinner buffet|120|160|https://www.cobone.com/en/deals/food-dining-jeddah/1-centro-shaheen-jeddah-dinner-buffet/225769|
-@Golden Tulip Al Khobar|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
+@Golden Tulip Al Khobar|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Friday brunch buffet|75|155|https://www.cobone.com/en/deals/food-dining-dammam/1-friday-brunch-buffet-golden-tulip-alkhobar/226324|
 Breakfast buffet|29|70|https://www.cobone.com/en/deals/food-dining-dammam/1-golden-tulip-alkhobar-breakfast-buffet/226322|
 @Golden Tulip Dammam|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Breakfast buffet|35|55|https://www.cobone.com/en/deals/food-dining-dammam/1-breakfast-golden-tulip-dammam-hotel/226310|
-@Hilton Garden Inn Al Khobar|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
+@Hilton Garden Inn Al Khobar|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Oriental breakfast buffet|45|89|https://www.cobone.com/en/deals/food-dining-dammam/hilton-garden-inn-alkhobar-breakfast/226312|
 Thursday grill night|99|129|https://www.cobone.com/en/deals/dammam/1-hilton-garden-inn-king-fahd-causewey/226332|
 Weekend dinner buffet|59|119|https://www.cobone.com/en/deals/dammam/1-hilton-garden-inn-king-fahd-causewey/226330|
-@Warwick Hotel Al Khobar|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
+@Warwick Hotel Al Khobar|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Breakfast buffet|49|110|https://www.cobone.com/en/deals/food-dining-dammam/1-warwick-alkhobar-hotel-breakfast-adult/226314|
 Sushi buffet|169|199|https://www.cobone.com/en/deals/dammam/1-sushi-buffet-warwick-alkhobar/215292|
-@Holiday Inn Al Khobar|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
+@Holiday Inn Al Khobar|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Lunch or dinner buffet|75|145|https://www.cobone.com/en/deals/food-dining-dammam/1-lunch-dinner-buffet-holiday-inn-alkhobar/226318|
 International breakfast buffet|45|115|https://www.cobone.com/en/deals/dammam/1-breakfast-buffet-holiday-inn-khobar/226320|
-@Holiday Inn Corniche Al Khobar|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
+@Holiday Inn Corniche Al Khobar|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Friday brunch buffet|85|165|https://www.cobone.com/en/deals/food-dining-dammam/1-friday-brunch-buffet-holiday-inn-corniche/226341|
 Breakfast open buffet|45|100|https://www.cobone.com/en/deals/dammam/buffet-breakfast--SAR-59/226336|
-@Crowne Plaza Al Khobar|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
+@Crowne Plaza Al Khobar|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Breakfast buffet|49|95|https://www.cobone.com/en/deals/food-dining-dammam/1-breakfast-crowne-plaza-hotel-alkhobar/226316|
 Friday dinner buffet|115|150|https://www.cobone.com/en/deals/dammam/1-friday-buffet-crowne-plaza-hotel-alkhobar/225747|
 @Dana Rayhaan by Rotana Dammam|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Lunch or dinner buffet|115|195|https://www.cobone.com/en/deals/food-dining-dammam/1-lunch-or-dinner-buffet-dana-rayhaan-rotana/226349|
 Breakfast buffet|59|150|https://www.cobone.com/en/deals/food-dining-dammam/1-breakfast-buffet-rotana-corniche-dammam/226347|
-@Somerset Al Khobar|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
+@Somerset Al Khobar|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Breakfast buffet|45|114|https://www.cobone.com/en/deals/food-dining-dammam/1-somerset-al-Khobar-hotel-breakfast-adult/226345|
-@Zara Continental Al Khobar|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
+@Zara Continental Al Khobar|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Breakfast buffet|29|60|https://www.cobone.com/en/deals/food-dining-dammam/1-breakfast-buffet-zara-continental-hotel-alkhobar/226326|
 @Al Reem Village Hotel|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Breakfast buffet|59|114|https://www.cobone.com/en/deals/dammam/1-alreem-village-hotel-breakfast-adult/226343|
 @Park Inn by Radisson Dammam|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Breakfast buffet|35|75|https://www.cobone.com/en/deals/dammam/park-inn-by-radisson-dammam/226334|
 Lunch or dinner|59|85|https://www.cobone.com/en/deals/dammam/1-park-inn-by-radisson-dammam/206778|
-@InterContinental Al Khobar|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
+@InterContinental Al Khobar|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Breakfast buffet|65|155|https://www.cobone.com/en/deals/dammam/1-breakfast-buffet-intercontinental-al-khobar/226308|
-@DoubleTree by Hilton Dhahran|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
+@DoubleTree by Hilton Dhahran|Dining|Dhahran|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Breakfast buffet|45|89|https://www.cobone.com/en/deals/dammam/1-breakfast-buffet-double-tree-by-hilton/112273|
-@Aloft Dhahran|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
+@Aloft Dhahran|Dining|Dhahran|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 International lunch or dinner|79|125|https://www.cobone.com/en/deals/dammam/1-lunch-dinner-buffet-aloft-hotel/203841|
-@Centro Corniche Al Khobar|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
+@Centro Corniche Al Khobar|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Festive dinner on 31 December, New Year's Eve, 1 adult, 9 pm to 1 am|129|179|https://www.cobone.com/en/deals/food-dining-dammam/1-new-year-dinner-centro-corniche-alkhobar/225237|2026-12-31
 Lunch or dinner buffet|69|139|https://www.cobone.com/en/deals/food-dining-dammam/1-lunch-dinner-buffet-centro-corniche-alkhobar/213804|
 @Novotel Dammam Business Park|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Lunch or dinner buffet|89|144|https://www.cobone.com/en/deals/dammam/1-lunch-dinner-buffet-novotel-dammam/148256|
 @Naranj Damascus|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Lunch buffet|69|79|https://www.cobone.com/en/deals/food-dining-dammam/1-lunch-buffet-naranj-damascus/225222|
-@Le Meridien Al Khobar|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
+@Le Meridien Al Khobar|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Friday or Saturday brunch|120|184|https://www.cobone.com/en/deals/dammam/1-le-meridien-alkhobar/222666|
-@Kempinski Al Othman, Al Khobar|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
+@Kempinski Al Othman, Al Khobar|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 5-star breakfast buffet|98|140|https://www.cobone.com/en/deals/dammam/1-breakfast-kempinski-alothman-hotel-al-khobar/217042|
 @Basata Restaurant|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 6 different meals, one each day|149|173|https://www.cobone.com/en/deals/dammam/basata-restaurant-meal-weekly/210023|
@@ -182,5 +180,5 @@ Double beef burger meal|25|33|https://www.cobone.com/en/deals/dammam/1000-thousa
 New Year's Eve dinner buffet, 1 person, from 8 pm|229|290|https://www.cobone.com/en/deals/food-dining-riyadh/new-year-eve-buffet-novotel-al-sahafa/226517|2026-12-31
 @DoubleTree Riyadh Financial District|Dining|Riyadh|https://www.cobone.com/en/deals/food-dining-riyadh||Voucher sold by Cobone
 New Year's Day breakfast, 1 adult, 6:30 am to 1 pm|99|130|https://www.cobone.com/en/deals/food-dining-riyadh/1-nye-breakfast-doubletree-financial-district/225184|2027-01-01
-@Hilton Al Khobar King Fahd Causeway|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
+@Hilton Al Khobar King Fahd Causeway|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 New Year's Eve dinner buffet, 1 adult, 7:30 pm to 1 am|200|230|https://www.cobone.com/en/deals/food-dining-dammam/1-festive-dinner-hilton-alkhobar-king-fahd/224773|2026-12-31

@@ -1,0 +1,83 @@
+# Cobone in the other cities of Saudi Arabia. The city is the one on the offer's own page: the section of the website is often wrong
+@Al Muhaidb Residence Al Ahsa|Dining|Al Ahsa|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
+Breakfast buffet|35|50|https://www.cobone.com/en/deals/food-dining-dammam/1-breakfast-buffet-al-muhaidb-residence-alahsa/167803|
+@SomeWhere Hotel Al Ahsa|Dining|Al Ahsa|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
+Breakfast buffet|89|115|https://www.cobone.com/en/deals/rest-ksa/1-5-star-breakfast-adult-some-where-hotel/181784|
+@Braira Hotel Al Ahsa|Dining|Al Ahsa|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
+Breakfast buffet|75|99|https://www.cobone.com/en/deals/rest-ksa/1-international-breakfast-buffet-braira-al-ahsa/210863|
+Seafood dinner buffet|99|189|https://www.cobone.com/en/deals/rest-ksa/1-seafood-dinner-buffet-braira-al-ahsa/210859|
+Barbecue dinner buffet|99|139|https://www.cobone.com/en/deals/rest-ksa/1-bbq-dinner-buffet-braira-alahsa/210876|
+@Garden Plaza Hotel Al Ahsa|Dining|Al Ahsa|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
+Breakfast buffet|45|65|https://www.cobone.com/en/deals/rest-ksa/1-garden-plaza-hotel-breakfast/225690|
+@Braira Hotel Al Rass|Dining|Al Rass|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
+Breakfast buffet|59|75|https://www.cobone.com/en/deals/rest-ksa/1-breakfast-buffet-at-braira-al-rass-hotel/210882|
+International dinner buffet|89|129|https://www.cobone.com/en/deals/rest-ksa/1-international-buffet-at-braira-hotel-al-rass/210880|
+Barbecue night buffet|89|125|https://www.cobone.com/en/deals/al-ahsa-ksa-other-cities/1-bbq-night-buffet-at-braira-hotel-al-rass/210884|
+@Braira Hotel Hafr Al Batin|Dining|Hafr Al Batin|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
+Egyptian night or grill night buffet|89|145|https://www.cobone.com/en/deals/rest-ksa/1-buffet-braira-hafer-albatin-hotel/223465|
+Winter dinner at Al Mashab Restaurant|120|160|https://www.cobone.com/en/deals/rest-ksa/1-buffet-braira-hafer-albatin-hotel/223467|
+@Violet Hotel Makkah|Dining|Makkah|https://www.cobone.com/en/deals/makkah-ksa-other-cities/||Voucher sold by Cobone
+Breakfast buffet|35|40|https://www.cobone.com/en/deals/rest-ksa/breakfast-buffet-at-violet-hotel-makkah/219766|
+@Jumeirah Jabal Omar Makkah|Dining|Makkah|https://www.cobone.com/en/deals/makkah-ksa-other-cities/||Voucher sold by Cobone
+Lunch buffet, flash sale|99|185|https://www.cobone.com/en/deals/makkah-ksa-other-cities/1-lunch-buffet-jumeirah-jabal-omar-makkah/225873|
+Dinner buffet|149|185|https://www.cobone.com/en/deals/makkah-ksa-other-cities/1-dinner-buffet-jumeirah-jabal-omar-makkah/222159|
+@TIME Ruba Hotel Makkah|Dining|Makkah|https://www.cobone.com/en/deals/makkah-ksa-other-cities/||Voucher sold by Cobone
+Coffee with a Danish pastry|11|20|https://www.cobone.com/en/deals/rest-ksa/1-coffee-danish-time-ruba-hotel-makkah/199958|
+@Golden Balcony Hotel Abha|Dining|Abha|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
+Breakfast buffet, adult|45|60|https://www.cobone.com/en/deals/makkah-ksa-other-cities/1-international-breakfast-golden-balcony-hotel/209719|
+Breakfast buffet, child|23|30|https://www.cobone.com/en/deals/makkah-ksa-other-cities/1-international-breakfast-golden-balcony-hotel/209719|
+@Braira Hotel Abha|Dining|Abha|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
+Breakfast buffet|60|75|https://www.cobone.com/en/deals/jeddah/1-breakfast-buffet-at-braira-abha/210308|
+@Mercure Khamis Mushait|Dining|Khamis Mushait|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
+Arabic or English breakfast|46|75|https://www.cobone.com/en/deals/rest-ksa/breakfast-english-arabic-mercure-khamis-mushait/226394|
+Weekend international and Arabic buffet|99|125|https://www.cobone.com/en/deals/rest-ksa/1-weekend-buffet-mercure-khamis-mushait/225342|
+@Veloran Hotel Jazan|Dining|Jazan|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
+Breakfast buffet|49|60|https://www.cobone.com/en/deals/rest-ksa/breakfast-buffet-at-veloran-jazan/221315|
+@Double I Jubail|Dining|Jubail|https://www.cobone.com/en/deals/jubail-ksa-other-cities/||Voucher sold by Cobone
+3 sandwiches (falafel, halloumi, egg)|18|35|https://www.cobone.com/en/deals/jubail-ksa-other-cities/double-i-3-sandwich-falafel-halloumi-egg/202583|
+@Warwick Hotel Al Jubail|Dining|Jubail|https://www.cobone.com/en/deals/jubail-ksa-other-cities/||Voucher sold by Cobone
+Breakfast buffet|46|75|https://www.cobone.com/en/deals/jubail-ksa-other-cities/1-breakfast-buffet-warwick-hotel-jubail/167594|
+@Hilton Garden Inn Al Jubail|Dining|Jubail|https://www.cobone.com/en/deals/jubail-ksa-other-cities/||Voucher sold by Cobone
+Breakfast buffet|65|86|https://www.cobone.com/en/deals/jubail-ksa-other-cities/1-breakfast-buffet-hilton-garden-inn-aljubail/213778|
+@Crowne Plaza Al Jubail|Dining|Jubail|https://www.cobone.com/en/deals/jubail-ksa-other-cities/||Voucher sold by Cobone
+Breakfast buffet|79|120|https://www.cobone.com/en/deals/jubail-ksa-other-cities/1-crowne-plaza-al-jubail-breakfast-buffet/216065|
+@Boudl Hotel Al Jubail|Dining|Jubail|https://www.cobone.com/en/deals/jubail-ksa-other-cities/||Voucher sold by Cobone
+International breakfast buffet|59|75|https://www.cobone.com/en/deals/rest-ksa/breakfast-buffet-at-boudl-hotel-jubail/222993|
+@Trampo Park Taif|Kids|Taif|https://www.cobone.com/en/deals/taif-ksa-other-cities/||Voucher sold by Cobone
+Full day access|99|115|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-limited-time-offers-at-trampo-park/219927|
+1 hour access|10|49|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-limited-time-offers-at-trampo-park/219927|
+@Jumpers Taif|Kids|Taif|https://www.cobone.com/en/deals/taif-ksa-other-cities/||Voucher sold by Cobone
+1 hour access, buy 1 get 1 free|45|55|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-access-jumpers-1-hour/220227|
+Full day access|59|119|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-access-jumpers-1-hour/220227|
+@Bowling City Taif|Kids|Taif|https://www.cobone.com/en/deals/taif-ksa-other-cities/||Voucher sold by Cobone
+Extra bowling round, after the first round|11|22|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-bowling-city-taif-1round-2nd-round-for-sar-11/223889|
+Bowling round, buy 1 get 1 free|43|86|https://www.cobone.com/en/deals/taif-ksa-other-cities/buy-1-get-1-free-at-bowling-city-taif/219958|
+@Adventure Gate Taif|Kids|Taif|https://www.cobone.com/en/deals/taif-ksa-other-cities/||Voucher sold by Cobone
+Entry ticket|48|56|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-tickets-to-adventure-gate-taif-champions/220424|
+@Marah Play 3 Taif|Kids|Taif|https://www.cobone.com/en/deals/taif-ksa-other-cities/||Voucher sold by Cobone
+Entry ticket|50|65|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-hours-access-to-marah-play-3-taif/221178|
+@Bob's Famous|Kids|Taif,Al Ahsa|https://www.cobone.com/en/deals/taif-ksa-other-cities/||Voucher sold by Cobone
+Bowling|39|55|https://www.cobone.com/en/deals/rest-ksa/bowling-bobs-famous-sala-entertainment/189669|
+@Chuck E. Cheese|Kids|Jeddah,Makkah|https://www.cobone.com/en/deals/taif-ksa-other-cities/||Voucher sold by Cobone
+25 game points, pizza and drink|69|277|https://www.cobone.com/en/deals/rest-ksa/25-game-point-pizza-juice-chuck-e-cheeses/206196|
+@Wella Rose Salon Makkah|Lady care|Makkah|https://www.cobone.com/en/deals/makkah-ksa-other-cities/||Voucher sold by Cobone
+Nail care, hands and feet|129|140|https://www.cobone.com/en/deals/makkah-ksa-other-cities/nails-pedicure-manicure-hand-feet-salon/177150|
+Scalp detox and hair cut|129|180|https://www.cobone.com/en/deals/makkah-ksa-other-cities/scalp-detox-hair-cut/177145|
+Moroccan bath|119|150|https://www.cobone.com/en/deals/makkah-ksa-other-cities/morrocan-bath-wella-rose/177149|
+Full body halawa waxing|169|250|https://www.cobone.com/en/deals/makkah-ksa-other-cities/full-body-waxing-wella-rose-salon/177148|
+Relaxing massage|119|150|https://www.cobone.com/en/deals/makkah-ksa-other-cities/relaxing-massage-women-wella-rose-salon/177146|
+@IRIS Boutique Taif Heart Hotel|Lady care|Taif|https://www.cobone.com/en/deals/taif-ksa-other-cities/||Voucher sold by Cobone. Women only
+Massage or Moroccan bath, 60 minutes|333|483|https://www.cobone.com/en/deals/makkah-ksa-other-cities/1-massage-bath-manicure-iris-taif-hotel/203861|
+Moroccan bath and Swedish massage|444|667|https://www.cobone.com/en/deals/makkah-ksa-other-cities/1-massage-bath-manicure-iris-taif-hotel/203861|
+Hot stone massage, manicure and pedicure|555|805|https://www.cobone.com/en/deals/makkah-ksa-other-cities/1-massage-bath-manicure-iris-taif-hotel/203861|
+Manicure and pedicure|179|250|https://www.cobone.com/en/deals/makkah-ksa-other-cities/manicure-pedicure-iris-taif/209350|
+Coffee scrub and hair treatment|399|575|https://www.cobone.com/en/deals/makkah-ksa-other-cities/coffee-scrub-hair-treatment-at-iris-taif/203864|
+@Health Hub Poly Clinic|Health care|Al Ahsa|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
+Teeth cleaning|75|150|https://www.cobone.com/en/deals/rest-ksa/1-teeth-cleaning-whitening-health-hub-poly-clinic/225535|
+Laser teeth whitening|375|600|https://www.cobone.com/en/deals/rest-ksa/1-teeth-cleaning-whitening-health-hub-poly-clinic/225535|
+Teeth polishing|25|100|https://www.cobone.com/en/deals/rest-ksa/teeth-health-hub-poly-clinic/225531|
+@Ghost One Car Care|Cars|Al Ahsa|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
+Full car window tint, small car|449|1200|https://www.cobone.com/en/deals/rest-ksa/car-tinting-at-ghost-one/186870|
+Full car window tint, medium or large car|549|1400|https://www.cobone.com/en/deals/rest-ksa/car-tinting-at-ghost-one/186870|
+@Rose Land Hotel Umluj|Travel|Umluj|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
+1 night for 2 people|295|350|https://www.cobone.com/en/deals/rest-ksa/1-stay-rose-land-hotel/217803|

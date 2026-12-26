@@ -1,6 +1,6 @@
 # Check at 4 am and 4 pm: clinics, salons, spas and restaurants
 
-Each `care/*.txt` file holds the offers from one source, read by eye from its public pages. The Khasm app (Riyadh, Jeddah, Dammam) shows them under the section named in each file.
+Each `care/*.txt` file holds the offers from one source, read by eye from its public pages. The Khasm app (every city of Saudi Arabia, big or small) shows them under the section named in each file.
 
 ## Steps
 
@@ -14,26 +14,38 @@ Each `care/*.txt` file holds the offers from one source, read by eye from its pu
 7. Clear names: `python3 -m collector.names` lists the new items as the app shows them (run it before you change `seen` in step 6). A person must know at once what the price buys. If a name could mislead or says too little, add it to `data/names.json` under the shop's own exact name: `{"en": "...", "ar": "...", "note": "...", "noteAr": "..."}` (only what is needed). Say when it is only a part or an accessory ("no TV", "watch strap only"), what a short name is ("perfume, 100 ml"), and how many are in a set. Say only what the shop's page says; if it does not say what is inside, write that in the note. `"small": true` keeps cheap accessories out of the app's big "Biggest discount" box. Kinds that come back often are handled by the rules in `collector/names.py`.
 8. Read what it prints (price changed, new, gone) and look again at anything odd.
 
+## Cities
+
+The app covers **every city and town** in `collector/cities.py` (13 regions, about 150 places). Never skip an offer because of its city.
+
+- A shop line names one city, some cities (`Taif,Al Ahsa`), whole regions (`Eastern Region,Qassim Region`) or `All` (all branches in the Kingdom). Write `All` only if the shop says so or is a national chain.
+- Take the city from the offer's **own page**. The section of a website is often wrong: a hotel under Cobone's Makkah section stood in Abha. If the page does not say the city, leave the offer out.
+- Al Khobar, Dhahran and Qatif are cities of their own. The app shows them to a person in Dammam too.
+- Once a week, on Saturdays, look for new shops with public offer pages in the cities that have the fewest offers of their own: `python3 -m collector.cities count` lists them.
+
 ## Sources
 
 | File | Pages |
 |---|---|
-| imc | Read by the updater, see below. https://imcoffers.com/ (IMC Hospital and First Clinic; press "Load more offers" until all are shown; skip Makkah) |
-| saudi-german | https://dammam.saudigermanhealth.com/en/offers and the same for riyadh and jeddah. More pages: /en/offers/2 and so on. Skip Haj, Aseer and other cities |
+| imc | Read by the updater, see below. https://imcoffers.com/ (IMC Hospital and First Clinic; press "Load more offers" until all are shown) |
+| saudi-german | https://dammam.saudigermanhealth.com/en/offers and the same for riyadh and jeddah. More pages: /en/offers/2 and so on. The other cities are in saudi-german-cities |
+| saudi-german-cities | https://madinah.saudigermanhealth.com/en/offers and the same for makkah, aseer and hail. Skip offers whose end date has passed |
+| cobone-cities | https://www.cobone.com/en/deals/rest-ksa/all (and ?page=2), and the Makkah, Taif, Al Ahsa and Jubail pages that https://www.cobone.com/en/deals/rest-ksa links. Yanbu was empty in December 2026: look again |
+| qassim-clinics | https://refine.sa/ (Unaizah) and the offers page of the month that https://n-c.sa/ links (Buraidah) |
 | mazaya | https://mazayaclinics.net/en/offers-en/ and each offer's own page |
 | yarmouk | https://ymp.com.sa/ar/offers (loads slowly; the offers are posters, open each one) |
 | dar-alinayah | https://dar-alinayah.com/offers/ (45 prices on one page, no old prices, Riyadh). The page says "end of year 2026": look for its new offers in January |
 | sag-spa | Read by the updater, see below. https://sag4spa.com/packages and https://sag4spa.com/offers |
-| cobone | https://www.cobone.com/en/deals/beauty-spa-riyadh, -jeddah and -dammam. Women's offers only, sold in our three cities |
-| cobone-dining | https://www.cobone.com/en/deals/food-dining-riyadh, -jeddah and -dammam. Restaurants, cafes and hotel buffets in our three cities only (skip Makkah, Abha, Jazan, Taif and Al Ahsa, and shisha). Section Dining |
-| cobone-kids | https://www.cobone.com/en/deals/activities-riyadh, -jeddah and -dammam. Play places and family fun in our three cities only (skip courses, gyms, tours and other cities). Section Kids |
+| cobone | https://www.cobone.com/en/deals/beauty-spa-riyadh, -jeddah and -dammam. Women's offers only |
+| cobone-dining | https://www.cobone.com/en/deals/food-dining-riyadh, -jeddah and -dammam. Restaurants, cafes and hotel buffets (skip shisha). Section Dining |
+| cobone-kids | https://www.cobone.com/en/deals/activities-riyadh, -jeddah and -dammam. Play places and family fun (skip courses, gyms and tours). Section Kids |
 | cobone-cars | https://www.cobone.com/en/deals/auto-riyadh, -jeddah and -dammam. Section Cars. **Some vouchers are only a small part of the price**: for Petromin the customer pays 6 or 9 SAR to Cobone and 79 or 179 SAR at the branch, so the file has the total. If a price is under a sixth of the old one, open the offer and look for an amount "paid at the branch" or parts that cost extra |
 | cobone-gyms | https://www.cobone.com/en/deals/wellness-riyadh/filter/wellness/fitness-gyms, https://www.cobone.com/en/deals/jeddah and https://www.cobone.com/en/deals/wellness-dammam. Section Gyms. The card shows only the cheapest option, often one day: open each offer, one line for each length, and write men only or women only |
-| cobone-travel | https://www.cobone.com/en/deals/global/travels-sa. Hotels in our three cities, Al Khobar and Dhahran. Section Travel |
+| cobone-travel | https://www.cobone.com/en/deals/global/travels-sa. Hotels in Saudi Arabia. Section Travel |
 | cobone-jewellery | https://www.cobone.com/en/deals/jewellery-riyadh. Section Jewellery |
 | motory | https://ksa.motory.com/en/cars-offers/ and ?page=2 to 8. Only offers that show a monthly payment. "6 days left" gives the end date; if the copy of a page is old, skip that page |
 | golds-gym | Read by the updater, see below. https://www.ggjeddah.com/ |
-| flyadeal | https://www.flyadeal.com/flights/en-sa/ Only flights from Riyadh, Jeddah and Dammam. Prices and dates change every day, so replace them all |
+| flyadeal | https://www.flyadeal.com/flights/en-sa/ Flights from every Saudi city on the page. Prices and dates change every day, so replace them all |
 | mobile | The pages in the file. Mobily's fibre pages change often: write only what the page shows today |
 | home-services | https://www.yammak.com/riyadh-maid-service, /jeddah-maid-service, /riyadh-ac-service-repair and /riyadh-professional-sofa-cleaning |
 | cobone-courses | https://www.cobone.com/en/deals/activities-riyadh and -jeddah. Courses and classes only. Section Courses |
@@ -105,7 +117,7 @@ The shop updater tests the website of each flyer with the list of trusted author
     @Shop|Section|City|https://page|end date or empty|condition or empty
     Offer name|price|old price or empty|https://its own page, or empty|its own end date, or empty
 
-Section is `Health care`, `Lady care`, `Dining`, `Kids`, `Grocery`, `Cars`, `Travel`, `Gyms`, `Mobile & internet`, `Pets`, `Jewellery`, `Home services`, `Books`, `Flowers & gifts` or `Courses`. City is `Riyadh`, `Jeddah`, `Dammam` or `All` (all branches). Dates are `2026-12-31`.
+Section is `Health care`, `Lady care`, `Dining`, `Kids`, `Grocery`, `Cars`, `Travel`, `Gyms`, `Mobile & internet`, `Pets`, `Jewellery`, `Home services`, `Books`, `Flowers & gifts` or `Courses`. City is a name from `collector/cities.py`, some of them with a comma between, or `All` (all branches). Dates are `2026-12-31`.
 
 A flyer has one line above its shop line, then a line for each page, and each item has its place on the page:
 

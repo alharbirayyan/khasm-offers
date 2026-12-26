@@ -10,7 +10,8 @@ class Ninja(unittest.TestCase):
     def test_meal(self):
         o = ninja.meal(card(), "KFC", "Dining", {})
         self.assertEqual((o["name"], o["now"], o["was"], o["cities"]), ("Raheeb Deal: 2 Twister + 2 Fries", 55, 91.67, ["Riyadh"]))
-        self.assertIsNone(ninja.meal(card(branch="Order from KFC - Abha Online"), "KFC", "Dining", {}))
+        self.assertIsNone(ninja.meal(card(branch="Order from KFC - Main Street"), "KFC", "Dining", {}))
+        self.assertEqual(ninja.meal(card(branch="Order from KFC - Abha Online"), "KFC", "Dining", {})["cities"], ["Abha"])
         self.assertIsNone(ninja.meal(card(t=["Sauce", "SAR 1", "~SAR 4"]), "KFC", "Dining", {}))
         self.assertIsNone(ninja.meal(card(url="https://ananinja.com/sa/en/restaurants/kfc-1"), "KFC", "Dining", {}))
 

@@ -9,7 +9,8 @@ from .parse import tidy
 HOME = "https://ananinja.com/sa/en/restaurants/"
 NOTE = "Price in the Ninja delivery app. It can differ between branches, and delivery can cost extra"
 MOST = 40  # offers of one restaurant, the biggest discounts first
-CITY = [("Riyadh", r"riyadh|الرياض"), ("Jeddah", r"jeddah|جد[ةه]"), ("Dammam", r"dammam|kh?obar|dhahran|الدمام|الخبر|الظهران")]
+CITY = [("Riyadh", r"riyadh|الرياض"), ("Jeddah", r"jeddah|جد[ةه]"), ("Dammam", r"dammam|الدمام"), ("Al Khobar", r"kh?obar|الخبر"), ("Dhahran", r"dhahran|الظهران"), ("Makkah", r"\bmakkah\b|\bmecca\b|مك[ةه] المكرم[ةه]"), ("Madinah", r"\bmadinah\b|\bmedina\b|المدين[ةه] المنور[ةه]"),
+        ("Al Ahsa", r"\bahsa\b|hofuf|الأحساء|الاحساء|الهفوف"), ("Khamis Mushait", r"khamis|خميس مشيط")] + [(c, rf"\b{re.escape(c)}\b") for c in ("Taif", "Abha", "Buraidah", "Unaizah", "Tabuk", "Hail", "Jazan", "Najran", "Yanbu", "Jubail", "Al Kharj", "Hafr Al Batin", "Qatif", "Sakaka", "Arar")]
 
 # One card for each item with a crossed-out price: its title, what is in it, both prices, its picture, and the name of the branch.
 JS = r"""() => {

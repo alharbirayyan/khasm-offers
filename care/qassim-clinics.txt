@@ -1,0 +1,38 @@
+# https://refine.sa/ (Unaizah) and https://n-c.sa/ (Buraidah, a new page each month: its home page links it). Both open in Claude's page reader only
+@Refine Clinics|Health care|Unaizah|https://refine.sa/||
+Innovyal injection for lighter skin|899|1000||
+Ultraformer lifting, neck and face|799|2630||
+Sculptra 10 ml with free Pico lip session|2099|4000||
+Fastem with 1 ml Boosh filler|1899|3000||
+Fastem|1299|1500||
+Pico session for dark spots|599|730||
+Boosh filler, 2 ml|1349|2800||
+RRS Eyes skin booster under the eyes, 3 sessions|1199|2700||
+Avranyl 8 collagen booster, 2.5 ml|1199|2800||
+Reversa collagen booster|2099|4500||
+RRS HyaLift session for the hands|999|1600||
+RRS Long Lasting session for the hands|999|1600||
+Dermamelan peel session|2975|4600||
+Cosmetic thread session, 1 thread|1500|2000||
+Dentist visit, treatment plan and panoramic X-ray|149|200||
+Clear braces for simple cases, starting price|5999|13995||
+Teeth cleaning with fluoride|199|350||
+Hollywood smile, 8 teeth|6099|10000||
+Zirconia crown, 1 tooth|649|1200||
+E.max crown, 1 tooth|849|1400||
+@Al Nukhba Dental Center|Health care|Buraidah|https://n-c.sa/december-2026|2026-12-31|
+Teeth cleaning|96|||
+Tooth filling, 1 surface|160|||
+Tooth filling, 2 surfaces|200|||
+Flash teeth whitening|525|||
+Home teeth whitening|496|||
+Gum lightening, both jaws|696|||
+Dental implant with crown|2380|||
+Zirconia crown, 1 tooth|600|||
+Veneer, 1 tooth|562|||
+16 veneers package|8416|||
+Removable full denture, 1 jaw|1200|||
+Partial denture, 1 jaw|1000|||
+Braces, first payment only|696|||
+Child's molar root canal with filling|520|||
+Panoramic X-ray|150|||

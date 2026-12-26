@@ -32,8 +32,8 @@ class Watch(unittest.TestCase):
         self.assertEqual([x["name"] for x in o], ["New laser", "Something else"])
 
     def test_left_out(self):
-        o = read(page(card(), card("No discount", "A1", now="150", was="150"), card("Over", "A2", days="1 – 20 Dec 2026"), card("Other city", "A3", "IMC Makkah")))
-        self.assertEqual(len(o), 1)
+        o = read(page(card(), card("No discount", "A1", now="150", was="150"), card("Over", "A2", days="1 – 20 Dec 2026"), card("Makkah too", "A3", "IMC Makkah")))
+        self.assertEqual([(x["shop"], x["cities"]) for x in o][1:], [("IMC Hospital Makkah", ["Makkah"])])
 
     def test_a_half_loaded_page_changes_nothing(self):
         for text in (page(card(), total=92), page(), "Loading current offers…"):

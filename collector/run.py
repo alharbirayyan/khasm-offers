@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from playwright.sync_api import sync_playwright
 from protego import Protego
 
-from . import arabic, events, logos, match, names, perks, photos, reports, sections
+from . import arabic, cities, events, logos, match, names, perks, photos, reports, sections
 from .areas import add_areas
 from .certs import mark
 from .merge import merge
@@ -113,6 +113,7 @@ def main():
     events.fill(data, now.date())
     data["perks"] = old.get("perks", [])
     perks.fill(data, now.date().isoformat(), arabic.words())
+    data["places"] = cities.for_app()
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(pack(data), "utf-8")
     print({k: v["count"] for k, v in data["shops"].items()}, "offers saved")

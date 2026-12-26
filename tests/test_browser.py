@@ -1,3 +1,4 @@
+from collector import cities as places
 import threading, unittest
 from datetime import date
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -50,7 +51,7 @@ class Browser(unittest.TestCase):
         with sync_playwright() as p:
             out = find(p.chromium.launch(), dict(FLYERS[0], robots=root + "/robots.txt", index=root + "/offers"), "KhasmOffersBot")
         server.shutdown()
-        self.assertEqual([(f["id"], f["title"], f["cities"]) for f in out], [("othaim-abc-7", "Weekly flyer", ["Riyadh", "Dammam"]), ("othaim-k-1", "The outing", None)])
+        self.assertEqual([(f["id"], f["title"], f["cities"]) for f in out], [("othaim-abc-7", "Weekly flyer", places.of(["central", "eastern", "northern", "southern"])), ("othaim-k-1", "The outing", None)])
 
     def test_reads_both_shops_and_keeps_the_rules(self):
         found = collect()

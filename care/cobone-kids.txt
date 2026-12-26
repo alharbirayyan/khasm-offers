@@ -1,23 +1,21 @@
-@Sparky's|Kids|All|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
+@Sparky's|Kids|Riyadh,Jeddah,Dammam,Dhahran,Qatif,Madinah|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
 200 SAR game card|129|200|https://www.cobone.com/en/deals/activities-riyadh/game-card-mechincal-video-games-sparkys/158120|
-@Chuck E. Cheese|Kids|All|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
+@Chuck E. Cheese|Kids|Riyadh Region,Eastern Region,Qassim Region,Tabuk,Taif,Madinah,Yanbu|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
 Game points, pizza and drink|69|277|https://www.cobone.com/en/deals/activities-riyadh/game-points-pizza-chuck-e-cheese/176472|
 Unlimited soft play|49|99|https://www.cobone.com/en/deals/activities-riyadh/unlimited-playtime-chucke-cheese-ksa-tickets/205824|
 @Chuck E. Cheese|Kids|Jeddah|https://www.cobone.com/en/deals/activities-jeddah||Voucher sold by Cobone
 2 hours of full play|99|119|https://www.cobone.com/en/deals/activities-jeddah/2-hours-full-play-chuck-e-cheeses/220248|
 Soft play, full day|35|50|https://www.cobone.com/en/deals/activities-jeddah/full-day-access-soft-play-chuck-e-cheese/206198|
-@Billy Beez|Kids|All|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
+@Billy Beez|Kids|Riyadh,Jeddah,Taif,Al Ahsa|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
 Entry ticket|19|25|https://www.cobone.com/en/deals/activities-riyadh/1-billy-beez-ksa-access/218792|
-@Adventure World|Kids|All|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
+@Adventure World|Kids|Jeddah,Dammam,Al Ahsa,Al Khafji,Hafr Al Batin,An Nuayriyah,Yanbu,Hail,Arar,Al Qurayyat,Jazan,Baljurashi|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
 150 SAR game card|75|150|https://www.cobone.com/en/deals/activities-riyadh/1-game-card-adventure-world/206520|
 @My Town|Kids|All|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
 Play area, full day|65|79|https://www.cobone.com/en/deals/activities-riyadh/full-day-access-my-town-play-area/223394|
-@Bob's Famous|Kids|All|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
+@Bob's Famous|Kids|Riyadh,Jeddah,Dammam,Al Khobar|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
 Bowling|59|85|https://www.cobone.com/en/deals/activities-riyadh/bowling-bobs-famous-sala-entertainment/156263|
-@Saffori Land and Faby Land|Kids|Riyadh|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
+@Saffori Land and Faby Land|Kids|Riyadh,Jeddah,Dammam,Al Ahsa,Al Khafji,Hafr Al Batin,Unaizah,Abha,Najran,Tabuk,Hail,Arar|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
 325 SAR of play credit|165|325|https://www.cobone.com/en/deals/activities-riyadh/saffori-faby-325-credit/223393|
-@Saffori Land and Faby Land|Kids|Jeddah|https://www.cobone.com/en/deals/activities-jeddah||Voucher sold by Cobone
-325 SAR of play credit|165|325|https://www.cobone.com/en/deals/activities-jeddah/saffori-faby-325-credit/223393|
 @Funky Monkey|Kids|Riyadh|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
 Full day access|59|70|https://www.cobone.com/en/deals/activities-riyadh/1-full-day-access-funky-monkey/221507|
 @Funky Monkey|Kids|Jeddah|https://www.cobone.com/en/deals/activities-jeddah||Voucher sold by Cobone

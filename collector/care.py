@@ -7,9 +7,10 @@ It changes nothing if any line looks wrong. See care/README.md for the format.
 import json, pathlib, re, sys
 from datetime import date, datetime
 
+from . import cities as places
 from .run import OUT, RIYADH, pack
 
-CATS, CITIES = ("Health care", "Lady care", "Dining", "Grocery", "Kids", "Cars", "Travel", "Gyms", "Mobile & internet", "Pets", "Jewellery", "Home services", "Flowers & gifts", "Courses"), ("Riyadh", "Jeddah", "Dammam", "All")
+CATS = ("Health care", "Lady care", "Dining", "Grocery", "Kids", "Cars", "Travel", "Gyms", "Mobile & internet", "Pets", "Jewellery", "Home services", "Flowers & gifts", "Courses")
 ONLINE = ("flyadeal", "Airalo")  # no branch to go to
 slug = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 
@@ -38,9 +39,13 @@ def read(text, src, today, stamp):
         elif line[0] == "@":
             head = line[1:].split("|")
             need(len(head) == 6, "a shop line has 6 parts")
-            need(head[1] in CATS and head[2] in CITIES and head[3].startswith("https://"), "unknown section or city, or a wrong link")
+            need(head[1] in CATS and head[3].startswith("https://"), "unknown section, or a wrong link")
+            try:
+                where = places.read(head[2])
+            except ValueError as e:
+                need(False, e)
             if flyer:
-                flyer.update(shop=head[0], cities=None if head[2] == "All" else [head[2]])
+                flyer.update(shop=head[0], cities=where)
         elif line[0] == "=":
             page = int(line[1:])
             need(flyer and 1 <= page <= flyer["pages"], "no such page")
@@ -55,7 +60,7 @@ def read(text, src, today, stamp):
                 date.fromisoformat(ends)
                 need(ends >= today, "this offer has ended")
             o = dict(id=f"{slug(head[0])}-{slug(head[2])}-{slug(f[0])}", shop=head[0], name=f[0], cat=head[1], now=now, was=was, ends=ends,
-                     where="online" if head[1] in ("Jewellery", "Home services") or head[0] in ONLINE else "all", cities=None if head[2] == "All" else [head[2]], note=head[5] or None, url=head[3], img=None, hand=True, src=src, seen=stamp, first=stamp)
+                     where="online" if head[1] in ("Jewellery", "Home services") or head[0] in ONLINE else "all", cities=where, note=head[5] or None, url=head[3], img=None, hand=True, src=src, seen=stamp, first=stamp)
             if flyer:
                 box = [float(x) for x in f[3].split()]
                 need(page and len(box) == 4 and min(box) >= 0 and box[0] + box[2] <= 1.001 and box[1] + box[3] <= 1.001 and min(box[2:]) > 0.005, "the box must be 4 parts of the page, 0 to 1")
@@ -135,6 +140,7 @@ def finish(data, now):
     photos.fill(data)
     if logos.missing(data):
         print("  no logo yet, add them to data/logos.json:", ", ".join(logos.missing(data)))
+    data["places"] = places.for_app()
     OUT.write_text(pack(data), "utf-8")
 
 

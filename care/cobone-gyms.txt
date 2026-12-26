@@ -50,10 +50,10 @@ Gym day pass with wellness area, up to 3 hours|50|75|https://www.cobone.com/en/d
 1 hour with a bodybuilding coach|20|30|https://www.cobone.com/en/deals/jeddah/1-bodybuilder-steam-bath-session-at-body-action/186840
 Steam bath session|30|40|https://www.cobone.com/en/deals/jeddah/1-bodybuilder-steam-bath-session-at-body-action/186840
 1 hour with a coach and a steam bath|40|70|https://www.cobone.com/en/deals/jeddah/1-bodybuilder-steam-bath-session-at-body-action/186840
-@Voco Al Khobar|Gyms|Dammam|https://www.cobone.com/en/deals/wellness-dammam||Voucher sold by Cobone
+@Voco Al Khobar|Gyms|Al Khobar|https://www.cobone.com/en/deals/wellness-dammam||Voucher sold by Cobone
 Gym, 1 month, women only|349|600|https://www.cobone.com/en/deals/wellness-dammam/voco-spa-for-women-sports-club-membership-1month/166561
 Gym, 3 months, women only|950|1700|https://www.cobone.com/en/deals/wellness-dammam/voco-spa-for-women-sports-club-membership-1month/166561
 Gym, 1 month, men only|349|600|https://www.cobone.com/en/deals/wellness-dammam/1-voco-gym-for-men-membership-1month/166563
-@H Care, Holiday Inn Al Khobar|Gyms|Dammam|https://www.cobone.com/en/deals/wellness-dammam||Voucher sold by Cobone
+@H Care, Holiday Inn Al Khobar|Gyms|Al Khobar|https://www.cobone.com/en/deals/wellness-dammam||Voucher sold by Cobone
 Gym, 3 months, men only|650|850|https://www.cobone.com/en/deals/wellness-dammam/1-hcare-gym-membership-holiday-inn-alkhobar/119004
 Gym, 8 months, men only|1525|2100|https://www.cobone.com/en/deals/wellness-dammam/1-hcare-gym-membership-holiday-inn-alkhobar/119004
