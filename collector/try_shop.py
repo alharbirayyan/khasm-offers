@@ -33,7 +33,15 @@ def main(urls):
             print("##", url)
             try:
                 known = next((s for s in SHOPS if url in s["pages"]), None)  # a shop of the app is read with its own rules
-                offers = visit(browser, loud({**known, "pages": [url]} if known else shop(name, "Test", url)), date.today())
+                last = url.rstrip("/").split("/")[-1]
+                meals = url.startswith(ninja.HOME.rstrip("/"))
+                if meals and (last == "restaurants" or "/cuisines/" in url):  # a list: print the restaurants
+                    lines = []
+                    visit(browser, {**ninja.place("Ninja", "Test"), "pages": [url], "join": None, "script": ninja.LINKS, "scroll": 25, "parser": lambda c, _: lines.append(c)}, date.today())
+                    print("\n".join("  LINK " + x for x in lines))
+                    continue
+                entry = {**known, "pages": [url]} if known else ninja.place(last, "Dining", last) if meals else shop(name, "Test", url)
+                offers = visit(browser, loud(entry), date.today())
             except Exception as e:
                 print("  could not be opened:", str(e).splitlines()[0][:150])
                 continue
