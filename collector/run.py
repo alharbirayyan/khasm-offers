@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from playwright.sync_api import sync_playwright
 from protego import Protego
 
-from . import arabic, logos, match, names, perks, reports, sections
+from . import arabic, logos, match, names, perks, photos, reports, sections
 from .areas import add_areas
 from .certs import mark
 from .merge import merge
@@ -91,6 +91,11 @@ def main():
             known.setdefault("count", 0)  # a shop can have flyers and no single offers
         logos.fill(data)
         logos.from_shops(browser, SHOPS + FLYERS, data["shops"], now.date(), BOT)
+        photos.fill(data, before={o['id']: o['img'] for o in old.get('offers', []) if o.get('img')})
+        try:
+            photos.look(browser, data, SHOPS, BOT)
+        except Exception as e:  # never lose the offers because of the photos
+            print(f"photos were not read: {e}")
         browser.close()
     add_areas(data["flyers"], BOT)
     try:

@@ -95,7 +95,7 @@ def put(data, src, offers, flyer, stamp, fewer=False):
 
 
 def main(args):
-    from . import arabic, logos, match, names, perks, reports, sections
+    from . import arabic, logos, match, names, perks, photos, reports, sections
     now = datetime.now(RIYADH)
     stamp, data = now.isoformat(timespec="seconds"), json.loads(OUT.read_text("utf-8"))
     files = [pathlib.Path(a) for a in args if a != "--fewer"]
@@ -121,6 +121,7 @@ def main(args):
     reports.fill(data)
     match.fill(data)
     logos.fill(data)
+    photos.fill(data)
     if logos.missing(data):
         print("  no logo yet, add them to data/logos.json:", ", ".join(logos.missing(data)))
     OUT.write_text(pack(data), "utf-8")

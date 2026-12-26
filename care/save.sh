@@ -3,7 +3,7 @@
 # sh care/save.sh                                 Only sends the results of the reports.
 set -e
 cd "$(dirname "$0")/.."
-git add care data/arabic.json data/logos.json data/sections.json data/names.json data/reports.json && { git diff --cached --quiet || git commit -qm "Check clinics, salons, spas and restaurants"; }
+git add care data/arabic.json data/logos.json data/sections.json data/names.json data/photos.json data/reports.json && { git diff --cached --quiet || git commit -qm "Check clinics, salons, spas and restaurants"; }
 for try in 1 2 3; do
   git pull -q --rebase                       # the shop updater also saves here
   if [ $# -gt 0 ]; then python3 -m collector.care "$@"; fi

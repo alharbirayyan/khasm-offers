@@ -30,7 +30,7 @@ JS = r"""() => {
       t.push((c ? '~' : '') + s);
     }
     const a = x.matches('a[href]') ? x : [...x.querySelectorAll('a[href]')].find(a => !/#$|cart|wishlist|javascript/i.test(a.href)) || x.closest('a[href]');
-    const pics = [...x.querySelectorAll('img')].map(i => ({src: i.currentSrc || i.src || i.dataset.src || '', alt: i.alt || '', size: i.clientWidth * i.clientHeight})).filter(i => /^http/.test(i.src) && !/amlabel|label|badge|icon|flag|\.svg/i.test(i.src)).sort((p, q) => q.size - p.size);
+    const pics = [...x.querySelectorAll('img')].map(i => ({src: [i.currentSrc, i.src, i.dataset.src, i.dataset.original, i.dataset.lazy, (i.dataset.srcset || i.getAttribute('srcset') || '').trim().split(' ')[0]].find(u => /^https?:/.test(u || '')) || '', alt: i.alt || '', size: i.clientWidth * i.clientHeight})).filter(i => /^http/.test(i.src) && !/amlabel|label|badge|icon|flag|\.svg/i.test(i.src)).sort((p, q) => q.size - p.size);
     cards.push({url: a ? a.href : '', img: pics.length ? pics[0].src : '', alts: [...[...x.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(h => h.textContent.replace(/\s+/g, ' ').trim()), ...pics.map(p => p.alt)], t, text: t.join(' '), name: ''});
   }
   return cards;
