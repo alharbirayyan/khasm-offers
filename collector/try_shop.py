@@ -1,32 +1,28 @@
-"""Try pages of a shop that is not in the app yet, by the same rules as the real run. It saves nothing.
-
-    python -m collector.try_shop "https://shop.sa/en/offers https://other.sa/sale"
-"""
-import sys
-from datetime import date
-from urllib.parse import urlparse
-
+"""Exploration on a branch only."""
+import sys, json
 from playwright.sync_api import sync_playwright
-
-from .run import visit
-from .shops import shop
-
-
+from protego import Protego
+from .run import BOT
+import time
 def main(urls):
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        b = p.chromium.launch(); base = b.new_page().evaluate("navigator.userAgent")
         for url in urls:
-            name = urlparse(url).hostname
             print("##", url)
-            try:
-                offers = visit(browser, shop(name, "Test", url), date.today())
-            except Exception as e:
-                print("  could not be opened:", str(e).splitlines()[0][:150])
-                continue
-            print(f"  RESULT {len(offers)} offers")
-            for o in offers[:8]:
-                print("   ", o["name"][:80], "|", o["now"], "was", o["was"], "|", o["note"] or "", "|", "picture" if o["img"] else "no picture", "|", o["url"][:90])
-
-
+            ctx = b.new_context(user_agent=f"{base} {BOT}/0.1", locale="en-SA", timezone_id="Asia/Riyadh")
+            r = ctx.request.get("/".join(url.split("/")[:3]) + "/robots.txt", timeout=30000)
+            print("robots", r.status, repr(r.text()[:400]) if r.ok else "")
+            if not (r.ok or r.status in (404, 410)) or not Protego.parse(r.text() if r.ok else "").can_fetch(url, BOT):
+                print("not allowed"); continue
+            pg = ctx.new_page(); a = pg.goto(url, wait_until="domcontentloaded", timeout=60000); print("status", a.status)
+            if a.status in (401, 403, 429): continue
+            pg.wait_for_timeout(12000)
+            for n in range(20):
+                m = pg.get_by_text("Load more", exact=False)
+                if not m.count() or not m.first.is_visible(): break
+                m.first.click(); pg.wait_for_timeout(1500)
+            print("clicks", n); t = pg.inner_text("body"); print("TEXT", len(t)); print(t[:30000])
+            print("HTML", pg.evaluate("""() => { const e=[...document.querySelectorAll('body *')].filter(e=>/SAR|ر\\.س|ريال|\\u20C1/.test(e.textContent)&&e.textContent.length>40&&e.textContent.length<700); return e.slice(0,1).concat(e.slice(-1)).map(x=>x.outerHTML.slice(0,3500)).join('\\n----\\n') }"""))
+            time.sleep(6)
 if __name__ == "__main__":
     main([u for u in " ".join(sys.argv[1:]).split() if u.startswith("https://")][:15])
