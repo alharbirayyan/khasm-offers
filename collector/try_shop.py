@@ -8,6 +8,7 @@ from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright
 
+from . import ninja
 from .run import visit
 from .shops import SHOPS, shop
 
@@ -38,7 +39,7 @@ def main(urls):
                 continue
             print(f"  RESULT {len(offers)} offers")
             for o in offers[:30]:
-                print("   ", o["name"][:80], "|", o["now"], "was", o["was"], "|", o["note"] or "", "|", "picture" if o["img"] else "no picture", "|", o["url"][:90])
+                print("   ", o["name"][:80], "|", o["now"], "was", o["was"], "|", o["note"] or "", "|", "picture" if o["img"] else "no picture", "|", ",".join(o.get("cities") or []), o["url"][:90])
 
 
 if __name__ == "__main__":

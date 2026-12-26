@@ -47,7 +47,7 @@ def visit(browser, shop, today, pause=PAUSE):
                 good = [o for o in (shop["parser"](c, today) for c in cards) if o]
                 found.update({o["id"]: o for o in good})
                 print(f"  {len(good)} offers from {len(cards)} cards: {url}")
-                if cards and not good:  # the shop changed its page: show what it says now
+                if cards and not good and isinstance(cards[0], dict):  # the shop changed its page: show what it says now
                     for c in cards[:3] + cards[-1:]:
                         print("    unread card:", repr(" ".join(c["text"].split())[:300]))
             except Exception as e:
@@ -55,7 +55,7 @@ def visit(browser, shop, today, pause=PAUSE):
             time.sleep(max(pause, rules.crawl_delay(BOT) or 0))
     finally:
         ctx.close()
-    return list(found.values())
+    return shop["join"](found.values()) if shop.get("join") else list(found.values())
 
 
 def pack(data):
