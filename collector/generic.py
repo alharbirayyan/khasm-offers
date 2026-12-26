@@ -61,6 +61,7 @@ def picture(src, page):
 def read(card, shop, cat, page, where="online", brand=False, note=None):
     """Returns an offer or None."""
     t = [re.sub(r"\s+", " ", BIDI.sub("", x)).strip() for x in card["t"]]
+    t = [x for x in t if not re.fullmatch(r"(?i)(?:please )?(?:select|choose|pick) (?:a |an |your )?(?:size|colou?r|options?)", x)]  # a button, never a name
     old = [n for n in (number(x[1:].strip()) for x in t if x.startswith("~")) if n]
     if not old:
         return None
