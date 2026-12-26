@@ -2432,7 +2432,34 @@
 "Rose Quartz": "روز كوارتز",
 "A permanent pink rose": "وردة وردية دائمة",
 "A blue everlasting flower": "زهرة زرقاء دائمة",
-"Irose": "آيروز"
+"Irose": "آيروز",
+"Elegance package: full body laser (not belly or back), HydraFacial, eyebrow bleaching": "باقة الأناقة: ليزر كامل الجسم (بدون البطن والظهر) وهيدرافيشل وتشقير الحواجب",
+"Laser, arms or legs, women": "ليزر، الذراعين أو الساقين، نساء",
+"Laser, full body without belly and back, one session, women": "ليزر كامل الجسم بدون البطن والظهر، جلسة واحدة، نساء",
+"Laser, full body without belly and back, 3 sessions and 3 free retouch, women": "ليزر كامل الجسم بدون البطن والظهر، 3 جلسات مع 3 رتوش مجاناً، نساء",
+"Laser, full body without belly and back, 5 sessions and 5 free retouch, women": "ليزر كامل الجسم بدون البطن والظهر، 5 جلسات مع 5 رتوش مجاناً، نساء",
+"Laser, full body with belly and back, one session, women": "ليزر كامل الجسم مع البطن والظهر، جلسة واحدة، نساء",
+"Laser, full body with belly and back, 3 sessions and 3 free retouch, women": "ليزر كامل الجسم مع البطن والظهر، 3 جلسات مع 3 رتوش مجاناً، نساء",
+"Laser, full body with belly and back, 5 sessions and 5 free retouch, women": "ليزر كامل الجسم مع البطن والظهر، 5 جلسات مع 5 رتوش مجاناً، نساء",
+"Laser, 3 bikini and 3 underarm sessions, 6 free retouch, women": "ليزر، 3 جلسات بكيني و3 جلسات إبط مع 6 رتوش مجاناً، نساء",
+"Laser, 3 beard and 3 underarm sessions, 6 free retouch, men": "ليزر، 3 جلسات لحية و3 جلسات إبط مع 6 رتوش مجاناً، رجال",
+"Laser, upper shoulders, chest and belly, or half back, men": "ليزر، أعلى الكتفين أو الصدر والبطن أو نصف الظهر، رجال",
+"Laser lip brightening session": "جلسة توريد الشفايف بالليزر",
+"HydraFacial deep skin cleaning session": "جلسة هيدرافيشل لتنظيف البشرة العميق",
+"Eyebrow bleaching with laser": "تشقير الحواجب بالليزر",
+"Face bleaching with laser": "تشقير الوجه بالليزر",
+"Face and eyebrow bleaching with laser": "تشقير الوجه والحواجب بالليزر",
+"Zirconia crown": "تاج زيركون",
+"Al Jameel Halawa Tahiniya Plain, 250g": "الجميل حلاوة طحينية سادة، 250 جم",
+"Arwa Mineral Bottled Water": "أروى مياه معدنية معبأة",
+"Arwa Mineral Bottled Water, 48 x 200ml": "أروى مياه معدنية معبأة، 48 × 200 مل",
+"Foster Clark's Vanilla Essence, 28ml": "فوستر كلاركس خلاصة فانيليا، 28 مل",
+"Fuchsia Multi Grain Toast 600G": "فوشيا توست متعدد الحبوب 600 جم",
+"Goody Pasta Ditalini Lisce No. 14, 450g": "قودي مكرونة ديتاليني رقم 14، 450 جم",
+"Goody Pasta Penne Lisce No. 11, 450g": "قودي مكرونة بيني رقم 11، 450 جم",
+"Goody Pasta Pipe Rings No. 16, 450g": "قودي مكرونة حلقات رقم 16، 450 جم",
+"Lusine Potato Burger Buns, 6 Pieces": "لوزين خبز برجر بالبطاطس، 6 حبات",
+"Rainbow Milk Evaporated Low Fat, 170g": "رينبو حليب مبخر قليل الدسم، 170 جم"
 },
 "shops": {
 "1000 Burger": "1000 برجر",
@@ -2802,7 +2829,9 @@
 "Munch Bakery": "مونش بيكري",
 "Saadeddin": "سعد الدين",
 "Diet Center": "دايت سنتر",
-"Wardh": "ورده"
+"Wardh": "ورده",
+"Courtyard by Marriott Diplomatic Quarter": "كورتيارد ماريوت الحي الدبلوماسي",
+"Warwick Al Safa Jeddah": "وارويك الصفا جدة"
 },
 "notes": {
 "Al Rayan branch, Saturday to Wednesday. Women only": "فرع الريان، من السبت إلى الأربعاء. للنساء فقط",
@@ -2905,6 +2934,9 @@
 "The clinic decides the number of sessions after a check-up": "تُحدَّد عدد الجلسات المناسبة بعد التقييم في العيادة",
 "Mornings only": "الفترة الصباحية فقط",
 "Price in the Ninja delivery app. It can differ between branches, and delivery can cost extra": "السعر في تطبيق نينجا للتوصيل. قد يختلف بين الفروع، وقد تكون للتوصيل رسوم إضافية",
-"Order online. As shown on the Jeddah branch's page": "اطلب عبر الإنترنت. كما يظهر في صفحة فرع جدة"
+"Order online. As shown on the Jeddah branch's page": "اطلب عبر الإنترنت. كما يظهر في صفحة فرع جدة",
+"The shop lists it as an extra for buyers of the Redmi Note 15 Pro. Ask before you buy": "يعرضه المتجر كإضافة لمشتري Redmi Note 15 Pro. اسأل قبل الشراء",
+"The shop's list does not say more. Look at its page before you buy": "قائمة المتجر لا تذكر تفاصيل أكثر. راجع صفحته قبل الشراء",
+"The shop's list does not say what is inside. Look at its page before you buy": "قائمة المتجر لا تذكر المحتويات. راجع صفحته قبل الشراء"
 }
 }
