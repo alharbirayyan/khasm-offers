@@ -34,6 +34,41 @@ def jewel(ar):
     return ", ".join(x for x in (name[0].upper() + name[1:], made, code and code[1].upper()) if x)
 
 
+# The plant shop writes only Arabic too: "نبتة البوتس في اصيص سيراميك ابيض" is "Pothos plant in a white ceramic pot".
+PLANT = [(r"سبحة", "prayer beads"), (r"قهوة كولومبيا لاس بالماس", "Colombian coffee"),
+         (r"(?:ال)?بوتس (?:ال)?اخضر فاتح", "Light green pothos"), (r"(?:ال)?بوتس (?:ال)?اخضر", "Green pothos"), (r"(?:ال)?بوتس متسلقة", "Climbing pothos"), (r"(?:ال)?بوتس صغيرة", "Small pothos"), (r"(?:ال)?بوتس", "Pothos"),
+         (r"جلد النمر", "Snake plant"), (r"(?:ال)?اجلونيما", "Aglaonema"), (r"صبار صغير مزين بعيون", "Small cactus with eyes"), (r"صبار صغير", "Small cactus"), (r"صبار", "Cactus"),
+         (r"كرمة المحبوب خضراء", "Green heartleaf philodendron"), (r"كرمة المحبوب برازيل", "Brasil philodendron"), (r"كرمة المحبوب", "Heartleaf philodendron"), (r"فيكس بنجامينا(?: انجا)?", "Weeping fig"),
+         (r"اريكا هولندية", "Areca palm"), (r"(?:ال)?كينتيا كبيرة", "Large kentia palm"), (r"(?:ال)?كينتيا", "Kentia palm"), (r"هويا قلب الحب", "Hoya heart"), (r"حوراء القصر زيبرا", "Zebra calathea"), (r"حوراء القصر", "Calathea"),
+         (r"دراسينا جولد كوست", "Gold Coast dracaena"), (r"دراسينا", "Dracaena"), (r"(?:ال)?[أا]نت[و]?ر?يوم بنفسجي", "Purple anthurium"), (r"(?:ال)?[أا]نتوريوم (?:ال)?حمراء", "Red anthurium"), (r"(?:ال)?[أا]نتوريوم", "Anthurium"), (r"(?:ال)?فيتونيا", "Fittonia")]
+POT = [(r"زجاجي دائري", "round glass pot"), (r"مربع زجاجي صغير", "small square glass pot"), (r"خريطة المملكة", "pot shaped like the map of Saudi Arabia"), (r"بلاستيك مخطط", "striped plastic pot"), (r"ري ذاتي", "self-watering pot"), (r"سيراميك", "ceramic pot")]
+PAINT = [("رمادي فاتح", "light grey"), ("ازرق داكن", "dark blue"), ("ابيض", "white"), ("اسود", "black"), ("ازرق", "blue"), ("اخضر", "green"), ("كريمي", "cream"), ("زيتي", "olive green"), ("رمادي", "grey"), ("بني", "brown"), ("وردي", "pink")]
+
+
+def plant(ar):
+    """English name of a plant offer. None if a part of the name is not known, then the Arabic name stays."""
+    what, _, pot = re.sub("[أإ]", "ا", ar).partition(" في ")
+    gift, tall = "فخورين فيك" in what, re.search(r"(\d+) سم", what)
+    what = re.sub(r"فخورين فيك|مجموعة|نبتة|\d+ سم", " ", what)
+    parts = []
+    for pattern, en in PLANT:
+        what, n = re.subn(rf"(?<!\S)(?:و\s?)?{pattern}(?!\S)", " ", what)
+        if n:
+            parts.append(en)
+    if not parts or re.search("[\u0621-\u064a]{2,}", what.replace("مع", "")):
+        return None
+    parts.sort(key=lambda x: x[0].islower() or "coffee" in x)
+    name = parts[0] + (f", {tall[1]} cm" if tall else "") + "".join(f" and {x}" for x in parts[1:]) + (", proud of you gift" if gift else "")
+    if pot:
+        kind = next((en for a, en in POT if a in pot), None)
+        if not kind:
+            return None
+        c = next((en for a, en in PAINT if a in pot), "")
+        full = f"{c} {kind}".strip()
+        name += f" in {'an' if full[0] in 'aeiou' else 'a'} {full}"
+    return name
+
+
 def listed():
     return json.loads(LIST.read_text("utf-8")) if LIST.exists() else {}
 
@@ -43,6 +78,8 @@ def clear(shop, name, ar):
     n = name
     if shop in ("Alwsam Gold", "Aziz Jewelry"):
         return jewel(n) or n, ar or n, False, None
+    if shop == "Nabataty":
+        return plant(n) or n, ar or n, False, None
     if shop in TECH:
         m = re.search(r"\bframe\b", n, re.I) and re.search(r"\bbezel\b", n, re.I) and re.search(r"(\d{2,3})", n)
         if m:
