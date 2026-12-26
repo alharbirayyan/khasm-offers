@@ -6,8 +6,8 @@ import json, pathlib, re
 
 LIST = pathlib.Path(__file__).resolve().parent.parent / "data" / "sections.json"
 SECTIONS = {"Grocery", "Health care", "Lady care", "Clothes", "Perfume", "Beauty", "Electronics", "Home", "Sports", "Pharmacy", "Dining", "Kids", "Eyewear",
-            "Cars", "Travel", "Gyms", "Mobile & internet", "Pets", "Jewellery", "Home services"}
-SERVICES = {"Health care", "Lady care", "Dining", "Kids", "Cars", "Travel", "Gyms", "Mobile & internet", "Jewellery", "Home services"}
+            "Cars", "Travel", "Gyms", "Mobile & internet", "Pets", "Jewellery", "Home services", "Books", "Flowers & gifts", "Courses"}
+SERVICES = {"Health care", "Lady care", "Dining", "Kids", "Cars", "Travel", "Gyms", "Mobile & internet", "Jewellery", "Home services", "Flowers & gifts", "Courses"}
 rule = lambda words: re.compile(rf"\b(?:{words})\b", re.I)
 
 BABY = rule(r"diapers?|baby (?:pants|lotion|bath|shampoo|soft|body powder|washing|wipes|oil|cream)|bebecom|johnson's (?:baby|gentle wipes|shiny drops)|(?:kids|children's|spiderman)\b.*tooth(?:paste|brush)|"
@@ -46,6 +46,10 @@ def section(o, fix=None):
         return fix[name]
     if o.get("hand") and cat in SERVICES and shop not in ("Farm Superstores", "Alwafa Hypermarket"):
         return cat
+    if shop == "Darussalam":
+        return "Books"
+    if shop in ("Nabataty", "Naseem"):
+        return "Flowers & gifts"
     if shop == "Petzone":
         return "Pets"
     if shop in ("Alwsam Gold", "Aziz Jewelry"):

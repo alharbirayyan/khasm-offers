@@ -99,6 +99,17 @@ KIDS_JS = r"""() => {
 }"""
 
 
+def books(card, today):
+    """Darussalam cuts long names, so the name is taken from the address of the book. A bundle shows only its first book's name."""
+    o = generic.read(card, "Darussalam", "Books", "https://darussalamstore.com/collections/sale")
+    if o and "/products/" in o["url"] and (o["name"].endswith(("...", "\u2026")) or not o["name"].isascii() or "bundle" in o["url"]):
+        small = {"of", "the", "in", "and", "a", "to", "e", "al", "with", "from", "on", "for"}
+        words = [w for w in o["url"].split("/products/")[1].split("%")[0].strip("-").split("-") if w]
+        if len(words) > 1:
+            o["name"] = " ".join(w if i and w in small else w.capitalize() for i, w in enumerate(words))[:110]
+    return o
+
+
 def glasses(card, today):
     """eyewa: the model comes first, then the brand."""
     t = [x for x in card["t"] if not re.match(r"(?i)virtual try on|buy \d get \d", x)]
@@ -116,4 +127,7 @@ SHOPS += [
     shop("Petzone", "Pets", *["https://petzone.com/ksa/en/category/offers-ksa.html" + (f"?p={n}" if n > 1 else "") for n in range(1, 11)]),
     shop("Alwsam Gold", "Jewellery", "https://alwsamgold.com/offers", scroll=60),
     shop("Aziz Jewelry", "Jewellery", "https://azizjewelry.com/ar/offers", scroll=25),
+    shop("Nabataty", "Flowers & gifts", "https://nabataty.com/", scroll=20),
+    shop("Naseem", "Flowers & gifts", *["https://naseemsa.com/SA_en/riyadh/" + p for p in ("c-4/flowers-with-gifts.html", "c-83/new-year-s-gifts.html", "c-10/plants.html", "c-6/additions.html")]),
+    {**shop("Darussalam", "Books", "https://darussalamstore.com/collections/sale", "https://darussalamstore.com/collections/books", "https://darussalamstore.com/", scroll=20), "parser": books},
 ]

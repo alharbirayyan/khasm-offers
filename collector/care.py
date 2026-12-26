@@ -9,7 +9,7 @@ from datetime import date, datetime
 
 from .run import OUT, RIYADH, pack
 
-CATS, CITIES = ("Health care", "Lady care", "Dining", "Grocery", "Kids", "Cars", "Travel", "Gyms", "Mobile & internet", "Pets", "Jewellery", "Home services"), ("Riyadh", "Jeddah", "Dammam", "All")
+CATS, CITIES = ("Health care", "Lady care", "Dining", "Grocery", "Kids", "Cars", "Travel", "Gyms", "Mobile & internet", "Pets", "Jewellery", "Home services", "Flowers & gifts", "Courses"), ("Riyadh", "Jeddah", "Dammam", "All")
 ONLINE = ("flyadeal", "Airalo")  # no branch to go to
 slug = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 
@@ -95,6 +95,7 @@ def put(data, src, offers, flyer, stamp, fewer=False):
 
 
 def main(args):
+    from . import arabic, logos, match, names, perks, reports, sections
     now = datetime.now(RIYADH)
     stamp, data = now.isoformat(timespec="seconds"), json.loads(OUT.read_text("utf-8"))
     files = [pathlib.Path(a) for a in args if a != "--fewer"]
@@ -102,18 +103,23 @@ def main(args):
         sys.exit("Name the files that were checked today, such as care/imc.txt")
     try:
         for f in files:
+            if f.stem == "perks":
+                data["perks"] = perks.read(f.read_text("utf-8"), now.date().isoformat())
+                print(f"perks: {len(data['perks'])} card offers and codes")
+                continue
             put(data, f.stem, *read(f.read_text("utf-8"), f.stem, now.date().isoformat(), stamp), stamp, "--fewer" in args)
     except ValueError as e:
         sys.exit(f"Nothing was saved. {e}")
     data["updated"] = stamp
+    perks.fill(data, now.date().isoformat(), arabic.words())
+    arabic.fill(data)
     data["offers"].sort(key=lambda o: (o["shop"], o["now"] / (o["was"] or o["now"]), o["id"]))
     for s in data["shops"]:
         data["shops"][s]["count"] = sum(o["shop"] == s for o in data["offers"])
-    from . import arabic, logos, names, reports, sections
-    arabic.fill(data)
     sections.fill(data)
     names.fill(data)
     reports.fill(data)
+    match.fill(data)
     logos.fill(data)
     if logos.missing(data):
         print("  no logo yet, add them to data/logos.json:", ", ".join(logos.missing(data)))

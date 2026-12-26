@@ -29,3 +29,10 @@ Carrefour, Noon, Subway, Manuel, Al Raya, Mark & Save, Sarawat, Midas, Abdul Sam
 - **Did not open, or a wrong address:** Pandora, Jawhara, Aleef, AutoHub, PureGym.
 - **Left out on purpose:** home cleaning websites with only a mobile number and no company number (BeClean, Cleaner4me and similar), coupon websites, tobacco and shisha.
 - **Normal prices, no offer:** Maharah.
+
+## Tried on 2026-12-26, books, flowers, gifts, courses and card offers
+- **In the app now:** Darussalam (books), Nabataty (plants), Naseem (flowers and gifts), courses on Cobone, card offers of six banks.
+- **Refused us:** Floward, Aseer Alkotb, Abdulwahab Mirza Library, Udemy, Joi Gifts.
+- **No prices could be read:** FNP, Rufoof, Neelwafurat, Little Flora, Bloom & Cove.
+- **Did not open, or a wrong address:** Jamalon, Obeikan, Virgin Megastore, Al Mutanabi.
+- **Banks:** their websites do not answer Claude's browser, and Riyad Bank, ANB, BSF, Aljazira and Albilad do not answer its page reader.
