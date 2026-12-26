@@ -1,54 +1,27 @@
-"""Try pages of a shop that is not in the app yet, by the same rules as the real run. It saves nothing.
-
-    python -m collector.try_shop "https://shop.sa/en/offers https://other.sa/sale"
-"""
-import sys
-from datetime import date
-from urllib.parse import urlparse
-
 from playwright.sync_api import sync_playwright
-
-from . import ninja
-from .run import visit
-from .shops import SHOPS, shop
-
-
-def loud(entry, limit=3):
-    """The same shop, but it also shows the first cards as the page writes them: look at the currency there."""
-    seen, parser = [], entry["parser"]
-
-    def read(card, today):
-        if len(seen) < limit:
-            seen.append(card)
-            print("    card:", repr(" | ".join(card["t"])[:300]))
-        return parser(card, today)
-    return {**entry, "parser": read}
-
-
-def main(urls):
-    with sync_playwright() as p:
-        browser = p.chromium.launch()
-        for url in urls:
-            name = urlparse(url).hostname
-            print("##", url)
-            try:
-                known = next((s for s in SHOPS if url in s["pages"]), None)  # a shop of the app is read with its own rules
-                last = url.rstrip("/").split("/")[-1]
-                meals = url.startswith(ninja.HOME.rstrip("/"))
-                if meals and (last == "restaurants" or "/cuisines/" in url):  # a list: print the restaurants
-                    lines = []
-                    visit(browser, {**ninja.place("Ninja", "Test"), "pages": [url], "join": None, "script": ninja.LINKS, "scroll": 25, "parser": lambda c, _: lines.append(c)}, date.today())
-                    print("\n".join("  LINK " + x for x in lines))
-                    continue
-                entry = {**known, "pages": [url]} if known else ninja.place(last, "Dining", last) if meals else shop(name, "Test", url)
-                offers = visit(browser, loud(entry), date.today())
-            except Exception as e:
-                print("  could not be opened:", str(e).splitlines()[0][:150])
-                continue
-            print(f"  RESULT {len(offers)} offers")
-            for o in offers[:30]:
-                print("   ", o["name"][:80], "|", o["now"], "was", o["was"], "|", o["note"] or "", "|", "picture" if o["img"] else "no picture", "|", ",".join(o.get("cities") or []), o["url"][:90])
-
-
-if __name__ == "__main__":
-    main([u for u in " ".join(sys.argv[1:]).split() if u.startswith("https://")][:15])
+from .flyers import _open
+B="KhasmOffersBot"
+with sync_playwright() as p:
+    b=p.chromium.launch()
+    ctx,go=_open(b,{"name":"City Flower","robots":"https://cityflowerksa.com/robots.txt"},B)
+    print(ctx.request.get("https://cityflowerksa.com/robots.txt").text()[:600])
+    page=go("https://cityflowerksa.com/offers/")
+    if page:
+        page.wait_for_timeout(3000)
+        rows=page.evaluate("""()=>[...document.querySelectorAll('a[href*="cf-flyer-download"]')].map(a=>{let e=a;for(let i=0;i<6&&e&&!e.querySelector('img');i++)e=e.parentElement;return [a.href,(e?e.innerText:'').replace(/\\s+/g,' ').slice(0,90),(e&&e.querySelector('img')||{}).src||'',e?e.outerHTML.length:0]})""")
+        for r in rows: print(r)
+        seen=set()
+        for r in rows:
+            f=r[0].split('flyer=')[1].split('&')[0]
+            if f in seen: continue
+            seen.add(f)
+            for m in ("HEAD","GET"):
+                x=ctx.request.fetch(r[0],method=m,timeout=90000,max_redirects=5)
+                h=x.headers; print(f,m,x.status,x.url,{k:h.get(k) for k in("content-type","content-length","last-modified","content-disposition")}, x.body()[:5] if m=="GET" else "")
+        print(page.evaluate("()=>{const a=document.querySelector('a[href*=\"cf-flyer-download\"]');let e=a;for(let i=0;i<4;i++)e=e.parentElement;return e.outerHTML.slice(0,2500)}"))
+    ctx,go=_open(b,{"name":"Farm","robots":"https://www.farm.com.sa/robots.txt"},B)
+    for n in (1,2,4,5):
+        page=go(f"https://www.farm.com.sa/en/Offers_Regions/{n}")
+        if page:
+            for r in page.evaluate("""() => [...document.querySelectorAll('a[href*="/PDF/"]')].map(a => { const d = a.closest('div'), i = d.parentElement.querySelector('img'); return [a.href, d.innerText, i ? i.src : '']; })"""):
+                h=ctx.request.fetch(r[0],method="HEAD").headers; print(n,r,h.get("last-modified"),h.get("content-length"))
