@@ -22,6 +22,7 @@ Each `care/*.txt` file holds the offers from one source, read by eye from its pu
 | saudi-german | https://dammam.saudigermanhealth.com/en/offers and the same for riyadh and jeddah. More pages: /en/offers/2 and so on. Skip Haj, Aseer and other cities |
 | mazaya | https://mazayaclinics.net/en/offers-en/ and each offer's own page |
 | yarmouk | https://ymp.com.sa/ar/offers (loads slowly; the offers are posters, open each one) |
+| dar-alinayah | https://dar-alinayah.com/offers/ (45 prices on one page, no old prices, Riyadh). The page says "end of year 2026": look for its new offers in January |
 | sag-spa | Read by the updater, see below. https://sag4spa.com/packages and https://sag4spa.com/offers |
 | cobone | https://www.cobone.com/en/deals/beauty-spa-riyadh, -jeddah and -dammam. Women's offers only, sold in our three cities |
 | cobone-dining | https://www.cobone.com/en/deals/food-dining-riyadh, -jeddah and -dammam. Restaurants, cafes and hotel buffets in our three cities only (skip Makkah, Abha, Jazan, Taif and Al Ahsa, and shisha). Section Dining |

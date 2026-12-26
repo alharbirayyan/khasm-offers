@@ -1,0 +1,48 @@
+@Dar Al Inayah Clinic|Health care|Riyadh|https://dar-alinayah.com/offers/|2026-12-31|The clinic decides the number of sessions after a check-up
+Laser hair removal, mini body, 3 sessions with retouch, women|450
+Laser hair removal, mini body, 5 sessions with retouch, women|850
+Laser hair removal, full body, 3 sessions with retouch, women|600
+Laser hair removal, full body, 5 sessions with retouch, women|950
+Face and eyebrow bleaching, 3 sessions|299
+Laser beard shaping, 4 sessions, men|350
+Laser hair removal, full body, 5 sessions with retouch, men|1299
+Laser hair removal, mini body, 5 sessions with retouch, men|1099
+Laser chin shaping, 3 sessions with retouch, men|499
+Laser hair removal, underarm and boxer area, 6 sessions with retouch, men|850
+Laser hair removal, chest and belly, 3 sessions with retouch, men|599
+Fractional laser for the face, 4 sessions and 1 free|699
+Face scars: 1 fractional, 1 subcision and 1 plasma session|599
+Laser lip brightening, 3 sessions|199
+Carbon laser for face and neck, with face bleaching|150
+Dermapen with mesotherapy, 3 sessions, free face and eyebrow bleaching|699
+Body care: HydraFacial and crystal peel, 3 areas|569
+Hydra Detox session for the scalp|229
+Hydra Oxygeno session for the face|249
+Hydra Master session with deep cleaning|199
+Hydra Detox session for acne|179
+Classic facial cleaning session|99
+Dermaplaning session, removes fine hair and dead skin|89
+Formaderm filler, 1 ml, with American Allergan Botox, 1 ml|1299
+Formaderm filler, 1 ml|499
+Juvederm or Teosyal filler, 1 ml|699
+American Allergan Botox, 1 ml|699
+Youth elixir face injection (Al Rinad)|999
+Innovyal, full face|999
+Innovyal for dark circles|499
+Profhilo injection with eyebrow bleaching|899
+Bloom injection with eyebrow bleaching|899
+HBN70 session for dark circles|499
+Salmon injection session with Dermapen|399
+Cold peel (Raimlan), 2 sessions with home cream|1199
+Cold peel (Raimlan), 2 sessions, no home cream|499
+Simel peel program|999
+Hair care: 5 plasma and 5 mesotherapy sessions|999
+Hair care: 3 plasma and 3 mesotherapy sessions|799
+@Dar Al Inayah Clinic|Health care|Riyadh|https://dar-alinayah.com/offers/|2026-12-31|
+Kidney tests: blood count, urine, creatinine, HbA1c, uric acid|300
+Blood pressure tests: blood count, cholesterol, LDL, triglycerides|250
+Diabetes tests: HbA1c, fasting sugar, cholesterol, kidney, liver|200
+General or hair health tests: blood count, ferritin, vitamins D and B12|199
+Stomach tests: blood count and H. pylori stool test|150
+@Dar Al Inayah Clinic|Health care|Riyadh|https://dar-alinayah.com/offers/|2026-12-31|Mornings only
+Women's clinic visit with ultrasound, morning|200

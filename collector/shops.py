@@ -131,3 +131,60 @@ SHOPS += [
     shop("Naseem", "Flowers & gifts", *["https://naseemsa.com/SA_en/riyadh/" + p for p in ("c-4/flowers-with-gifts.html", "c-83/new-year-s-gifts.html", "c-10/plants.html", "c-6/additions.html")]),
     {**shop("Darussalam", "Books", "https://darussalamstore.com/collections/sale", "https://darussalamstore.com/collections/books", "https://darussalamstore.com/", scroll=20), "parser": books},
 ]
+
+
+def bags_and_shoes(card, today):
+    """Aldo: a line about returns stands beside the name, and the page still shows what is sold out."""
+    t = [x for x in card["t"] if not re.search(r"(?i)not sure about fit|free returns", x)]
+    if any(re.fullmatch(r"(?i)\s*sold out\s*", x) for x in t):
+        return None
+    o = generic.read({**card, "t": t, "alts": [a for a in card.get("alts", []) if a in t]}, "Aldo", "Clothes", ALDO[0])
+    if o:
+        a, _, b = o["name"].partition(" - ")
+        o["name"] = a if a == b else re.sub(r"(?i)\bcross ?body$", "Cross-body bag", o["name"])
+    return o
+
+
+def comma_prices(card, today):
+    """Meead writes 39,20 for 39.20, and says each price a second time in words."""
+    t = [re.sub(r"^(~?)([\d.]+),(\d\d)$", lambda m: f"{m[1]}{m[2].replace('.', '')}.{m[3]}", x) for x in card["t"] if not re.search(r"السعر (?:الأصلي|الحالي)|^~?ر\.س\.?$", x)]
+    if any(re.search(r"نفد|غير متوفر", x) for x in t):
+        return None
+    return generic.read({**card, "t": t, "text": " ".join(t)}, "Meead", "Grocery", MEEAD)
+
+
+def split_prices(card, today):
+    """Qava writes 104.50 in two pieces: 104 and .50."""
+    t = []
+    for x in card["t"]:
+        if re.fullmatch(r"\.\d\d", x) and t and re.fullmatch(r"[\d,]+", t[-1]):
+            t[-1] += x
+        else:
+            t.append(x)
+    return generic.read({**card, "t": t, "text": " ".join(t)}, "Qava", "Grocery", QAVA)
+
+
+def riyals(name, cat, page):
+    """These shops show visitors from abroad another currency, so a card with a foreign sign is never read as riyals."""
+    def read(card, today):
+        text = " ".join(card["t"])
+        if re.search(r"[$€£]|\b(?:USD|EUR|AED|KWD)\b|يورو|دولار|درهم", text) or re.search(r"نفدت الكمية|(?i:out of stock|sold out)", text):
+            return None
+        if name == "Electroon" and re.search(r"[اإ]يربودز|airpods", text, re.I) and re.search(r"iwin", text, re.I):
+            return None  # another maker's earphones under Apple's name
+        return generic.read(card, name, cat, page)
+    return read
+
+
+ALDO = ["https://aldo.com.sa/en/collections/sale-women", "https://aldo.com.sa/en/collections/sale-women-footwear"]
+MEEAD, QAVA = "https://store.meead.sa/shop/?orderby=popularity", "https://qavashop.com/en/coffee/coffee-beans-deals"
+SHOPS += [
+    {**shop("Aldo", "Clothes", *ALDO, scroll=15), "parser": bags_and_shoes},
+    {**shop("Meead", "Grocery", MEEAD), "parser": comma_prices},
+    {**shop("Qava", "Grocery", QAVA, scroll=12), "parser": split_prices},
+    *[{**shop(n, c, u, scroll=20), "parser": riyals(n, c, u)} for n, c, u in (
+        ("Baylasan", "Clothes", "https://baylasan.com.sa/categories/1773953/%D8%B9%D8%B1%D9%88%D8%B6-%D8%A8%D9%8A%D9%84%D8%B3%D8%A7%D9%86-%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"),
+        ("Alshiaka", "Clothes", "https://alshiaka.com/en/offers"),
+        ("Abaya Sadeem", "Clothes", "https://abayasadeem.com/en/offers"),
+        ("Electroon", "Electronics", "https://electroon.sa/-/c2124320077"))],
+]

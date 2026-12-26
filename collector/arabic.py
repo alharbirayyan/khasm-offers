@@ -7,7 +7,8 @@ from .parse import BIDI
 LIST = pathlib.Path(__file__).resolve().parent.parent / "data" / "arabic.json"
 SWAP = {"IKEA": ("/sa/en/", "/sa/ar/"), "eXtra": ("/en-sa/", "/ar-sa/"), "Panda": ("/en/", "/ar/"), "BlackBox": ("/en/", "/ar/"), "Almanea": ("/en/", "/ar/"),
         "Alkhunaizan": ("/en/", "/ar/"), "Whites Pharmacy": ("/en-sa/", "/ar-sa/"), "Faces": ("/en/", "/ar/"), "Arabian Oud": ("/en/", "/ar/"), "Reef Perfumes": ("/en/", "/ar/"),
-        "Decathlon": ("/en/", "/"), "Sun & Sand Sports": ("en-sa.", "ar-sa."), "Burger King": ("/en/", "/ar/"), "Mumzworld": ("/sa-en/", "/sa-ar/"), "eyewa": ("/sa-en/", "/sa-ar/"), "Petzone": ("/ksa/en/", "/ksa/ar/")}
+        "Decathlon": ("/en/", "/"), "Sun & Sand Sports": ("en-sa.", "ar-sa."), "Burger King": ("/en/", "/ar/"), "Mumzworld": ("/sa-en/", "/sa-ar/"), "eyewa": ("/sa-en/", "/sa-ar/"), "Petzone": ("/ksa/en/", "/ksa/ar/"),
+        "Alshiaka": ("/en/", "/ar/"), "Abaya Sadeem": ("/en/", "/ar/"), "Qava": ("/en/", "/ar/")}
 LETTER = re.compile(r"[\u0621-\u064a]")
 BADGE = re.compile(r"أضف|السلة|خصم|وفر|توصيل|شحن|ضريبة|ر\.س|ريال|السعر|متبقي|تقييم|الأكثر|اشتر|مجان|قسط|دفعات|كاش|المخزون|نفد|حصري|تسوق|المفضلة|جرّب|جرب|قارن|كود|افتراضي|قائمة|إزالة|تخفيض|بسرعة البرق|آخر قطع|وصل حديث|الأفضل مبيع")
 WAIT = re.compile(r"جاري (?:ال)?تحميل")
