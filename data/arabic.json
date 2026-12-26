@@ -2344,7 +2344,9 @@
 "Coffee, Warmth & Sweet Things": "هدية قهوة ودفء وحلوى",
 "White Orchid Plant": "نبتة أوركيد بيضاء",
 "Monthly price: home fiber, 500 Mbps": "السعر الشهري: ألياف منزلية 500 ميجابت",
-"Monthly price: home fiber, 1 Gbps": "السعر الشهري: ألياف منزلية 1 جيجابت"
+"Monthly price: home fiber, 1 Gbps": "السعر الشهري: ألياف منزلية 1 جيجابت",
+"Karate classes for children aged 4 to 12, 1 month, 8 classes": "حصص كاراتيه للأطفال من 4 إلى 12 سنة، شهر واحد، 8 حصص",
+"Swimming class in a heated pool, 1 person, 1 hour": "حصة سباحة في مسبح مدفأ، شخص واحد، ساعة واحدة"
 },
 "shops": {
 "1000 Burger": "1000 برجر",
@@ -2759,6 +2761,8 @@
 "Voucher sold by Cobone. Online": "قسيمة تُباع عبر كوبون. عبر الإنترنت",
 "Voucher sold by Cobone. One month": "قسيمة تُباع عبر كوبون. لمدة شهر",
 "New customers pay ahead: 2,415 SAR for 6 months + 1 free, or 4,830 SAR for 12 months + 2 free. VAT included": "العميل الجديد يدفع مقدمًا: 2,415 ر.س لـ6 أشهر + شهر مجاني، أو 4,830 ر.س لـ12 شهرًا + شهرين مجانًا. شامل الضريبة",
-"New customers pay ahead: 5,520 SAR for 6 months + 1 free, or 11,040 SAR for 12 months + 2 free. VAT included": "العميل الجديد يدفع مقدمًا: 5,520 ر.س لـ6 أشهر + شهر مجاني، أو 11,040 ر.س لـ12 شهرًا + شهرين مجانًا. شامل الضريبة"
+"New customers pay ahead: 5,520 SAR for 6 months + 1 free, or 11,040 SAR for 12 months + 2 free. VAT included": "العميل الجديد يدفع مقدمًا: 5,520 ر.س لـ6 أشهر + شهر مجاني، أو 11,040 ر.س لـ12 شهرًا + شهرين مجانًا. شامل الضريبة",
+"Voucher sold by Cobone. Al Malaz and Al Rabwah branches": "قسيمة تباع عبر كوبون. فرعا الملز والربوة",
+"Voucher sold by Cobone. Adults and children, 12 pm to 5 pm": "قسيمة تباع عبر كوبون. للكبار والأطفال، من 12 ظهرًا إلى 5 مساءً"
 }
 }
