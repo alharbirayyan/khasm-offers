@@ -9,7 +9,19 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 from .run import visit
-from .shops import shop
+from .shops import SHOPS, shop
+
+
+def loud(entry, limit=3):
+    """The same shop, but it also shows the first cards as the page writes them: look at the currency there."""
+    seen, parser = [], entry["parser"]
+
+    def read(card, today):
+        if len(seen) < limit:
+            seen.append(card)
+            print("    card:", repr(" | ".join(card["t"])[:300]))
+        return parser(card, today)
+    return {**entry, "parser": read}
 
 
 def main(urls):
@@ -19,12 +31,13 @@ def main(urls):
             name = urlparse(url).hostname
             print("##", url)
             try:
-                offers = visit(browser, shop(name, "Test", url), date.today())
+                known = next((s for s in SHOPS if url in s["pages"]), None)  # a shop of the app is read with its own rules
+                offers = visit(browser, loud({**known, "pages": [url]} if known else shop(name, "Test", url)), date.today())
             except Exception as e:
                 print("  could not be opened:", str(e).splitlines()[0][:150])
                 continue
             print(f"  RESULT {len(offers)} offers")
-            for o in offers[:8]:
+            for o in offers[:30]:
                 print("   ", o["name"][:80], "|", o["now"], "was", o["was"], "|", o["note"] or "", "|", "picture" if o["img"] else "no picture", "|", o["url"][:90])
 
 
