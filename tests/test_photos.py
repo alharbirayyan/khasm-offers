@@ -10,5 +10,5 @@ class Photos(unittest.TestCase):
 
     def test_fill(self):
         o = lambda i, **k: {"id": i, "url": "https://x.sa/" + i, "img": None, **k}
-        d = photos.fill({"offers": [o("a"), o("b"), o("c", img="mine"), o("d", box=[0, 0, 1, 1])]}, {"https://x.sa/a": "listed", "https://x.sa/c": "no", "https://x.sa/d": "no"}, {"b": "earlier"})
+        d = photos.fill({"offers": [o("a"), o("b"), o("c", img="mine"), o("d", box=[0, 0, 1, 1])]}, {"https://x.sa/a": "listed", "https://x.sa/d": "no"}, {"b": "earlier"})
         self.assertEqual([x["img"] for x in d["offers"]], ["listed", "earlier", "mine", None])

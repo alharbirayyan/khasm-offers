@@ -20,8 +20,8 @@ def listed():
 def fill(data, known=None, before=None):
     known = listed() if known is None else known
     for o in data["offers"]:
-        if not o.get("img") and not o.get("box"):
-            o["img"] = known.get(o["url"]) or (before or {}).get(o["id"])
+        if not o.get("box"):  # Claude's list comes first: it was looked at by eye
+            o["img"] = known.get(o["url"]) or o.get("img") or (before or {}).get(o["id"])
     return data
 
 
