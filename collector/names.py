@@ -69,6 +69,20 @@ def plant(ar):
     return name
 
 
+# Aldo has only an English page: "Deandryaa - Shoulder Bag" is the model, then what it is.
+ALDO = [("cross-?body", "حقيبة كروس"), ("shoulder bag", "حقيبة كتف"), ("top.handle", "حقيبة يد"), ("tote", "حقيبة توت"), ("clutch", "حقيبة كلتش"), ("backpack", "حقيبة ظهر"), ("wallet|card holder", "محفظة"), ("bag", "حقيبة"),
+        ("heeled sandal", "صندل بكعب"), ("sandal", "صندل"), ("slingback", "حذاء سلينج باك بكعب"), ("ballerina|mary jane|flats?$", "حذاء باليرينا"), ("loafer", "حذاء لوفر"), ("sneaker", "حذاء سنيكرز"), ("boot", "بوت"), ("pump|heel", "حذاء بكعب"), ("slipper", "شبشب"), ("shoe", "حذاء")]
+
+
+def aldo(name):
+    model, _, kind = name.partition(" - ")
+    if not kind:
+        m = re.match(r"(Zuhair Murad x ALDO) (.+)", name)
+        model, kind = (m[1], m[2]) if m else ("", "")
+    ar = next((a for word, a in ALDO if re.search(rf"\b(?:{word})", kind, re.I)), None)
+    return ar and f"{ar} {'زهير مراد × ألدو' if model.startswith('Zuhair') else model}"
+
+
 def listed():
     return json.loads(LIST.read_text("utf-8")) if LIST.exists() else {}
 
@@ -80,6 +94,8 @@ def clear(shop, name, ar):
         return jewel(n) or n, ar or n, False, None
     if shop == "Wardh" and not re.match(r"Flowers or gift|.*(?:[Rr]ose|[Ff]lower|[Bb]alloon)", n):  # only a poetic name, such as "Tale"
         return f"Flowers or gift: {n}", f"زهور أو هدية: {ar or n}", False, None
+    if shop == "Aldo":
+        return re.sub(r"(?i)\btop handle$", "Top-handle bag", n), ar or aldo(n), False, None
     if shop == "Nabataty":
         return plant(n) or n, ar or n, False, None
     if shop in TECH:
