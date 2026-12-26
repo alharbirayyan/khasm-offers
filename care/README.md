@@ -55,6 +55,14 @@ Each `care/*.txt` file holds the offers from one source, read by eye from its pu
 
 The updater reads about 45 restaurants from Ninja's public website (`collector/ninja.py`, robots.txt allows it). Each address there is one branch, and its number can change. Once a week, on Saturdays: if a restaurant of `PLACES` has no offers in `data/offers.json`, find its page again on https://ananinja.com/sa/en/restaurants or its cuisine pages and correct the number. Branches in Jeddah, Dammam and Al Khobar are welcome (their page title says the city). Do not use 3rooodnews.net: its robots.txt refuses AI readers.
 
+## Special days: Eid, National Day, Foundation Day, Coffee Day and others
+
+`collector/events.py` holds the events and their dates. The updater puts an offer in an event by itself when the shop names the event in the item, the condition, the address or the flyer's title. `python3 -m collector.events` lists the events and how many offers each has.
+
+- When an event is on (between its "offers from" and "to" dates), also look for its offers at each check: the event pages of the shops, banks, restaurants, cafes and hotels we already have, and Cobone and Motory. Write the event's name in the offer's name or condition only if the shop's own page says so.
+- Ramadan, the two Eids and the first school day are expected dates. When the official date is announced, correct `MOVING`. Each December add the dates of the year after next.
+- An event with no offers shows "no offers yet" in the app. Never add an ordinary discount to an event to fill it, and never bring back last year's offers.
+
 ## Reports from people who use the app
 
 In the app, anyone can report an offer (it ended, the price is wrong, wrong section, wrong photo or name, something else). The reports arrive in a private-by-link sheet; its address is in the scheduled task, not here. A report never removes an offer: only a new look at the shop does. One look is enough, however many people reported it.

@@ -119,7 +119,7 @@ def main(args):
 
 def finish(data, now):
     """Everything that is worked out from the offers, then saves."""
-    from . import arabic, logos, match, names, perks, photos, reports, sections
+    from . import arabic, events, logos, match, names, perks, photos, reports, sections
     data["updated"] = now.isoformat(timespec="seconds")
     perks.fill(data, now.date().isoformat(), arabic.words())
     arabic.fill(data)
@@ -130,6 +130,7 @@ def finish(data, now):
     names.fill(data)
     reports.fill(data)
     match.fill(data)
+    events.fill(data, now.date())
     logos.fill(data)
     photos.fill(data)
     if logos.missing(data):

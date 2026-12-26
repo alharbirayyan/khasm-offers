@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from playwright.sync_api import sync_playwright
 from protego import Protego
 
-from . import arabic, logos, match, names, perks, photos, reports, sections
+from . import arabic, events, logos, match, names, perks, photos, reports, sections
 from .areas import add_areas
 from .certs import mark
 from .merge import merge
@@ -110,6 +110,7 @@ def main():
     names.fill(data)
     reports.fill(data)
     match.fill(data)
+    events.fill(data, now.date())
     data["perks"] = old.get("perks", [])
     perks.fill(data, now.date().isoformat(), arabic.words())
     OUT.parent.mkdir(exist_ok=True)
