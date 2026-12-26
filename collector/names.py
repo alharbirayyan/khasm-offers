@@ -78,6 +78,8 @@ def clear(shop, name, ar):
     n = name
     if shop in ("Alwsam Gold", "Aziz Jewelry"):
         return jewel(n) or n, ar or n, False, None
+    if shop == "Wardh" and not re.match(r"Flowers or gift|.*(?:[Rr]ose|[Ff]lower|[Bb]alloon)", n):  # only a poetic name, such as "Tale"
+        return f"Flowers or gift: {n}", f"زهور أو هدية: {ar or n}", False, None
     if shop == "Nabataty":
         return plant(n) or n, ar or n, False, None
     if shop in TECH:

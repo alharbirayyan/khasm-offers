@@ -75,7 +75,7 @@ def meal(card, shop, cat, known):
     if not m or not was or len(set(now)) != 1 or not 2 < now[0] < was or now[0] < 0.25 * was:  # a 1 SAR extra needs a bigger order
         return None
     name, city = title(card), city_of(card, m[1], known)
-    if len(name) < 3 or not city:
+    if len(name) < 3 or not city or GENERAL.match(name):  # it does not say what you get
         return None
     img = card["img"] if card["img"].startswith("https://") and len(card["img"]) < 400 else None
     key = re.sub(r"[^\w]+", "-", f"{m[1].rsplit('-', 1)[-1]}-{m[2]}".lower()).strip("-")[-70:]
