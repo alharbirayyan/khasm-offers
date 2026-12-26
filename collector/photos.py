@@ -1,9 +1,9 @@
 """Photos for offers that came without one. Only the address is kept: the app loads the photo from there.
 
-1. data/photos.json, which Claude writes: {"https://the offer's page": "https://its photo"}.
+1. data/photos.json, which Claude writes: {"https://the offer's page": "https://its photo"}, or by the offer's id when many offers share a page.
 2. The photo that the same offer had on the earlier visit.
 3. For shops that the updater may read: the preview photo (og:image) of the offer's own page.
-Cobone and Motory do not answer the updater. There the app itself shows the preview photo of the page.
+Cobone, Motory and Saudi German do not answer the updater. There the app itself shows the photo of the page.
 """
 import html, json, pathlib, re, time
 from urllib.parse import urljoin, urlparse
@@ -21,7 +21,7 @@ def fill(data, known=None, before=None):
     known = listed() if known is None else known
     for o in data["offers"]:
         if not o.get("box"):  # Claude's list comes first: it was looked at by eye
-            o["img"] = known.get(o["url"]) or o.get("img") or (before or {}).get(o["id"])
+            o["img"] = known.get(o["id"]) or known.get(o["url"]) or o.get("img") or (before or {}).get(o["id"])
     return data
 
 
