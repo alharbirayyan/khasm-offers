@@ -70,7 +70,7 @@ def plant(ar):
 
 
 # Aldo has only an English page: "Deandryaa - Shoulder Bag" is the model, then what it is.
-ALDO = [("cross-?body", "حقيبة كروس"), ("shoulder bag", "حقيبة كتف"), ("top.handle", "حقيبة يد"), ("tote", "حقيبة توت"), ("clutch", "حقيبة كلتش"), ("backpack", "حقيبة ظهر"), ("wallet|card holder", "محفظة"), ("bag", "حقيبة"),
+ALDO = [("cross-?body", "حقيبة كروس"), ("shoulder bag", "حقيبة كتف"), ("top.handle", "حقيبة يد"), ("tote", "حقيبة توت"), ("clutch", "حقيبة كلتش"), ("satchel", "حقيبة ساتشل"), ("backpack", "حقيبة ظهر"), ("wallet|card holder", "محفظة"), ("bag", "حقيبة"),
         ("heeled sandal", "صندل بكعب"), ("sandal", "صندل"), ("slingback", "حذاء سلينج باك بكعب"), ("ballerina|mary jane|flats?$", "حذاء باليرينا"), ("loafer", "حذاء لوفر"), ("sneaker", "حذاء سنيكرز"), ("boot", "بوت"), ("pump|heel", "حذاء بكعب"), ("slipper", "شبشب"), ("shoe", "حذاء")]
 
 

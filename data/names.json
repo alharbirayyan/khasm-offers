@@ -439,5 +439,12 @@
 "5 for 35 Double King Chicken Tasty: Double Chicken Tasty, Regular Fries, drink, 4 Chicken Nuggets, and 5 Onion Rings": {
 "en": "5 items for 35 SAR: double chicken tasty, fries, drink, 4 nuggets, 5 onion rings",
 "ar": "5 أصناف بـ 35 ريال: دبل تشيكن تايستي وبطاطس ومشروب و4 ناجتس و5 حلقات بصل"
+},
+"Pompoms": {
+"en": "Aldo Pompoms, small item",
+"ar": "بومبومز من ألدو، قطعة صغيرة",
+"note": "The shop's list does not say more. Look at its page before you buy",
+"noteAr": "قائمة المتجر لا تذكر تفاصيل أكثر. راجع صفحته قبل الشراء",
+"small": true
 }
 }
