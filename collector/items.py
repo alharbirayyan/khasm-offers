@@ -572,7 +572,7 @@ def by_tag(eng, im, items, boxes, ts, shop):
         if len(others) > 1 and not (i["p"].s and on(i["p"], q)):  # two items with a price each: which one is it?
             continue
         t = i["p"]
-        if t.s and not on(t, q) and (ground(im, t) == "red" or i["now"] and ground(im, t) != "side"):  # it has a price of its own: this label is its neighbour's
+        if t.s and not on(t, q) and (ground(im, t) == "red" or i["now"] and ground(im, t) != "side" and t.h * W > tall * .7):  # it has a price of its own: this label is its neighbour's
             continue
         first = [re.sub(r"\D", "", i["p"].s)] if i["p"].s and on(i["p"], q) else []
         said = re.sub(r"\D", "", f"{v:.2f}" if v % 1 or mine[3] else str(int(v)))
