@@ -18,3 +18,8 @@ The updater reads the flyers by itself and makes mistakes. This check looks at t
 8. **Photos:** open the offer's own page and put the address of its main photo in `data/photos.json`: `{"<the offer's address>": "<the photo's address>"}`, or the offer's id in place of the address when many offers share a page. Never a logo, a guess, a copied picture from another site or another item's photo. When the page has none: `python3 -m collector.doubts nophoto "<address>"`, so that nobody looks again.
 9. **Arabic names** of offers: `data/arabic.json`, the English name exactly as in the list = a natural Arabic name.
 10. Save: `sh care/save-flyers.sh`. It must end with "Saved and sent".
+
+## How prices are read (since 27 December 2026)
+
+`collector/digits.py` finds the red labels (`tags`) and understands the number by the size of its digits (`tag_price`): big digits with small ones beside them are riyals and halalas, digits of one size are a whole price. An unclear label gives no price. In `data/items.json` an 11th value of 1 means that the size was seen, 2 that the point was read.
+When the same mistake is on many pages, do not correct each page: write it in the summary with the flyer and page, so that the reader itself is changed. Known weak places: "Buy 1 @11, buy 2 @18" labels, suitcases with a price for each size (left without a price on purpose), prices in big outlined digits, televisions whose small red label lies far from the name.
