@@ -17,11 +17,11 @@ import numpy as np
 
 WIDE = 1900
 FINE = 3400  # for the small Arabic letters
-VERSION = 6
+VERSION = 7
 LATER = {}  # shops whose reading changed after that  # raise it to have every flyer read again
 BY_HAND = {"Othaim", "Chiffon Salon", "Nahdi Pharmacy"}  # their items are read by eye
 UNIT = re.compile(r"\d ?(?:g|gm|gr|gms|kg|kgs|ml|l|ltr|lt|pcs|pc|cm|m|mtr|inch|w|s|'s|oz|sheets|tabs|caps)\b", re.I)
-STOP = re.compile(r"(?i)^(?:each|now|promo pack|special offer|best offers?|per kg|only|fresh|assorted|piece|pack|value pack|offers? per customer|free|new|save|sar)$|www\.|\.com|@|\+?966|download|app\b.*store|\bvalid\b|(?:sun|mon|tues|wednes|thurs|fri|satur)day|anniversary|booklet|^\W*\d+ ?(?:pcs?|pieces?)(?: ?[sš]ets?)?\W*$|piece for each|promotional|customer|reward|all items offers|days only|(?:two |three |\\d+ )?days? offer|days offer|terms|while stocks|purchase|vat\b|branch|scan here|follow us|whole new way|every point|closer to more|better value|city ?fl?ow\w*[ _]?ar|inaam|experience nesto|unbeatable|year ?end|last chance")
+STOP = re.compile(r"(?i)^(?:each|now|promo pack|special offer|best offers?|per kg|only|fresh|assorted|piece|pack|value pack|offers? per customer|free|new|save|sar)$|www\.|\.com|@|\+?966|download|app\b.*store|\bvalid\b|(?:sun|mon|tues|wednes|thurs|fri|satur)day|anniversary|booklet|^\W*\d+ ?(?:pcs?|pieces?)(?: ?[sš]ets?)?\W*$|piece for each|promotional|customer|reward|all items offers|days only|(?:two |three |\\d+ )?days? offer|days offer|terms|while stocks|purchase|vat\b|branch|scan here|follow us|whole new way|every point|closer to more|better value|city ?fl?ow\w*[ _]?ar|inaam|experience nesto|unbeatable|year ?end|last chance|\bnet ?work\b.{0,3}\d ?g|(?:front|back|rear) camera|\bstorage\b|^\W*(?:ram|rom)\b|\d ?gb (?:ram|rom)|\d ?mah\b|^\W*(?:front|rear) \d+ ?mp|\d[\"'*”]* ?screen\b|tamara|tamora|\bt[ao]bby\b|limited stock|entry gates|first floor")
 NUM = re.compile(r"^\D{0,3}?(\d{1,4})(?:\s*[.,:·]\s*(\d{2}))?\D{0,2}$")
 CENTS = re.compile(r"^\D{0,1}[.,:·]\s*(\d{2})\D{0,2}$")
 
@@ -285,6 +285,12 @@ def anchors(ts, tall, tall_page, skip90=False, im=None, arab=()):
             if not i["part"]:
                 a = i["core"]
                 i["core"] = (min(a[0], i["p"].x0 + max(dx0, 0) * .5), a[1], max(a[2], i["p"].x1 + min(dx1, 0)), min(max(a[3], i["p"].y1 + dy), tall_page))
+    usual = len(named) >= max(2, len(out) * .3)
+    if not usual:
+        for i in named:  # a word on a packet
+            if not UNIT.search(i["name"]) and len(i["name"].split()) < 2:
+                i.update(part=[], name="")
+        named = [i for i in out if i["part"]]
     # names under a price that was not read, such as one in Arabic digits
     used = {id(t) for i in out for t in i["part"]}
     left = [t for t in ts if id(t) not in used and looks_like_name(t, tall) and .8 < t.h / tall < 1.3 and t.y1 < tall_page * .965]
@@ -299,9 +305,9 @@ def anchors(ts, tall, tall_page, skip90=False, im=None, arab=()):
         if any(x0 < i["core"][2] and i["core"][0] < x1 and -.02 < i["core"][3] - y1 < .22 and (i["n"].get("near") != "none" or not UNIT.search(name)) for i in out):  # words in the picture above a price
             continue
         t = part[0]
-        bare = [i for i in out if not i["part"] and -.01 < y0 - i["p"].y1 < (.09 if named else .24) and x0 < i["p"].x1 + (.1 if named else .2) and i["p"].x0 - .1 < x1]
+        bare = [i for i in out if not i["part"] and -.01 < y0 - i["p"].y1 < (.09 if usual else .24) and x0 < i["p"].x1 + (.1 if usual else .2) and i["p"].x0 - .1 < x1]
         if bare:  # the price above it had no name yet
-            i = min(bare, key=lambda i: abs((x0 + x1) / 2 - i["p"].xc) + (0 if named else y0 - i["p"].y1))
+            i = min(bare, key=lambda i: abs((x0 + x1) / 2 - i["p"].xc) + (0 if usual else y0 - i["p"].y1))
             p = i["p"]
             i.update(part=part, name=tidy(name), core=(min(x0, p.x0), min(p.y0, i["core"][1]), max(x1, p.x1), max(y1, p.y1)))
             continue
@@ -455,7 +461,7 @@ def by_label(eng, im, fine, items, boxes, ts):
     said = [[digits.price(fine, b) for b in l] for l in red]
     if sum(any(a for _, a in l) for l in said) >= max(2, len(items) * .2):
         for i, l, q in zip(items, red, said):
-            i.update(now=q[0][0] if q else None, was=-1 if q else None, east=False, votes=q)
+            i.update(now=q[0][0] if q else None, was=-1 if q else None, east=False, votes=q, arabic=True)
         return items
     for i, l, b in zip(items, red, boxes):
         navy = digits.labels(fine, b, "navy")
@@ -479,6 +485,82 @@ def by_label(eng, im, fine, items, boxes, ts):
             c = digits.western(eng, fine, navy[0], True)[0]
             if c and i["now"] * .5 < c < i["now"] and (c % 1 == 0) == (i["now"] % 1 == 0):
                 i["card"] = c
+    return items
+
+
+def by_tag(eng, im, items, boxes, ts, shop):
+    """The price on the red label in each item's own rectangle. It also settles what the first reader cannot know: 699 or 6.99."""
+    from . import digits
+    if any(i.get("arabic") for i in items):
+        return items
+    W, told = im.shape[1], {}
+    on = lambda t, q: q[0] - 4 <= t.xc * W <= q[0] + q[2] + 4 and q[1] - 4 <= t.yc * W <= q[1] + q[3] + 4
+    all_ = []
+    for i, b in zip(items, boxes):
+        l = []
+        for q in digits.tags(im, (b[0] - .005, b[1] - .005, b[2] + .005, b[3] + .005)):
+            if not b[0] <= (q[0] + q[2] / 2) / W <= b[2] or not b[1] <= (q[1] + q[3] / 2) / W <= b[3]:
+                continue
+            if q not in told:
+                told[q] = digits.tag_price(eng, im, q)
+            if told[q]:
+                l.append((q, *told[q]))
+        all_.append(l)
+        t = i["p"]
+        if not l and t.s and re.search(r"\d{2}", t.s):  # the label touches a red packet: the number's own place
+            m = t.h * .22
+            q = tuple(int(v * W) for v in (max(0, t.x0 - m), max(0, t.y0 - m), t.x1 - t.x0 + 2 * m, t.h + 2 * m))
+            c = im[q[1]:q[1] + q[3], q[0]:q[0] + q[2]].astype(int)
+            if c.size and ((c[..., 2] > 185) & (c[..., 1] < 100) & (c[..., 0] < 110)).mean() > .35:
+                told[q] = digits.tag_price(eng, im, q)
+                if told[q]:
+                    l.append((q, *told[q]))
+    halalas = sum(c for l in all_ for *_, c in l)
+    pairs = [(i["now"], x[1]) for i, l in zip(items, all_) for x in l if i["now"] and i["p"].s and on(i["p"], x[0])]
+    if sum(abs(a * 100 - b) < .5 for a, b in pairs) >= 2 and not any(a == b and b % 1 == 0 and b >= 100 for a, b in pairs):
+        all_ = [[(q, v / 100, t, True) if v >= 100 and v % 1 == 0 and v % 100 in (99, 95, 90, 75, 50, 25) else (q, v, t, c) for q, v, t, c in l] for l in all_]
+    for i, l in zip(items, all_):
+        i["tags"] = [x[1] for x in l]
+        # a shop that writes 6.99 everywhere: a big number without the point is one whose point was not seen
+        l = [x for x in l if x[3] or x[1] < 100 or shop in LABELS or DEAR.search(i["name"]) or BIG.search(i["name"])]
+        l = [x for x in l if x[3] or x[1] >= 10 and (shop in LABELS or halalas < 3 or x[1] < 100 or DEAR.search(i["name"]))]
+        if not l:
+            continue
+        mine = next((x for x in l if i["p"].s and on(i["p"], x[0])), None)
+        if not mine:
+            l.sort(key=lambda x: -x[2])
+            if len({x[1] for x in l if x[2] > l[0][2] * .8}) > 1:  # two prices as big as each other
+                continue
+            mine = l[0]
+        q, v, tall, _ = mine
+        b = boxes[next(k for k, o in enumerate(items) if o is i)]
+        others = {re.sub(r"\D", "", t.s) for t in ts if t.p > .6 and b[0] < t.xc < b[2] and b[1] < t.yc < b[3] and t.h * W > tall * .35 and not on(t, q) and re.fullmatch(r"\D{0,3}\d{1,4}\s?[.,]\s?\d\d\D{0,3}", t.s)}
+        if len(others) > 1 and not (i["p"].s and on(i["p"], q)):  # two items with a price each: which one is it?
+            continue
+        first = [re.sub(r"\D", "", i["p"].s)] if i["p"].s and on(i["p"], q) else []
+        said = re.sub(r"\D", "", f"{v:.2f}" if v % 1 or mine[3] else str(int(v)))
+        if first and first[0].endswith(said) and first[0] == "1" + said:  # 1199 whose first 1 stands on the edge of the label
+            v = float("1" + str(int(v))) + round(v % 1, 2)
+        elif first and len(first[0]) > len(said) and first[0].endswith(said):
+            continue
+        if i["now"] and i["now"] != v:
+            same = re.sub(r"\D", "", f"{i['now']:.2f}").rstrip("0") == re.sub(r"\D", "", f"{v:.2f}").rstrip("0")
+            if not same:  # the two readers do not agree
+                if on(i["p"], q):
+                    i.update(now=None, was=None)
+                continue
+        if i["now"] != v:
+            i.update(now=v, east=False, was=None)
+            y1, x0, x1 = (q[1] + q[3]) / W, q[0] / W, (q[0] + q[2]) / W
+            p = i["p"] if i["p"].s and on(i["p"], q) else T(x0, y1 - tall / W, x1, y1, "", 1)
+            t = old_line(ts, {"p": p, "part": i["part"]}, shop == "City Flower")
+            if not t:  # on its own strip above or below the label
+                near = [t for t in ts if x0 - .02 < t.xc < x1 + .02 and (-.03 < t.yc - q[1] / W < .012 or -.005 < t.yc - y1 < .035) and re.search(r"\d{2}", t.s) and not any(t is n for n in i["part"])]
+                t = near[0] if len(near) == 1 else None
+            if t:
+                i["was"], i["olds"] = olds(eng, im, t, v, v % 1 == 0 and v >= 10)
+                i["was"] = i["was"] or -1
+        i["clear"] = 1
     return items
 
 
@@ -609,15 +691,23 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
         from .digits import labels
         if len(labels(im if fine is None else fine, (0, 0, 1, high), "navy")) > 1:  # each item has a red price and a card price: the name counts them
             got = [i for i in got if i["part"]] or got
+    if shop in LABELS:  # "tamara, tabby" under a red label: it is the second price of the item with the big blue label
+        pay = [t for t in ts if re.search(r"(?i)\b(?:tamara|tamora|t[ao]bby|hobby|fobity)\b", t.s)]
+        small = lambda i: any(abs(t.xc - i["p"].xc) < .06 and -.01 < t.yc - i["p"].yc < .05 for t in pay)
+        side = [i for i in got if small(i) and not UNIT.search(i["name"])]
+        if len(got) - len(side) >= 2:
+            got = [i for i in got if not any(i is o for o in side)]
     out = []
     got, boxes = places_of(im, got)
     check(eng, im, got, ara, ts, shop == "City Flower")
     if shop in LABELS and got:
         by_label(eng, im, im if fine is None else fine, got, boxes, ts)
+    if got:
+        by_tag(eng, im, got, boxes, ts, shop)
     for i, (x0, y0, x1, y1) in zip(got, boxes):
         ar, sure = arabic_name(ara, im if fine is None else fine, i["part"], every) if i["part"] else ("", 0)
         box = [round(float(v), 3) for v in (x0, y0 / high, x1 - x0, (y1 - y0) / high)]
-        out.append([*box, i["name"], good_arabic(ar, sure, i["name"], words), i["now"] or 0, i["was"] or 0, int(bool(i.get("east"))), f"{ar} {sure:.2f} {i.get('votes')} {i.get('olds')} card {i.get('card')}", i.get("card") or 0])
+        out.append([*box, i["name"], good_arabic(ar, sure, i["name"], words), i["now"] or 0, i["was"] or 0, int(bool(i.get("east"))), f"{ar} {sure:.2f} {i.get('votes')} {i.get('olds')} card {i.get('card')} labels {i.get('tags')}", i.get("card") or 0, i.get("clear") or 0])
     return out, page_dates(ts, ends)
 
 
@@ -647,7 +737,7 @@ def read_flyer(eng, ara, f, bot, seen, only=None, loud=False, words=frozenset())
             seen.append((mark, same))
         got, (last, few) = same
         if got:
-            out[str(n)] = [[*g[:8], *(["", g[10]] if g[10] else [])] for g in got]
+            out[str(n)] = [[*g[:8], *(["", g[10], 1] if g[11] and g[6] else ["", g[10]] if g[10] else [])] for g in got]
         if last or few is not None:
             notes[str(n)] = [last or 0, few or 0]
         if got and sum(g[8] for g in got) >= max(2, len(got) * .15):
@@ -758,13 +848,15 @@ DEAR = re.compile(r"(?i)\b(?:tv|led|qled|television|refrigerator|ref|fridge|free
 SIZED = re.compile(r"\d ?(?:gm?s?|ml|mi|kgs?|lt?r?s?|pcs?|oz|sheets?|m|mtr?|rolls?|'?s)\b|\b(?:per|1|l)[ /]*kg\b|/ ?(?:kg|bag|box)\b|\b(?:cabbage|lettuce|eggplant|squash|beetroot|onions?|lemon|orange|apple|banana|doughnut|bread|mint|parsley|sponge|juice|water|milk|cream|soap|wafers?|biscuits?|chocolate|chips|tea|coffee|cheese|labneh|yogh?urt|laban|pasta|noodles|beans|peas|corn|tuna|sauce|spices?)\b", re.I)
 
 
-def sure(name, now, was, sect):
+def sure(name, now, was, sect, clear=0):
     """A price that cannot be right for the item (499 read as 4.99) is not said: the picture shows it."""
     if not now:
         return 0, 0
     low = 60 if BIG.search(name) else 10 if sect == "Electronics" or not SIZED.search(name) else 0  # 199 and 1.99 look the same when the point is not drawn
-    if now < low and not re.search(r"\b(?:bags?|cleaner|tablets?|foil|cover|sheets?|candy|chocolate|mittens?|gloves?)\b(?<!vacuum cleaner)", name, re.I) or 0 < was <= now:
+    if not clear and now < low and not re.search(r"\b(?:bags?|cleaner|tablets?|foil|cover|sheets?|candy|chocolate|mittens?|gloves?)\b(?<!vacuum cleaner)", name, re.I) or not clear and 0 < was <= now:
         return 0, 0
+    if 0 < was <= now:
+        return now, -1
     if was > now * 3:  # rare, and mostly a digit that was read wrongly
         return now, -1
     return now, was
@@ -834,6 +926,7 @@ def finish(have, flyers, good=(), good_ar=frozenset()):
             rows = []
             for r in page:
                 card = r[9] if len(r) > 9 else 0
+                clear = len(r) > 10 and r[10]  # the size of its digits was seen: 4.99 is not 499
                 r = list(r[:8])
                 r[4] = spell(tidy_name(r[4]))
                 if not re.search(r"[A-Za-z]{4}", r[4]) or re.search(r"(?i)^(?:item|offer|price|days?)$", r[4]):
@@ -849,8 +942,9 @@ def finish(have, flyers, good=(), good_ar=frozenset()):
                 s = section({"name": r[4], "shop": shop[i], "cat": own}, {})
                 if s == own:
                     s = "Electronics" if ELECTRIC.search(r[4]) else "Home" if HOUSE.search(r[4]) else "Clothes" if WEAR.search(r[4]) and not re.search(r"pampers|baby|diaper", r[4], re.I) else cat[i]
-                r[6], r[7] = sure(r[4], r[6], r[7], s)
-                rows.append(r + ([s if s != cat[i] else "", card] if card and r[6] else [s] if s != cat[i] else []))
+                r[6], r[7] = sure(r[4], r[6], r[7], s, clear)
+                own = s if s != cat[i] else ""
+                rows.append(r + ([own, card if r[6] else 0, 1] if clear else [own, card] if card and r[6] else [own] if own else []))
             v["pages"][n] = rows
     # The same item at the same price in the flyers of other branches: the old price that most of them show.
     from collections import defaultdict
@@ -863,14 +957,14 @@ def finish(have, flyers, good=(), good_ar=frozenset()):
     same = defaultdict(list)
     for i, v in have.items():
         for r in (r for p in v["pages"].values() for r in p):
-            if shop[i] in LABELS and r[6] % 1 == 0 and r[6] >= (1000 if len(r) > 8 or cat[i] != "Grocery" else 150) and not DEAR.search(r[4]):
+            if shop[i] in LABELS and r[6] % 1 == 0 and len(r) < 11 and r[6] >= (1000 if len(r) > 8 and r[8] or cat[i] != "Grocery" else 150) and not DEAR.search(r[4]):
                 r[6] = r[7] = 0  # 1299 for a thing that cannot cost that: the point was not seen
             if shop[i] in LABELS and r[4] and r[6]:
                 same[r[4]].append(r)
     for rows in same.values():
         cents = {int(r[6]) for r in rows if r[6] % 1}
         for r in rows:
-            if r[6] % 1 == 0 and r[6] in cents:  # 12 here and 12.99 at another branch: the halalas were not seen
+            if r[6] % 1 == 0 and r[6] in cents and len(r) < 11:  # 12 here and 12.99 at another branch: the halalas were not seen
                 r[6] = r[7] = 0
         rows = [r for r in rows if r[6]]
         if not rows:
@@ -879,7 +973,7 @@ def finish(have, flyers, good=(), good_ar=frozenset()):
         top, n = seen.most_common(1)[0]
         tie = any(not .6 < p / top < 1.67 and k * 2 > n for p, k in seen.items())
         for r in rows:
-            if tie or not .6 < r[6] / top < 1.67:
+            if len(r) < 11 and (tie or not .6 < r[6] / top < 1.67):
                 r[6] = r[7] = 0
     for rows in group.values():
         votes = Counter(r[7] for r in rows if r[7] > 0).most_common(2)

@@ -11,6 +11,22 @@ SHAPES = pathlib.Path(__file__).resolve().parent.parent / "data" / "digits.json"
 W, H = 16, 24
 
 
+def _solid(mask, x, y, w, h):
+    """The label itself where something of the same red touches it: the rows, then the columns, that are full."""
+    import cv2
+    part = cv2.morphologyEx(np.pad(mask[y:y + h, x:x + w], h // 2), cv2.MORPH_CLOSE, np.ones((max(3, h // 3), max(3, h // 3)), np.uint8))[h // 2:-(h // 2), h // 2:-(h // 2)]
+    for way in (1, 0):
+        full = part.sum(way)
+        good = np.flatnonzero(full > full.max() * .86)
+        runs = np.split(good, np.flatnonzero(np.diff(good) > 3) + 1)
+        run = max(runs, key=len)
+        if way:
+            part, y, h = part[run[0]:run[-1] + 1], y + int(run[0]), int(run[-1] - run[0]) + 1
+        else:
+            x, w = x + int(run[0]), int(run[-1] - run[0]) + 1
+    return x, y, w, h
+
+
 def labels(im, box, colour="red"):
     """The price labels inside this part of the page: [(x, y, w, h)] in points, the lowest first. box: x0, y0, x1, y1 in parts of the width.
     red: the price for everybody. navy: the price for holders of the shop's card."""
@@ -28,6 +44,9 @@ def labels(im, box, colour="red"):
     for mask in masks:
         n, _, st, _ = cv2.connectedComponentsWithStats(mask, connectivity=4)
         for x, y, w, h, area in st[1:]:
+            if colour == "red" and .034 * wide < w < .3 * wide and .01 * wide < h < .3 * wide and area < .72 * w * h:
+                x, y, w, h = _solid(mask, int(x), int(y), int(w), int(h))
+                area = mask[y:y + h, x:x + w].sum()
             if (.034 if colour == "red" else .07) * wide < w < (.2 if colour == "red" else .13) * wide and .28 < h / w < .85 and area > (.42 if colour == "red" else .24) * w * h:
                 q = (a + int(x), b + int(y), int(w), int(h))
                 if not any(q[0] < o[0] + o[2] and o[0] < q[0] + q[2] and q[1] < o[1] + o[3] and o[1] < q[1] + q[3] for o in out):
@@ -104,7 +123,8 @@ def price(im, box, loud=False):
     top = foot - tall
     text, arabic, cents = "", False, False
     for x, y, w, h, pic in ps:
-        if h < tall * .4:  # a dot: the point stands on the line, ٠ stands higher
+        tiny = tall * .22 < h < tall * .4 and h > w * 1.15 and y + h > foot - tall * .12 and (w > tall * .1 or cents) and text  # small halalas: ٢٣.99
+        if h < tall * .4 and not tiny:  # a dot: the point stands on the line, ٠ stands higher
             mid = y + h / 2
             if w > tall * .4:
                 return None, arabic
@@ -188,3 +208,133 @@ def on_navy(im, x0, y0, x1, y1):
         return False
     dark = cut[cut.max(1) < 110]
     return len(dark) > len(cut) * .35 and float(np.median(dark[:, 0] - dark[:, 2])) > 5
+
+
+# ---- any shop: Western digits on a red label, understood by the size of the digits (699 or 6.99) ----
+
+def tags(im, box):
+    """The red labels inside this part of the page: [(x, y, w, h)] in points."""
+    import cv2
+    wide = im.shape[1]
+    a, b, c, d = (max(0, int(v * wide)) for v in box)
+    cut = im[b:d, a:c].astype(np.int16)
+    if cut.size == 0:
+        return []
+    mask = ((cut[..., 2] > 185) & (cut[..., 1] < 100) & (cut[..., 0] < 110)).astype(np.uint8)
+    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+    st = []
+    for x, y, w, h, area in cv2.connectedComponentsWithStats(mask, connectivity=4)[2][1:]:
+        st.append((x, y, w, h, area))
+        if .03 * wide < w < .3 * wide and .01 * wide < h < .3 * wide and area < .62 * w * h:
+            x, y, w, h = _solid(mask, int(x), int(y), int(w), int(h))
+            m, light = max(3, int(h * .35)), cut[..., :2].min(2) > 150
+            row = slice(y + h // 4, y + h)
+            sides = [slice(max(0, x - m), x), slice(x + w, x + w + m)]
+            if any(mask[row, s].size and mask[row, s].mean() > .2 and light[row, s].mean() > .12 for s in sides):  # it was cut through its digits
+                continue
+            st.append((x, y, w, h, mask[y:y + h, x:x + w].sum()))
+    for k, (x, y, w, h, area) in enumerate(st):  # a 1 that fills the edge of the label from top to foot cuts a thin strip off it
+        m = int(h * .4)
+        left = mask[y + h // 4:y + h, max(0, x - m):x]
+        if left.size and .04 < left.mean() < .5:
+            new = max(0, x - m) + int(np.flatnonzero(left.any(0))[0])
+            st[k] = (new, y, w + x - new, h, area)
+    return [(a + int(x), b + int(y), int(w), int(h)) for x, y, w, h, area in st if .03 * wide < w < .24 * wide and .25 < h / w < 1.3 and area > .35 * w * h]
+
+
+def _lines(im, q):
+    """[(colour, shapes from left to right, points on the line, scale)]: the white and the yellow writing on a label, line by line."""
+    import cv2
+    x, y, w, h = q
+    k = max(1, 240 / h)
+    cut = cv2.resize(im[y:y + h, x:x + w], None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC).astype(np.int16)
+    b, g, r = cut[..., 0], cut[..., 1], cut[..., 2]
+    tall, wide = b.shape
+    out = []
+    for colour, ink in (("white", np.minimum(b, g) > 150), ("yellow", (g > 150) & (b < 140) & (r > 170))):
+        _, lab, st, _ = cv2.connectedComponentsWithStats(ink.astype(np.uint8), connectivity=8)
+        ps, dots, edge = [], [], []
+        for i, (a, c, d, e, area) in enumerate(st[1:], 1):
+            p = (int(a), int(c), int(d), int(e), lab[c:c + e, a:a + d] == i)
+            if a <= 1 or c <= 1 or a + d >= wide - 1 or c + e >= tall - 1:
+                if e < tall * .9:
+                    edge.append(p)
+            elif e >= tall * .1 and d < wide * .7 and area >= 40 and e >= d * .5:
+                ps.append(p)
+            if tall * .02 < e < tall * .2 and d < e * 1.8 and area > d * e * .5:
+                dots.append(p)
+        while ps:
+            top = max(ps, key=lambda p: p[3])
+            if top[3] < tall * .18:
+                break
+            beside = lambda p: min(p[1] + p[3], top[1] + top[3]) - max(p[1], top[1]) > p[3] * .5
+            line = sorted((p for p in ps if beside(p)), key=lambda p: p[0])
+            ps = [p for p in ps if not beside(p)]
+            cut_off = any(beside(p) and p[3] > top[3] * .5 and p[2] < top[3] for p in edge)  # 1199 whose first 1 stands on the edge is not 199
+            foot = top[1] + top[3]
+            points = [p for p in dots if abs(p[1] + p[3] - foot) < top[3] * .09 and top[3] * .07 < p[3] < top[3] * .3 and p[2] < top[3] * .3]
+            out.append((colour, line, points, k, cut_off))
+    return out
+
+
+def _say(eng, ps):
+    """These shapes alone, drawn black on white, and read until two readings agree."""
+    import cv2
+    x0, y0 = min(p[0] for p in ps), min(p[1] for p in ps)
+    x1, y1 = max(p[0] + p[2] for p in ps), max(p[1] + p[3] for p in ps)
+    h = y1 - y0
+    m = int(h * .3)
+    pic = np.full((h + 2 * m, x1 - x0 + 2 * m), 255, np.uint8)
+    for x, y, w, d, mask in ps:
+        pic[y - y0 + m:y - y0 + m + d, x - x0 + m:x - x0 + m + w][mask] = 0
+    pic = cv2.cvtColor(cv2.GaussianBlur(pic, (0, 0), max(.6, h / 90)), cv2.COLOR_GRAY2BGR)
+    got = []
+    for size in (40, 64, 48):
+        z = size / pic.shape[0]
+        r = eng(cv2.resize(pic, None, fx=z, fy=z, interpolation=cv2.INTER_AREA if z < 1 else cv2.INTER_CUBIC), use_det=False, use_cls=False, use_rec=True)
+        got.append((r.txts or [""])[0].strip())
+        if len(got) > 1 and got[-1] in got[:-1]:
+            return got[-1]
+    return ""
+
+
+def tag_price(eng, im, q):
+    """(price, height of its digits, whether the halalas were seen) of a red label, or None. Small digits beside the big ones, or a dot before the last two, are the halalas."""
+    import re
+    found, said = [], False
+    for colour, line, points, k, cut_off in _lines(im, q):
+        if colour == "yellow" and said:  # the same price in Arabic digits (City Flower)
+            continue
+        tall = max(p[3] for p in line)
+        big = [p for p in line if p[3] > tall * .84]
+        foot = max(p[1] + p[3] for p in big)
+        small = [p for p in line if tall * .28 < p[3] < tall * .8 and p[0] > big[-1][0] + big[-1][2] * .5 and p[3] > p[2] * .9]
+        low = [p for p in small if abs(p[1] + p[3] - foot) < tall * .15]  # not the sign of the riyal above them
+        small = low if low else small
+        a = _say(eng, big)
+        said = said or colour == "white" and bool(re.search(r"\d", a))
+        m = re.fullmatch(r"[^\d.,]{0,2}(\d{1,4})(?:[.,](\d\d))?", a)
+        if not m or m[1][0] == "0" or cut_off:
+            continue
+        v = None
+        if small:
+            b = re.fullmatch(r"\D?(\d\d)", _say(eng, small))
+            if b and not m[2]:
+                v = float(f"{m[1]}.{b[1]}")
+        elif m[2]:
+            v = float(f"{m[1]}.{m[2]}")
+        else:
+            last = big[-2] if len(big) > 1 else None
+            dot = any(big[0][0] + big[0][2] * .6 < p[0] < big[-1][0] for p in points)
+            if dot and len(m[1]) >= 3:
+                v = float(f"{m[1][:-2]}.{m[1][-2:]}")
+            elif not dot and len(m[1]) >= 2 and last:
+                v = float(m[1])
+        if v:
+            found.append((tall / k, v, bool(v % 1) or bool(small)))
+    if not found:
+        return None
+    if price(im, q)[1]:  # ٦٩ looks like 79
+        return None
+    t, v, cents = max(found)
+    return v, t, cents
