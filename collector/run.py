@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from playwright.sync_api import sync_playwright
 from protego import Protego
 
-from . import arabic, cities, events, logos, match, names, perks, photos, reports, sections
+from . import arabic, cities, events, logos, match, names, perks, photos, reports, sections, social
 from .areas import add_areas
 from .certs import mark
 from .merge import merge
