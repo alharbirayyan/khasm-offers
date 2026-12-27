@@ -18,7 +18,7 @@ WIDE = 1900
 VERSION = 2  # raise it to have every flyer read again
 BY_HAND = {"Othaim", "Chiffon Salon", "Nahdi Pharmacy"}  # their items are read by eye
 UNIT = re.compile(r"\d ?(?:g|gm|gr|gms|kg|kgs|ml|l|ltr|lt|pcs|pc|cm|m|mtr|inch|w|s|'s|oz|sheets|tabs|caps)\b", re.I)
-STOP = re.compile(r"(?i)^(?:each|now|promo pack|special offer|best offers?|per kg|only|fresh|assorted|piece|pack|value pack|offers? per customer|free|new|save|sar)$|www\.|\.com|@|\+?966|download|app\b.*store|\bvalid\b|customer|reward|all items offers|days only|(?:two |three |\\d+ )?days? offer|days offer|terms|while stocks|purchase|vat\b|branch|scan here|follow us|whole new way|every point|closer to more|city ?fl?ow\w*[ _]?ar|inaam|experience nesto|unbeatable|year ?end|last chance")
+STOP = re.compile(r"(?i)^(?:each|now|promo pack|special offer|best offers?|per kg|only|fresh|assorted|piece|pack|value pack|offers? per customer|free|new|save|sar)$|www\.|\.com|@|\+?966|download|app\b.*store|\bvalid\b|customer|reward|all items offers|days only|(?:two |three |\\d+ )?days? offer|days offer|terms|while stocks|purchase|vat\b|branch|scan here|follow us|whole new way|every point|closer to more|better value|city ?fl?ow\w*[ _]?ar|inaam|experience nesto|unbeatable|year ?end|last chance")
 NUM = re.compile(r"^\D{0,3}?(\d{1,4})(?:\s*[.,:·]\s*(\d{2}))?\D{0,2}$")
 CENTS = re.compile(r"^\D{0,1}[.,:·]\s*(\d{2})\D{0,2}$")
 
@@ -41,7 +41,7 @@ class T:
 def engine():
     import logging
     from rapidocr import RapidOCR
-    e = RapidOCR()
+    e = RapidOCR(params={"Global.text_score": 0.02})  # the unclear lines are where the Arabic is
     logging.getLogger("RapidOCR").setLevel(logging.ERROR)
     return e
 
@@ -232,7 +232,7 @@ def anchors(ts, tall, tall_page, skip90=False, im=None):
     same = Counter(re.sub(r"\D", "", n["t"].s) for n in ns if not n["now"] and not n.get("label"))
     for n in ns:
         d = re.sub(r"\D", "", n["t"].s)
-        if not n["now"] and not n.get("label") and same[d] >= 3 and n["t"].p > .9:
+        if not n["now"] and not n.get("label") and same[d] >= 3 and len(d) > 1 and n["t"].p > .9:
             n.update(now=float(d), whole=same[d])
     tried = {side: give_names(ts, ns, tall, side, tall_page * .965) for side in ("left", "right", "mid")}
     side = max(tried, key=lambda s: tried[s][1])
@@ -433,7 +433,7 @@ def arabic_name(eng, im, part, ts):
     x0, x1 = min(t.x0 for t in part), max(t.x1 for t in part)
     got = []
     for _ in range(2):
-        row = [t for t in ts if id(t) not in mine and -h * .5 < top - t.y1 < h * .8 and .55 < t.h / h < 2 and min(t.x1, x1) - max(t.x0, x0) > min(t.x1 - t.x0, x1 - x0) * .4 and not looks_like_name(t, h)]
+        row = [t for t in ts if id(t) not in mine and -h * .8 < top - t.y1 < h * .9 and t.yc < top and .5 < t.h / h < 2.3 and min(t.x1, x1) - max(t.x0, x0) > min(t.x1 - t.x0, x1 - x0) * .4 and not looks_like_name(t, h)]
         if not row:
             break
         got.append(row)
@@ -515,11 +515,12 @@ def page_dates(ts, ends):
 def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset()):
     """[[x, y, w, h, name, Arabic name or 0, now or 0, was (0: none, -1: not clear)], ...] and the page's own dates. The boxes are each item's own rectangle."""
     from .cells import cells
-    ts, high = lines(eng, im), im.shape[0] / im.shape[1]
+    every, high = lines(eng, im), im.shape[0] / im.shape[1]
+    ts = [t for t in every if t.p >= .5]
     got = anchors(ts, tall or name_height([ts]), high, shop == "City Flower", im)
     out = []
     for i, (x0, y0, x1, y1) in zip(check(eng, im, got, ara, ts, shop == "City Flower"), cells(im, [i["core"] for i in got]) if got else []):
-        ar, sure = arabic_name(ara, im, i["part"], ts) if i["part"] else ("", 0)
+        ar, sure = arabic_name(ara, im, i["part"], every) if i["part"] else ("", 0)
         box = [round(float(v), 3) for v in (x0, y0 / high, x1 - x0, (y1 - y0) / high)]
         out.append([*box, i["name"], good_arabic(ar, sure, i["name"], words), i["now"] or 0, i["was"] or 0, int(bool(i.get("east"))), f"{ar} {sure:.2f} {i.get('votes')} {i.get('olds')}"])
     return out, page_dates(ts, ends)
