@@ -9,7 +9,7 @@
 
 Items of flyers are not here: care/FLYER-CHECK.md is for them. sh care/save.sh saves the results.
 """
-import json, sys
+import json, re, sys
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 
@@ -36,6 +36,8 @@ def doubt(o, now, usual):
         out.append((5, "a report about it could not be confirmed"))
     if not o.get("ar"):
         out.append((1, "no Arabic name"))
+    if re.search("[\u0621-\u064a]{2}", o["name"]):
+        out.append((2, "no English name"))
     if not o.get("img") and not any(h in o["url"] for h in BY_APP):
         out.append((1, "no photo"))
     if len(o["name"]) > 110 or o["name"].isupper():

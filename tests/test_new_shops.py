@@ -32,3 +32,18 @@ class NewShops(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_shops_of_27_december():
+    from collector.shops import furniture, gym_tools, nutrition, under
+    from datetime import date
+    card = lambda t, url: {"t": t, "url": url, "img": "https://a.sa/x.jpg", "alts": [], "text": " ".join(t)}
+    d = date(2026, 12, 27)
+    whey = nutrition(card(["Body Builder Iso 25000, 4 LB", "SAR", "299.00", "~399.00", "-25% OFF"], "https://mithaly.sa/en/body-builder-iso-25000"), d)
+    assert (whey["now"], whey["was"], whey["cat"]) == (299, 399, "Sports")
+    assert nutrition(card(["Body Builder Lipo Cut, 90 Capsules", "SAR", "59.00", "~182.16", "-67% OFF"], "https://mithaly.sa/en/lipo-cut"), d) is None
+    assert gym_tools(card(["قفازات ملاكمة VENUM سوداء", "~250", "~ر.س", "السعر الأصلي هو: 250ر.س.", "185", "ر.س"], "https://crossover-sa.com/product/gloves/"), d)["now"] == 185
+    assert gym_tools(card(["أجهزة", "~3500", "2900"], "https://crossover-sa.com/product-category/multi/"), d) is None
+    assert furniture(card(["Aprilyn Bed", "545", "~1,084"], "https://www.alrugaibfurniture.com/products/a"), d)["was"] == 1084
+    assert furniture(card(["Deanlow Bed", "1,080", "~1,245"], "https://www.alrugaibfurniture.com/products/b"), d) is None
+    assert under("Fahad Tools", "Home", "https://addfahad.com/offers", 5000, .2)(card(["كرسي عمل للورشة", "282", "~300"], "https://addfahad.com/p1"), d) is None
