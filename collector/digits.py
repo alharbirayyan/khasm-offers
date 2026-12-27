@@ -132,6 +132,8 @@ def price(im, box, loud=False):
     text, arabic, cents = "", False, False
     for x, y, w, h, pic in ps:
         tiny = tall * .22 < h < tall * .4 and h > w * 1.15 and y + h > foot - tall * .12 and (w > tall * .1 or cents) and text  # small halalas: ٢٣.99
+        if w < tall * .035 and h < tall * .4:  # a sliver of the edge of a digit
+            continue
         if h < tall * .4 and not tiny:  # a dot: the point stands on the line, ٠ stands higher
             mid = y + h / 2
             if w > tall * .4:
@@ -154,7 +156,7 @@ def price(im, box, loud=False):
         k, sure, more = name_of(pic)
         if loud:
             print("    ", k, round(sure, 2), round(more, 2), end=";")
-        if (sure < .8 or more < .06) and (sure < .66 or more < .3):
+        if (sure < .8 or more < .06) and (sure < .6 or more < (.15 if small and cents else .3)):
             return None, arabic
         text += k[1:]
         arabic = arabic or k in ("a2", "a3", "a4", "a6", "a7", "a8")
