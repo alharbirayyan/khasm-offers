@@ -716,6 +716,15 @@ def main(argv):
     elif argv[0] == "try":
         eng, ara = engine(), arabic_engine()
         f = next(f for f in data["flyers"] if f["shop"] == argv[1])
+        if f.get("pdf"):  # is there text in the file itself?
+            import io
+            import pypdfium2
+            from .areas import get
+            pdf = pypdfium2.PdfDocument(io.BytesIO(get(f["pdf"], BOT, {})))
+            for n in map(int, argv[2].split(",")):
+                t = pdf[n - 1].get_textpage()
+                kinds = Counter(type(o).__name__ + str(o.type) for o in pdf[n - 1].get_objects())
+                print("TEXT", f["shop"], n, t.count_chars(), repr(t.get_text_bounded()[:300]), dict(kinds))
         read_flyer(eng, ara, f, BOT, [], {int(n) for n in argv[2].split(",")}, True, words)
     elif argv[0] == "read":
         eng, ara, seen, start = engine(), arabic_engine(), [], time.time()
