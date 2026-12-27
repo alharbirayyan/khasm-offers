@@ -98,6 +98,15 @@ def name_height(pages):
     return float(np.median(h)) if h else .015
 
 
+def whole(ts, ps):
+    """Big numbers without halalas, such as 11. They own their name, but their price is not said: it could be a number on a packet."""
+    if not ps:
+        return []
+    usual = float(np.median(sorted(q[0].h for q in ps)[len(ps) // 2:]))
+    mine = [q[0] for q in ps]
+    return [t for t in ts if re.fullmatch(r"\D{0,2}\d{1,3}\D?", t.s) and t.p > .85 and t.h > usual * .8 and not any(t.x0 < o.x1 and o.x0 < t.x1 and t.y0 < o.y1 and o.y0 < t.y1 for o in mine)]
+
+
 def split(ps, skip90=False):
     """The big numbers are prices now, and a number that touches one is its old price. When both are written as big, the lower one is the price now."""
     ends = Counter(round(q[1] % 1 * 100) for q in ps)
@@ -185,7 +194,9 @@ def give_names(ts, ns, tall, side, foot=9):
     for n in ns:
         got = all_[id(n)]
         if got:
-            part, name, d, unit = min(got, key=lambda g: abs(g[2] - usual) - (.09 if g[3] else 0) - .0015 * min(len(g[1]), 30))
+            part, name, d, unit = min(got, key=lambda g: abs(g[2] - usual) - (.04 if g[3] else 0) - .0015 * min(len(g[1]), 30))
+            if abs(d - usual) > .07 and not unit or len(name.split()) < 2 and not unit and abs(d - usual) > .03:
+                continue  # words on a packet
             out[id(n)] = (part, name)
             cost += min(abs(part[0].xc - n["t"].xc), .3)
     used = {id(t) for part, _ in out.values() for t in part}
@@ -211,7 +222,9 @@ def was_of(n):
 
 def page_items(ts, tall, tall_page, skip90=False):
     """Items of one page: name, now, was, box as parts of the page. tall_page: the page's height, in widths."""
-    ns = split(prices(ts), skip90)
+    ps = prices(ts)
+    ns = split(ps, skip90)
+    ns += [{"t": t, "now": 0.0, "sure": False, "near": []} for t in whole(ts, [(n["t"],) for n in ns])] if ns else []
     if not ns:
         return [], None
     tried = {side: give_names(ts, ns, tall, side, tall_page * .965) for side in ("left", "right", "mid")}
@@ -277,6 +290,12 @@ def fair(v):
 EAST = str.maketrans("٠١٢٣٤٥٦٧٨٩٫۰۱۲۳۴۵۶۷۸۹", "0123456789.0123456789")
 
 
+def tidy_arabic(text):
+    """The reader leaves out some digits: a unit without its number goes too."""
+    text = re.sub(r"\s+", " ", re.sub(r"(?<![\d٠-٩] )(?<![\d٠-٩])(?<!\S)(?:غ|غم|جم|جرام|غرام|مل|كجم|كج|لتر|تر|بوصة|فولت|حبة|منديل)(?!\S)", " ", text)).strip(" -–.,،/×+")
+    return text if len(ARABIC.findall(text)) >= 4 else 0
+
+
 def second(ara, im, t):
     """The Arabic reader's opinion on a number, at three sizes: it knows 25.99 and ٢٥.99. Returns (values, whether Arabic digits were seen)."""
     import cv2
@@ -300,28 +319,20 @@ def second(ara, im, t):
 
 
 def check(eng, im, items, ara=None):
-    """A price is kept when two of four readings agree, no other pair does, and the second reader agrees too. An old price (it is crossed out) only when all readings do."""
+    """A price is kept when three of four readings agree, an old price (it is crossed out) only when all do. Arabic digits are not trusted."""
     for i in items:
         votes = Counter([i["now"]] * bool(i["sure"]) + [v for v in again(eng, im, i["p"], ((48, .04), (64, .12), (40, .2))) if v])
         v, n = votes.most_common(1)[0] if votes else (None, 0)
         i["votes"] = dict(votes)
         i["now"] = v if n >= 2 and fair(v) and not (n == 2 and len(votes) == 2 and 2 in list(votes.values())[1:]) else None
-        east = False
-        if ara:
-            two, east = second(ara, im, i["p"])
-            i["two"] = two
-            if east:  # Arabic digits: only this reader knows them
-                best, n = Counter(x for x in two if x).most_common(1)[0] if any(two) else (None, 0)
-                i["now"] = best if n >= 2 and fair(best) else None
-            elif two.count(i["now"]) < 1:
-                i["now"] = None
+        east = bool(ara) and second(ara, im, i["p"])[1]
+        i["east"] = east
+        if n < 3 or east:  # Arabic digits: 25.99 written as ٢٥.99 is read as something else
+            i["now"] = None
         if i["was"]:
             olds = again(eng, im, i["old"], ((48, .04), (64, .15), (96, .06)))
-            if ara:
-                two, e = second(ara, im, i["old"])
-                olds.append(i["was"] if i["was"] in two and not e else None)
             i["olds"] = [i["was"]] + olds
-            if i["now"] is None or east or not fair(i["was"]) or any(o != i["was"] for o in olds) or not i["now"] * 1.02 < i["was"] < i["now"] * 6:
+            if i["now"] is None or not fair(i["was"]) or any(o != i["was"] for o in olds) or not i["now"] * 1.02 < i["was"] < i["now"] * 6:
                 i["was"] = None
     return items
 
@@ -400,7 +411,7 @@ def read_page(eng, im, tall, shop, ends, ara=None):
     out = []
     for i in check(eng, im, got, ara):
         ar, sure = arabic_name(ara, im, i["part"], ts)
-        out.append([*i["box"], i["name"], ar if sure >= .9 else 0, i["now"] or 0, i["was"] or 0, f"{ar} {sure:.2f} {i.get('votes')} {i.get('two')} {i.get('olds')}"])
+        out.append([*i["box"], i["name"], tidy_arabic(ar) if sure >= .9 else 0, i["now"] or 0, i["was"] or 0, int(bool(i.get("east"))), f"{ar} {sure:.2f} {i.get('votes')} {i.get('two')} {i.get('olds')}"])
     return out, page_dates(ts, ends)
 
 
@@ -411,7 +422,7 @@ def print_of(im):
 
 def read_flyer(eng, ara, f, bot, seen, only=None, loud=False):
     from .areas import pages
-    out, notes = {}, {}
+    out, notes, east = {}, {}, []
     for n, im in enumerate(pages(f, bot, {}, WIDE, only), 1):
         if im is None or only and n not in only:
             continue
@@ -429,13 +440,19 @@ def read_flyer(eng, ara, f, bot, seen, only=None, loud=False):
             seen.append((mark, same))
         got, (last, few) = same
         if got:
-            out[str(n)] = [g[:8] for g in got]
+            out[str(n)] = [list(g[:8]) for g in got]
         if last or few is not None:
             notes[str(n)] = [last or 0, few or 0]
+        if got and sum(g[8] for g in got) >= max(2, len(got) * .15):
+            east.append(n)
         if loud:
             print(f"--- {f['shop']} page {n}: {len(got)} items, own dates {last}, days only {few}")
             for g in got:
-                print("   ", g[4], "|", g[8], "|", g[6], "was", g[7], g[:4])
+                print("   ", g[4], "|", g[9], "|", g[6], "was", g[7], g[:4])
+    if len(east) > len(out) * .2:  # a flyer with Arabic digits: none of its numbers is said
+        for page in out.values():
+            for g in page:
+                g[6] = g[7] = 0
     return out, notes
 
 
