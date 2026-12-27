@@ -9,7 +9,7 @@ from urllib.parse import urlparse
 from protego import Protego
 from playwright.sync_api import sync_playwright
 
-from . import ninja
+from . import generic, ninja
 from .areas import add_areas
 from .flyers import FLYERS, find
 from .run import BOT, visit
@@ -90,6 +90,10 @@ def main(urls):
             if url.startswith("pdf:"):  # when a flyer file was changed, how long it is, and the lines in it that look like dates
                 pdf_dates(browser, url[4:])
                 continue
+            if url.startswith("names:"):  # the whole name of each item, such as names:https://ingcoksa.com/ar/offers
+                entry = next((e for e in SHOPS if urlparse(url[6:]).hostname.split(".", 1)[-1] in e["pages"][0] or urlparse(url[6:]).hostname in e["pages"][0]), None)
+                got = visit(browser, {**shop("Names", "Test", url[6:], scroll=30, script=(entry or {}).get("script", generic.JS)), "parser": lambda c, _: print("NAME", c["url"].split("?")[0], "|", (max([x for x in c.get("alts", []) if generic.words(x) > 2] or [x for x in c["t"] if not x.startswith("~")], key=len))[:200])}, date.today())
+                continue
             if url.startswith("look:"):  # a shop's website: does it open, what does its rules file say, and which pages speak of offers
                 look(browser, url[5:])
                 continue
@@ -122,4 +126,4 @@ def main(urls):
 
 
 if __name__ == "__main__":
-    main([u for u in " ".join(sys.argv[1:]).split() if u.startswith(("https://", "flyers:", "look:https://", "pdf:https://"))][:60])
+    main([u for u in " ".join(sys.argv[1:]).split() if u.startswith(("https://", "names:https://", "flyers:", "look:https://", "pdf:https://"))][:60])
