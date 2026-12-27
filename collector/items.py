@@ -5,6 +5,7 @@ the name is the small line below it. What is not certain is left out: the app th
 """
 import json
 import pathlib
+import functools
 import re
 import sys
 import time
@@ -16,11 +17,11 @@ import numpy as np
 
 WIDE = 1900
 FINE = 3400  # for the small Arabic letters
-VERSION = 2
-LATER = {"Nesto": 4, "Alwafa Hypermarket": 4}  # shops whose reading changed after that  # raise it to have every flyer read again
+VERSION = 5
+LATER = {}  # shops whose reading changed after that  # raise it to have every flyer read again
 BY_HAND = {"Othaim", "Chiffon Salon", "Nahdi Pharmacy"}  # their items are read by eye
 UNIT = re.compile(r"\d ?(?:g|gm|gr|gms|kg|kgs|ml|l|ltr|lt|pcs|pc|cm|m|mtr|inch|w|s|'s|oz|sheets|tabs|caps)\b", re.I)
-STOP = re.compile(r"(?i)^(?:each|now|promo pack|special offer|best offers?|per kg|only|fresh|assorted|piece|pack|value pack|offers? per customer|free|new|save|sar)$|www\.|\.com|@|\+?966|download|app\b.*store|\bvalid\b|customer|reward|all items offers|days only|(?:two |three |\\d+ )?days? offer|days offer|terms|while stocks|purchase|vat\b|branch|scan here|follow us|whole new way|every point|closer to more|better value|city ?fl?ow\w*[ _]?ar|inaam|experience nesto|unbeatable|year ?end|last chance")
+STOP = re.compile(r"(?i)^(?:each|now|promo pack|special offer|best offers?|per kg|only|fresh|assorted|piece|pack|value pack|offers? per customer|free|new|save|sar)$|www\.|\.com|@|\+?966|download|app\b.*store|\bvalid\b|(?:sun|mon|tues|wednes|thurs|fri|satur)day|anniversary|booklet|piece for each|promotional|customer|reward|all items offers|days only|(?:two |three |\\d+ )?days? offer|days offer|terms|while stocks|purchase|vat\b|branch|scan here|follow us|whole new way|every point|closer to more|better value|city ?fl?ow\w*[ _]?ar|inaam|experience nesto|unbeatable|year ?end|last chance")
 NUM = re.compile(r"^\D{0,3}?(\d{1,4})(?:\s*[.,:·]\s*(\d{2}))?\D{0,2}$")
 CENTS = re.compile(r"^\D{0,1}[.,:·]\s*(\d{2})\D{0,2}$")
 
@@ -234,14 +235,15 @@ def was_of(n):
     return old[0] if len({v for _, v in old}) == 1 else (None, None)
 
 
-def anchors(ts, tall, tall_page, skip90=False, im=None):
+def anchors(ts, tall, tall_page, skip90=False, im=None, arab=()):
     """Everything that is one item of the page: [{core, name, part, n}]. A price whose name was not read is there too, without a name."""
     ps = prices(ts)
     ns = split(ps, skip90)
     ns += [{"t": t, "now": 0.0, "sure": False, "near": []} for t in whole(ts, [(n["t"],) for n in ns])] if ns else []
     if im is not None and ns:  # labels whose number was not read
         from .cells import tags
-        at = [(n["t"].x0, n["t"].y0, n["t"].x1, n["t"].y1) for n in ns if n["now"]]
+        often = Counter(re.sub(r"\D", "", n["t"].s) for n in ns if not n["now"])
+        at = [(n["t"].x0, n["t"].y0, n["t"].x1, n["t"].y1) for n in ns if n["now"] or often[re.sub(r"\D", "", n["t"].s)] >= 2]
         ns += [{"t": T(*map(float, b), "", 0), "now": 0.0, "sure": False, "near": [], "label": True} for b in tags(im, at) if not any(b[0] < o["t"].x1 and o["t"].x0 < b[2] and b[1] < o["t"].y1 and o["t"].y0 < b[3] for o in ns)]
     same = Counter(re.sub(r"\D", "", n["t"].s) for n in ns if not n["now"] and not n.get("label"))
     for n in ns:
@@ -285,7 +287,9 @@ def anchors(ts, tall, tall_page, skip90=False, im=None):
     left = [t for t in ts if id(t) not in used and looks_like_name(t, tall) and .8 < t.h / tall < 1.3 and t.y1 < tall_page * .965]
     for part, name in blocks(left):
         x0, y0, x1, y1 = min(t.x0 for t in part), min(t.y0 for t in part), max(t.x1 for t in part), max(t.y1 for t in part)
-        if not UNIT.search(name) or len(name.split()) < 2 or len(name) < 10 or len(part) > 4:
+        if NOT_NAME.search(name) or len(name.split()) < 2 or len(name) < 9 or len(part) > 4:
+            continue
+        if not UNIT.search(name) and not any(-(y1 - y0) < y0 - b.y1 < (y1 - y0) * 1.2 and b.yc < y0 and min(b.x1, x1) - max(b.x0, x0) > min(b.x1 - b.x0, x1 - x0) * .5 for b in arab):  # a name has its Arabic right above it
             continue
         if any(x0 < i["core"][2] and i["core"][0] < x1 and -.02 < i["core"][3] - y1 < .22 for i in out):  # words in the picture above a price
             continue
@@ -575,9 +579,9 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
     """[[x, y, w, h, name, Arabic name or 0, now or 0, was (0: none, -1: not clear)], ...] and the page's own dates. The boxes are each item's own rectangle."""
     from .cells import cells
     ts, high = lines(eng, im), im.shape[0] / im.shape[1]
-    got = anchors(ts, tall or name_height([ts]), high, shop == "City Flower", im)
     clear = lambda b: any(t.p > .8 and sum(c.isascii() and c.isalpha() for c in t.s) > 3 and abs(t.yc - b.yc) < b.h * .4 and min(t.x1, b.x1) - max(t.x0, b.x0) > (b.x1 - b.x0) * .5 for t in ts)
-    every = [b for b in places(eng, im) if not clear(b)] if ara else []
+    every = [b for b in places(eng, im) if not clear(b)]
+    got = anchors(ts, tall or name_height([ts]), high, shop == "City Flower", im, every)
     if shop in LABELS and ts:
         from .digits import labels
         if len(labels(im if fine is None else fine, (0, 0, 1, high), "navy")) > 1:  # each item has a red price and a card price: the name counts them
@@ -644,15 +648,70 @@ HOUSE = re.compile(r"\b(?:frying pan|fry ?pan|casserole|cookware|cooking pot|din
 WEAR = re.compile(r"\b(?:t-?shirts?|shirts?|trousers?|pants|jeans|jackets?|hoodies?|sweat(?:er|shirt)s?|pyjamas?|pajamas?|socks|shoes?|sandals?|slippers?|sneakers?|abaya|thobe|underwear|vest|boxers?|leggings)\b", re.I)
 
 
+SPELLING = pathlib.Path(__file__).resolve().parent.parent / "data" / "spelling.txt"
+NOT_NAME = re.compile(r"(?i)^(?:(?:sun|mon|tues|wednes|thurs|fri|satur)day\b.*|offers? available.*|pay in \d.*|also available|only on selected.*|onlyon.*|net (?:weight|wetght).*|size \d.*|tizen.*|whiter teeth.*|booklet.*|anniversary.*|.*conditions? apply.*|.*\bstreet\b.*|.*driving school.*|.*offe?rs? from \d.*|"
+                      r"while stock.*|best price|better value.*|made in.*|.*installments?.*|.*\bos updates|free gift|gift inside|new arrivals?|special price|hot deals?|big deals?|assorted.{0,6}|pack.{0,4})$")
+LOOKS = str.maketrans("OSIlBTZ", "0511812")
+
+
+@functools.lru_cache(1)
+def spelling():
+    out = {}
+    for line in SPELLING.read_text("utf-8").splitlines():
+        if "=" in line and not line.startswith("#"):
+            k, _, v = line.partition("=")
+            out[tuple(k.split())] = "" if v.strip() == "-" else v.strip()
+    return out
+
+
+def units(n):
+    """Sizes with letters in place of digits: SOOmI is 500ml, 1.SLt is 1.5Lt, 4200R is 420 g."""
+    n = re.sub(r"\b([\dS]{2,4})[0O]R\b", lambda m: m[1].replace("S", "5") + " g", n)
+    n = re.sub(r"\b([\dS][\dO]{1,3})\s?G[AHKOBR]\b", lambda m: m[1].replace("S", "5").replace("O", "0") + " g", n)
+    n = re.sub(r"\b(\d{1,2})0Z\b", r"\1 oz", n)
+    n = re.sub(r"\b([BST])[o0O]{2}(?=\s?(?:g|m)[a-z]?\b)", lambda m: {"B": "8", "S": "5", "T": "7"}[m[1]] + "00", n)
+    n = re.sub(r"(?<=\d[xX*])[Il](?=\s?(?:l|k)[a-z]*\b)", "1", n, flags=re.I)
+
+    def one(m):
+        num, unit = m[1], m[2]
+        if not re.search(r"\d", num) and (len(num) < 3 or num.isdigit()):
+            return m[0]
+        unit = "ml" if unit.lower() in ("mi", "mt") else unit
+        return num.translate(LOOKS) + unit
+    return re.sub(r"(?<![A-WYZa-wyz])((?:[\dOSIlBTZ]+[.,])?[\dOSIlBTZ]+)(\s?(?i:gms?|gr|g|ml|mi|mt|ltrs?|lt|l|kgs?|oz|pcs?|cm|mm|w))(?![A-Za-z])", one, n)
+
+
 def tidy_name(name):
-    """What is left of the price or of a badly read number in a name."""
+    """What is left of the price or of a badly read number in a name, and the words of data/spelling.txt."""
     n = re.sub(r"(?i)^val\w+ until \S+\s*", "", name)
+    n = re.sub(r"(?i)^no arabic\s+", "", n)
+    n = re.sub(r"(?i)^on purchase of.*?\bget(?: one)?\b", "", n)
     n = re.sub(r"\s*\b(?:SAR|SR)\.?\s*\d+(?:\.\d+)?(?:\s*only)?\b", "", n, flags=re.I)
-    n = re.sub(r"\b(\d*)([SO]*O[SO]*)(?=\s?(?:gm?|ml|kg|pcs)\b)", lambda m: m[1] + m[2].replace("O", "0").replace("S", "5") if m[1] or m[2][0] == "S" else m[0], n, flags=re.I)
+    n = units(n)
     n = re.sub(r"(?<![A-Za-z0-9.])[Il](?=(?:kg|ltr|lt)\b)", "1", n, flags=re.I)
-    n = re.sub(r"(?<=\d\.)S(?=\s?(?:l|k)[a-z]*\b)|(?<![A-Za-z0-9])S(?=(?:kg|ltr)\b)", "5", n)
     n = re.sub(r"\b(?:on purchase of|only|offer)\s*$", "", n, flags=re.I)
-    return re.sub(r"\s{2,}", " ", n).strip(" -,.&/+")
+    fix, out = spelling(), []
+    bits = re.split(r"([A-Za-z']+)", n)
+    k = 1
+    while k < len(bits):
+        for w in (4, 3, 2, 1):
+            words = bits[k:k + 2 * w:2]
+            gaps = bits[k + 1:k + 2 * w - 1:2]
+            if len(words) == w and all(re.fullmatch(r"[ &]+", g) for g in gaps):
+                key = tuple(re.findall(r"[a-z']+|&", "".join(bits[k:k + 2 * w - 1]).lower()))
+                if key in fix:
+                    new = fix[key]
+                    glue = " " if new and bits[k - 1][-1:].isdigit() and not new[0].isdigit() else ""
+                    bits[k] = glue + new
+                    for q in range(k + 1, k + 2 * w - 1):
+                        bits[q] = ""
+                    break
+        k += 2 * w if w > 1 else 2
+    n = "".join(bits)
+    n = re.sub(r"(?<=[a-z])(?=\d)", " ", n) if re.search(r"[a-z]{4,}\d", n) else n
+    n = re.sub(r"\s+,|,\s*(?=[,/])", ",", n)
+    n = re.sub(r"\s+/\s*|\s*/\s+", " / ", re.sub(r"/\s*(?=/)", "", n))
+    return re.sub(r"\s{2,}", " ", n).strip(" -,.&/+:;*\\\"'")
 
 
 BIG = re.compile(r"\b(?:w\.? ?machine|washing machine|refrigerator|fridge|freezer|tv|television|sound ?bar|laptop|tab|tablet pc|iphone|galaxy [asz]\d|smart ?phone|cooking range|air ?fryer|coffee (?:maker|machine)|espresso|food processor|epilator|(?:g\.? ?)?steamer|steam iron|scooter|bi(?:cycle|ke)|mixer|grinder|blender|cookware|cooking set|luggage|trolley|lenovo|notebook \d|honor pad|keyboard|qled|led tv|dispen[sc]er|dispnsr|shaver|trimmer|speaker|microwave|oven|vacuum cleaner|water dispenser|"
@@ -710,7 +769,19 @@ def speller(names, good):
     return lambda n: re.sub(r"(?<![A-Za-z])[A-Za-z]+(?![A-Za-z])", fix, n)
 
 
-def finish(have, flyers, good=()):
+def arabic_words():
+    from .translate import LIST
+    return frozenset(re.findall(r"[\u0621-\u064a]{2,}", LIST.read_text("utf-8")))
+
+
+def known_arabic(text, good):
+    """What the reader made of the Arabic on the flyer, only when every word is one that we use ourselves."""
+    text = re.sub(r"\s(?:التر|الر|تر|حبه|اجم|جم)(?=\s|$)", "", str(text or ""))
+    words = re.findall(r"[\u0621-\u064a]{2,}", text)
+    return text if words and all(w in good or w.startswith("ال") and w[2:] in good for w in words) else 0
+
+
+def finish(have, flyers, good=(), good_ar=frozenset()):
     """Every row: a tidy name, and its section when that is not the flyer's."""
     from .sections import section
     from .translate import JUNK, arabic
@@ -726,9 +797,11 @@ def finish(have, flyers, good=()):
                 r[4] = spell(tidy_name(r[4]))
                 if not re.search(r"[A-Za-z]{4}", r[4]) or re.search(r"(?i)^(?:item|offer|price|days?)$", r[4]):
                     r[4] = ""  # no real word: the picture shows what it is
+                if NOT_NAME.search(r[4]):
+                    r[4], r[5] = "", 0
                 if JUNK.search(r[4]) and not r[5]:  # what a phone can do, not its name
                     r[4] = ""
-                r[5] = arabic(r[4], full=True) or (0 if re.search("عرام|طليب|شعور|ببسي|غرام$", str(r[5])) else r[5]) or arabic(r[4]) if r[4] else 0
+                r[5] = arabic(r[4], full=True) or known_arabic(r[5], good_ar) or arabic(r[4]) if r[4] else 0
                 own = "Grocery" if cat[i] == "Home" else cat[i]
                 s = section({"name": r[4], "shop": shop[i], "cat": own}, {})
                 if s == own:
@@ -814,7 +887,7 @@ def main(argv):
             have.update(json.loads(pathlib.Path(p).read_text("utf-8")))
         now = {f["id"] for f in data["flyers"]}
         have = {i: v for i, v in have.items() if i in now}
-        have = finish(have, data["flyers"], [o["name"] for o in data["offers"]])
+        have = finish(have, data["flyers"], [o["name"] for o in data["offers"]], words | arabic_words())
         file.write_text("{" + ",\n".join(json.dumps(i) + ":" + json.dumps(v, ensure_ascii=False, separators=(",", ":")) for i, v in have.items()) + "}\n", "utf-8")
         print(len(have), "flyers with items")
 
