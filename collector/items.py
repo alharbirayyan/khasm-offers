@@ -15,7 +15,7 @@ from datetime import date
 import numpy as np
 
 WIDE = 1900
-VERSION = 1  # raise it to have every flyer read again
+VERSION = 2  # raise it to have every flyer read again
 BY_HAND = {"Othaim", "Chiffon Salon", "Nahdi Pharmacy"}  # their items are read by eye
 UNIT = re.compile(r"\d ?(?:g|gm|gr|gms|kg|kgs|ml|l|ltr|lt|pcs|pc|cm|m|mtr|inch|w|s|'s|oz|sheets|tabs|caps)\b", re.I)
 STOP = re.compile(r"(?i)^(?:each|now|promo pack|special offer|best offers?|per kg|only|fresh|assorted|piece|pack|value pack|offers? per customer|free|new|save|sar)$|www\.|\.com|@|\+?966|download|app\b.*store|\bvalid\b|customer|reward|all items offers|days only|(?:two |three |\\d+ )?days? offer|days offer|terms|while stocks|purchase|vat\b|branch|scan here|follow us|whole new way|every point|closer to more|city ?fl?ow\w*[ _]?ar|inaam|experience nesto|unbeatable|year ?end|last chance")
@@ -220,46 +220,70 @@ def was_of(n):
     return old[0] if len({v for _, v in old}) == 1 else (None, None)
 
 
-def page_items(ts, tall, tall_page, skip90=False):
-    """Items of one page: name, now, was, box as parts of the page. tall_page: the page's height, in widths."""
+def anchors(ts, tall, tall_page, skip90=False, im=None):
+    """Everything that is one item of the page: [{core, name, part, n}]. A price whose name was not read is there too, without a name."""
     ps = prices(ts)
     ns = split(ps, skip90)
     ns += [{"t": t, "now": 0.0, "sure": False, "near": []} for t in whole(ts, [(n["t"],) for n in ns])] if ns else []
-    if not ns:
-        return [], None
+    if im is not None and ns:  # labels whose number was not read
+        from .cells import tags
+        at = [(n["t"].x0, n["t"].y0, n["t"].x1, n["t"].y1) for n in ns if n["now"]]
+        ns += [{"t": T(*map(float, b), "", 0), "now": 0.0, "sure": False, "near": [], "label": True} for b in tags(im, at) if not any(b[0] < o["t"].x1 and o["t"].x0 < b[2] and b[1] < o["t"].y1 and o["t"].y0 < b[3] for o in ns)]
+    same = Counter(re.sub(r"\D", "", n["t"].s) for n in ns if not n["now"] and not n.get("label"))
+    for n in ns:
+        d = re.sub(r"\D", "", n["t"].s)
+        if not n["now"] and not n.get("label") and same[d] >= 3 and n["t"].p > .9:
+            n.update(now=float(d), whole=same[d])
     tried = {side: give_names(ts, ns, tall, side, tall_page * .965) for side in ("left", "right", "mid")}
     side = max(tried, key=lambda s: tried[s][1])
-    names = tried[side][0]
-    out = []
+    names, out = tried[side][0], []
     for n in ns:
-        if id(n) not in names:
-            continue
-        part, name = names[id(n)]
-        if len(name.split()) < 2 and not UNIT.search(name) and len(part) == 1 and n["now"] % 1 == 0:  # a word and a number on a packet
+        part, name = names.get(id(n), ([], ""))
+        if part and len(name.split()) < 2 and not UNIT.search(name) and len(part) == 1 and n["now"] % 1 == 0:  # a word and a number on a packet
+            part, name = [], ""
+        if not part and not n["now"] and not n.get("label") or not part and not n["sure"] and re.fullmatch(r"\d{3}\D*", n["t"].s):
             continue
         p = n["t"]
-        ny0, ny1, nx0, nx1 = min(t.y0 for t in part), max(t.y1 for t in part), min(t.x0 for t in part), max(t.x1 for t in part)
-        x0, y0, x1, y1 = min(p.x0, nx0), p.y0, max(p.x1, nx1), max(p.y1, ny1)
-        out.append({"n": n, "part": part, "name": tidy(name), "now": n["now"], "sure": n["sure"], "old": was_of(n)[0], "was": was_of(n)[1], "core": (x0, y0, x1, y1), "p": p})
-    if len(out) > 3:  # a name that stands elsewhere than the others belongs to a price that was not seen
-        off = [(min(t.x0 for t in i["part"]) + max(t.x1 for t in i["part"])) / 2 - i["p"].xc for i in out]
+        all_ = [p, *part, *[q[0] for q in n["near"]]]
+        out.append({"n": n, "part": part, "name": tidy(name), "now": n["now"], "sure": n["sure"], "whole": n.get("whole"), "old": was_of(n)[0], "was": was_of(n)[1], "p": p, "side": side,
+                    "core": (min(t.x0 for t in all_), min(t.y0 for t in all_), max(t.x1 for t in all_), max(t.y1 for t in all_))})
+    named = [i for i in out if i["part"]]
+    if len(named) > 3:  # a name that stands elsewhere than the others belongs to a price that was not seen
+        off = [(min(t.x0 for t in i["part"]) + max(t.x1 for t in i["part"])) / 2 - i["p"].xc for i in named]
         mid = float(np.median(off))
-        out = [i for i, d in zip(out, off) if abs(d - mid) < .13]
-    # the room of each item: sideways to its neighbours, and up to what is above when the price stands low
-    for i in out:
-        x0, y0, x1, y1 = i["core"]
-        p = i["p"]
-        near = min(t.y0 for t in i["part"]) - p.y1 < .05
-        if near:
-            above = [o["core"][3] for o in out if o is not i and o["core"][3] < y0 and min(x1, o["core"][2]) - max(x0, o["core"][0]) > -.02]
-            y0 = max(above + [y0 - .3, 0])
-        row = [o["p"] for o in out if o is not i and o["p"].y0 < y1 and o["core"][3] > p.y0]
-        if side == "left":
-            x1 = max(x1, min([o.x0 - .01 for o in row if o.x0 > p.x1] + [p.x0 + .36, .99]))
-        else:
-            x0 = min(x0, max([o.x1 + .01 for o in row if o.x1 < p.x0] + [p.x1 - .36, .01]))
-        i["box"] = [round(float(v), 3) for v in (x0, y0 / tall_page, x1 - x0, (min(y1 + .008, tall_page) - y0) / tall_page)]
-    return out, side
+        for i, d in zip(named, off):
+            if abs(d - mid) >= .13:
+                i["odd"] = True
+        out = [i for i in out if not i.get("odd")]
+        named = [i for i in out if i["part"]]
+    # a price on a sticker, in the picture of an item
+    over = lambda i: any(o is not i and o["p"].y0 > i["p"].y0 and o["p"].y0 - i["p"].y1 < .13 and i["p"].x0 < o["core"][2] and o["core"][0] < i["p"].x1 for o in named)
+    out = [i for i in out if i["part"] or not over(i)]
+    named = [i for i in out if i["part"]]
+    if named:  # the room of a name that was not read
+        dx0, dx1, dy = (float(np.median([v(i) for i in named])) for v in (lambda i: min(t.x0 for t in i["part"]) - i["p"].x0, lambda i: max(t.x1 for t in i["part"]) - i["p"].x1, lambda i: max(t.y1 for t in i["part"]) - i["p"].y1))
+        for i in out:
+            if not i["part"]:
+                a = i["core"]
+                i["core"] = (min(a[0], i["p"].x0 + max(dx0, 0) * .5), a[1], max(a[2], i["p"].x1 + min(dx1, 0)), min(max(a[3], i["p"].y1 + dy), tall_page))
+    # names under a price that was not read, such as one in Arabic digits
+    used = {id(t) for i in out for t in i["part"]}
+    left = [t for t in ts if id(t) not in used and looks_like_name(t, tall) and .8 < t.h / tall < 1.3 and t.y1 < tall_page * .965]
+    for part, name in blocks(left):
+        x0, y0, x1, y1 = min(t.x0 for t in part), min(t.y0 for t in part), max(t.x1 for t in part), max(t.y1 for t in part)
+        if not UNIT.search(name) or len(name.split()) < 2 or len(name) < 10 or len(part) > 4:
+            continue
+        if any(x0 < i["core"][2] and i["core"][0] < x1 and -.02 < i["core"][3] - y1 < .22 for i in out):  # words in the picture above a price
+            continue
+        t = part[0]
+        bare = [i for i in out if not i["part"] and -.01 < y0 - i["p"].y1 < .09 and x0 < i["p"].x1 + .1 and i["p"].x0 - .1 < x1]
+        if bare:  # the price above it had no name yet
+            i = min(bare, key=lambda i: abs((x0 + x1) / 2 - i["p"].xc))
+            p = i["p"]
+            i.update(part=part, name=tidy(name), core=(min(x0, p.x0), min(p.y0, i["core"][1]), max(x1, p.x1), max(y1, p.y1)))
+            continue
+        out.append({"n": {"t": t, "now": 0.0, "near": []}, "part": part, "name": tidy(name), "now": 0.0, "sure": False, "old": None, "was": None, "p": T(x0, y0, x1, y1, "", 0), "side": side, "core": (x0, y0, x1, y1)})
+    return out
 
 
 def again(eng, im, t, ways):
@@ -290,12 +314,6 @@ def fair(v):
 EAST = str.maketrans("٠١٢٣٤٥٦٧٨٩٫۰۱۲۳۴۵۶۷۸۹", "0123456789.0123456789")
 
 
-def tidy_arabic(text):
-    """The reader leaves out some digits: a unit without its number goes too."""
-    text = re.sub(r"\s+", " ", re.sub(r"(?<![\d٠-٩] )(?<![\d٠-٩])(?<!\S)(?:غ|غم|جم|جرام|غرام|مل|كجم|كج|لتر|تر|بوصة|فولت|حبة|منديل)(?!\S)", " ", text)).strip(" -–.,،/×+")
-    return text if len(ARABIC.findall(text)) >= 4 else 0
-
-
 def second(ara, im, t):
     """The Arabic reader's opinion on a number, at three sizes: it knows 25.99 and ٢٥.99. Returns (values, whether Arabic digits were seen)."""
     import cv2
@@ -318,22 +336,82 @@ def second(ara, im, t):
     return out, east
 
 
-def check(eng, im, items, ara=None):
-    """A price is kept when three of four readings agree, an old price (it is crossed out) only when all do. Arabic digits are not trusted."""
+def old_line(ts, i, skip90=False):
+    """The line with the crossed-out price: smaller than the price, right above or right below it. It can also hold the new price in Arabic digits."""
+    p, best = i["p"], None
+    for t in ts:
+        if t is p or not p.x0 - p.h * 1.3 < t.xc < p.x1 + p.h * .9 or not p.h * .2 < t.h < p.h * .9:
+            continue
+        above, below = -p.h * 1.1 < t.yc - p.y0 < p.h * .12, -p.h * .1 < t.yc - p.y1 < p.h * .75
+        digits = re.search(r"\d{2,}", t.s)
+        if not (above or below) or not digits or sum(c.isalpha() and c.isascii() for c in t.s) > 4 or any(t is n for n in i["part"]) or CENTS.match(t.s) or skip90 and re.search(r"[.,:]\s?9[0O]\D*$", t.s):
+            continue
+        d = abs(t.yc - (p.y0 if above else p.y1)) + abs(t.xc - p.xc) * .3
+        if best is None or d < best[0]:
+            best = (d, t)
+    return best and best[1]
+
+
+def olds(eng, im, t, now):
+    """Reads a crossed-out price in several ways, also without the coloured line through it. Returns (value or None, all readings)."""
+    import cv2
+    W, got = im.shape[1], []
+    room = lambda m: im[int(max(0, t.y0 - m) * W):int((t.y1 + m) * W), int(max(0, t.x0 - m) * W):int((t.x1 + m) * W)]
+    ways = [(room(t.h * r), size) for size, r in ((48, .05), (64, .15), (96, .08), (40, .25))]
+    cut = room(t.h * .1)
+    if cut.size:
+        flat = cut.astype(np.int16)
+        colour = flat.max(2) - flat.min(2) > 60
+        dark = flat.max(2) < 110
+        if .02 < colour.mean() < .35 and dark.mean() > .04:  # a red line through black digits
+            clean = cut.copy()
+            clean[colour] = np.median(cut[~colour & ~dark], 0) if (~colour & ~dark).any() else 255
+            ways += [(clean, 48), (clean, 72)]
+    texts = [t.s]
+    for cut, size in ways:
+        if cut.size:
+            k = size / cut.shape[0]
+            r = eng(cv2.resize(cut, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC), use_det=False, use_cls=False, use_rec=True)
+            texts.append((r.txts or [""])[0])
+    for text in texts:
+        v = None
+        for m in re.finditer(r"(\d{1,4})\s?[.,:]\s?(\d\d)|(\d{1,3})(\d\d)(?!\d)", text):
+            x = float(f"{m[1] or m[3]}.{m[2] or m[4]}")
+            if now * 1.02 < x < now * 4.5 and fair(x):
+                v = x
+                break
+        got.append(v)
+    votes = Counter(v for v in got if v)
+    if not votes:
+        return None, got
+    (v, n), rest = votes.most_common(1)[0], votes.most_common(2)[1:]
+    usual = round(v % 1 * 100) in (0, 50, 75, 90, 95, 99, 25, 96, 97, 98)
+    if usual and n >= (4 if v % 1 == 0 else 3) and (not rest or n >= rest[0][1] + 2):
+        return v, got
+    return None, got
+
+
+def check(eng, im, items, ara=None, ts=(), skip90=False):
+    """A price is kept when three of four readings agree. An old price that is there but not clear is -1. Arabic digits are not trusted."""
     for i in items:
-        votes = Counter([i["now"]] * bool(i["sure"]) + [v for v in again(eng, im, i["p"], ((48, .04), (64, .12), (40, .2))) if v])
-        v, n = votes.most_common(1)[0] if votes else (None, 0)
-        i["votes"] = dict(votes)
-        i["now"] = v if n >= 2 and fair(v) and not (n == 2 and len(votes) == 2 and 2 in list(votes.values())[1:]) else None
-        east = bool(ara) and second(ara, im, i["p"])[1]
-        i["east"] = east
-        if n < 3 or east:  # Arabic digits: 25.99 written as ٢٥.99 is read as something else
+        i["east"], i["was"] = False, None
+        if not i["now"]:
             i["now"] = None
-        if i["was"]:
-            olds = again(eng, im, i["old"], ((48, .04), (64, .15), (96, .06)))
-            i["olds"] = [i["was"]] + olds
-            if i["now"] is None or not fair(i["was"]) or any(o != i["was"] for o in olds) or not i["now"] * 1.02 < i["was"] < i["now"] * 6:
-                i["was"] = None
+            continue
+        if i.get("whole"):  # 11, the same on many labels of this page
+            i["now"] = i["now"] if i["whole"] >= 3 else None
+        else:
+            votes = Counter([i["now"]] * bool(i["sure"]) + [v for v in again(eng, im, i["p"], ((48, .04), (64, .12), (40, .2))) if v])
+            v, n = votes.most_common(1)[0] if votes else (None, 0)
+            i["votes"] = dict(votes)
+            i["now"] = v if n >= 3 and fair(v) else None
+        i["east"] = bool(ara) and second(ara, im, i["p"])[1]
+        if i["east"]:  # 25.99 written as ٢٥.99 is read as something else
+            i["now"] = None
+        t = old_line(ts, i, skip90) or (None if skip90 else i["old"])
+        if t:
+            i["was"], i["olds"] = olds(eng, im, t, i["now"]) if i["now"] else (None, [])
+            i["was"] = i["was"] or -1
     return items
 
 
@@ -374,6 +452,36 @@ def arabic_name(eng, im, part, ts):
     return (text, min(sure)) if len(ARABIC.findall(text)) >= 4 else (text, 0)
 
 
+SIZE = re.compile(r"(\d+(?:[.,]\d+)?(?:\s?[xX*+/]\s?\d+(?:[.,]\d+)?)*)\s?(gms?|gr|grm|g|kgs?|ml|mi|ltrs?|lt|l|pcs?|cm|inch|sheets?|tablets|bags?|rolls?)\b", re.I)
+IN_ARABIC = {"g": "جم", "k": "كجم", "ml": "مل", "mi": "مل", "l": "لتر", "p": "حبة", "c": "سم", "i": "بوصة", "s": "منديل", "t": "قرص", "b": "كيس", "r": "رول"}
+
+
+def good_arabic(text, sure, name, words=frozenset()):
+    """The Arabic name when all its words are real words, with the size from the English name: the reader often loses the digits. Otherwise 0."""
+    text = re.sub(r"[\d٠-٩۰-۹.,،:×*+%'\"()\[\]A-Za-z-]+", " ", text)
+    text = " ".join(w for w in re.split(r"\s+", text) if len(ARABIC.findall(w)) > 1 or w == "و")
+    text = re.sub(r"(?:^|\s)(?:غ|غم|جم|جرام|غرام|مل|كجم|كج|كغ|لتر|تر|بوصة|فولت|حبة|منديل|كيس|قطعة|رول)(?=\s|$)", " ", text)
+    text = re.sub(r"\s+", " ", re.sub(r"\s*/\s*", " / ", text)).strip(" -–/")
+    parts = [w for w in re.split(r"[\s/]+", text) if len(w) > 1]
+    if len(ARABIC.findall(text)) < 4 or sure < .7:
+        return 0
+    try:
+        from wordfreq import zipf_frequency
+        real = lambda w: zipf_frequency(w, "ar") >= 1.7
+    except ImportError:
+        real = lambda w: False
+    known = [w in words or real(w) or w.startswith("ال") and (w[2:] in words or real(w[2:])) or w.startswith("و") and real(w[1:]) for w in parts]
+    if not all(known) and not (sure >= .93 and sum(known) >= len(known) * .5):
+        return 0
+    m = SIZE.search(name)
+    if m:
+        unit = m[2].lower()
+        text += f" {re.sub(r' ', '', m[1]).replace('X', 'x').replace('*', 'x').replace('x', ' × ')} {IN_ARABIC.get(unit) or IN_ARABIC[unit[0]]}"
+    elif re.search(r"(?i)(?:/|per)\s?kg\b", name) and "كيلو" not in text:
+        text += " / كيلو"
+    return text
+
+
 MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
 
 
@@ -401,17 +509,19 @@ def page_dates(ts, ends):
                 found.append(x)
         if found and max(found) < last:
             out = max(found).isoformat()
-    return out, (int((few[1] or few[2] or 0)) if few and few.lastindex else 0) if few else None
+    return out, (next((int(g) for g in few.groups() if g), 0)) if few else None
 
 
-def read_page(eng, im, tall, shop, ends, ara=None):
-    """[[x, y, w, h, name, Arabic name or 0, now or 0, was or 0], ...] and the page's own dates."""
-    ts = lines(eng, im)
-    got, _ = page_items(ts, tall or name_height([ts]), im.shape[0] / im.shape[1], shop == "City Flower")
+def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset()):
+    """[[x, y, w, h, name, Arabic name or 0, now or 0, was (0: none, -1: not clear)], ...] and the page's own dates. The boxes are each item's own rectangle."""
+    from .cells import cells
+    ts, high = lines(eng, im), im.shape[0] / im.shape[1]
+    got = anchors(ts, tall or name_height([ts]), high, shop == "City Flower", im)
     out = []
-    for i in check(eng, im, got, ara):
-        ar, sure = arabic_name(ara, im, i["part"], ts)
-        out.append([*i["box"], i["name"], tidy_arabic(ar) if sure >= .9 else 0, i["now"] or 0, i["was"] or 0, int(bool(i.get("east"))), f"{ar} {sure:.2f} {i.get('votes')} {i.get('two')} {i.get('olds')}"])
+    for i, (x0, y0, x1, y1) in zip(check(eng, im, got, ara, ts, shop == "City Flower"), cells(im, [i["core"] for i in got]) if got else []):
+        ar, sure = arabic_name(ara, im, i["part"], ts) if i["part"] else ("", 0)
+        box = [round(float(v), 3) for v in (x0, y0 / high, x1 - x0, (y1 - y0) / high)]
+        out.append([*box, i["name"], good_arabic(ar, sure, i["name"], words), i["now"] or 0, i["was"] or 0, int(bool(i.get("east"))), f"{ar} {sure:.2f} {i.get('votes')} {i.get('olds')}"])
     return out, page_dates(ts, ends)
 
 
@@ -420,7 +530,7 @@ def print_of(im):
     return cv2.resize(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (72, 100), interpolation=cv2.INTER_AREA).astype(np.int16)
 
 
-def read_flyer(eng, ara, f, bot, seen, only=None, loud=False):
+def read_flyer(eng, ara, f, bot, seen, only=None, loud=False, words=frozenset()):
     from .areas import pages
     out, notes, east = {}, {}, []
     for n, im in enumerate(pages(f, bot, {}, WIDE, only), 1):
@@ -433,7 +543,7 @@ def read_flyer(eng, ara, f, bot, seen, only=None, loud=False):
         same = next((r for m, r in seen if m.shape == mark.shape and np.abs(m - mark).max() < 14), None)  # the same page in another branch's flyer
         if same is None:
             try:
-                same = read_page(eng, im, None, f["shop"], f.get("ends"), ara)
+                same = read_page(eng, im, None, f["shop"], f.get("ends"), ara, words)
             except Exception as e:
                 print(f"  page {n}: {str(e)[:120]}")
                 same = ([], (None, None))
@@ -485,7 +595,7 @@ def sure(name, now, was, sect):
     if not now:
         return 0, 0
     low = 60 if BIG.search(name) else 10 if sect == "Electronics" or not SIZED.search(name) else 0  # 199 and 1.99 look the same when the point is not drawn
-    if now < low and not re.search(r"\b(?:bags?|cleaner|tablets?|foil|cover|sheets?|candy|chocolate|mittens?|gloves?)\b(?<!vacuum cleaner)", name, re.I) or was and (was <= now or was > now * 4):
+    if now < low and not re.search(r"\b(?:bags?|cleaner|tablets?|foil|cover|sheets?|candy|chocolate|mittens?|gloves?)\b(?<!vacuum cleaner)", name, re.I) or was > 0 and (was <= now or was > now * 4.5):
         return 0, 0
     return now, was
 
@@ -534,8 +644,8 @@ def finish(have, flyers, good=()):
             for r in page:
                 r = list(r[:8])
                 r[4] = spell(tidy_name(r[4]))
-                if not re.search(r"[A-Za-z]{4}", r[4]) and not r[5]:
-                    continue  # no real word: a tap shows the picture
+                if not re.search(r"[A-Za-z]{4}", r[4]) or re.search(r"(?i)^(?:item|offer|price|days?)$", r[4]):
+                    r[4] = ""  # no real word: the picture shows what it is
                 own = "Grocery" if cat[i] == "Home" else cat[i]
                 s = section({"name": r[4], "shop": shop[i], "cat": own}, {})
                 if s == own:
@@ -554,19 +664,20 @@ def main(argv):
     have = json.loads(file.read_text("utf-8")) if file.exists() else {}
     byhand = {o["flyer"] for o in data["offers"] if o.get("flyer")}
     todo = [f for f in data["flyers"] if (f.get("pdf") or f.get("strips")) and f["shop"] not in BY_HAND and have.get(f["id"], {}).get("v") != VERSION]
+    words = frozenset(w for o in data["offers"] if o.get("ar") for w in re.findall(r"[\u0621-\u064a]{2,}", o["ar"]))
     if argv[0] == "plan":
         print(json.dumps(sorted({f["shop"] for f in todo})))
     elif argv[0] == "try":
         eng, ara = engine(), arabic_engine()
         f = next(f for f in data["flyers"] if f["shop"] == argv[1])
-        read_flyer(eng, ara, f, BOT, [], {int(n) for n in argv[2].split(",")}, True)
+        read_flyer(eng, ara, f, BOT, [], {int(n) for n in argv[2].split(",")}, True, words)
     elif argv[0] == "read":
         eng, ara, seen, start = engine(), arabic_engine(), [], time.time()
         out = {}
         for f in todo:
             if f["shop"] == argv[1] and time.time() - start < 150 * 60:
                 try:
-                    pages, notes = read_flyer(eng, ara, f, BOT, seen)
+                    pages, notes = read_flyer(eng, ara, f, BOT, seen, words=words)
                 except Exception as e:
                     print(f"{f['shop']}, {f['title']}: not read: {str(e)[:200]}")
                     continue
