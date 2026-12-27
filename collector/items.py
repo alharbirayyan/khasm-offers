@@ -306,6 +306,8 @@ def anchors(ts, tall, tall_page, skip90=False, im=None, arab=()):
             continue
         t = part[0]
         bare = [i for i in out if not i["part"] and -.01 < y0 - i["p"].y1 < (.09 if usual else .24) and x0 < i["p"].x1 + (.1 if usual else .2) and i["p"].x0 - .1 < x1]
+        if not bare and not usual:  # the price stands beside its name
+            bare = [i for i in out if not i["part"] and -.01 < i["p"].x0 - x1 < .09 and -.03 < i["p"].yc - (y0 + y1) / 2 < .02]
         if bare:  # the price above it had no name yet
             i = min(bare, key=lambda i: abs((x0 + x1) / 2 - i["p"].xc) + (0 if usual else y0 - i["p"].y1))
             p = i["p"]
@@ -508,6 +510,9 @@ def by_tag(eng, im, items, boxes, ts, shop):
                 l.append((q, *told[q]))
         all_.append(l)
         t = i["p"]
+        half = [x for x in l if x[1] in (95, 99) and not x[3]]  # 99 alone: the halalas of a price in big outlined digits
+        if half and len(half) == len(l) and t.s:
+            l = []
         if not l and t.s and re.search(r"\d{2}", t.s):  # the label touches a red packet: the number's own place
             m = t.h * .22
             q = tuple(int(v * W) for v in (max(0, t.x0 - m), max(0, t.y0 - m), t.x1 - t.x0 + 2 * m, t.h + 2 * m))
@@ -516,6 +521,8 @@ def by_tag(eng, im, items, boxes, ts, shop):
                 told[q] = digits.tag_price(eng, im, q, shop != "City Flower")
                 if told[q]:
                     l.append((q, *told[q]))
+        if not l:
+            l = half
     halalas = sum(c for l in all_ for *_, c in l)
     pairs = [(i["now"], x[1]) for i, l in zip(items, all_) for x in l if i["now"] and i["p"].s and on(i["p"], x[0])]
     if sum(abs(a * 100 - b) < .5 for a, b in pairs) >= 2 and not any(a == b and b % 1 == 0 and b >= 100 for a, b in pairs):
@@ -540,6 +547,11 @@ def by_tag(eng, im, items, boxes, ts, shop):
         others = {re.sub(r"\D", "", t.s) for t in ts if t.p > .6 and b[0] < t.xc < b[2] and b[1] < t.yc < b[3] and t.h * W > tall * .35 and not on(t, q) and re.fullmatch(r"\D{0,3}\d{1,4}\s?[.,]\s?\d\d\D{0,3}", t.s)}
         if len(others) > 1 and not (i["p"].s and on(i["p"], q)):  # two items with a price each: which one is it?
             continue
+        t = i["p"]
+        if t.s and not on(t, q):  # its own price stands on red too: this label is its neighbour's
+            c = im[int(max(0, t.y0) * W):int(t.y1 * W), int(max(0, t.x0) * W):int(t.x1 * W)].astype(int)
+            if c.size and ((c[..., 2] > 185) & (c[..., 1] < 100) & (c[..., 0] < 110)).mean() > .3:
+                continue
         first = [re.sub(r"\D", "", i["p"].s)] if i["p"].s and on(i["p"], q) else []
         said = re.sub(r"\D", "", f"{v:.2f}" if v % 1 or mine[3] else str(int(v)))
         if first and first[0].endswith(said) and first[0] == "1" + said:  # 1199 whose first 1 stands on the edge of the label
@@ -562,6 +574,8 @@ def by_tag(eng, im, items, boxes, ts, shop):
             if not t:  # on its own strip above or below the label
                 near = [t for t in ts if x0 - .02 < t.xc < x1 + .02 and (-.03 < t.yc - q[1] / W < .012 or -.005 < t.yc - y1 < .035) and re.search(r"\d{2}", t.s) and not any(t is n for n in i["part"])]
                 t = near[0] if len(near) == 1 else None
+            if t and shop in LABELS and t.yc * W > q[1] + q[3]:  # under the label stand the instalments
+                t = None
             if shop == "City Flower" and im[q[1] + 2, q[0] + q[2] // 2][2] < 90:  # a green label: the number above it is the same price in Arabic digits
                 t = None
             if t:
@@ -569,6 +583,9 @@ def by_tag(eng, im, items, boxes, ts, shop):
                 i["was"] = i["was"] or -1
         if shop == "City Flower" and im[q[1] + 2, q[0] + q[2] // 2][2] < 90:
             i["was"] = None
+        if v in (95, 99) and not mine[3] and not (i["was"] or 0) > v:
+            i.update(now=None, was=None)
+            continue
         i["clear"] = 1
     return items
 
@@ -846,7 +863,7 @@ def tidy_name(name):
     return re.sub(r"\s{2,}", " ", n).strip(" -,.&/+:;*\\\"'")
 
 
-BIG = re.compile(r"\b(?:w\.? ?machine|washing machine|refrigerator|fridge|freezer|tv|television|sound ?bar|laptop|tab|tablet pc|iphone|galaxy [asz]\d|smart ?phone|cooking range|air ?fryer|coffee (?:maker|machine)|espresso|food processor|epilator|(?:g\.? ?)?steamer|steam iron|scooter|bi(?:cycle|ke)|mixer|grinder|blender|cookware|cooking set|luggage|trolley|lenovo|notebook \d|honor pad|keyboard|qled|led tv|dispen[sc]er|dispnsr|shaver|trimmer|speaker|microwave|oven|vacuum cleaner|water dispenser|"
+BIG = re.compile(r"\b(?:w\.? ?machine|washing machine|refrigerator|fridge|freezer|tv|television|sound ?bar|laptop|tab|tablet pc|iphone|galaxy [asz]\d+\w*|redmi|smart ?phone|cooking range|air ?fryer|coffee (?:maker|machine)|espresso|food processor|epilator|(?:g\.? ?)?steamer|steam iron|scooter|bi(?:cycle|ke)|mixer|grinder|blender|cookware|cooking set|luggage|trolley|lenovo|notebook \d|honor pad|keyboard|qled|led tv|dispen[sc]er|dispnsr|shaver|trimmer|speaker|microwave|oven|vacuum cleaner|water dispenser|"
                  r"air (?:cooler|conditioner)|treadmill|cooker|drill|(?:4|6|8|12)gb|(?:64|128|256|512) ?gb)\b", re.I)
 
 
