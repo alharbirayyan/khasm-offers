@@ -27,7 +27,7 @@ def get(url, bot, rules):
     return urllib.request.urlopen(urllib.request.Request(quote(url, safe=":/?&=%"), headers=head), timeout=120).read()
 
 
-def pages(flyer, bot, rules, wide=1000, only=None):
+def pages(flyer, bot, rules, wide=1000, only=None, fine=0):
     import cv2
     import numpy as np
     if flyer.get("strips"):
@@ -39,7 +39,11 @@ def pages(flyer, bot, rules, wide=1000, only=None):
         import pypdfium2
         pdf = pypdfium2.PdfDocument(io.BytesIO(get(flyer["pdf"], bot, rules)))
         for n, p in enumerate(pdf, 1):
-            yield p.render(scale=wide / p.get_width()).to_numpy()[:, :, :3].copy() if not only or n in only else None
+            draw = lambda w: p.render(scale=w / p.get_width()).to_numpy()[:, :, :3].copy()
+            if only and n not in only:
+                yield None
+            else:
+                yield (draw(wide), draw(fine)) if fine else draw(wide)
 
 
 def add_areas(flyers, bot, pages=pages):

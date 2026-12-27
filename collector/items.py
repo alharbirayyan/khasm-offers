@@ -478,7 +478,7 @@ def good_arabic(text, sure, name, words=frozenset()):
     if kilo:  # "/ كيلو" is often read as "اكيلو"
         text = re.sub(r"\s*[/اأ؛|]?\s*[كا]يلو\s*$", "", text)
     text = re.sub(r"\s+", " ", re.sub(r"\s*/\s*", " / ", text)).strip(" -–/؛|")
-    if len(ARABIC.findall(text)) < 4 or sure < .7:
+    if len(ARABIC.findall(text)) < 4 or sure < .82:
         return 0
     try:
         from wordfreq import zipf_frequency
@@ -553,12 +553,13 @@ def print_of(im):
 def read_flyer(eng, ara, f, bot, seen, only=None, loud=False, words=frozenset()):
     from .areas import pages
     out, notes, east = {}, {}, []
-    for n, im in enumerate(pages(f, bot, {}, FINE, only), 1):
+    for n, im in enumerate(pages(f, bot, {}, WIDE, only, FINE), 1):
         if im is None or only and n not in only:
             continue
         import cv2
-        fine, k = im, WIDE / im.shape[1]
-        im = im if k == 1 else cv2.resize(im, (WIDE, round(im.shape[0] * k)), interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
+        im, fine = im if isinstance(im, tuple) else (im, im)
+        if im.shape[1] != WIDE:
+            im = cv2.resize(im, (WIDE, round(im.shape[0] * WIDE / im.shape[1])), interpolation=cv2.INTER_CUBIC)
         mark = print_of(im)
         same = next((r for m, r in seen if m.shape == mark.shape and np.abs(m - mark).max() < 14), None)  # the same page in another branch's flyer
         if same is None:
