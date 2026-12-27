@@ -748,6 +748,9 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
         by_label(eng, im, im if fine is None else fine, got, boxes, ts)
     if got:
         by_tag(eng, im, got, boxes, ts, shop)
+    for i in got:  # the point itself was read
+        if i["now"] and i["now"] % 1 and not i.get("clear") and re.search(rf"(?<!\d){int(i['now'])}\s?[.,:·]\s?\d\d", i["p"].s or ""):
+            i["clear"] = 2
     for i, (x0, y0, x1, y1) in zip(got, boxes):
         ar, sure = arabic_name(ara, im if fine is None else fine, i["part"], every) if i["part"] else ("", 0)
         box = [round(float(v), 3) for v in (x0, y0 / high, x1 - x0, (y1 - y0) / high)]
@@ -781,7 +784,7 @@ def read_flyer(eng, ara, f, bot, seen, only=None, loud=False, words=frozenset())
             seen.append((mark, same))
         got, (last, few) = same
         if got:
-            out[str(n)] = [[*g[:8], *(["", g[10], 1] if g[11] and g[6] else ["", g[10]] if g[10] else [])] for g in got]
+            out[str(n)] = [[*g[:8], *(["", g[10], g[11]] if g[11] and g[6] else ["", g[10]] if g[10] else [])] for g in got]
         if last or few is not None:
             notes[str(n)] = [last or 0, few or 0]
         if got and sum(g[8] for g in got) >= max(2, len(got) * .15):
@@ -897,7 +900,7 @@ def sure(name, now, was, sect, clear=0):
     if not now:
         return 0, 0
     low = 60 if BIG.search(name) else 10 if sect == "Electronics" or not SIZED.search(name) else 0  # 199 and 1.99 look the same when the point is not drawn
-    if not clear and now < low and not re.search(r"\b(?:bags?|cleaner|tablets?|foil|cover|sheets?|candy|chocolate|mittens?|gloves?)\b(?<!vacuum cleaner)", name, re.I) or not clear and 0 < was <= now:
+    if (not clear or clear == 2 and low == 60) and now < low and not re.search(r"\b(?:bags?|cleaner|tablets?|foil|cover|sheets?|candy|chocolate|mittens?|gloves?)\b(?<!vacuum cleaner)", name, re.I) or not clear and 0 < was <= now:
         return 0, 0
     if 0 < was <= now:
         return now, -1
@@ -988,7 +991,7 @@ def finish(have, flyers, good=(), good_ar=frozenset()):
                     s = "Electronics" if ELECTRIC.search(r[4]) else "Home" if HOUSE.search(r[4]) else "Clothes" if WEAR.search(r[4]) and not re.search(r"pampers|baby|diaper", r[4], re.I) else cat[i]
                 r[6], r[7] = sure(r[4], r[6], r[7], s, clear)
                 own = s if s != cat[i] else ""
-                rows.append(r + ([own, card if r[6] else 0, 1] if clear else [own, card] if card and r[6] else [own] if own else []))
+                rows.append(r + ([own, card if r[6] else 0, clear] if clear else [own, card] if card and r[6] else [own] if own else []))
             v["pages"][n] = rows
     # The same item at the same price in the flyers of other branches: the old price that most of them show.
     from collections import defaultdict
