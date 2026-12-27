@@ -456,7 +456,7 @@ def read_flyer(eng, ara, f, bot, seen, only=None, loud=False):
     return out, notes
 
 
-ELECTRIC = re.compile(r"\b(?:tv|television|smart ?watch|headphones?|headset|ear ?buds|earphones?|speaker|power ?bank|charger|usb|laptop|iphone|galaxy|smart ?phone|refrigerator|freezer|washing machine|"
+ELECTRIC = re.compile(r"\b(?:tv|television|smart ?watch|headphones?|headset|ear ?buds|earphones?|speaker|power ?bank|charger|usb|laptop|iphone|galaxy [asz]\d|smart ?phone|refrigerator|freezer|washing machine|"
                       r"vacuum cleaner|blender|hand mixer|stand mixer|steam iron|dry iron|kettle|air ?fryer|microwave|electric oven|toaster|coffee grinder|trimmer|shaver|hair dryer|hair straightener|room heater|extension (?:cord|socket)|"
                       r"power (?:strip|extension)|rice cooker|chopper)\b", re.I)
 HOUSE = re.compile(r"\b(?:frying pan|fry ?pan|casserole|cookware|cooking pot|dinner set|dinnerware|melamine|flask|tumbler|lunch box|mug|blanket|comforter|pillow|bed ?sheet|bath towel|towel|carpet|curtain|mattress|storage box|"
@@ -466,29 +466,81 @@ WEAR = re.compile(r"\b(?:t-?shirts?|shirts?|trousers?|pants|jeans|jackets?|hoodi
 
 def tidy_name(name):
     """What is left of the price or of a badly read number in a name."""
-    n = re.sub(r"\s*\b(?:SAR|SR)\.?\s*\d+(?:\.\d+)?(?:\s*only)?\b", "", name, flags=re.I)
+    n = re.sub(r"(?i)^val\w+ until \S+\s*", "", name)
+    n = re.sub(r"\s*\b(?:SAR|SR)\.?\s*\d+(?:\.\d+)?(?:\s*only)?\b", "", n, flags=re.I)
     n = re.sub(r"\b(\d*)([SO]*O[SO]*)(?=\s?(?:gm?|ml|kg|pcs)\b)", lambda m: m[1] + m[2].replace("O", "0").replace("S", "5") if m[1] or m[2][0] == "S" else m[0], n, flags=re.I)
     n = re.sub(r"\b(?:on purchase of|only|offer)\s*$", "", n, flags=re.I)
     return re.sub(r"\s{2,}", " ", n).strip(" -,.&/+")
 
 
-def finish(have, flyers):
+BIG = re.compile(r"\b(?:w\.? ?machine|washing machine|refrigerator|fridge|freezer|tv|television|sound ?bar|laptop|tab|tablet pc|iphone|galaxy [asz]\d|smart ?phone|cooking range|air ?fryer|coffee (?:maker|machine)|espresso|food processor|epilator|(?:g\.? ?)?steamer|steam iron|scooter|bi(?:cycle|ke)|mixer|grinder|blender|cookware|cooking set|luggage|trolley|lenovo|notebook \d|honor pad|keyboard|qled|led tv|dispen[sc]er|dispnsr|shaver|trimmer|speaker|microwave|oven|vacuum cleaner|water dispenser|"
+                 r"air (?:cooler|conditioner)|treadmill|cooker|drill|(?:4|6|8|12)gb|(?:64|128|256|512) ?gb)\b", re.I)
+
+
+SIZED = re.compile(r"\d ?(?:gm?s?|ml|mi|kgs?|lt?r?s?|pcs?|oz|sheets?|m|mtr?|rolls?|'?s)\b|\b(?:per|1|l)[ /]*kg\b|/ ?(?:kg|bag|box)\b|\b(?:cabbage|lettuce|eggplant|squash|beetroot|onions?|lemon|orange|apple|banana|doughnut|bread|mint|parsley|sponge|juice|water|milk|cream|soap|wafers?|biscuits?|chocolate|chips|tea|coffee|cheese|labneh|yogh?urt|laban|pasta|noodles|beans|peas|corn|tuna|sauce|spices?)\b", re.I)
+
+
+def sure(name, now, was, sect):
+    """A price that cannot be right for the item (499 read as 4.99) is not said: the picture shows it."""
+    if not now:
+        return 0, 0
+    low = 60 if BIG.search(name) else 10 if sect == "Electronics" or not SIZED.search(name) else 0  # 199 and 1.99 look the same when the point is not drawn
+    if now < low and not re.search(r"\b(?:bags?|cleaner|tablets?|foil|cover|sheets?|candy|chocolate|mittens?|gloves?)\b(?<!vacuum cleaner)", name, re.I) or was and (was <= now or was > now * 4):
+        return 0, 0
+    return now, was
+
+
+def near(w):
+    """All words with one letter less, more or other."""
+    abc = "abcdefghijklmnopqrstuvwxyz"
+    cut = [(w[:i], w[i:]) for i in range(len(w) + 1)]
+    return {a + b[1:] for a, b in cut if b} | {a + c + b[1:] for a, b in cut if b for c in abc} | {a + c + b for a, b in cut for c in abc}
+
+
+def speller(names, good):
+    """Corrects a badly read word (Pertume, Shampod) when just one well-known word is one letter away."""
+    from collections import Counter
+    try:
+        from wordfreq import zipf_frequency
+        real = lambda w: zipf_frequency(w, "en") >= 1.8
+    except ImportError:
+        return lambda n: n
+    split = lambda n: re.findall(r"[a-z]{4,}", n.lower())
+    well = Counter(w for n in set(good) for w in split(n))
+    seen = Counter(w for n in set(names) for w in set(split(n)))
+    count = lambda w: well[w] * 2 + seen[w]
+
+    def fix(m):
+        w = m[0].lower()
+        if len(w) < 5 or well[w] or seen[w] > 2 or real(w):
+            return m[0]
+        best = sorted((x for x in near(w) if well[x] and count(x) >= 8 and x[:-1] != w and x + "s" != w and w + "s" != x), key=count, reverse=True)
+        if not best or len(best) > 1 and count(best[0]) < 5 * count(best[1]):
+            return m[0]
+        x = best[0]
+        return x.upper() if m[0].isupper() else x.capitalize() if m[0][0].isupper() or w[0] != x[0] else x
+    return lambda n: re.sub(r"(?<![A-Za-z])[A-Za-z]+(?![A-Za-z])", fix, n)
+
+
+def finish(have, flyers, good=()):
     """Every row: a tidy name, and its section when that is not the flyer's."""
     from .sections import section
     cat = {f["id"]: f.get("cat") or "Grocery" for f in flyers}
     shop = {f["id"]: f["shop"] for f in flyers}
+    spell = speller([r[4] for v in have.values() for p in v["pages"].values() for r in p], good)
     for i, v in have.items():
         for n, page in v["pages"].items():
             rows = []
             for r in page:
                 r = list(r[:8])
-                r[4] = tidy_name(r[4])
-                if len(re.findall(r"[A-Za-z]", r[4])) < 3 and not r[5]:
-                    continue
+                r[4] = spell(tidy_name(r[4]))
+                if not re.search(r"[A-Za-z]{4}", r[4]) and not r[5]:
+                    continue  # no real word: a tap shows the picture
                 own = "Grocery" if cat[i] == "Home" else cat[i]
                 s = section({"name": r[4], "shop": shop[i], "cat": own}, {})
                 if s == own:
                     s = "Electronics" if ELECTRIC.search(r[4]) else "Home" if HOUSE.search(r[4]) else "Clothes" if WEAR.search(r[4]) and not re.search(r"pampers|baby|diaper", r[4], re.I) else cat[i]
+                r[6], r[7] = sure(r[4], r[6], r[7], s)
                 rows.append(r + ([s] if s != cat[i] else []))
             v["pages"][n] = rows
     return have
@@ -527,7 +579,7 @@ def main(argv):
             have.update(json.loads(pathlib.Path(p).read_text("utf-8")))
         now = {f["id"] for f in data["flyers"]}
         have = {i: v for i, v in have.items() if i in now}
-        have = finish(have, data["flyers"])
+        have = finish(have, data["flyers"], [o["name"] for o in data["offers"]])
         file.write_text("{" + ",\n".join(json.dumps(i) + ":" + json.dumps(v, ensure_ascii=False, separators=(",", ":")) for i, v in have.items()) + "}\n", "utf-8")
         print(len(have), "flyers with items")
 

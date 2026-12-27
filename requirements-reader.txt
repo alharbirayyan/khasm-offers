@@ -1,3 +1,4 @@
 rapidocr==3.10.1
 onnxruntime>=1.20
 python-bidi
+wordfreq==3.1.1
