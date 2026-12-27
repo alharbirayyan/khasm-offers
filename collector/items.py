@@ -285,13 +285,15 @@ def anchors(ts, tall, tall_page, skip90=False, im=None, arab=()):
     # names under a price that was not read, such as one in Arabic digits
     used = {id(t) for i in out for t in i["part"]}
     left = [t for t in ts if id(t) not in used and looks_like_name(t, tall) and .8 < t.h / tall < 1.3 and t.y1 < tall_page * .965]
-    for part, name in blocks(left):
+    # the price of such an item stands as far above its name as with the others
+    rise = float(np.median([min(t.y0 for t in i["part"]) - i["core"][1] for i in named])) if named else 0
+    for part, name in sorted(blocks(left), key=lambda b: -max(t.y1 for t in b[0])):
         x0, y0, x1, y1 = min(t.x0 for t in part), min(t.y0 for t in part), max(t.x1 for t in part), max(t.y1 for t in part)
         if NOT_NAME.search(name) or len(name.split()) < 2 or len(name) < 9 or len(part) > 4:
             continue
         if not UNIT.search(name) and not any(-(y1 - y0) < y0 - b.y1 < (y1 - y0) * 1.2 and b.yc < y0 and min(b.x1, x1) - max(b.x0, x0) > min(b.x1 - b.x0, x1 - x0) * .5 for b in arab):  # a name has its Arabic right above it
             continue
-        if any(x0 < i["core"][2] and i["core"][0] < x1 and -.02 < i["core"][3] - y1 < .22 for i in out):  # words in the picture above a price
+        if any(x0 < i["core"][2] and i["core"][0] < x1 and -.02 < i["core"][3] - y1 < .22 and (i["n"].get("near") != "none" or not UNIT.search(name)) for i in out):  # words in the picture above a price
             continue
         t = part[0]
         bare = [i for i in out if not i["part"] and -.01 < y0 - i["p"].y1 < .09 and x0 < i["p"].x1 + .1 and i["p"].x0 - .1 < x1]
@@ -300,7 +302,8 @@ def anchors(ts, tall, tall_page, skip90=False, im=None, arab=()):
             p = i["p"]
             i.update(part=part, name=tidy(name), core=(min(x0, p.x0), min(p.y0, i["core"][1]), max(x1, p.x1), max(y1, p.y1)))
             continue
-        out.append({"n": {"t": t, "now": 0.0, "near": []}, "part": part, "name": tidy(name), "now": 0.0, "sure": False, "old": None, "was": None, "p": T(x0, y0, x1, y1, "", 0), "side": side, "core": (x0, y0, x1, y1)})
+        top = max([y0 - rise] + [i["core"][3] + .002 for i in out if x0 < i["core"][2] and i["core"][0] < x1 and i["core"][3] <= y0])
+        out.append({"n": {"t": t, "now": 0.0, "near": "none"}, "part": part, "name": tidy(name), "now": 0.0, "sure": False, "old": None, "was": None, "p": T(x0, y0, x1, y1, "", 0), "side": side, "core": (x0, max(0, min(top, y0)), x1, y1)})
     return out
 
 
@@ -650,7 +653,7 @@ WEAR = re.compile(r"\b(?:t-?shirts?|shirts?|trousers?|pants|jeans|jackets?|hoodi
 
 SPELLING = pathlib.Path(__file__).resolve().parent.parent / "data" / "spelling.txt"
 NOT_NAME = re.compile(r"(?i)^(?:(?:sun|mon|tues|wednes|thurs|fri|satur)day\b.*|offers? available.*|pay in \d.*|also available|only on selected.*|onlyon.*|net (?:weight|wetght).*|size \d.*|tizen.*|whiter teeth.*|booklet.*|anniversary.*|.*conditions? apply.*|.*\bstreet\b.*|.*driving school.*|.*offe?rs? from \d.*|"
-                      r"while stock.*|best price|better value.*|made in.*|.*installments?.*|.*\bos updates|free gift|gift inside|new arrivals?|special price|hot deals?|big deals?|assorted.{0,6}|pack.{0,4})$")
+                      r"while stock.*|(?:one|two|three) p[il]+e?ce.*|best price|better value.*|made in.*|.*installments?.*|.*\bos updates|free gift|gift inside|new arrivals?|special price|hot deals?|big deals?|assorted.{0,6}|pack.{0,4})$")
 LOOKS = str.maketrans("OSIlBTZ", "0511812")
 
 
