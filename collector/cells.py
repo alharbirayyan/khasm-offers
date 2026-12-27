@@ -118,6 +118,12 @@ def cells(im, cores):
         if y1 > tall - .01:
             y1 = min(y1, c[3] + foot)
         done.append((x0, y0, x1, y1))
+    wide = float(np.median([b[2] - b[0] for b in done]))
+    for k, (b, c) in enumerate(zip(done, cores)):  # an item beside it was not seen: this one is not wider than the others
+        if len(done) > 5 and b[2] - b[0] > wide * 2.1:
+            mid, half = (c[0] + c[2]) / 2, max(wide * .75, (c[2] - c[0]) / 2 + .01)
+            x0 = min(max(b[0], mid - half), max(b[0], b[2] - 2 * half))
+            done[k] = (x0, b[1], min(b[2], x0 + 2 * half), b[3])
     return done
 
 

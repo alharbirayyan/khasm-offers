@@ -41,7 +41,7 @@ class T:
 def engine():
     import logging
     from rapidocr import RapidOCR
-    e = RapidOCR(params={"Global.text_score": 0.02})  # the unclear lines are where the Arabic is
+    e = RapidOCR()
     logging.getLogger("RapidOCR").setLevel(logging.ERROR)
     return e
 
@@ -58,6 +58,18 @@ def lines(eng, im):
         x1, y1 = b.max(0)
         if y1 - y0 < (x1 - x0) * 1.6 or len(s) < 3:  # not a line that stands upright
             out.append(T(x0 / w, y0 / w, x1 / w, y1 / w, s, float(p)))
+    return out
+
+
+def places(eng, im):
+    """Every line of text, also those the first reader can say nothing about: Arabic comes out empty there."""
+    r, w = eng(im, use_det=True, use_cls=False, use_rec=False), im.shape[1]
+    out = []
+    for b in r.boxes if getattr(r, "boxes", None) is not None else []:
+        b = np.asarray(b)
+        (x0, y0), (x1, y1) = b.min(0) / w, b.max(0) / w
+        if y1 - y0 < (x1 - x0) * 1.6:
+            out.append(T(x0, y0, x1, y1, "", 0.0))
     return out
 
 
@@ -161,7 +173,7 @@ def blocks(ts):
             again = False
             for t in left:
                 for o in part:
-                    beside = abs(t.yc - o.yc) < o.h * .5 and max(t.x0, o.x0) - min(t.x1, o.x1) < o.h * 1.1
+                    beside = abs(t.yc - o.yc) < o.h * .5 and max(t.x0, o.x0) - min(t.x1, o.x1) < o.h * .7
                     under = 0 < abs(t.yc - o.yc) < o.h * 1.75 and .68 < t.h / o.h < 1.47 and min(t.x1, o.x1) - max(t.x0, o.x0) > 0
                     if beside or under:
                         part.append(t)
@@ -515,9 +527,10 @@ def page_dates(ts, ends):
 def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset()):
     """[[x, y, w, h, name, Arabic name or 0, now or 0, was (0: none, -1: not clear)], ...] and the page's own dates. The boxes are each item's own rectangle."""
     from .cells import cells
-    every, high = lines(eng, im), im.shape[0] / im.shape[1]
-    ts = [t for t in every if t.p >= .5]
+    ts, high = lines(eng, im), im.shape[0] / im.shape[1]
     got = anchors(ts, tall or name_height([ts]), high, shop == "City Flower", im)
+    clear = lambda b: any(t.p > .8 and sum(c.isascii() and c.isalpha() for c in t.s) > 3 and abs(t.yc - b.yc) < b.h * .4 and min(t.x1, b.x1) - max(t.x0, b.x0) > (b.x1 - b.x0) * .5 for t in ts)
+    every = [b for b in places(eng, im) if not clear(b)] if ara else []
     out = []
     for i, (x0, y0, x1, y1) in zip(check(eng, im, got, ara, ts, shop == "City Flower"), cells(im, [i["core"] for i in got]) if got else []):
         ar, sure = arabic_name(ara, im, i["part"], every) if i["part"] else ("", 0)
