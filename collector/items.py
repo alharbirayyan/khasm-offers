@@ -16,9 +16,9 @@ import numpy as np
 
 WIDE = 1900
 VERSION = 1  # raise it to have every flyer read again
-BY_HAND = {"Othaim", "Chiffon Salon"}  # their items are read by eye
+BY_HAND = {"Othaim", "Chiffon Salon", "Nahdi Pharmacy"}  # their items are read by eye
 UNIT = re.compile(r"\d ?(?:g|gm|gr|gms|kg|kgs|ml|l|ltr|lt|pcs|pc|cm|m|mtr|inch|w|s|'s|oz|sheets|tabs|caps)\b", re.I)
-STOP = re.compile(r"(?i)^(?:each|now|promo pack|special offer|best offers?|per kg|only|fresh|assorted|piece|pack|value pack|offers? per customer|free|new|save|sar)$|www\.|\.com|@|\+?966|download|app\b.*store|\bvalid\b|customer|reward|all items offers|days only|terms|while stocks|purchase|vat\b|branch|scan here|follow us|whole new way|every point|closer to more|city ?fl?ow\w*[ _]?ar|inaam|experience nesto|unbeatable|year ?end|last chance")
+STOP = re.compile(r"(?i)^(?:each|now|promo pack|special offer|best offers?|per kg|only|fresh|assorted|piece|pack|value pack|offers? per customer|free|new|save|sar)$|www\.|\.com|@|\+?966|download|app\b.*store|\bvalid\b|customer|reward|all items offers|days only|days offer|terms|while stocks|purchase|vat\b|branch|scan here|follow us|whole new way|every point|closer to more|city ?fl?ow\w*[ _]?ar|inaam|experience nesto|unbeatable|year ?end|last chance")
 NUM = re.compile(r"^\D{0,3}?(\d{1,4})(?:\s*[.,:·]\s*(\d{2}))?\D{0,2}$")
 CENTS = re.compile(r"^\D{0,1}[.,:·]\s*(\d{2})\D{0,2}$")
 
