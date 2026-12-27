@@ -1,0 +1,20 @@
+# Check of the flyer pages by eye
+
+The updater reads the flyers by itself and makes mistakes. This check looks at the pages that are most likely wrong and corrects them. Everything here is about what is printed on the shop's own flyer: copy it, never guess.
+
+1. `pip install --break-system-packages -r requirements.txt`, then `python3 -m collector.doubts todo 10`: the worst pages that nobody looked at yet, offers without a photo, offers without an Arabic name.
+2. For each page: `python3 -m collector.doubts show <flyer> <page>` gives every item: `at` (a point inside it), `box` (left, top, width, height), `name`, `ar`, `now` and `was`. Everything is a part of the page's width and height, from 0 to 1, from the top left corner. `now` 0 = the price was not read. `was` 0 = none, -1 = there is one but it was not read.
+3. Open the page's address (it is in the todo list) in the cloud browser at 1100 x 992, wait about 8 seconds and take a screenshot. The whole page is then visible with dark bars beside it. When small text is not clear, take a screenshot of a region, enlarged. If only the first page is shown, press ArrowRight. An address that says "unavailable" or refuses: leave the page and say so.
+4. Compare each item with the picture:
+   - **place**: the box must hold the item's own photo, name and price and nothing of its neighbour. Work out a box from the picture: (x - left edge of the page) / page width, and the same for the height.
+   - **missed item**: give a box and a point inside it. **Not an item** (a heading, a badge, the shop's logo): `"drop": true`.
+   - **price**: the price everybody pays, not the one for card holders, not an instalment, not the crossed-out one. Arabic digits ٠١٢٣٤٥٦٧٨٩ = 0123456789. The small digits are the halalas.
+   - **old price**: the crossed-out one. It is always higher.
+   - **English and Arabic name**: as printed, without spelling mistakes, with brand and size.
+5. Write only what is different to `data/fixes.json`: `{"<flyer>": {"<page>": [{"at": [0.4, 0.388], "now": 12.99, "was": 26.95}, {"at": [0.1, 0.9], "box": [0.0, 0.8, 0.3, 0.19], "name": "Tea 100 Bags", "ar": "شاي 100 كيس", "now": 11}]}}`. Keep what is already there. A price that is not clear in the enlarged picture is not written.
+   A word that is misread in the same way on many pages goes in `data/spelling.txt` (`wrong = Right`), and a missing Arabic product word or brand in `data/words-ar.txt`: then every flyer gets it. Only when it can mean nothing else.
+6. `python3 -m collector.doubts done <flyer> <page>` for each page that was looked at, also when nothing was wrong.
+7. The other branches of a shop often have nearly the same page, but prices can differ: look at their page too before a price is copied.
+8. **Photos:** open the offer's own page and put the address of its main photo in `data/photos.json`: `{"<the offer's address>": "<the photo's address>"}`, or the offer's id in place of the address when many offers share a page. Never a logo, a guess, a copied picture from another site or another item's photo. When the page has none: `python3 -m collector.doubts nophoto "<address>"`, so that nobody looks again.
+9. **Arabic names** of offers: `data/arabic.json`, the English name exactly as in the list = a natural Arabic name.
+10. Save: `sh care/save-flyers.sh`. It must end with "Saved and sent".
