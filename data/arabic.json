@@ -2803,7 +2803,10 @@
 "Entry ticket, 1 person, Sunday to Wednesday": "تذكرة دخول لشخص واحد، من الأحد إلى الأربعاء",
 "Entry ticket, 1 child aged 2 to 12, all week": "تذكرة دخول لطفل من عمر 2 إلى 12 سنة، طوال الأسبوع",
 "Board games for 2 people, 1 hour": "ألعاب طاولة لشخصين، ساعة واحدة",
-"Board games for 2 people, 2 hours": "ألعاب طاولة لشخصين، ساعتان"
+"Board games for 2 people, 2 hours": "ألعاب طاولة لشخصين، ساعتان",
+"Grill night buffet, every Thursday, 6 pm to 10 pm, 1 adult": "بوفيه ليلة الشواء، كل خميس، من 6 إلى 10 مساءً، لشخص بالغ",
+"Dinner buffet, every Friday and Saturday, 6 pm to 10 pm, 1 adult": "بوفيه عشاء، كل جمعة وسبت، من 6 إلى 10 مساءً، لشخص بالغ",
+"Lunch or dinner buffet, 1 adult, no soft drinks": "بوفيه غداء أو عشاء، لشخص بالغ، بدون مشروبات غازية"
 },
 "shops": {
 "1000 Burger": "1000 برجر",

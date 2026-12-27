@@ -124,6 +124,7 @@ Breakfast buffet|38|86|https://www.cobone.com/en/deals/food-dining-jeddah/1-brea
 @Centro Shaheen Jeddah|Dining|Jeddah|https://www.cobone.com/en/deals/food-dining-jeddah||Voucher sold by Cobone
 International dinner buffet|120|160|https://www.cobone.com/en/deals/food-dining-jeddah/1-centro-shaheen-jeddah-dinner-buffet/225769|
 @Golden Tulip Al Khobar|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
+Lunch or dinner buffet, 1 adult, no soft drinks|59|100|https://www.cobone.com/en/deals/food-dining-dammam/1-sumer-offers-lunch-buffet-groups-golden-tulip/221325|
 New Year's Day lunch buffet, 1 adult, 12:30 pm to 4 pm|79|150|https://www.cobone.com/en/deals/food-dining-dammam/1-sumer-offers-lunch-buffet-groups-golden-tulip/226380|2027-01-01
 @Warwick Hotel Al Khobar|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Sushi buffet|169|199|https://www.cobone.com/en/deals/dammam/1-sushi-buffet-warwick-alkhobar/215292|
@@ -160,3 +161,6 @@ New Year's Eve dinner buffet, 1 person, from 8 pm|229|290|https://www.cobone.com
 New Year's Day breakfast, 1 adult, 6:30 am to 1 pm|99|130|https://www.cobone.com/en/deals/food-dining-riyadh/1-nye-breakfast-doubletree-financial-district/225184|2027-01-01
 @Hilton Al Khobar King Fahd Causeway|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 New Year's Eve dinner buffet, 1 adult, 7:30 pm to 1 am|200|230|https://www.cobone.com/en/deals/food-dining-dammam/1-festive-dinner-hilton-alkhobar-king-fahd/224773|2026-12-31
+@Hilton Garden Inn Al Khobar|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
+Grill night buffet, every Thursday, 6 pm to 10 pm, 1 adult|99|129|https://www.cobone.com/en/deals/food-dining-dammam/1-hilton-garden-inn-king-fahd-causewey/223144|
+Dinner buffet, every Friday and Saturday, 6 pm to 10 pm, 1 adult|69|119|https://www.cobone.com/en/deals/food-dining-dammam/1-hilton-garden-inn-king-fahd-causewey/219901|
