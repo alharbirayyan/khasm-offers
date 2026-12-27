@@ -55,10 +55,39 @@ def look(browser, url):
         ctx.close()
 
 
+def pdf_dates(browser, url):
+    import io
+    import re
+    import pypdfium2
+    ctx = browser.new_context()
+    try:
+        if url.split("/")[-2] == "brochures":
+            text = ctx.request.get(url).text()
+            url = re.sub("(?<!:)//", "/", re.search(r"https?:[^\"' <>]+?[.]pdf", text)[0])
+        res = ctx.request.get(url, timeout=90000)
+        body = res.body()
+        pdf = pypdfium2.PdfDocument(io.BytesIO(body))
+        print("PDF", url, res.status, res.headers.get("last-modified"), len(body), "bytes", len(pdf), "pages", {k: v for k, v in pdf.get_metadata_dict().items() if "Date" in k or k == "Title"})
+        for i in range(len(pdf)):
+            text = pdf[i].get_textpage().get_text_range()
+            hits = [x.strip()[:110] for x in text.splitlines() if re.search(r"(?i)\b(?:dec|jan|nov|valid|until)|202[67]|ديسمبر|يناير|ربمسيد|رياني|ساري|يراس", x)]
+            if i == 0:
+                print("   first page:", repr(" ".join(text.split())[:300]))
+            if hits:
+                print("   page", i + 1, hits[:4])
+    except Exception as e:
+        print("PDF", url, "failed:", str(e).splitlines()[0][:150])
+    finally:
+        ctx.close()
+
+
 def main(urls):
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for url in urls:
+            if url.startswith("pdf:"):  # when a flyer file was changed, how long it is, and the lines in it that look like dates
+                pdf_dates(browser, url[4:])
+                continue
             if url.startswith("look:"):  # a shop's website: does it open, what does its rules file say, and which pages speak of offers
                 look(browser, url[5:])
                 continue
@@ -91,4 +120,4 @@ def main(urls):
 
 
 if __name__ == "__main__":
-    main([u for u in " ".join(sys.argv[1:]).split() if u.startswith(("https://", "flyers:", "look:https://"))][:60])
+    main([u for u in " ".join(sys.argv[1:]).split() if u.startswith(("https://", "flyers:", "look:https://", "pdf:https://"))][:60])
