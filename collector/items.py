@@ -16,7 +16,8 @@ import numpy as np
 
 WIDE = 1900
 FINE = 3400  # for the small Arabic letters
-VERSION = 2  # raise it to have every flyer read again
+VERSION = 2
+LATER = {"Nesto": 3, "Alwafa Hypermarket": 3}  # shops whose reading changed after that  # raise it to have every flyer read again
 BY_HAND = {"Othaim", "Chiffon Salon", "Nahdi Pharmacy"}  # their items are read by eye
 UNIT = re.compile(r"\d ?(?:g|gm|gr|gms|kg|kgs|ml|l|ltr|lt|pcs|pc|cm|m|mtr|inch|w|s|'s|oz|sheets|tabs|caps)\b", re.I)
 STOP = re.compile(r"(?i)^(?:each|now|promo pack|special offer|best offers?|per kg|only|fresh|assorted|piece|pack|value pack|offers? per customer|free|new|save|sar)$|www\.|\.com|@|\+?966|download|app\b.*store|\bvalid\b|customer|reward|all items offers|days only|(?:two |three |\\d+ )?days? offer|days offer|terms|while stocks|purchase|vat\b|branch|scan here|follow us|whole new way|every point|closer to more|better value|city ?fl?ow\w*[ _]?ar|inaam|experience nesto|unbeatable|year ?end|last chance")
@@ -365,7 +366,7 @@ def old_line(ts, i, skip90=False):
     return best and best[1]
 
 
-def olds(eng, im, t, now):
+def olds(eng, im, t, now, whole=False):
     """Reads a crossed-out price in several ways, also without the coloured line through it. Returns (value or None, all readings)."""
     import cv2
     W, got = im.shape[1], []
@@ -388,7 +389,11 @@ def olds(eng, im, t, now):
             texts.append((r.txts or [""])[0])
     for text in texts:
         v = None
-        for m in re.finditer(r"(\d{1,4})\s?[.,:]\s?(\d\d)|(\d{1,3})(\d\d)(?!\d)", text):
+        for m in re.finditer(r"\d{2,4}", text) if whole else ():
+            if now * 1.02 < int(m[0]) < now * 3:
+                v = float(m[0])
+                break
+        for m in () if whole else re.finditer(r"(\d{1,4})\s?[.,:]\s?(\d\d)|(\d{1,3})(\d\d)(?!\d)", text):
             x = float(f"{m[1] or m[3]}.{m[2] or m[4]}")
             if now * 1.02 < x < now * 4.5 and fair(x):
                 v = x
@@ -399,7 +404,7 @@ def olds(eng, im, t, now):
         return None, got
     (v, n), rest = votes.most_common(1)[0], votes.most_common(2)[1:]
     usual = round(v % 1 * 100) in (0, 50, 75, 90, 95, 99, 25, 96, 97, 98)
-    if usual and n >= (4 if v % 1 == 0 else 3) and (not rest or n >= rest[0][1] + 2):
+    if usual and n >= (4 if v % 1 == 0 and not whole else 3) and (not rest or n >= rest[0][1] + 2):
         return v, got
     return None, got
 
@@ -425,6 +430,41 @@ def check(eng, im, items, ara=None, ts=(), skip90=False):
         if t:
             i["was"], i["olds"] = olds(eng, im, t, i["now"]) if i["now"] else (None, [])
             i["was"] = i["was"] or -1
+    return items
+
+
+LABELS = ("Nesto", "Alwafa Hypermarket")  # they write prices on red labels, some in Arabic digits, some without halalas, and card prices on navy ones
+
+
+def by_label(eng, im, fine, items, boxes, ts):
+    """Reads the price labels in each item's own rectangle: Arabic digits, whole prices (1299) and the price for card holders."""
+    from . import digits
+    W = fine.shape[1]
+    on = lambda i, b: b[0] <= i["p"].xc * W <= b[0] + b[2] and b[1] <= i["p"].yc * W <= b[1] + b[3]
+    red = [digits.labels(fine, b) for b in boxes]
+    said = [[digits.price(fine, b) for b in l] for l in red]
+    if sum(any(a for _, a in l) for l in said) >= max(2, len(items) * .2):
+        for i, l, q in zip(items, red, said):
+            i.update(now=q[0][0] if q else None, was=-1 if q else None, east=False, votes=q)
+        return items
+    for i, l, b in zip(items, red, boxes):
+        navy = digits.labels(fine, b, "navy")
+        mine = next((q for q in l if on(i, q)), l[0] if l else None)
+        v, whole, place = digits.western(eng, fine, mine) if mine else (None, False, None)
+        card_only = any(on(i, q) for q in navy)
+        if v and (whole and v >= 10 or card_only or not i["now"] and not i["east"]):
+            i.update(now=v, east=False, was=None)
+            p = T(*(q / W for q in place), "", 1)
+            t = old_line(ts, {"p": p, "part": i["part"]})
+            if t:
+                i["was"], i["olds"] = olds(eng, im, t, v, whole)
+                i["was"] = i["was"] or -1
+        elif card_only or whole or not v and re.fullmatch(r"\D*\d{3,4}\D*", i["p"].s):
+            i.update(now=None, was=None)
+        if navy and i["now"]:
+            c = digits.western(eng, fine, navy[0], True)[0]
+            if c and i["now"] * .5 < c < i["now"]:
+                i["card"] = c
     return items
 
 
@@ -538,10 +578,14 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
     clear = lambda b: any(t.p > .8 and sum(c.isascii() and c.isalpha() for c in t.s) > 3 and abs(t.yc - b.yc) < b.h * .4 and min(t.x1, b.x1) - max(t.x0, b.x0) > (b.x1 - b.x0) * .5 for t in ts)
     every = [b for b in places(eng, im) if not clear(b)] if ara else []
     out = []
-    for i, (x0, y0, x1, y1) in zip(check(eng, im, got, ara, ts, shop == "City Flower"), cells(im, [i["core"] for i in got]) if got else []):
+    boxes = cells(im, [i["core"] for i in got]) if got else []
+    check(eng, im, got, ara, ts, shop == "City Flower")
+    if shop in LABELS and got:
+        by_label(eng, im, im if fine is None else fine, got, boxes, ts)
+    for i, (x0, y0, x1, y1) in zip(got, boxes):
         ar, sure = arabic_name(ara, im if fine is None else fine, i["part"], every) if i["part"] else ("", 0)
         box = [round(float(v), 3) for v in (x0, y0 / high, x1 - x0, (y1 - y0) / high)]
-        out.append([*box, i["name"], good_arabic(ar, sure, i["name"], words), i["now"] or 0, i["was"] or 0, int(bool(i.get("east"))), f"{ar} {sure:.2f} {i.get('votes')} {i.get('olds')}"])
+        out.append([*box, i["name"], good_arabic(ar, sure, i["name"], words), i["now"] or 0, i["was"] or 0, int(bool(i.get("east"))), f"{ar} {sure:.2f} {i.get('votes')} {i.get('olds')} card {i.get('card')}", i.get("card") or 0])
     return out, page_dates(ts, ends)
 
 
@@ -571,7 +615,7 @@ def read_flyer(eng, ara, f, bot, seen, only=None, loud=False, words=frozenset())
             seen.append((mark, same))
         got, (last, few) = same
         if got:
-            out[str(n)] = [list(g[:8]) for g in got]
+            out[str(n)] = [[*g[:8], *(["", g[10]] if g[10] else [])] for g in got]
         if last or few is not None:
             notes[str(n)] = [last or 0, few or 0]
         if got and sum(g[8] for g in got) >= max(2, len(got) * .15):
@@ -668,6 +712,7 @@ def finish(have, flyers, good=()):
         for n, page in v["pages"].items():
             rows = []
             for r in page:
+                card = r[9] if len(r) > 9 else 0
                 r = list(r[:8])
                 r[4] = spell(tidy_name(r[4]))
                 if not re.search(r"[A-Za-z]{4}", r[4]) or re.search(r"(?i)^(?:item|offer|price|days?)$", r[4]):
@@ -680,7 +725,7 @@ def finish(have, flyers, good=()):
                 if s == own:
                     s = "Electronics" if ELECTRIC.search(r[4]) else "Home" if HOUSE.search(r[4]) else "Clothes" if WEAR.search(r[4]) and not re.search(r"pampers|baby|diaper", r[4], re.I) else cat[i]
                 r[6], r[7] = sure(r[4], r[6], r[7], s)
-                rows.append(r + ([s] if s != cat[i] else []))
+                rows.append(r + ([s if s != cat[i] else "", card] if card and r[6] else [s] if s != cat[i] else []))
             v["pages"][n] = rows
     # The same item at the same price in the flyers of other branches: the old price that most of them show.
     from collections import defaultdict
@@ -709,13 +754,13 @@ def main(argv):
     file = OUT.with_name("items.json")
     have = json.loads(file.read_text("utf-8")) if file.exists() else {}
     byhand = {o["flyer"] for o in data["offers"] if o.get("flyer")}
-    todo = [f for f in data["flyers"] if (f.get("pdf") or f.get("strips")) and f["shop"] not in BY_HAND and have.get(f["id"], {}).get("v") != VERSION]
+    todo = [f for f in data["flyers"] if (f.get("pdf") or f.get("strips")) and f["shop"] not in BY_HAND and have.get(f["id"], {}).get("v") != LATER.get(f["shop"], VERSION)]
     words = frozenset(w for o in data["offers"] if o.get("ar") for w in re.findall(r"[\u0621-\u064a]{2,}", o["ar"]))
     if argv[0] == "plan":
         print(json.dumps(sorted({f["shop"] for f in todo})))
     elif argv[0] == "try":
         eng, ara = engine(), arabic_engine()
-        f = next(f for f in data["flyers"] if f["shop"] == argv[1])
+        f = next(f for f in data["flyers"] if argv[1] in (f["shop"], f["id"]))
         if f.get("pdf"):  # is there text in the file itself?
             import io
             import pypdfium2
@@ -738,7 +783,7 @@ def main(argv):
                     continue
                 n = [i for p in pages.values() for i in p]
                 print(f"{f['id']}: {len(n)} items on {len(pages)} pages, {sum(bool(i[6]) for i in n)} with a price, {sum(bool(i[7]) for i in n)} with an old price, {sum(bool(i[5]) for i in n)} with an Arabic name, {round(time.time() - start)} s", flush=True)
-                out[f["id"]] = {"v": VERSION, "pages": pages, **({"days": notes} if notes else {})}
+                out[f["id"]] = {"v": LATER.get(f["shop"], VERSION), "pages": pages, **({"days": notes} if notes else {})}
         pathlib.Path(argv[2]).write_text(json.dumps(out, ensure_ascii=False), "utf-8")
     elif argv[0] == "join":
         for p in argv[1:]:
