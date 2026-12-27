@@ -75,6 +75,17 @@ The updater reads about 45 restaurants from Ninja's public website (`collector/n
 - Ramadan, the two Eids and the first school day are expected dates. When the official date is announced, correct `MOVING`. Each December add the dates of the year after next.
 - An event with no offers shows "no offers yet" in the app. Never add an ordinary discount to an event to fill it, and never bring back last year's offers.
 
+## Every section (the user asked for this on 2026-12-27)
+
+The updater reads most shops by itself. This check looks at offers of **all** sections, not only clinics, salons and restaurants: groceries, electronics, home, clothes, perfume, beauty, pharmacy, jewellery, pets, kids, cars, travel, books, sports and the rest.
+
+1. `python3 -m collector.check todo 40` shows all sections at a glance, the shops that could not be read, and offers to look at from every section in turn: the doubtful ones first, then those that nobody looked at for the longest time.
+2. Open each offer's own page and compare the price, the old price, the English and Arabic name, the section and the photo.
+3. Close each one: `python3 -m collector.check ID still`, `gone`, `price NOW BEFORE`, `fixed` (after you corrected `data/names.json`, `data/arabic.json`, `data/sections.json` or `data/photos.json`) or `unread` (refused, empty, an old copy, or no price in riyals). `gone` only when the page is live and says that the offer or the product is over. Another colour or size, or a price that only a new member gets, is not another price.
+4. An offer in a `care/*.txt` file is corrected in that file too, or it comes back.
+5. If two offers of the same shop are wrong in the same way, the updater probably reads that shop wrongly: look at two more of it, correct them, and say in the message which shop needs a change in the program.
+6. Items of flyers are not in this list. They have their own check: `care/FLYER-CHECK.md`.
+
 ## Reports from people who use the app
 
 In the app, anyone can report an offer (it ended, the price is wrong, wrong section, wrong photo or name, something else). The reports arrive in a private-by-link sheet; its address is in the scheduled task, not here. A report never removes an offer: only a new look at the shop does. One look is enough, however many people reported it.

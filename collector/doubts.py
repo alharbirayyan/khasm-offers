@@ -188,7 +188,7 @@ def main(argv):
     elif argv[0] == "tidy":  # flyers that are over
         now = {f["id"] for f in data["flyers"]}
         at = {o["url"] for o in data["offers"]}
-        write(LOOKED, {"pages": {i: v for i, v in seen["pages"].items() if i in now}, "photos": [u for u in seen["photos"] if u in at]})
+        write(LOOKED, {**seen, "pages": {i: v for i, v in seen["pages"].items() if i in now}, "photos": [u for u in seen["photos"] if u in at]})
         write(DATA / "fixes.json", check({i: v for i, v in fixes().items() if i in now}))
 
 
