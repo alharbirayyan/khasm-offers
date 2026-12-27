@@ -17,7 +17,7 @@ import numpy as np
 WIDE = 1900
 FINE = 3400  # for the small Arabic letters
 VERSION = 2
-LATER = {"Nesto": 3, "Alwafa Hypermarket": 3}  # shops whose reading changed after that  # raise it to have every flyer read again
+LATER = {"Nesto": 4, "Alwafa Hypermarket": 4}  # shops whose reading changed after that  # raise it to have every flyer read again
 BY_HAND = {"Othaim", "Chiffon Salon", "Nahdi Pharmacy"}  # their items are read by eye
 UNIT = re.compile(r"\d ?(?:g|gm|gr|gms|kg|kgs|ml|l|ltr|lt|pcs|pc|cm|m|mtr|inch|w|s|'s|oz|sheets|tabs|caps)\b", re.I)
 STOP = re.compile(r"(?i)^(?:each|now|promo pack|special offer|best offers?|per kg|only|fresh|assorted|piece|pack|value pack|offers? per customer|free|new|save|sar)$|www\.|\.com|@|\+?966|download|app\b.*store|\bvalid\b|customer|reward|all items offers|days only|(?:two |three |\\d+ )?days? offer|days offer|terms|while stocks|purchase|vat\b|branch|scan here|follow us|whole new way|every point|closer to more|better value|city ?fl?ow\w*[ _]?ar|inaam|experience nesto|unbeatable|year ?end|last chance")
@@ -452,7 +452,8 @@ def by_label(eng, im, fine, items, boxes, ts):
         mine = next((q for q in l if on(i, q)), l[0] if l else None)
         v, whole, place = digits.western(eng, fine, mine) if mine else (None, False, None)
         card_only = any(on(i, q) for q in navy) or bool(i["p"].s) and digits.on_navy(fine, i["p"].x0, i["p"].y0, i["p"].x1, i["p"].y1)
-        if v and (whole and v >= 10 or card_only or not i["now"] and not i["east"]):
+        away = bool(i["p"].s) and bool(l) and not any(on(i, q) for q in l)  # the number is on another label, such as the one for instalments
+        if v and (whole and v >= 10 or card_only or away or not i["now"] and not i["east"]):
             i.update(now=v, east=False, was=None)
             p = T(*(q / W for q in place), "", 1)
             t = old_line(ts, {"p": p, "part": i["part"]})
@@ -463,7 +464,7 @@ def by_label(eng, im, fine, items, boxes, ts):
             i.update(now=None, was=None)
         if navy and i["now"]:
             c = digits.western(eng, fine, navy[0], True)[0]
-            if c and i["now"] * .5 < c < i["now"]:
+            if c and i["now"] * .5 < c < i["now"] and (c % 1 == 0) == (i["now"] % 1 == 0):
                 i["card"] = c
     return items
 
@@ -658,6 +659,10 @@ BIG = re.compile(r"\b(?:w\.? ?machine|washing machine|refrigerator|fridge|freeze
                  r"air (?:cooler|conditioner)|treadmill|cooker|drill|(?:4|6|8|12)gb|(?:64|128|256|512) ?gb)\b", re.I)
 
 
+DEAR = re.compile(r"(?i)\b(?:tv|led|qled|television|refrigerator|ref|fridge|freezer|w\.? ?machine|wash(?:ing|ng)? machin\w*|d\.? ?washer|dishwasher|dryer|laptop|note ?book|probook|ideapad|pad|tab|phone|iphone|galaxy|honor|samsung|xiaomi|redmi|"
+                  r"infinix|oven|cooking range|split|ac|air condition\w*|treadmill|sofa|bed|robot|playstation|console|cbft)\b|\dcbft")
+
+
 SIZED = re.compile(r"\d ?(?:gm?s?|ml|mi|kgs?|lt?r?s?|pcs?|oz|sheets?|m|mtr?|rolls?|'?s)\b|\b(?:per|1|l)[ /]*kg\b|/ ?(?:kg|bag|box)\b|\b(?:cabbage|lettuce|eggplant|squash|beetroot|onions?|lemon|orange|apple|banana|doughnut|bread|mint|parsley|sponge|juice|water|milk|cream|soap|wafers?|biscuits?|chocolate|chips|tea|coffee|cheese|labneh|yogh?urt|laban|pasta|noodles|beans|peas|corn|tuna|sauce|spices?)\b", re.I)
 
 
@@ -738,6 +743,21 @@ def finish(have, flyers, good=()):
         for r in (r for p in v["pages"].values() for r in p):
             if r[4] and r[6]:
                 group[shop[i], r[4], r[6]].append(r)
+    # Nesto and Alwafa print the same items at nearly the same prices: one that is far from the others was read wrongly.
+    same = defaultdict(list)
+    for i, v in have.items():
+        for r in (r for p in v["pages"].values() for r in p):
+            if r[6] >= 1000 and r[6] % 1 == 0 and not DEAR.search(r[4]):
+                r[6] = r[7] = 0  # 1299 for a thing that cannot cost that: the point was not seen
+            if shop[i] in LABELS and r[4] and r[6]:
+                same[r[4]].append(r)
+    for rows in same.values():
+        seen = Counter(r[6] for r in rows)
+        top, n = seen.most_common(1)[0]
+        tie = any(not .6 < p / top < 1.67 and k * 2 > n for p, k in seen.items())
+        for r in rows:
+            if tie or not .6 < r[6] / top < 1.67:
+                r[6] = r[7] = 0
     for rows in group.values():
         votes = Counter(r[7] for r in rows if r[7] > 0).most_common(2)
         if len(votes) > 1 and votes[0][1] == votes[1][1]:

@@ -18,8 +18,8 @@ def draw(signs, size=60):
             x += 7
             continue
         if s == "0":
-            cv2.rectangle(im, (x, 138), (x + 7, 146), (255, 255, 255), -1)
-            x += 12
+            cv2.rectangle(im, (x, 132), (x + 11, 144), (255, 255, 255), -1)
+            x += 16
             continue
         t = np.array([int(c) for c in shapes[s][0]], np.float32).reshape(digits.H, digits.W) / 9
         t = cv2.resize(t, (round(h * digits.W / digits.H), h), interpolation=cv2.INTER_CUBIC)

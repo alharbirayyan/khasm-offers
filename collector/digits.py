@@ -108,11 +108,13 @@ def price(im, box, loud=False):
             mid = y + h / 2
             if w > tall * .4:
                 return None, arabic
-            if not cents and (mid > foot - tall * .16 or h < tall * .19):  # ٠ is much bigger than the point
+            if not cents and (mid > foot - tall * .22 or h < tall * .21):  # ٠ is much bigger than the point
                 text, cents = text + ".", True
             elif cents and (mid > foot - tall * .02 or text[-1] != "5"):  # ٥٠ is the only one with a dot
                 return None, arabic
             else:
+                if not cents and not foot - tall * .65 < mid < foot - tall * .22 or w > h * 1.6 or h > w * 1.9:
+                    return None, arabic
                 text += "0"
                 arabic = True
             continue
@@ -168,7 +170,7 @@ def western(eng, im, box, navy=False):
     if got.count(text) < 2 or not text:
         return None, False, place
     if not small:
-        if not 2 <= len(text) <= 4 or text[0] == "0" or len(big) > len(text) + 1:
+        if not 2 <= len(text) <= 4 or text[0] == "0" or len(big) != len(text) or text in ("99", "95", "50"):  # every digit was seen at full height, and it is not the halalas alone
             return None, True, place
         return float(text), True, place
     if not 3 <= len(text) <= 6:
