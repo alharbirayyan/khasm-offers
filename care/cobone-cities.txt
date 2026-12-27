@@ -50,7 +50,8 @@ Full day access|99|115|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-l
 1 hour access, buy 1 get 1 free|45|55|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-access-jumpers-1-hour/220227|
 Full day access|59|119|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-access-jumpers-1-hour/220227|
 @Bowling City Taif|Kids|Taif|https://www.cobone.com/en/deals/taif-ksa-other-cities/||Voucher sold by Cobone
-Extra bowling round, after the first round|11|22|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-bowling-city-taif-1round-2nd-round-for-sar-11/223889|
+1 bowling round|22|45|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-bowling-city-taif-1round-2nd-round-for-sar-11/223889|
+Extra bowling round, after the first round|11|45|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-bowling-city-taif-1round-2nd-round-for-sar-11/223889|
 Bowling round, buy 1 get 1 free|43|86|https://www.cobone.com/en/deals/taif-ksa-other-cities/buy-1-get-1-free-at-bowling-city-taif/219958|
 @Adventure Gate Taif|Kids|Taif|https://www.cobone.com/en/deals/taif-ksa-other-cities/||Voucher sold by Cobone
 Entry ticket|48|56|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-tickets-to-adventure-gate-taif-champions/220424|
@@ -81,3 +82,15 @@ Full car window tint, small car|449|1200|https://www.cobone.com/en/deals/rest-ks
 Full car window tint, medium or large car|549|1400|https://www.cobone.com/en/deals/rest-ksa/car-tinting-at-ghost-one/186870|
 @Rose Land Hotel Umluj|Travel|Umluj|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
 1 night for 2 people|295|350|https://www.cobone.com/en/deals/rest-ksa/1-stay-rose-land-hotel/217803|
+@Sweet Land Hotel Umluj|Travel|Umluj|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
+1 night for 2 people|320|380|https://www.cobone.com/en/deals/rest-ksa/1-stay-sweet-land-hotel/217824|
+@Rise Makkah|Kids|Makkah|https://www.cobone.com/en/deals/makkah-ksa-other-cities/||Voucher sold by Cobone. Al Hijaz Mall, ages 1 to 8. Socks not included
+3 hours of access, 1 child|55|69|https://www.cobone.com/en/deals/rest-ksa/3-hours-access-rise/221759|
+@Fun Park Makkah|Kids|Makkah|https://www.cobone.com/en/deals/makkah-ksa-other-cities/||Voucher sold by Cobone. Al Mursalat, daily 4 pm to 12 am
+179 SAR game card|79|179|https://www.cobone.com/en/deals/rest-ksa/game-card-at-fun-park/218735|
+@Mubarak Clinic|Health care|Makkah|https://www.cobone.com/en/deals/makkah-ksa-other-cities/||Voucher sold by Cobone. Book first. The page does not say if it is for men or women
+Laser hair removal, full body, 1 session, no retouch|190|500|https://www.cobone.com/en/deals/rest-ksa/full-body-laser-mubarak-clinic/209540|
+@Al Reem Village Hotel|Dining|Jubail|https://www.cobone.com/en/deals/jubail-ksa-other-cities/||Voucher sold by Cobone
+Lunch or dinner buffet, 1 adult|129|171|https://www.cobone.com/en/deals/rest-ksa/1-alreem-village-lunch-or-dinner-buffet-adult/203980|
+@Al Reem Village Hotel|Travel|Jubail|https://www.cobone.com/en/deals/global/travels-sa||Voucher sold by Cobone. Not on public holidays
+1 night with breakfast, 2 adults and 2 children under 6|575|775|https://www.cobone.com/en/deals/travels-sa/1-al-reem-village-stay/202920|

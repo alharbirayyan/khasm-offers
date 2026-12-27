@@ -2786,7 +2786,24 @@
 "Volcano Body Spray": "فولكانو بخاخ للجسم",
 "Woody Collection 4 x 50ml": "مجموعة وودي 4 × 50 مل",
 "Zumorod 100 ml": "زمرد 100 مل",
-"adidas Men's Adizero EVO SL Running Shoes": "أديداس حذاء جري أديزيرو إيفو SL للرجال"
+"adidas Men's Adizero EVO SL Running Shoes": "أديداس حذاء جري أديزيرو إيفو SL للرجال",
+"New Year's Eve buffet, 1 adult, 7 pm to 11 pm, no drinks": "بوفيه ليلة رأس السنة، لشخص بالغ، من 7 إلى 11 مساءً، بدون مشروبات",
+"New Year's Eve gala dinner, Entertainment Centre Restaurant, 1 adult": "عشاء احتفالي ليلة رأس السنة، مطعم المركز الترفيهي، لشخص بالغ",
+"New Year's Day lunch buffet, 1 adult, 12:30 pm to 4 pm": "بوفيه غداء يوم رأس السنة، لشخص بالغ، من 12:30 ظهرًا إلى 4 عصرًا",
+"Dessert and coffee of your choice": "حلى وقهوة من اختيارك",
+"1 bowling round": "جولة بولينج واحدة",
+"3 hours of access, 1 child": "دخول لمدة 3 ساعات، لطفل واحد",
+"179 SAR game card": "بطاقة ألعاب بقيمة 179 ريال",
+"Laser hair removal, full body, 1 session, no retouch": "إزالة الشعر بالليزر، كامل الجسم، جلسة واحدة، بدون رتوش",
+"Lunch or dinner buffet, 1 adult": "بوفيه غداء أو عشاء، لشخص بالغ",
+"1 night with breakfast, 2 adults and 2 children under 6": "ليلة مع الإفطار، لشخصين بالغين وطفلين دون 6 سنوات",
+"3 hours of access, Sunday to Wednesday": "دخول لمدة 3 ساعات، من الأحد إلى الأربعاء",
+"Full day access, Sunday to Wednesday": "دخول ليوم كامل، من الأحد إلى الأربعاء",
+"3 hours of access with a snack, Thursday to Saturday": "دخول لمدة 3 ساعات مع وجبة خفيفة، من الخميس إلى السبت",
+"Entry ticket, 1 person, Sunday to Wednesday": "تذكرة دخول لشخص واحد، من الأحد إلى الأربعاء",
+"Entry ticket, 1 child aged 2 to 12, all week": "تذكرة دخول لطفل من عمر 2 إلى 12 سنة، طوال الأسبوع",
+"Board games for 2 people, 1 hour": "ألعاب طاولة لشخصين، ساعة واحدة",
+"Board games for 2 people, 2 hours": "ألعاب طاولة لشخصين، ساعتان"
 },
 "shops": {
 "1000 Burger": "1000 برجر",
@@ -3193,7 +3210,14 @@
 "Wella Rose Salon Makkah": "صالون ويلا روز مكة",
 "City Flower": "سيتي فلاور",
 "Abraj Hypermarket": "أبراج هايبر ماركت",
-"IMC Hospital Makkah": "مستشفى المركز الطبي الدولي مكة"
+"IMC Hospital Makkah": "مستشفى المركز الطبي الدولي مكة",
+"Sweet Land Hotel Umluj": "فندق سويت لاند أملج",
+"Rise Makkah": "رايز مكة",
+"Fun Park Makkah": "فن بارك مكة",
+"Mubarak Clinic": "عيادة مبارك",
+"Tory Land": "توري لاند",
+"Takyat Bahar": "تكية بحار",
+"Takyah Game Al Khobar": "تكية قيم الخبر"
 },
 "notes": {
 "Al Rayan branch, Saturday to Wednesday. Women only": "فرع الريان، من السبت إلى الأربعاء. للنساء فقط",
@@ -3304,6 +3328,13 @@
 "Department store offers": "عروض المتجر متعدد الأقسام",
 "Hypermarket offers": "عروض الهايبرماركت",
 "Offers": "عروض",
-"Offers of 3 branches": "عروض 3 فروع"
+"Offers of 3 branches": "عروض 3 فروع",
+"Voucher sold by Cobone. Al Hijaz Mall, ages 1 to 8. Socks not included": "قسيمة تُباع عبر كوبون. الحجاز مول، من عمر سنة إلى 8 سنوات. الجوارب غير مشمولة",
+"Voucher sold by Cobone. Al Mursalat, daily 4 pm to 12 am": "قسيمة تُباع عبر كوبون. المرسلات، يوميًا من 4 مساءً إلى 12 صباحًا",
+"Voucher sold by Cobone. Book first. The page does not say if it is for men or women": "قسيمة تُباع عبر كوبون. احجز أولًا. لا توضح الصفحة إن كان للرجال أو للنساء",
+"Voucher sold by Cobone. Not on public holidays": "قسيمة تُباع عبر كوبون. لا يشمل العطل الرسمية",
+"Voucher sold by Cobone. Al Faisaliyah, ages 3 to 12": "قسيمة تُباع عبر كوبون. حي الفيصلية، من عمر 3 إلى 12 سنة",
+"Voucher sold by Cobone. Dammam Corniche, valid for 7 days": "قسيمة تُباع عبر كوبون. كورنيش الدمام، صالحة لمدة 7 أيام",
+"Voucher sold by Cobone. Book first, daily 4 pm to 11 pm": "قسيمة تُباع عبر كوبون. احجز أولًا، يوميًا من 4 إلى 11 مساءً"
 }
 }
