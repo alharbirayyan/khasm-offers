@@ -283,12 +283,53 @@ def tags(img):
     return out
 
 
-def tag_cards(img):
+def nesto_tags(img):
+    """Price tags of Nesto: a red label with the old price on a yellow band above it, or big red numbers with a white pill above them."""
+    k = 1000 / img.shape[1]
+    im = cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
+    H, w = im.shape[:2]
+    h, s, v = cv2.split(cv2.cvtColor(im, cv2.COLOR_BGR2HSV))
+    red = (((h > 172) | (h < 6)) & (s > 150) & (v > 150)).astype(np.uint8)
+    yellow = ((h > 22) & (h < 34) & (s > 150) & (v > 190)).astype(np.uint8)
+    white = ((s < 40) & (v > 225)).astype(np.uint8)
+    parts = lambda m: cv2.connectedComponentsWithStats(m)[2][1:]
+    found = []
+    for a, b, c, e, area in parts(cv2.morphologyEx(red, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))):
+        if 74 <= c <= 110 and 34 <= e <= 64 and area > c * e * .55 and yellow[max(0, b - 18):b, a:a + c].mean(1).max(initial=0) > .4:
+            found.append((a, b - 18, a + c, b + e))
+    # The red of the item can touch the label, so the yellow band is looked for too.
+    for a, b, c, e, area in parts(cv2.morphologyEx(yellow, cv2.MORPH_CLOSE, np.ones((3, 9), np.uint8))):
+        if 74 <= c <= 110 and 10 <= e <= 24 and area > c * e * .6:
+            under = red[b + e + 2:b + e + 46, a:a + c]
+            if under.shape[0] == 44 and under.mean() > .45 and under[:, :5].mean() > .5 and under[:, -5:].mean() > .5:
+                found.append((a, b, a + c, b + e + 46))
+    for a, b, c, e, area in parts(cv2.morphologyEx(red, cv2.MORPH_CLOSE, np.ones((5, 15), np.uint8))):
+        if 78 <= c <= 160 and 45 <= e <= 85 and .3 < red[b:b + e, a:a + c].mean() < .8:
+            top, side = slice(max(0, b - 24), max(1, b - 4)), slice(a + c // 5, a + c * 4 // 5)
+            if white[top, side].mean() > .15 and (v[top, side] < 120).mean() > .1 and white[b:b + e, a:a + c].mean() > .15:
+                found.append((a, b - 24, a + c, b + e))
+    out = []
+    for q in found:
+        if H * .1 < q[1] and q[3] < H * .96 and not any(q[0] < o[2] and o[0] < q[2] and q[1] < o[3] and o[1] < q[3] for o in out):
+            out.append(q)
+    return [(a / w, b / H, c / w, d / H) for a, b, c, d in out]
+
+
+def nesto_cards(img):
+    return tag_cards(img, nesto_tags, .12)
+
+
+def read_nesto(images):
+    out = {str(n): nesto_cards(i) for n, i in enumerate(images, 1)}
+    return {n: b for n, b in out.items() if b}
+
+
+def tag_cards(img, tags=tags, row=.07):
     """A box for each tag. The tag is at the bottom right of the item, with the name below it."""
     t = sorted(tags(img), key=lambda q: (q[1], q[0]))
     out = []
     for q in t:
-        same = [o for o in t if o is not q and abs(o[3] - q[3]) < .07]
+        same = [o for o in t if o is not q and abs(o[3] - q[3]) < row]
         x1 = min(1, q[2] + .018)
         x0 = max([o[2] + .02 for o in same if o[2] < q[0] + .02] + [.005])
         x0 = max(x0, x1 - .36)

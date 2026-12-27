@@ -50,3 +50,8 @@ Carrefour, Noon, Subway, Manuel, Al Raya, Mark & Save, Sarawat, Midas, Abdul Sam
 - **Refused the updater, but their pages open in Claude's page reader:** refine.sa, abrajhypermarket.com.
 - **The page does not say the branch:** Al Jawdah Clinics (aljawdahclinics.sa, 6 offers; Jeddah, Makkah, Madinah or Tabuk).
 - **Copies of other shops' flyers, not used:** alsoouq.com, saudi-offers.net, ksaexpats.com, wowdeals.me, ilofo.com.
+
+## Tried on 2026-12-27, shops the owner asked for
+- **In the app now:** Nesto (nestooffers.com: flyers of 16 stores, its rules allow everything), Al Hussain Top Up (its online shop beautytopup.com, reached from its own site hussentopup.com).
+- **Only on social media, not used:** Al Hussain Top Up's paper flyers.
+- **Flyer page still empty:** Mark & Save (branches Al Ahsa, Khurais Riyadh, Al Khobar, Flamingo Jeddah). Try again every week.

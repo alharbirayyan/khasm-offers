@@ -7,7 +7,7 @@ from urllib.parse import quote, urlsplit
 from protego import Protego
 
 VERSION = 1  # raise it to have every flyer read again
-READERS = {"Nahdi Pharmacy": "read", "Farm Superstores": "read_cards", "Alwafa Hypermarket": "read_tags", "Nesto": "read_tags"}
+READERS = {"Nahdi Pharmacy": "read", "Farm Superstores": "read_cards", "Alwafa Hypermarket": "read_tags", "Nesto": "read_nesto"}
 
 
 def get(url, bot, rules):
