@@ -718,6 +718,7 @@ def tidy_name(name):
     n = re.sub(r"(?i)^no arabic\s+", "", n)
     n = re.sub(r"(?i)^on purchase of.*?\bget(?: one)?\b", "", n)
     n = re.sub(r"\s*\b(?:SAR|SR)\.?\s*\d+(?:\.\d+)?(?:\s*only)?\b", "", n, flags=re.I)
+    n = re.sub(r"(?<=\d)O(?=Gal)", "0", n)
     n = units(n)
     n = re.sub(r"(?<![A-Za-z0-9.])[Il](?=(?:kg|ltr|lt)\b)", "1", n, flags=re.I)
     n = re.sub(r"\b(?:on purchase of|only|offer)\s*$", "", n, flags=re.I)
@@ -791,7 +792,7 @@ def speller(names, good):
 
     def fix(m):
         w = m[0].lower()
-        if len(w) < 5 or w in ("griller",) or well[w] or seen[w] > 2 or real(w):
+        if len(w) < 5 or w in ("griller", "gullon") or well[w] or seen[w] > 2 or real(w):
             return m[0]
         best = sorted((x for x in near(w) if well[x] and count(x) >= 8 and x[:-1] != w and x + "s" != w and w + "s" != x), key=count, reverse=True)
         if not best or len(best) > 1 and count(best[0]) < 5 * count(best[1]):
@@ -808,9 +809,17 @@ def arabic_words():
 
 def known_arabic(text, good):
     """What the reader made of the Arabic on the flyer, only when every word is one that we use ourselves."""
-    text = re.sub(r"\s(?:التر|الر|تر|حبه|اجم|جم)(?=\s|$)", "", str(text or ""))
+    text = re.sub(r"\s(?:التر|الر|حبه|اجم)(?=\s|$)|(?<![\d.])\s(?:تر|جم)(?=\s|$)", "", str(text or ""))
     words = re.findall(r"[\u0621-\u064a]{2,}", text)
     return text if words and all(w in good or w.startswith("ال") and w[2:] in good for w in words) else 0
+
+
+def with_units(ar, name):
+    """شاي 500 for Tea 500 gm: the unit of the English name is put back."""
+    for n, u in re.findall(r"(?i)(\d+(?:\.\d+)?) ?(gms?|grm?|g|ml|kgs?)\b", name):
+        word = {"m": "مل", "k": "كجم"}.get(u[0].lower(), "جم")
+        ar = re.sub(rf"(?<![\d.×x]){re.escape(n)}(?=\s*(?:/|،|$))", f"{n} {word}", ar, count=1)
+    return ar
 
 
 def finish(have, flyers, good=(), good_ar=frozenset()):
@@ -834,6 +843,8 @@ def finish(have, flyers, good=(), good_ar=frozenset()):
                 if JUNK.search(r[4]) and not r[5]:  # what a phone can do, not its name
                     r[4] = ""
                 r[5] = arabic(r[4], full=True) or known_arabic(r[5], good_ar) or arabic(r[4]) if r[4] else 0
+                if r[5]:
+                    r[5] = with_units(r[5], r[4])
                 own = "Grocery" if cat[i] == "Home" else cat[i]
                 s = section({"name": r[4], "shop": shop[i], "cat": own}, {})
                 if s == own:

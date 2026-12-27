@@ -28,3 +28,10 @@ def test_known_arabic():
 def test_memory():
     assert tidy_name("Lenovo Tab 4GB/128GB 10.1In") == "Lenovo Tab 4GB/128GB 10.1In"
     assert tidy_name("Lenovo Tab 4GB/128 g") == "Lenovo Tab 4GB/128GB" and tidy_name("Lay's Chips 32 g") == "Lay's Chips 32 g"
+
+
+def test_units_stay():
+    from collector.items import with_units
+    good = {"شاي", "جم"}
+    assert known_arabic("شاي 500 جم", good) == "شاي 500 جم" and known_arabic("شاي جم", good) == "شاي"
+    assert with_units("شاي 500", "Tea 500 gm") == "شاي 500 جم" == with_units("شاي 500 جم", "Tea 500 gm")
