@@ -498,11 +498,12 @@ def by_tag(eng, im, items, boxes, ts, shop):
     all_ = []
     for i, b in zip(items, boxes):
         l = []
-        for q in digits.tags(im, (b[0] - .005, b[1] - .005, b[2] + .005, b[3] + .005)):
+        near = (b[0] - .005, b[1] - .005, b[2] + .005, b[3] + .005)
+        for q in digits.tags(im, near) + (digits.tags(im, near, True) if shop == "City Flower" else []):
             if not b[0] <= (q[0] + q[2] / 2) / W <= b[2] or not b[1] <= (q[1] + q[3] / 2) / W <= b[3]:
                 continue
             if q not in told:
-                told[q] = digits.tag_price(eng, im, q)
+                told[q] = digits.tag_price(eng, im, q, shop != "City Flower")
             if told[q]:
                 l.append((q, *told[q]))
         all_.append(l)
@@ -512,7 +513,7 @@ def by_tag(eng, im, items, boxes, ts, shop):
             q = tuple(int(v * W) for v in (max(0, t.x0 - m), max(0, t.y0 - m), t.x1 - t.x0 + 2 * m, t.h + 2 * m))
             c = im[q[1]:q[1] + q[3], q[0]:q[0] + q[2]].astype(int)
             if c.size and ((c[..., 2] > 185) & (c[..., 1] < 100) & (c[..., 0] < 110)).mean() > .35:
-                told[q] = digits.tag_price(eng, im, q)
+                told[q] = digits.tag_price(eng, im, q, shop != "City Flower")
                 if told[q]:
                     l.append((q, *told[q]))
     halalas = sum(c for l in all_ for *_, c in l)
@@ -522,8 +523,10 @@ def by_tag(eng, im, items, boxes, ts, shop):
     for i, l in zip(items, all_):
         i["tags"] = [x[1] for x in l]
         # a shop that writes 6.99 everywhere: a big number without the point is one whose point was not seen
-        l = [x for x in l if x[3] or x[1] < 100 or shop in LABELS or DEAR.search(i["name"]) or BIG.search(i["name"])]
-        l = [x for x in l if x[3] or x[1] >= 10 and (shop in LABELS or halalas < 3 or x[1] < 100 or DEAR.search(i["name"]))]
+        l = [x for x in l if x[3] or x[1] >= 10 and (shop in LABELS or halalas < 3 and (DEAR.search(i["name"]) or BIG.search(i["name"])))]
+        if len({x[1] for x in l}) > 2:  # 105, 125 and 145 for three sizes
+            i.update(now=None, was=None)
+            continue
         if not l:
             continue
         mine = next((x for x in l if i["p"].s and on(i["p"], x[0])), None)
@@ -545,9 +548,11 @@ def by_tag(eng, im, items, boxes, ts, shop):
             continue
         if i["now"] and i["now"] != v:
             same = re.sub(r"\D", "", f"{i['now']:.2f}").rstrip("0") == re.sub(r"\D", "", f"{v:.2f}").rstrip("0")
-            if not same:  # the two readers do not agree
-                if on(i["p"], q):
-                    i.update(now=None, was=None)
+            seen = re.sub(r"\D", "", f"{v:.2f}")
+            if not same and on(i["p"], q) and not (mine[3] and seen.endswith(re.sub(r"\D", "", f"{i['now']:.2f}"))):  # the two readers do not agree
+                i.update(now=None, was=None)
+                continue
+            if not same and not on(i["p"], q) and tall < i["p"].h * W * .8:
                 continue
         if i["now"] != v:
             i.update(now=v, east=False, was=None)
@@ -557,9 +562,13 @@ def by_tag(eng, im, items, boxes, ts, shop):
             if not t:  # on its own strip above or below the label
                 near = [t for t in ts if x0 - .02 < t.xc < x1 + .02 and (-.03 < t.yc - q[1] / W < .012 or -.005 < t.yc - y1 < .035) and re.search(r"\d{2}", t.s) and not any(t is n for n in i["part"])]
                 t = near[0] if len(near) == 1 else None
+            if shop == "City Flower" and im[q[1] + 2, q[0] + q[2] // 2][2] < 90:  # a green label: the number above it is the same price in Arabic digits
+                t = None
             if t:
                 i["was"], i["olds"] = olds(eng, im, t, v, v % 1 == 0 and v >= 10)
                 i["was"] = i["was"] or -1
+        if shop == "City Flower" and im[q[1] + 2, q[0] + q[2] // 2][2] < 90:
+            i["was"] = None
         i["clear"] = 1
     return items
 
@@ -693,7 +702,7 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
             got = [i for i in got if i["part"]] or got
     if shop in LABELS:  # "tamara, tabby" under a red label: it is the second price of the item with the big blue label
         pay = [t for t in ts if re.search(r"(?i)\b(?:tamara|tamora|t[ao]bby|hobby|fobity)\b", t.s)]
-        small = lambda i: any(abs(t.xc - i["p"].xc) < .06 and -.01 < t.yc - i["p"].yc < .05 for t in pay)
+        small = lambda i: any(abs(t.xc - i["p"].xc) < .06 and -.01 < t.yc - i["p"].yc < .05 or abs(t.xc - i["p"].xc) < .12 and abs(t.yc - i["p"].yc) < .012 for t in pay)
         side = [i for i in got if small(i) and not UNIT.search(i["name"])]
         if len(got) - len(side) >= 2:
             got = [i for i in got if not any(i is o for o in side)]

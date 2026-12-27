@@ -212,15 +212,18 @@ def on_navy(im, x0, y0, x1, y1):
 
 # ---- any shop: Western digits on a red label, understood by the size of the digits (699 or 6.99) ----
 
-def tags(im, box):
-    """The red labels inside this part of the page: [(x, y, w, h)] in points."""
+def tags(im, box, green=False):
+    """The red labels inside this part of the page: [(x, y, w, h)] in points. green: the green ones (City Flower, fruit and meat)."""
     import cv2
     wide = im.shape[1]
     a, b, c, d = (max(0, int(v * wide)) for v in box)
     cut = im[b:d, a:c].astype(np.int16)
     if cut.size == 0:
         return []
-    mask = ((cut[..., 2] > 185) & (cut[..., 1] < 100) & (cut[..., 0] < 110)).astype(np.uint8)
+    if green:
+        mask = ((cut[..., 1] > cut[..., 2] + 50) & (cut[..., 1] > cut[..., 0] + 25) & (cut[..., 2] < 80)).astype(np.uint8)
+    else:
+        mask = ((cut[..., 2] > 185) & (cut[..., 1] < 100) & (cut[..., 0] < 110)).astype(np.uint8)
     mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
     st = []
     for x, y, w, h, area in cv2.connectedComponentsWithStats(mask, connectivity=4)[2][1:]:
@@ -240,6 +243,26 @@ def tags(im, box):
             new = max(0, x - m) + int(np.flatnonzero(left.any(0))[0])
             st[k] = (new, y, w + x - new, h, area)
     return [(a + int(x), b + int(y), int(w), int(h)) for x, y, w, h, area in st if .03 * wide < w < .24 * wide and .25 < h / w < 1.3 and area > .35 * w * h]
+
+
+ENDS = ("00", "25", "45", "49", "50", "75", "79", "85", "89", "90", "95", "97", "98", "99")  # how shops end a price: 12.91 is a misread 12.99
+
+
+def _cut_now(line, top):
+    """The word "now" that touches a digit is cut off it: otherwise that digit is taller than the others and they are lost."""
+    feet = [p[1] + p[3] for p in line if p[3] > top[3] * .6]
+    same = [p for p in line if p[3] > top[3] * .6 and abs(p[1] + p[3] - np.median(feet)) < top[3] * .1]
+    if len(same) < 2:
+        return line, top
+    head = sorted(p[1] for p in same)[-(-len(same) // 2) if len(same) > 2 else -1]  # where most of the digits begin
+    out = []
+    for p in line:
+        if any(p is o for o in same) and head - p[1] > top[3] * .07:
+            mask = p[4][head - p[1]:]
+            xs = np.flatnonzero(mask.any(0))
+            p = (p[0] + int(xs[0]), head, int(xs[-1] - xs[0]) + 1, mask.shape[0], mask[:, xs[0]:xs[-1] + 1])
+        out.append(p)
+    return out, max((p for p in out if p[1] + p[3] > head), key=lambda p: p[3])
 
 
 def _lines(im, q):
@@ -271,6 +294,7 @@ def _lines(im, q):
             line = sorted((p for p in ps if beside(p)), key=lambda p: p[0])
             ps = [p for p in ps if not beside(p)]
             cut_off = any(beside(p) and p[3] > top[3] * .5 and p[2] < top[3] for p in edge)  # 1199 whose first 1 stands on the edge is not 199
+            line, top = _cut_now(line, top)
             foot = top[1] + top[3]
             points = [p for p in dots if abs(p[1] + p[3] - foot) < top[3] * .09 and top[3] * .07 < p[3] < top[3] * .3 and p[2] < top[3] * .3]
             out.append((colour, line, points, k, cut_off))
@@ -298,19 +322,39 @@ def _say(eng, ps):
     return ""
 
 
-def tag_price(eng, im, q):
+def _look(eng, im, x0, y0, x1, y1):
+    """The small digits in the picture itself, read until two readings agree."""
+    import cv2
+    h, got = y1 - y0, []
+    for size, m in ((48, .3), (64, .2), (40, .25), (80, .3)):
+        cut = im[int(max(0, y0 - h * m)):int(y1 + h * m) + 1, int(max(0, x0 - h * .12)):int(x1 + h * .3) + 1]
+        if min(cut.shape[:2]) < 5:
+            return ""
+        z = size / cut.shape[0]
+        r = eng(cv2.resize(cut, None, fx=z, fy=z, interpolation=cv2.INTER_CUBIC), use_det=False, use_cls=False, use_rec=True)
+        got.append("".join(c for c in (r.txts or [""])[0] if c.isdigit()))
+        if len(got[-1]) == 2 and got[-1] in got[:-1]:
+            return got[-1]
+    return ""
+
+
+def tag_price(eng, im, q, yellow=True):
     """(price, height of its digits, whether the halalas were seen) of a red label, or None. Small digits beside the big ones, or a dot before the last two, are the halalas."""
     import re
     found, said = [], False
     for colour, line, points, k, cut_off in _lines(im, q):
-        if colour == "yellow" and said:  # the same price in Arabic digits (City Flower)
+        if colour == "yellow" and (said or not yellow):  # the same price in Arabic digits (City Flower)
             continue
         tall = max(p[3] for p in line)
         big = [p for p in line if p[3] > tall * .84]
         foot = max(p[1] + p[3] for p in big)
-        small = [p for p in line if tall * .28 < p[3] < tall * .8 and p[0] > big[-1][0] + big[-1][2] * .5 and p[3] > p[2] * .9]
+        after = [p for p in line if tall * .12 < p[3] < tall * .84 and p[0] > big[-1][0] + big[-1][2] * .5 and p[1] + p[3] > foot - tall * .6]
+        small = [p for p in after if tall * .16 < p[3] < tall * .8 and p[3] > p[2] * .4]
         low = [p for p in small if abs(p[1] + p[3] - foot) < tall * .15]  # not the sign of the riyal above them
         small = low if low else small
+        between = [p for p in line if tall * .5 < p[3] <= tall * .84 and big[0][0] < p[0] < big[-1][0]]
+        if between or after and not small:  # something that was not understood
+            continue
         a = _say(eng, big)
         said = said or colour == "white" and bool(re.search(r"\d", a))
         m = re.fullmatch(r"[^\d.,]{0,2}(\d{1,4})(?:[.,](\d\d))?", a)
@@ -318,7 +362,10 @@ def tag_price(eng, im, q):
             continue
         v = None
         if small:
-            b = re.fullmatch(r"\D?(\d\d)", _say(eng, small))
+            b = re.fullmatch(r"\D?(\d\d)", _say(eng, small)) if min(p[3] for p in small) > tall * .28 else None
+            if not b:  # too small for its shapes: the picture itself
+                x0, y0, x1 = min(p[0] for p in small) / k, min(p[1] for p in small) / k, max(p[0] + p[2] for p in small) / k
+                b = re.fullmatch(r"\D{0,2}(\d\d)\D?", _look(eng, im, q[0] + x0, q[1] + y0, q[0] + x1, q[1] + foot / k))
             if b and not m[2]:
                 v = float(f"{m[1]}.{b[1]}")
         elif m[2]:
@@ -328,9 +375,9 @@ def tag_price(eng, im, q):
             dot = any(big[0][0] + big[0][2] * .6 < p[0] < big[-1][0] for p in points)
             if dot and len(m[1]) >= 3:
                 v = float(f"{m[1][:-2]}.{m[1][-2:]}")
-            elif not dot and len(m[1]) >= 2 and last:
+            elif not dot and len(m[1]) >= 2 and last and q[2] * k - big[-1][0] - big[-1][2] - big[0][0] < 55:  # room at its right: halalas that were not seen
                 v = float(m[1])
-        if v:
+        if v and f"{v:.2f}"[-2:] in ENDS:
             found.append((tall / k, v, bool(v % 1) or bool(small)))
     if not found:
         return None
