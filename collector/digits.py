@@ -133,7 +133,7 @@ def price(im, box, loud=False):
     if loud:
         print("  ", text, arabic)
     whole, _, part = text.partition(".")
-    if len(whole) > 3 or len(whole) == 3 and arabic and whole[-1] == "0" and part:
+    if len(whole) > 3 or len(whole) == 3 and "0" in whole:  # a speck taken for ٠
         return None, arabic
     if not 1 <= len(whole) <= 4 or len(part) not in (0, 2) or whole[0] == "0" or part and part not in ("99", "95", "50", "75", "90", "25", "00"):
         return None, arabic
