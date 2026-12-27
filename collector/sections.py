@@ -10,7 +10,7 @@ SECTIONS = {"Grocery", "Health care", "Lady care", "Clothes", "Perfume", "Beauty
 SERVICES = {"Health care", "Lady care", "Dining", "Kids", "Cars", "Travel", "Gyms", "Mobile & internet", "Jewellery", "Home services", "Flowers & gifts", "Courses"}
 rule = lambda words: re.compile(rf"\b(?:{words})\b", re.I)
 
-BABY = rule(r"diapers?|baby (?:pants|lotion|bath|shampoo|soft|body powder|washing|wipes|oil|cream)|bebecom|johnson's (?:baby|gentle wipes|shiny drops)|(?:kids|children's|spiderman)\b.*tooth(?:paste|brush)|"
+BABY = rule(r"diapers?|pampers|baby (?:pants|lotion|bath|shampoo|soft|body powder|washing|wipes|oil|cream)|bebecom|johnson's (?:baby|gentle wipes|shiny drops)|(?:kids|children's|spiderman)\b.*tooth(?:paste|brush)|"
             r"tooth(?:paste|brush).*(?:kids|children)|infant (?:milk|formula)|baby (?:milk|formula|food|cereal)")
 TOY = rule(r"dolls?|toys?|lego|puzzle|play-?doh")
 WOMEN = rule(r"(?:always|sofy|nana|kotex|carefree|private|fam|sanita?ry)\b.*(?:pads?|liners?|wings|maxi|super|thin|long|large|xl|cotton)|sanitary (?:pads?|napkins?)|panty ?liners?|postpartum|maternity pads?")
@@ -80,7 +80,7 @@ def section(o, fix=None):
         return "Lady care"
     if HAIR_TOOL.search(name):
         return "Beauty"
-    if shop in ("Whites Pharmacy", "Faces", "Nahdi Pharmacy"):
+    if shop in ("Whites Pharmacy", "Faces", "Nahdi Pharmacy", "Innova Pharmacy"):
         return "Perfume" if SCENT.search(name) else "Pharmacy" if PILLS.search(name) else "Beauty" if MAKEUP.search(name) or SKIN.search(name) or WASH.search(name) or shop == "Faces" else "Pharmacy"
     if shop in ("eXtra", "BlackBox", "Almanea", "Alkhunaizan"):
         return "Kids" if TOY.search(name) else "Home" if KITCHEN.search(name) else "Electronics"
