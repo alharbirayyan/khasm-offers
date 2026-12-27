@@ -17,7 +17,7 @@ import numpy as np
 
 WIDE = 1900
 FINE = 3400  # for the small Arabic letters
-VERSION = 5
+VERSION = 6
 LATER = {}  # shops whose reading changed after that  # raise it to have every flyer read again
 BY_HAND = {"Othaim", "Chiffon Salon", "Nahdi Pharmacy"}  # their items are read by eye
 UNIT = re.compile(r"\d ?(?:g|gm|gr|gms|kg|kgs|ml|l|ltr|lt|pcs|pc|cm|m|mtr|inch|w|s|'s|oz|sheets|tabs|caps)\b", re.I)
@@ -458,6 +458,9 @@ def by_label(eng, im, fine, items, boxes, ts):
         navy = digits.labels(fine, b, "navy")
         mine = next((q for q in l if on(i, q)), l[0] if l else None)
         v, whole, place = digits.western(eng, fine, mine) if mine else (None, False, None)
+        read = NUM.match(i["p"].s.replace(" ", "")) if i["p"].s and mine and on(i, mine) else None
+        if v and whole and read and read[2] and int(read[1]) == v:  # its halalas were read before: 142.99 is not 142
+            v = float(f"{read[1]}.{read[2]}") if len(read[2]) == 2 else None
         card_only = any(on(i, q) for q in navy) or bool(i["p"].s) and digits.on_navy(fine, i["p"].x0, i["p"].y0, i["p"].x1, i["p"].y1)
         away = bool(i["p"].s) and bool(l) and not any(on(i, q) for q in l)  # the number is on another label, such as the one for instalments
         if v and (whole and v >= 10 or card_only or away or not i["now"] and not i["east"]):
@@ -837,6 +840,13 @@ def finish(have, flyers, good=(), good_ar=frozenset()):
             if shop[i] in LABELS and r[4] and r[6]:
                 same[r[4]].append(r)
     for rows in same.values():
+        cents = {int(r[6]) for r in rows if r[6] % 1}
+        for r in rows:
+            if r[6] % 1 == 0 and r[6] in cents:  # 12 here and 12.99 at another branch: the halalas were not seen
+                r[6] = r[7] = 0
+        rows = [r for r in rows if r[6]]
+        if not rows:
+            continue
         seen = Counter(r[6] for r in rows)
         top, n = seen.most_common(1)[0]
         tie = any(not .6 < p / top < 1.67 and k * 2 > n for p, k in seen.items())
@@ -900,6 +910,11 @@ def main(argv):
         now = {f["id"] for f in data["flyers"]}
         have = {i: v for i, v in have.items() if i in now}
         have = finish(have, data["flyers"], [o["name"] for o in data["offers"]], words | arabic_words())
+        from .doubts import MOST, correct, doubts
+        have = correct(have)
+        look = doubts(have, data["flyers"])
+        file.with_name("doubts.json").write_text("[" + ",\n".join(json.dumps(d, ensure_ascii=False) for d in look[:MOST]) + "]\n", "utf-8")
+        print(len(look), "different pages that need a look")
         file.write_text("{" + ",\n".join(json.dumps(i) + ":" + json.dumps(v, ensure_ascii=False, separators=(",", ":")) for i, v in have.items()) + "}\n", "utf-8")
         print(len(have), "flyers with items")
 

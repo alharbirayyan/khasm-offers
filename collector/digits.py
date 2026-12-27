@@ -152,7 +152,7 @@ def western(eng, im, box, navy=False):
         return None, False, None
     tall = max(p[3] for p in ps)
     big = [p for p in ps if p[3] > tall * .86]
-    small = [p for p in ps if tall * .35 < p[3] <= tall * .86 and p[0] > big[0][0]]
+    small = [p for p in ps if tall * .17 < p[3] <= tall * .86 and p[0] > big[0][0]]
     x, y, w, h = box
     left, right = min(p[0] for p in ps), max(p[0] + p[2] for p in ps)
     top, foot = min(p[1] for p in big), max(p[1] + p[3] for p in ps)
