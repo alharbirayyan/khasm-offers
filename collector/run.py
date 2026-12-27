@@ -1,5 +1,5 @@
 """Visit each shop's offers pages, politely, and write data/offers.json."""
-import json, pathlib, sys, time
+import json, os, pathlib, sys, time
 from datetime import datetime, timedelta, timezone
 
 from playwright.sync_api import sync_playwright
@@ -9,11 +9,11 @@ from . import arabic, cities, events, logos, match, names, perks, photos, report
 from .areas import add_areas
 from .certs import mark
 from .merge import merge
-from .flyers import FLYERS, find
+from .flyers import FLYERS as ALL_FLYERS, find
 from .ninja import PLACES
-from .shops import SHOPS
+from .shops import SHOPS as ALL_SHOPS
 
-SHOPS = SHOPS + PLACES
+ALL_SHOPS = ALL_SHOPS + PLACES
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "data" / "offers.json"
 BOT = "KhasmOffersBot"
@@ -72,6 +72,8 @@ def main():
     now = datetime.now(RIYADH)
     old = json.loads(OUT.read_text("utf-8")) if OUT.exists() else {}
     found, flyers = {}, {}
+    only = [x.strip() for x in os.environ.get("ONLY", "").split(",") if x.strip()]  # a quick visit to a few shops, the others stay as they are
+    SHOPS, FLYERS = ([s for s in every if not only or s["name"] in only] for every in (ALL_SHOPS, ALL_FLYERS))
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for shop in SHOPS:

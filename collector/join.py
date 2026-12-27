@@ -7,7 +7,21 @@ import json, pathlib, sys
 from .run import OUT, pack
 
 
+def freshest(saved, mine):
+    """Two visits can run side by side (a full one, and a quick one to a few shops): each shop keeps its later reading."""
+    out = {**mine, "shops": dict(mine["shops"])}
+    for kind in ("offers", "flyers"):
+        auto = lambda d: [x for x in d.get(kind, []) if not x.get("hand")]
+        last = lambda d: {s: max(x.get("seen") or "" for x in auto(d) if x["shop"] == s) for s in {x["shop"] for x in auto(d)}}
+        theirs, ours = last(saved), last(mine)
+        later = {s for s in theirs if theirs[s] > ours.get(s, "")}
+        out[kind] = [x for x in mine.get(kind, []) if x.get("hand") or x["shop"] not in later] + [x for x in auto(saved) if x["shop"] in later]
+        out["shops"].update({s: dict(saved["shops"][s]) for s in later if s in saved["shops"]})
+    return out
+
+
 def join(saved, mine):
+    mine = freshest(saved, mine)
     newest = lambda d: {s: max(o.get("seen", "") for o in d["offers"] if o.get("hand") and o.get("src") == s) for s in {o.get("src") for o in d["offers"] if o.get("hand")}}
     theirs, ours = newest(saved), newest(mine)  # collector/watch.py renews some of the care files too: the later reading of each file counts
     late = {s for s in ours if ours[s] > theirs.get(s, "")}

@@ -25,3 +25,19 @@ class Join(unittest.TestCase):
         mine = {"updated": "2", "shops": {}, "flyers": [f("f1", "Farm", "2"), f("f2", "Farm", "2"), f("old", "Farm", "0"), f("c", "City", "2")], "offers": [], "perks": [], "events": [7], "places": {"near": []}}
         r = join(saved, mine)
         self.assertEqual(([x["id"] for x in r["flyers"]], r["events"], r["places"], r["perks"]), (["f1", "f2", "c"], [7], {"near": []}, [1]))
+
+
+def test_each_shop_keeps_its_later_reading():
+    from collector.join import join
+    o = lambda shop, i, seen: {"id": i, "shop": shop, "now": 1, "was": 2, "seen": seen}
+    f = lambda shop, i, seen: {"id": i, "shop": shop, "seen": seen}
+    full = {"updated": "1", "shops": {"A": {}, "B": {}}, "offers": [o("A", "a1", "1"), o("B", "b1", "1")], "flyers": [f("F", "f1", "1")]}
+    quick = {"updated": "2", "shops": {"A": {}, "B": {}, "C": {}}, "offers": [o("A", "a0", "0"), o("B", "b2", "2"), o("C", "c2", "2")], "flyers": [f("F", "f0", "0"), f("G", "g2", "2")]}
+    for saved, mine in ((full, quick), (quick, full)):
+        d = join(saved, mine)
+        assert ([x["id"] for x in d["offers"]], sorted(x["id"] for x in d["flyers"]), {k: v["count"] for k, v in d["shops"].items()}) == (["a1", "b2", "c2"], ["f1", "g2"], {"A": 1, "B": 1, "C": 1}), d
+
+
+class SideBySide(unittest.TestCase):
+    def test_both_orders(self):
+        test_each_shop_keeps_its_later_reading()
