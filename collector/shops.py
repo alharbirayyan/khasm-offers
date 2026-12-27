@@ -197,16 +197,17 @@ SHOPS.append({**shop("Al Hussain Top Up", "Perfume", *["https://beautytopup.com/
     "logo": "https://hussentopup.com/storage/branding/logo_a0c50e39-d5b1-42e8-99bd-cd725b6f9367.webp"})
 
 
-def bh(card, today):
-    """BH Store writes its icons' styles among the texts, and "Saved Amount" for the discount."""
-    t = [x for x in card["t"] if "{" not in x and "}" not in x and ";" not in x and x not in ("SAR", "Saved Amount")]
-    return generic.read({**card, "t": t}, "BH Store", "Electronics", "https://bhstore.com.sa/sa-en")
-
+BH_JS = r"""() => [...document.querySelectorAll('.product-box-block')].map(x => {
+  const old = x.querySelector('.old-price'), now = x.querySelector('.price-amount span'), i = x.querySelector('img.image') || x.querySelector('img'), a = x.querySelector('a[href*="/details/"]'), h = x.querySelector('.title');
+  if (!old || !now || !a || !h) return null;
+  const n = e => e.textContent.replace(/[^\d.]/g, ''), t = [h.textContent.replace(/\s+/g, ' ').trim(), n(now), '~' + n(old)];
+  return {url: a.href, img: i ? i.currentSrc || i.src : '', alts: [t[0]], t, text: t.join(' '), name: ''};
+}).filter(Boolean)"""
 
 SHOPS += [
-    {**shop("BH Store", "Electronics", *["https://bhstore.com.sa/sa-en/browse" + p for p in ("?tags[]=topsale", "/3", "/1", "/189", "/6", "/4", "/190", "/2")], scroll=20), "parser": bh,
+    {**shop("BH Store", "Electronics", *["https://bhstore.com.sa/sa-en/browse" + p for p in ("?tags[]=topsale", "/3", "/1", "/189", "/6", "/4", "/190", "/2")], scroll=20, script=BH_JS),
      "logo": "https://assets.bhstore.com.sa/store/cms/assets/2024/10/03/1727971691394260326_65239.svg"},
-    shop("Ala Kaifak", "Home", "https://alakaifak.com/en/categories/1775552/offers", "https://alakaifak.com/en/categories/1777967/offers", scroll=20),
+    shop("Ala Kaifak", "Home", "https://alakaifak.com/en/categories/1775552/%D8%B9%D8%B1%D9%88%D8%B6-%D9%84%D9%85%D8%AF%D8%A9-3-%D8%A7%D9%8A%D8%A7%D9%85", "https://alakaifak.com/en/categories/1777967/offers", scroll=20),
     # In Innova's cards the brand's link comes before the item's.
-    shop("Innova Pharmacy", "Pharmacy", *["https://innovapharmacy.com/en/c/offer" + (f"?page={n}" if n > 1 else "") for n in range(1, 7)], scroll=20, script=generic.JS.replace("javascript/i", "javascript|\\/b\\/|\\/c\\//i")),
+    shop("Innova Pharmacy", "Pharmacy", *["https://innovapharmacy.com/en/c/" + p for p in ("offer", "skin-care", "hair-care", "vitamins-supplements", "mom-baby", "personal-care", "oral-care", "makeup-accessories")], scroll=6, script=generic.JS.replace("javascript/i", "javascript|\\/b\\/|\\/c\\//i")),
 ]
