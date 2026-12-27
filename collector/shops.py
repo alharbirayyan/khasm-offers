@@ -282,7 +282,7 @@ SHOPS += [
     {**shop("Al Rugaib Furniture", "Home", *RUGAIB, scroll=12, script=SALE_JS), "parser": furniture},
     *[{**shop(n, c, *u, scroll=20, script=EASTERN_JS), "parser": under(n, c, u[0], most, off)} for n, c, most, off, u in (
         ("INGCO Salama", "Home", 5000, 0, ["https://ingcoksa.com/en/offers"]),
-        ("Fahad Tools", "Home", 5000, 0.2, ["https://addfahad.com/offers"]),
+        ("Fahad Tools", "Home", 5000, 0.3, ["https://addfahad.com/offers"]),
         ("Drip On", "Grocery", 2000, 0, ["https://driponcoffeesa.com/en/offers"]),
         ("Camel Step", "Grocery", 2000, 0, ["https://camelstep.com/en/offers"]),
         ("Jara Stationery", "Books", 2000, 0, ["https://jara.sa/categories/592939/%D8%B9%D8%B1%D9%88%D8%B6-2026", "https://jara.sa/en/offers"]),
