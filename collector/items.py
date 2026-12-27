@@ -652,7 +652,7 @@ WEAR = re.compile(r"\b(?:t-?shirts?|shirts?|trousers?|pants|jeans|jackets?|hoodi
 
 
 SPELLING = pathlib.Path(__file__).resolve().parent.parent / "data" / "spelling.txt"
-NOT_NAME = re.compile(r"(?i)^(?:(?:sun|mon|tues|wednes|thurs|fri|satur)day\b.*|offers? available.*|pay in \d.*|also available|only on selected.*|onlyon.*|net (?:weight|wetght).*|size \d.*|tizen.*|whiter teeth.*|booklet.*|anniversary.*|.*conditions? apply.*|.*\bstreet\b.*|.*driving school.*|.*offe?rs? from \d.*|"
+NOT_NAME = re.compile(r"(?i)^(?:.*offers? ?(?:valid|avail?able).*|items over limited.*|limited stock.*|.*parking available.*|.*mega ?mall.*|.*(?:buraydah|jubail|jizan|yarmouk|khaldiah).*|(?:sun|mon|tues|wednes|thurs|fri|satur)day\b.*|offers? available.*|pay in \d.*|also available|only on selected.*|onlyon.*|net (?:weight|wetght).*|size \d.*|tizen.*|whiter teeth.*|booklet.*|anniversary.*|.*conditions? apply.*|.*\bstreet\b.*|.*driving school.*|.*offe?rs? from \d.*|"
                       r"while stock.*|(?:one|two|three) p[il]+e?ce.*|best price|better value.*|made in.*|.*installments?.*|.*\bos updates|free gift|gift inside|new arrivals?|special price|hot deals?|big deals?|assorted.{0,6}|pack.{0,4})$")
 LOOKS = str.maketrans("OSIlBTZ", "0511812")
 
@@ -667,10 +667,13 @@ def spelling():
     return out
 
 
+GADGET = re.compile(r"(?i)\b(?:honor|xiaomi|redmi|samsung|lenovo|note ?book|laptop|tab|tablet|usb|lte|\d+GB|iphone|infinix|tecno|oppo|vivo|realme|nokia|hp|flash drive|memory card|ryzen\w*|phone)\b")
+
+
 def units(n):
     """Sizes with letters in place of digits: SOOmI is 500ml, 1.SLt is 1.5Lt, 4200R is 420 g."""
     n = re.sub(r"\b([\dS]{2,4})[0O]R\b", lambda m: m[1].replace("S", "5") + " g", n)
-    n = re.sub(r"\b([\dS][\dO]{1,3})\s?G[AHKOBR]\b", lambda m: m[1].replace("S", "5").replace("O", "0") + " g", n)
+    n = re.sub(r"\b([\dS][\dO]{1,3})\s?G[AHKOR]\b", lambda m: m[1].replace("S", "5").replace("O", "0") + " g", n)
     n = re.sub(r"\b(\d{1,2})0Z\b", r"\1 oz", n)
     n = re.sub(r"\b([BST])[o0O]{2}(?=\s?(?:g|m)[a-z]?\b)", lambda m: {"B": "8", "S": "5", "T": "7"}[m[1]] + "00", n)
     n = re.sub(r"(?<=\d[xX*])[Il](?=\s?(?:l|k)[a-z]*\b)", "1", n, flags=re.I)
@@ -688,6 +691,10 @@ def tidy_name(name):
     """What is left of the price or of a badly read number in a name, and the words of data/spelling.txt."""
     n = re.sub(r"(?i)^val\w+ until \S+\s*", "", name)
     n = re.sub(r"^ulg\w+ (?:[a-z]{1,4} )*(?=[A-Z0-9])", "", n)
+    n = re.sub(r"\bi Phone\b", "iPhone", n)
+    if GADGET.search(n):  # memory, not grams
+        n = re.sub(r"\b(6|8|12|16|32|64|128|256|512) ?g\b", r"\1GB", n)
+        n = re.sub(r"\b([45]) g\b", r"\1G", n)
     n = re.sub(r"(?i)^no arabic\s+", "", n)
     n = re.sub(r"(?i)^on purchase of.*?\bget(?: one)?\b", "", n)
     n = re.sub(r"\s*\b(?:SAR|SR)\.?\s*\d+(?:\.\d+)?(?:\s*only)?\b", "", n, flags=re.I)
@@ -715,6 +722,7 @@ def tidy_name(name):
     n = re.sub(r"(?<=[a-z])(?=\d)", " ", n) if re.search(r"[a-z]{4,}\d", n) else n
     n = re.sub(r"\s+,|,\s*(?=[,/])", ",", n)
     n = re.sub(r"\s+/\s*|\s*/\s+", " / ", re.sub(r"/\s*(?=/)", "", n))
+    n = re.sub(r"\b([Ww]) / ", r"\1/ ", n)
     return re.sub(r"\s{2,}", " ", n).strip(" -,.&/+:;*\\\"'")
 
 
@@ -763,7 +771,7 @@ def speller(names, good):
 
     def fix(m):
         w = m[0].lower()
-        if len(w) < 5 or well[w] or seen[w] > 2 or real(w):
+        if len(w) < 5 or w in ("griller",) or well[w] or seen[w] > 2 or real(w):
             return m[0]
         best = sorted((x for x in near(w) if well[x] and count(x) >= 8 and x[:-1] != w and x + "s" != w and w + "s" != x), key=count, reverse=True)
         if not best or len(best) > 1 and count(best[0]) < 5 * count(best[1]):

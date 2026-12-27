@@ -23,3 +23,8 @@ def test_not_names():
 def test_known_arabic():
     good = {"شاي", "حليب"}
     assert known_arabic("شاي الحليب التر", good) == "شاي الحليب" and known_arabic("شاي تكتو", good) == 0
+
+
+def test_memory():
+    assert tidy_name("Lenovo Tab 4GB/128GB 10.1In") == "Lenovo Tab 4GB/128GB 10.1In"
+    assert tidy_name("Lenovo Tab 4GB/128 g") == "Lenovo Tab 4GB/128GB" and tidy_name("Lay's Chips 32 g") == "Lay's Chips 32 g"
