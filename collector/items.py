@@ -296,9 +296,9 @@ def anchors(ts, tall, tall_page, skip90=False, im=None, arab=()):
         if any(x0 < i["core"][2] and i["core"][0] < x1 and -.02 < i["core"][3] - y1 < .22 and (i["n"].get("near") != "none" or not UNIT.search(name)) for i in out):  # words in the picture above a price
             continue
         t = part[0]
-        bare = [i for i in out if not i["part"] and -.01 < y0 - i["p"].y1 < .09 and x0 < i["p"].x1 + .1 and i["p"].x0 - .1 < x1]
+        bare = [i for i in out if not i["part"] and -.01 < y0 - i["p"].y1 < (.09 if named else .24) and x0 < i["p"].x1 + .1 and i["p"].x0 - .1 < x1]
         if bare:  # the price above it had no name yet
-            i = min(bare, key=lambda i: abs((x0 + x1) / 2 - i["p"].xc))
+            i = min(bare, key=lambda i: abs((x0 + x1) / 2 - i["p"].xc) + (0 if named else y0 - i["p"].y1))
             p = i["p"]
             i.update(part=part, name=tidy(name), core=(min(x0, p.x0), min(p.y0, i["core"][1]), max(x1, p.x1), max(y1, p.y1)))
             continue
