@@ -13,7 +13,7 @@ UNITS = {"g": "جم", "gm": "جم", "gms": "جم", "gr": "جم", "grm": "جم", 
          "ply": "طبقة", "s": "حبة", "'s": "حبة", "bags": "كيس", "bag": "كيس", "rolls": "رول", "roll": "رول", "tabs": "قرص", "tablets": "قرص", "capsules": "كبسولة", "gb": "جيجا", "mah": "مللي أمبير", "btu": "وحدة", "ft": "قدم",
          "pack": "عبوة", "packs": "عبوات", "layer": "طبقات", "layers": "طبقات", "way": "مخارج"}
 SIZE = re.compile(r"(?<![\w.])(\d+(?:[.,]\d+)?(?:\s?[x*+/-]\s?\d+(?:[.,]\d+)?)*)\s?(" + "|".join(sorted(map(re.escape, UNITS), key=len, reverse=True)) + r")(?![a-z])(?:\s?(?:x|\*)\s?(\d+)\s?('?s|pcs|bags|sheets)?(?![a-z0-9]))?")
-JUNK = re.compile(r"(?i)net ?work|\bcamera|\bscreen\b|\bstorage \d|\bram\b")
+JUNK = re.compile(r"(?i)net ?work|\bcamera|\bscreen\b|\bstorage \d|\bram\b|pay in 4|\btamara\b|\btabby\b")
 GIFT = re.compile(r"(\d+)\s?\+\s?(\d+)\s?(?:free|promo)?")
 TASTES = set("""cheese cheddar chocolate choco vanilla lemon lime strawberry orange mint honey garlic onion pepper milk butter coconut almond hazelnut pistachio coffee caramel corn chicken beef vegetable vegetables tomato mango apple banana
 peach apricot berry berries mixed fruit fruits pineapple watermelon rose jasmine cinnamon cardamom ginger curry bbq ranch salt vinegar cocoa cream oats sesame walnut peanut nuts raisin raisins dates date egg eggs shrimp olive zaatar thyme paprika chilli chili

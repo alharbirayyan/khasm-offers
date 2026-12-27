@@ -747,7 +747,7 @@ def finish(have, flyers, good=()):
     same = defaultdict(list)
     for i, v in have.items():
         for r in (r for p in v["pages"].values() for r in p):
-            if r[6] >= 1000 and r[6] % 1 == 0 and not DEAR.search(r[4]):
+            if shop[i] in LABELS and r[6] % 1 == 0 and r[6] >= (1000 if len(r) > 8 or cat[i] != "Grocery" else 150) and not DEAR.search(r[4]):
                 r[6] = r[7] = 0  # 1299 for a thing that cannot cost that: the point was not seen
             if shop[i] in LABELS and r[4] and r[6]:
                 same[r[4]].append(r)
