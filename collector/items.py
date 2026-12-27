@@ -274,17 +274,54 @@ def fair(v):
     return v is not None and (round(v % 1 * 100) == 0 or round(v % 1 * 100) >= 25)
 
 
-def check(eng, im, items):
-    """A price is kept when two of four readings agree and no other pair does, an old price (it is crossed out) only when all of them do."""
+EAST = str.maketrans("٠١٢٣٤٥٦٧٨٩٫۰۱۲۳۴۵۶۷۸۹", "0123456789.0123456789")
+
+
+def second(ara, im, t):
+    """The Arabic reader's opinion on a number, at three sizes: it knows 25.99 and ٢٥.99. Returns (values, whether Arabic digits were seen)."""
+    import cv2
+    W, out, east = im.shape[1], [], False
+    for size, room in ((48, .05), (64, .12), (40, .2)):
+        m = t.h * room
+        cut = im[int(max(0, t.y0 - m) * W):int((t.y1 + m) * W), int(max(0, t.x0 - m) * W):int((t.x1 + m) * W)]
+        if cut.size == 0:
+            continue
+        k = size / cut.shape[0]
+        r = ara(cv2.resize(cut, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC), use_det=False, use_cls=False, use_rec=True)
+        text = (r.txts or [""])[0]
+        east = east or bool(re.search("[٠-٩۰-۹]", text))
+        text = re.sub(r"[^\d.,:]", "", text.translate(EAST))
+        m = re.fullmatch(r"(\d{1,4})[.,:](\d\d)", text)
+        if m or re.fullmatch(r"\d{1,3}(?:95|99|50|75)", text):
+            out.append(float(f"{m[1]}.{m[2]}" if m else f"{text[:-2]}.{text[-2:]}"))
+        else:
+            out.append(None)
+    return out, east
+
+
+def check(eng, im, items, ara=None):
+    """A price is kept when two of four readings agree, no other pair does, and the second reader agrees too. An old price (it is crossed out) only when all readings do."""
     for i in items:
         votes = Counter([i["now"]] * bool(i["sure"]) + [v for v in again(eng, im, i["p"], ((48, .04), (64, .12), (40, .2))) if v])
         v, n = votes.most_common(1)[0] if votes else (None, 0)
         i["votes"] = dict(votes)
         i["now"] = v if n >= 2 and fair(v) and not (n == 2 and len(votes) == 2 and 2 in list(votes.values())[1:]) else None
+        east = False
+        if ara:
+            two, east = second(ara, im, i["p"])
+            i["two"] = two
+            if east:  # Arabic digits: only this reader knows them
+                best, n = Counter(x for x in two if x).most_common(1)[0] if any(two) else (None, 0)
+                i["now"] = best if n >= 2 and fair(best) else None
+            elif two.count(i["now"]) < 1:
+                i["now"] = None
         if i["was"]:
             olds = again(eng, im, i["old"], ((48, .04), (64, .15), (96, .06)))
+            if ara:
+                two, e = second(ara, im, i["old"])
+                olds.append(i["was"] if i["was"] in two and not e else None)
             i["olds"] = [i["was"]] + olds
-            if i["now"] is None or not fair(i["was"]) or any(o != i["was"] for o in olds) or not i["now"] * 1.02 < i["was"] < i["now"] * 6:
+            if i["now"] is None or east or not fair(i["was"]) or any(o != i["was"] for o in olds) or not i["now"] * 1.02 < i["was"] < i["now"] * 6:
                 i["was"] = None
     return items
 
@@ -361,9 +398,9 @@ def read_page(eng, im, tall, shop, ends, ara=None):
     ts = lines(eng, im)
     got, _ = page_items(ts, tall or name_height([ts]), im.shape[0] / im.shape[1], shop == "City Flower")
     out = []
-    for i in check(eng, im, got):
+    for i in check(eng, im, got, ara):
         ar, sure = arabic_name(ara, im, i["part"], ts)
-        out.append([*i["box"], i["name"], ar if sure >= .9 else 0, i["now"] or 0, i["was"] or 0, f"{ar} {sure:.2f}"])
+        out.append([*i["box"], i["name"], ar if sure >= .9 else 0, i["now"] or 0, i["was"] or 0, f"{ar} {sure:.2f} {i.get('votes')} {i.get('two')} {i.get('olds')}"])
     return out, page_dates(ts, ends)
 
 
