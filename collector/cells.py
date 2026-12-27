@@ -82,10 +82,10 @@ def pitches(cores):
     """How tall each item is: from the end of the one above it, in the same column, to its own end. The usual height where nothing is above."""
     out = []
     for c in cores:
-        up = [c[3] - o[3] for o in cores if o is not c and o[3] < c[1] + .01 and min(o[2], c[2]) - max(o[0], c[0]) > .3 * min(o[2] - o[0], c[2] - c[0])]
+        up = [c[3] - o[3] for o in cores if o is not c and o[3] < c[1] + .01 and min(o[2], c[2]) - max(o[0], c[0]) > .2 * min(o[2] - o[0], c[2] - c[0])]
         out.append(min(up) if up else 0)
     usual = float(np.median([v for v in out if v] or [.25]))
-    return [max(v or usual, .03) for v in out]
+    return [max(min(v or usual, usual * 1.6), .03) for v in out]
 
 
 def cells(im, cores):

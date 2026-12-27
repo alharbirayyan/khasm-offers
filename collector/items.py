@@ -21,7 +21,7 @@ VERSION = 6
 LATER = {}  # shops whose reading changed after that  # raise it to have every flyer read again
 BY_HAND = {"Othaim", "Chiffon Salon", "Nahdi Pharmacy"}  # their items are read by eye
 UNIT = re.compile(r"\d ?(?:g|gm|gr|gms|kg|kgs|ml|l|ltr|lt|pcs|pc|cm|m|mtr|inch|w|s|'s|oz|sheets|tabs|caps)\b", re.I)
-STOP = re.compile(r"(?i)^(?:each|now|promo pack|special offer|best offers?|per kg|only|fresh|assorted|piece|pack|value pack|offers? per customer|free|new|save|sar)$|www\.|\.com|@|\+?966|download|app\b.*store|\bvalid\b|(?:sun|mon|tues|wednes|thurs|fri|satur)day|anniversary|booklet|piece for each|promotional|customer|reward|all items offers|days only|(?:two |three |\\d+ )?days? offer|days offer|terms|while stocks|purchase|vat\b|branch|scan here|follow us|whole new way|every point|closer to more|better value|city ?fl?ow\w*[ _]?ar|inaam|experience nesto|unbeatable|year ?end|last chance")
+STOP = re.compile(r"(?i)^(?:each|now|promo pack|special offer|best offers?|per kg|only|fresh|assorted|piece|pack|value pack|offers? per customer|free|new|save|sar)$|www\.|\.com|@|\+?966|download|app\b.*store|\bvalid\b|(?:sun|mon|tues|wednes|thurs|fri|satur)day|anniversary|booklet|^\W*\d+ ?(?:pcs?|pieces?)(?: ?[sš]ets?)?\W*$|piece for each|promotional|customer|reward|all items offers|days only|(?:two |three |\\d+ )?days? offer|days offer|terms|while stocks|purchase|vat\b|branch|scan here|follow us|whole new way|every point|closer to more|better value|city ?fl?ow\w*[ _]?ar|inaam|experience nesto|unbeatable|year ?end|last chance")
 NUM = re.compile(r"^\D{0,3}?(\d{1,4})(?:\s*[.,:·]\s*(\d{2}))?\D{0,2}$")
 CENTS = re.compile(r"^\D{0,1}[.,:·]\s*(\d{2})\D{0,2}$")
 
@@ -243,8 +243,11 @@ def anchors(ts, tall, tall_page, skip90=False, im=None, arab=()):
     if im is not None and ns:  # labels whose number was not read
         from .cells import tags
         often = Counter(re.sub(r"\D", "", n["t"].s) for n in ns if not n["now"])
+        # "7 Pcs Set" on a label of the same red is not a price
+        words = [t for t in ts if t.p > .6 and re.search(r"[A-Za-z]{3}", t.s) and not re.fullmatch(r"(?i)\W*(?:now|only|sar|each|pcs?)\W*", t.s)]
+        wordy = lambda b: any(b[0] - .01 < t.xc < b[2] + .01 and b[1] - .015 < t.yc < b[3] + .015 for t in words)
         at = [(n["t"].x0, n["t"].y0, n["t"].x1, n["t"].y1) for n in ns if n["now"] or often[re.sub(r"\D", "", n["t"].s)] >= 2]
-        ns += [{"t": T(*map(float, b), "", 0), "now": 0.0, "sure": False, "near": [], "label": True} for b in tags(im, at) if not any(b[0] < o["t"].x1 and o["t"].x0 < b[2] and b[1] < o["t"].y1 and o["t"].y0 < b[3] for o in ns)]
+        ns += [{"t": T(*map(float, b), "", 0), "now": 0.0, "sure": False, "near": [], "label": True} for b in tags(im, at) if not wordy(b) and not any(b[0] < o["t"].x1 and o["t"].x0 < b[2] and b[1] < o["t"].y1 and o["t"].y0 < b[3] for o in ns)]
     same = Counter(re.sub(r"\D", "", n["t"].s) for n in ns if not n["now"] and not n.get("label"))
     for n in ns:
         d = re.sub(r"\D", "", n["t"].s)
@@ -581,9 +584,23 @@ def page_dates(ts, ends):
     return out, (next((int(g) for g in few.groups() if g), 0)) if few else None
 
 
+def places_of(im, got):
+    """(items, their rectangles). A price without a name that only gets a sliver is a second label of the item beside it."""
+    from .cells import cells
+    boxes = cells(im, [i["core"] for i in got]) if got else []
+    for _ in range(3):
+        if sum(bool(i["part"]) for i in got) < 3:
+            break
+        w, h = (float(np.median([b[k + 2] - b[k] for i, b in zip(got, boxes) if i["part"]])) for k in (0, 1))
+        keep = [i for i, b in zip(got, boxes) if i["part"] or b[2] - b[0] > w * .5 and b[3] - b[1] > h * .5]
+        if len(keep) == len(got):
+            break
+        got, boxes = keep, cells(im, [i["core"] for i in keep])
+    return got, boxes
+
+
 def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None):
     """[[x, y, w, h, name, Arabic name or 0, now or 0, was (0: none, -1: not clear)], ...] and the page's own dates. The boxes are each item's own rectangle."""
-    from .cells import cells
     ts, high = lines(eng, im), im.shape[0] / im.shape[1]
     clear = lambda b: any(t.p > .8 and sum(c.isascii() and c.isalpha() for c in t.s) > 3 and abs(t.yc - b.yc) < b.h * .4 and min(t.x1, b.x1) - max(t.x0, b.x0) > (b.x1 - b.x0) * .5 for t in ts)
     every = [b for b in places(eng, im) if not clear(b)]
@@ -593,7 +610,7 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
         if len(labels(im if fine is None else fine, (0, 0, 1, high), "navy")) > 1:  # each item has a red price and a card price: the name counts them
             got = [i for i in got if i["part"]] or got
     out = []
-    boxes = cells(im, [i["core"] for i in got]) if got else []
+    got, boxes = places_of(im, got)
     check(eng, im, got, ara, ts, shop == "City Flower")
     if shop in LABELS and got:
         by_label(eng, im, im if fine is None else fine, got, boxes, ts)
@@ -655,7 +672,7 @@ WEAR = re.compile(r"\b(?:t-?shirts?|shirts?|trousers?|pants|jeans|jackets?|hoodi
 
 
 SPELLING = pathlib.Path(__file__).resolve().parent.parent / "data" / "spelling.txt"
-NOT_NAME = re.compile(r"(?i)^(?:.*offers? ?(?:valid|avail?able).*|items over limited.*|limited stock.*|.*parking available.*|.*mega ?mall.*|.*(?:buraydah|jubail|jizan|yarmouk|khaldiah).*|(?:sun|mon|tues|wednes|thurs|fri|satur)day\b.*|offers? available.*|pay in \d.*|also available|only on selected.*|onlyon.*|net (?:weight|wetght).*|size \d.*|tizen.*|whiter teeth.*|booklet.*|anniversary.*|.*conditions? apply.*|.*\bstreet\b.*|.*driving school.*|.*offe?rs? from \d.*|"
+NOT_NAME = re.compile(r"(?i)^(?:\W*\d+ ?(?:pcs?|pieces?)(?: ?[sš]ets?)?|.*offers? ?(?:valid|avail?able).*|items over limited.*|limited stock.*|.*parking available.*|.*mega ?mall.*|.*(?:buraydah|jubail|jizan|yarmouk|khaldiah).*|(?:sun|mon|tues|wednes|thurs|fri|satur)day\b.*|offers? available.*|pay in \d.*|also available|only on selected.*|onlyon.*|net (?:weight|wetght).*|size \d.*|tizen.*|whiter teeth.*|booklet.*|anniversary.*|.*conditions? apply.*|.*\bstreet\b.*|.*driving school.*|.*offe?rs? from \d.*|"
                       r"while stock.*|(?:one|two|three) p[il]+e?ce.*|best price|better value.*|made in.*|.*installments?.*|.*\bos updates|free gift|gift inside|new arrivals?|special price|hot deals?|big deals?|assorted.{0,6}|pack.{0,4})$")
 LOOKS = str.maketrans("OSIlBTZ", "0511812")
 
