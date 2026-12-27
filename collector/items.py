@@ -465,7 +465,7 @@ def by_label(eng, im, fine, items, boxes, ts):
     said = [[digits.price(fine, b) for b in l] for l in red]
     if sum(any(a for _, a in l) for l in said) >= max(2, len(items) * .2):
         for i, l, q in zip(items, red, said):
-            i.update(now=next((v for v, _ in q if v), None), was=-1 if q else None, east=False, votes=q, arabic=True)
+            i.update(now=next((v for v, east in q if v or east), None), was=-1 if q else None, east=False, votes=q, arabic=True)
         return items
     for i, l, b in zip(items, red, boxes):
         navy = digits.labels(fine, b, "navy")
