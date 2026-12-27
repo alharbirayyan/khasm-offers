@@ -412,7 +412,7 @@ def olds(eng, im, t, now, whole=False):
                 v = float(m[0])
                 break
         for m in () if whole else re.finditer(r"(\d{1,4})\s?[.,:]\s?(\d\d)|(\d{1,3})(\d\d)(?!\d)", text):
-            if m[4] == "00":  # 1000 g
+            if m[4] and m[4] not in ("95", "99", "90"):  # 1000 g, 750 g
                 continue
             x = float(f"{m[1] or m[3]}.{m[2] or m[4]}")
             if now * 1.02 < x < now * 4.5 and fair(x):
@@ -472,6 +472,9 @@ def by_label(eng, im, fine, items, boxes, ts):
         mine = next((q for q in l if on(i, q)), l[0] if l else None)
         v, whole, place = digits.western(eng, fine, mine) if mine else (None, False, None)
         read = NUM.match(i["p"].s.replace(" ", "")) if i["p"].s and mine and on(i, mine) else None
+        dotted = i["now"] and i["now"] % 1 and re.search(r"\d\s?[.,:·]\s?\d\d", i["p"].s or "")
+        if dotted and (not any(on(i, q) for q in l) and ground(fine, i["p"]) != "side" or not v) and not any(on(i, q) for q in navy) and not digits.on_navy(fine, i["p"].x0, i["p"].y0, i["p"].x1, i["p"].y1):
+            continue  # 9.99 in big outlined digits: the point was read
         if v and whole and read and read[2] and int(read[1]) == v:  # its halalas were read before: 142.99 is not 142
             v = float(f"{read[1]}.{read[2]}") if len(read[2]) == 2 else None
         card_only = any(on(i, q) for q in navy) or bool(i["p"].s) and digits.on_navy(fine, i["p"].x0, i["p"].y0, i["p"].x1, i["p"].y1)
@@ -545,6 +548,9 @@ def by_tag(eng, im, items, boxes, ts, shop):
         i["tags"] = [x[1] for x in l]
         # a shop that writes 6.99 everywhere: a big number without the point is one whose point was not seen
         l = [x for x in l if x[3] or x[1] >= 10 and (shop in LABELS or halalas < 3 and (shop not in ("City Flower", "Farm Superstores") or DEAR.search(i["name"]) or BIG.search(i["name"])))]
+        by_size = sorted({x[1]: x[2] for x in sorted(l, key=lambda x: x[2])}.items(), key=lambda x: -x[1])
+        if len(by_size) > 2 and by_size[0][1] > by_size[1][1] * 1.2 and not re.search(r"(?i)\bset\b", i["name"]):
+            l = [x for x in l if x[1] == by_size[0][0]]  # one price is much bigger than the small ones around it
         if len({x[1] for x in l}) > 2:  # 105, 125 and 145 for three sizes
             i.update(now=None, was=None)
             continue
@@ -1049,6 +1055,8 @@ def main(argv):
                 t = pdf[n - 1].get_textpage()
                 kinds = Counter(type(o).__name__ + str(o.type) for o in pdf[n - 1].get_objects())
                 print("TEXT", f["shop"], n, t.count_chars(), repr(t.get_text_bounded()[:300]), dict(kinds))
+        from . import digits
+        digits.TELL = True
         read_flyer(eng, ara, f, BOT, [], {int(n) for n in argv[2].split(",")}, True, words)
     elif argv[0] == "read":
         eng, ara, seen, start = engine(), arabic_engine(), [], time.time()

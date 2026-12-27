@@ -116,9 +116,14 @@ def name_of(pic):
     return top[0][0], top[0][1], top[0][1] - top[1][1]
 
 
+TELL = False
+
+
 def price(im, box, loud=False):
     """The price on this label in Arabic digits: (price or None, whether signs were seen that only Arabic has)."""
     ps = pieces(im, box)
+    if TELL and not loud:
+        print("  LABEL", box, [(round(p[0], 2), round(p[1], 2), round(p[2], 2), round(p[3], 2), *(round(v, 2) if isinstance(v, float) else v for v in name_of(p[4]))) for p in ps])
     big = [p for p in ps if p[3] > .3]
     if not big:
         return None, False
