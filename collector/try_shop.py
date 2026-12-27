@@ -8,8 +8,8 @@ from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright
 
-from . import ninja, social
-from .run import BOT, visit
+from . import ninja
+from .run import visit
 from .shops import SHOPS, shop
 
 
@@ -29,12 +29,6 @@ def main(urls):
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for url in urls:
-            if url.startswith("social:"):  # only the shop's accounts on social media
-                try:
-                    print("##", url[7:], social.look(browser, url[7:], BOT), flush=True)
-                except Exception as e:
-                    print("##", url[7:], "did not open:", str(e).splitlines()[0][:100], flush=True)
-                continue
             name = urlparse(url).hostname
             print("##", url)
             try:
@@ -57,4 +51,4 @@ def main(urls):
 
 
 if __name__ == "__main__":
-    main([u for u in " ".join(sys.argv[1:]).split() if u.startswith(("https://", "social:https://"))][:40])
+    main([u for u in " ".join(sys.argv[1:]).split() if u.startswith("https://")][:15])

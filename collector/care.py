@@ -124,7 +124,7 @@ def main(args):
 
 def finish(data, now):
     """Everything that is worked out from the offers, then saves."""
-    from . import arabic, events, logos, match, names, perks, photos, reports, sections, social
+    from . import arabic, events, logos, match, names, perks, photos, reports, sections
     data["updated"] = now.isoformat(timespec="seconds")
     perks.fill(data, now.date().isoformat(), arabic.words())
     arabic.fill(data)
@@ -141,7 +141,6 @@ def finish(data, now):
     if logos.missing(data):
         print("  no logo yet, add them to data/logos.json:", ", ".join(logos.missing(data)))
     data["places"] = places.for_app()
-    social.fill(data)
     OUT.write_text(pack(data), "utf-8")
 
 

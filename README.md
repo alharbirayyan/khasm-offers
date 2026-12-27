@@ -32,6 +32,3 @@ Othaim's website refuses GitHub's servers (error 403), so its flyers are not upd
 ## Before a public launch
 
 Ask each shop for written permission, and have a lawyer check. IKEA's delivery terms say its online services may not be used for commercial purposes.
-
-## Latest posts
-The app has a button that opens each shop's official accounts (Instagram, X, TikTok, Snapchat, Facebook). The addresses are in `data/social.json`. For a new shop: `gh workflow run try-shops.yml -f "urls=social:https://the-shop.sa/"` prints the accounts that its own website links to. Check that they belong to the Saudi shop (Tamimi's website links to accounts of someone else), then add them. Never read or copy posts: the rules of these sites do not allow it, so do not write a collector for them.
