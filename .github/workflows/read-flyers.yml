@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
-      - run: pip install -r requirements.txt -r requirements-reader.txt && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ara
+      - run: pip install -r requirements.txt -r requirements-reader.txt
       - env: {TRY: "${{ inputs.try }}"}
         run: |
           IFS=';' read -ra all <<< "$TRY"
@@ -47,7 +47,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
-      - run: pip install -r requirements.txt -r requirements-reader.txt && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ara
+      - run: pip install -r requirements.txt -r requirements-reader.txt
       - env: {SHOP: "${{ matrix.shop }}"}
         run: python -m collector.items read "$SHOP" items-part.json
       - uses: actions/upload-artifact@v4

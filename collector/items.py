@@ -47,10 +47,12 @@ def engine():
 
 
 def lines(eng, im):
-    r = eng(im, use_cls=False)
+    r = eng(im, use_det=True, use_cls=False, use_rec=True)
     w = im.shape[1]
     out = []
-    for b, s, p in zip(r.boxes if r.boxes is not None else [], r.txts or [], r.scores or []):
+    if getattr(r, "boxes", None) is None:
+        return []
+    for b, s, p in zip(r.boxes, r.txts, r.scores):
         b = np.asarray(b)
         x0, y0 = b.min(0)
         x1, y1 = b.max(0)
@@ -117,6 +119,9 @@ def split(ps, skip90=False):
     if not now:
         return []
     usual = float(np.median([n["t"].h for n in now]))
+    room = lambda n: (n["t"].x1 - n["t"].x0) / n["t"].h / (len(str(int(n["now"]))) + 1.3)  # the width of one digit: too much of it means that a digit was not seen
+    digit = float(np.median([room(n) for n in now]))
+    now = [n for n in now if room(n) < digit * 1.45 and not any(v > n["now"] * 6 for _, v, _ok in n["near"])]
     return [n for n in now if n["t"].h > usual * .72]
 
 
@@ -287,26 +292,38 @@ def check(eng, im, items):
 ARABIC = re.compile(r"[\u0621-\u064a]")
 
 
-def arabic_name(im, part):
-    """The Arabic name stands right above the English one. None when it is not read well."""
+def arabic_engine():
+    from rapidocr import LangRec, ModelType, OCRVersion, RapidOCR
+    return RapidOCR(params={"Rec.lang_type": LangRec.ARABIC, "Rec.ocr_version": OCRVersion.PPOCRV5, "Rec.model_type": ModelType.MOBILE, "Global.use_det": False, "Global.use_cls": False})
+
+
+def arabic_name(eng, im, part, ts):
+    """The Arabic name: the lines right above the English one. Returns (text, how sure)."""
     import cv2
-    import pytesseract
-    W = im.shape[1]
-    top = min(t.y0 for t in part)
-    h = float(np.median([t.h for t in part]))
-    x0, x1 = min(t.x0 for t in part) - h * 1.5, max(t.x1 for t in part) + h * 1.5
-    cut = im[int(max(0, top - h * 1.55) * W):int((top + h * .12) * W), int(max(0, x0) * W):int(x1 * W)]
-    if cut.size == 0:
-        return None
-    k = 60 / cut.shape[0]
-    grey = cv2.cvtColor(cv2.resize(cut, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC), cv2.COLOR_BGR2GRAY)
-    if np.median(grey) < 110:
-        grey = 255 - grey
-    d = pytesseract.image_to_data(grey, lang="ara", config="--psm 7", output_type=pytesseract.Output.DICT)
-    words = [(w, float(c)) for w, c in zip(d["text"], d["conf"]) if w.strip() and float(c) >= 0]
-    text = re.sub(r"[\u200e\u200f\u061c]", "", " ".join(w for w, _ in words)).strip()
-    sure = np.mean([c for w, c in words if ARABIC.search(w)] or [0])
-    return (text, round(float(sure))) if len(ARABIC.findall(text)) >= 5 else (text, 0)
+    if eng is None:
+        return "", 0
+    W, mine = im.shape[1], {id(t) for t in part}
+    top, h = min(t.y0 for t in part), float(np.median([t.h for t in part]))
+    x0, x1 = min(t.x0 for t in part), max(t.x1 for t in part)
+    got = []
+    for _ in range(2):
+        row = [t for t in ts if id(t) not in mine and -h * .5 < top - t.y1 < h * .8 and .55 < t.h / h < 2 and min(t.x1, x1) - max(t.x0, x0) > min(t.x1 - t.x0, x1 - x0) * .4 and not looks_like_name(t, h)]
+        if not row:
+            break
+        got.append(row)
+        mine |= {id(t) for t in row}
+        top = min(t.y0 for t in row)
+    words, sure = [], []
+    for row in reversed(got):
+        for t in sorted(row, key=lambda t: -t.x1):
+            m = t.h * .08
+            cut = im[int(max(0, t.y0 - m) * W):int((t.y1 + m) * W), int(max(0, t.x0 - m * 3) * W):int((t.x1 + m * 3) * W)]
+            r = eng(cut, use_det=False, use_cls=False, use_rec=True)
+            if r.txts and ARABIC.search(r.txts[0]):
+                words.append(r.txts[0].strip())
+                sure.append(float(r.scores[0]))
+    text = " ".join(words)
+    return (text, min(sure)) if len(ARABIC.findall(text)) >= 4 else (text, 0)
 
 
 MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
@@ -339,14 +356,14 @@ def page_dates(ts, ends):
     return out, (int((few[1] or few[2] or 0)) if few and few.lastindex else 0) if few else None
 
 
-def read_page(eng, im, tall, shop, ends):
+def read_page(eng, im, tall, shop, ends, ara=None):
     """[[x, y, w, h, name, Arabic name or 0, now or 0, was or 0], ...] and the page's own dates."""
     ts = lines(eng, im)
     got, _ = page_items(ts, tall or name_height([ts]), im.shape[0] / im.shape[1], shop == "City Flower")
     out = []
     for i in check(eng, im, got):
-        ar, sure = arabic_name(im, i["part"])
-        out.append([*i["box"], i["name"], ar if sure >= 80 else 0, i["now"] or 0, i["was"] or 0, sure])
+        ar, sure = arabic_name(ara, im, i["part"], ts)
+        out.append([*i["box"], i["name"], ar if sure >= .9 else 0, i["now"] or 0, i["was"] or 0, f"{ar} {sure:.2f}"])
     return out, page_dates(ts, ends)
 
 
@@ -355,7 +372,7 @@ def print_of(im):
     return cv2.resize(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (72, 100), interpolation=cv2.INTER_AREA).astype(np.int16)
 
 
-def read_flyer(eng, f, bot, seen, only=None, loud=False):
+def read_flyer(eng, ara, f, bot, seen, only=None, loud=False):
     from .areas import pages
     out, notes = {}, {}
     for n, im in enumerate(pages(f, bot, {}, WIDE, only), 1):
@@ -368,7 +385,7 @@ def read_flyer(eng, f, bot, seen, only=None, loud=False):
         same = next((r for m, r in seen if m.shape == mark.shape and np.abs(m - mark).max() < 14), None)  # the same page in another branch's flyer
         if same is None:
             try:
-                same = read_page(eng, im, None, f["shop"], f.get("ends"))
+                same = read_page(eng, im, None, f["shop"], f.get("ends"), ara)
             except Exception as e:
                 print(f"  page {n}: {str(e)[:120]}")
                 same = ([], (None, None))
@@ -381,7 +398,7 @@ def read_flyer(eng, f, bot, seen, only=None, loud=False):
         if loud:
             print(f"--- {f['shop']} page {n}: {len(got)} items, own dates {last}, days only {few}")
             for g in got:
-                print("   ", g[4], "|", g[5], g[8], "|", g[6], "was", g[7], g[:4])
+                print("   ", g[4], "|", g[8], "|", g[6], "was", g[7], g[:4])
     return out, notes
 
 
@@ -396,16 +413,16 @@ def main(argv):
     if argv[0] == "plan":
         print(json.dumps(sorted({f["shop"] for f in todo})))
     elif argv[0] == "try":
-        eng = engine()
+        eng, ara = engine(), arabic_engine()
         f = next(f for f in data["flyers"] if f["shop"] == argv[1])
-        read_flyer(eng, f, BOT, [], {int(n) for n in argv[2].split(",")}, True)
+        read_flyer(eng, ara, f, BOT, [], {int(n) for n in argv[2].split(",")}, True)
     elif argv[0] == "read":
-        eng, seen, start = engine(), [], time.time()
+        eng, ara, seen, start = engine(), arabic_engine(), [], time.time()
         out = {}
         for f in todo:
             if f["shop"] == argv[1] and time.time() - start < 150 * 60:
                 try:
-                    pages, notes = read_flyer(eng, f, BOT, seen)
+                    pages, notes = read_flyer(eng, ara, f, BOT, seen)
                 except Exception as e:
                     print(f"{f['shop']}, {f['title']}: not read: {str(e)[:200]}")
                     continue

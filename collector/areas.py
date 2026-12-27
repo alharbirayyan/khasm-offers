@@ -17,8 +17,8 @@ def get(url, bot, rules):
         try:
             text = urllib.request.urlopen(urllib.request.Request(f"https://{host}/robots.txt", headers=head), timeout=30).read().decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
-            # Amazon's file store answers 403 for a file that is not there. The shop's own website says what we may read.
-            if e.code not in (404, 410) and not (e.code == 403 and host.endswith(".amazonaws.com")):
+            # Amazon's file stores answer 403 for a file that is not there. The shop's own website says what we may read.
+            if e.code not in (404, 410) and not (e.code == 403 and host.endswith((".amazonaws.com", ".cloudfront.net"))):
                 raise
             text = ""
         rules[host] = Protego.parse("" if "<html" in text[:300].lower() else text)
