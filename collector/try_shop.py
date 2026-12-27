@@ -52,7 +52,7 @@ def main(urls):
                 print("  could not be opened:", str(e).splitlines()[0][:150])
                 continue
             print(f"  RESULT {len(offers)} offers")
-            for o in offers[:30]:
+            for o in offers[:80]:
                 print("   ", o["name"][:80], "|", o["now"], "was", o["was"], "|", o["note"] or "", "|", "picture" if o["img"] else "no picture", "|", ",".join(o.get("cities") or []), o["url"][:90])
 
 

@@ -23,7 +23,7 @@ NEAR = [["Dammam", "Al Khobar", "Dhahran", "Qatif", "Saihat", "Safwa"], ["Abha",
 # The big parts of the country that shops name on their flyers.
 PARTS = {"central": ["Riyadh Region", "Qassim Region"], "western": ["Makkah Region", "Madinah Region"], "eastern": ["Eastern Region"],
          "southern": ["Asir Region", "Jazan Region", "Najran Region", "Al Baha Region"], "northern": ["Hail Region", "Northern Borders", "Al Jouf Region", "Tabuk Region"]}
-OTHER = {"Hofuf": "Al Ahsa", "Al Hofuf": "Al Ahsa", "Al Hassa": "Al Ahsa", "Al Mubarraz": "Al Ahsa", "Mecca": "Makkah", "Medina": "Madinah", "Khobar": "Al Khobar", "Alkhobar": "Al Khobar", "Gizan": "Jazan", "Jizan": "Jazan",
+OTHER = {"Buraydah": "Buraidah", "Hofuf": "Al Ahsa", "Al Hofuf": "Al Ahsa", "Al Hassa": "Al Ahsa", "Al Hasa": "Al Ahsa", "Ar Rass": "Al Rass", "Majmah": "Al Majmaah", "Al Mubarraz": "Al Ahsa", "Mecca": "Makkah", "Medina": "Madinah", "Khobar": "Al Khobar", "Alkhobar": "Al Khobar", "Gizan": "Jazan", "Jizan": "Jazan",
          "Onaizah": "Unaizah", "Hafar Al Batin": "Hafr Al Batin", "Khafji": "Al Khafji", "Skaka": "Sakaka", "Tabouk": "Tabuk", "Al Hufuf": "Al Ahsa", "Hufuf": "Al Ahsa", "Ahsa": "Al Ahsa", "Dawadmi": "Al Dawadmi", "Qurayyat": "Al Qurayyat", "Al Batha": "Riyadh", "Batha": "Riyadh", "Hafar Albatin": "Hafr Al Batin", "Kharj": "Al Kharj", "Nairyah": "An Nuayriyah", "Al Bahah": "Al Baha", "Al Jubail": "Jubail", "Ha'il": "Hail"}
 
 

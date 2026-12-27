@@ -234,21 +234,22 @@ def nesto(browser, shop, bot):
                 branch = re.sub(r"^(?:Hyper )?Nesto(?: Hypermarket)?\s*", "", store["name"]).strip() or store["name"]
                 city = shop["cities"].get(branch) or next((c for c in (places.known(x) for x in (branch, area["name"])) if c), None)
                 for o in ask("deal-of-the-week", store_id=str(store["id"]), location_id=str(area["id"])) if city else ():
-                    starts, ends = o["start_date"][:10], o["end_date"][:10]
+                    ends = o["end_date"][:10]  # the start date is when it was put online, a day before the flyer's own first day
                     for pdf in o["pdfs"] if ends >= today else ():
                         head = ctx.request.fetch(pdf["pdf_url"], method="HEAD", timeout=60000)
                         size = head.headers.get("content-length", "0") if head.ok else "0"
                         i = f"nesto-{ends.replace('-', '')}-{size if size != '0' else pdf['id']}"
                         f = out.setdefault(i, {"id": i, "shop": shop["name"], "title": re.sub(r"\s+at Nesto!?$|[,!].*$", "", pdf["title"] or o["name"]).strip()[:50] or "Offers", "cat": "Grocery", "pdf": pdf["pdf_url"],
-                                               "url": f"https://nestooffers.com/offer-details?store_id={store['id']}&offer={o['id']}&pdf={pdf['id']}&page=1", "pages": None, "starts": starts, "ends": ends,
+                                               "url": f"https://nestooffers.com/offer-details?store_id={store['id']}&offer={o['id']}&pdf={pdf['id']}&page=1", "pages": None, "starts": None, "ends": ends,
                                                "cities": [], "branches": [], "cover": o["image"] if (o["image"] or "").startswith("https://") else None})
                         f["cities"] += [city] if city not in f["cities"] else []
                         f["branches"] += [branch] if branch not in f["branches"] else []
+                print(f"  {store['name']} | {store.get('address')} | {city}")
                 if not city:
                     print(f"  left out, city not known: {store['name']}, {area['name']}")
     finally:
         ctx.close()
-    print(f"{shop['name']}: {len(out)} current flyer(s): {[(f['title'], f['starts'], f['ends'], f['branches'], f['cities']) for f in out.values()]}")
+    print(f"{shop['name']}: {len(out)} current flyer(s): {[(f['title'], f['ends'], f['branches'], f['cities']) for f in out.values()]}")
     return list(out.values())
 
 
