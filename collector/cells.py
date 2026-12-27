@@ -56,6 +56,9 @@ def best_cut(part, room, mark, way):
             cost += .9 * np.abs(at / WIDE - want)
         else:  # the name stands at the bottom: the next item begins soon after it
             cost += .55 * np.maximum(at / WIDE - s - .012, 0)
+            # an item keeps the room up to the one above it: columns that do not begin at the same height are cut apart first
+            for b in rest:
+                cost += 6 * np.maximum(.8 - (b[3] - at / WIDE) / b[5], 0)
         cost += .02 * (np.abs(i / len(order) - .5) if len(order) > 4 else 0)
         cost += over
         j = int(np.argmin(cost))
@@ -73,6 +76,16 @@ def _count(items, k):
         else:
             end = min(end, b[k + 2])
     return n
+
+
+def pitches(cores):
+    """How tall each item is: from the end of the one above it, in the same column, to its own end. The usual height where nothing is above."""
+    out = []
+    for c in cores:
+        up = [c[3] - o[3] for o in cores if o is not c and o[3] < c[1] + .01 and min(o[2], c[2]) - max(o[0], c[0]) > .3 * min(o[2] - o[0], c[2] - c[0])]
+        out.append(min(up) if up else 0)
+    usual = float(np.median([v for v in out if v] or [.25]))
+    return [max(v or usual, .03) for v in out]
 
 
 def cells(im, cores):
@@ -97,7 +110,7 @@ def cells(im, cores):
         go(first, (x0, y0, at, y1) if way == 0 else (x0, y0, x1, at))
         go(rest, (at, y0, x1, y1) if way == 0 else (x0, at, x1, y1))
 
-    go([(*c, i) for i, c in enumerate(cores)], (0.0, 0.0, 1.0, tall))
+    go([(*c, i, p) for i, (c, p) in enumerate(zip(cores, pitches(cores)))], (0.0, 0.0, 1.0, tall))
     boxes = [out[i] for i in range(len(cores))]
     # The top row reaches up into the heading and the last one down into the foot: the others say how much belongs to an item.
     up = [c[3] - b[1] for b, c in zip(boxes, cores)]
