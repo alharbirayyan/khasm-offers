@@ -251,6 +251,8 @@ def gym_tools(card, today):
         return None
     t = [x for x in card["t"] if not re.search(r"السعر (?:الأصلي|الحالي)|^~?ر\.س\.?$", x)]
     heads = [x for x in t if generic.words(x) >= 3 and not x.startswith("~") and x.lower() not in ("sale", "تخفيض")]
+    if any(len(x) > 85 and x.endswith(".") for x in heads):  # an advert in a sentence, not an item
+        return None
     if heads:
         t = [x for x in t if x not in heads] + [min(heads, key=len) if len(max(heads, key=len)) > 95 and len(min(heads, key=len)) > 8 else max(heads, key=len)]
     return generic.read({**card, "t": t, "alts": [], "text": " ".join(t)}, "Crossover Fitness", "Sports", CROSSOVER)

@@ -446,5 +446,937 @@
 "note": "The shop's list does not say more. Look at its page before you buy",
 "noteAr": "قائمة المتجر لا تذكر تفاصيل أكثر. راجع صفحته قبل الشراء",
 "small": true
+},
+"جيسو فونكس 500 ملم ابيض": {
+"en": "Phoenix white acrylic gesso, 500 ml",
+"ar": "جيسو فونكس 500 ملم ابيض"
+},
+"اعوان ايس كريم صغير ملون": {
+"en": "Small colorful wooden craft sticks",
+"ar": "اعوان ايس كريم صغير ملون"
+},
+"اسفنج مستطيل للفنية": {
+"en": "Rectangular art sponge",
+"ar": "اسفنج مستطيل للفنية"
+},
+"طقم فرادات رول حبتين": {
+"en": "Clay rolling pins, set of 2",
+"ar": "طقم فرادات رول حبتين"
+},
+"اعواد خشب ملون 15سم": {
+"en": "Colorful wooden craft sticks, 15 cm",
+"ar": "اعواد خشب ملون 15سم"
+},
+"مكعبات خشبية اشكال هندسية صغيرة": {
+"en": "Small wooden geometric blocks",
+"ar": "مكعبات خشبية اشكال هندسية صغيرة"
+},
+"فلين سومو 2 مل A4": {
+"en": "Sumo foam sheets, A4, 2 mm",
+"ar": "فلين سومو 2 مل A4"
+},
+"طقم فميات اسفنج دائريه": {
+"en": "Round sponge daubers set",
+"ar": "طقم فميات اسفنج دائريه"
+},
+"لوحة كانسون مع استاند 20*20": {
+"en": "Canvas board with stand, 20x20 cm",
+"ar": "لوحة كانسون مع استاند 20*20"
+},
+"شوكة فواكة خشب": {
+"en": "Small wooden craft forks",
+"ar": "شوكة فواكة خشب"
+},
+"تجاليد ابيض 2 ياردة": {
+"en": "White adhesive book cover roll, 2 yards",
+"ar": "تجاليد ابيض 2 ياردة"
+},
+"طقم فرادات اسفنج 8 حبات": {
+"en": "Sponge rollers, set of 8",
+"ar": "طقم فرادات اسفنج 8 حبات"
+},
+"طقم ادوات فنيه للطباعه للاطفال": {
+"en": "Kids' art printing tools set",
+"ar": "طقم ادوات فنيه للطباعه للاطفال"
+},
+"الوان اكرليك ماركر 12 لون": {
+"en": "Acrylic marker pens, 12 colors",
+"ar": "الوان اكرليك ماركر 12 لون"
+},
+"فلين سومو لماع لاصق A4": {
+"en": "Glitter adhesive foam sheets, A4",
+"ar": "فلين سومو لماع لاصق A4"
+},
+"4 فرش اسفنجية فنية": {
+"en": "Art sponge brushes, 4 pieces",
+"ar": "4 فرش اسفنجية فنية"
+},
+"لوحة كانفس 40*40": {
+"en": "Canvas board, 40x40 cm",
+"ar": "لوحة كانفس 40*40"
+},
+"تجاليد ابيض 5 يارده مثلج": {
+"en": "Frosted white book cover roll, 5 yards",
+"ar": "تجاليد ابيض 5 يارده مثلج"
+},
+"الواح خشبيه + الوان تولي": {
+"en": "Wooden panels with Tully paints",
+"ar": "الواح خشبيه + الوان تولي"
+},
+"طقم الوان اقراص 12 لون كبير + بالته": {
+"en": "Large watercolor cakes, 12 colors, with palette",
+"ar": "طقم الوان اقراص 12 لون كبير + بالته"
+},
+"خيوط جنز كورد يارن": {
+"en": "YarnArt Jeans yarn",
+"ar": "خيوط جنز كورد يارن"
+},
+"استاند عرض واقف A3": {
+"en": "Black floor display stand, A3",
+"ar": "استاند عرض واقف A3"
+},
+"خيط مخمل فلتو اليزا تركي": {
+"en": "Alize Velluto Turkish velvet yarn",
+"ar": "خيط مخمل فلتو اليزا تركي"
+},
+"طقم فرش مدقات اسفنجيه 3 حبات": {
+"en": "Sponge daubers and brushes, 3 pieces",
+"ar": "طقم فرش مدقات اسفنجيه 3 حبات"
+},
+"الوان اكرليك 6 مل 12 لون روكو": {
+"en": "Roco acrylic paints, 12 colors, 6 ml",
+"ar": "الوان اكرليك 6 مل 12 لون روكو"
+},
+"تجاليد 5 ياردة اسود": {
+"en": "Black adhesive book cover roll, 5 yards",
+"ar": "تجاليد 5 ياردة اسود"
+},
+"خيط صوف بوفي فور لايف تركي اصلي اليزا": {
+"en": "Alize Puffy Fur Turkish yarn",
+"ar": "خيط صوف بوفي فور لايف تركي اصلي اليزا"
+},
+"خيط صوف اليزا بوفي فاين تركي اصلي": {
+"en": "Alize Puffy Fine Turkish yarn",
+"ar": "خيط صوف اليزا بوفي فاين تركي اصلي"
+},
+"فلين سومو ملون 2 مل A3": {
+"en": "Colorful Sumo foam sheets, A3, 2 mm",
+"ar": "فلين سومو ملون 2 مل A3"
+},
+"ملف بلاستيك شفاف مخرم": {
+"en": "Clear punched plastic pockets",
+"ar": "ملف بلاستيك شفاف مخرم"
+},
+"خيوط تيشرت": {
+"en": "T-shirt yarn for crochet",
+"ar": "خيوط تيشرت"
+},
+"خيط بوفي تركي مورا بلاس 250 جرام": {
+"en": "Alize Puffy More Turkish yarn, 250 g",
+"ar": "خيط بوفي تركي مورا بلاس 250 جرام"
+},
+"الوان اكرليك ماركر 36 لون": {
+"en": "Acrylic marker pens, 36 colors",
+"ar": "الوان اكرليك ماركر 36 لون"
+},
+"كانسون ورق مقوى 60*85": {
+"en": "Canson art cardboard, 60x85 cm",
+"ar": "كانسون ورق مقوى 60*85"
+},
+"الوان اكرليك ماركر 24 لون": {
+"en": "Acrylic marker pens, 24 colors",
+"ar": "الوان اكرليك ماركر 24 لون"
+},
+"فلين سومو ملون A3 لماع": {
+"en": "Shiny colorful Sumo foam sheets, A3",
+"ar": "فلين سومو ملون A3 لماع"
+},
+"كرتون ورق تصوير A4 روكو": {
+"en": "Roco copy paper box, A4",
+"ar": "كرتون ورق تصوير A4 روكو"
+},
+"فلين اسفنجي مقطع ملون 5 مل A3": {
+"en": "Colored foam board, A3, 5 mm",
+"ar": "فلين اسفنجي مقطع ملون 5 مل A3"
+},
+"طقم فلين اسفنجي 3مل SBC مقاس 20*30": {
+"en": "SBC foam sheets set, 20x30 cm, 3 mm",
+"ar": "طقم فلين اسفنجي 3مل SBC مقاس 20*30"
+},
+"كرتون ورق تصوير A4 اندنوسي A1ne": {
+"en": "A One Indonesian copy paper box, A4",
+"ar": "كرتون ورق تصوير A4 اندنوسي A1ne"
+},
+"تجاليد 10 ياردة اسود": {
+"en": "Black adhesive book cover roll, 10 yards",
+"ar": "تجاليد 10 ياردة اسود"
+},
+"خيش فنية 2متر 1025-576": {
+"en": "Art jute fabric, 2 m",
+"ar": "خيش فنية 2متر 1025-576"
+},
+"خيوط قطن جولد اليزا تركي الاصلي": {
+"en": "Alize Cotton Gold Turkish yarn",
+"ar": "خيوط قطن جولد اليزا تركي الاصلي"
+},
+"فينيل استكر شفاف 25 ورقة": {
+"en": "Clear adhesive vinyl, 25 sheets",
+"ar": "فينيل استكر شفاف 25 ورقة"
+},
+"فلين اسفنجي مقطع ملون 5 مل مقاس 21*29": {
+"en": "Colored foam sheets, 21x29 cm, 5 mm",
+"ar": "فلين اسفنجي مقطع ملون 5 مل مقاس 21*29"
+},
+"فلين اسفنجي مقطع A4 ملون 5 مل": {
+"en": "Colored foam sheets, A4, 5 mm",
+"ar": "فلين اسفنجي مقطع A4 ملون 5 مل"
+},
+"عجينة جسو ابيض بريما 500 مل": {
+"en": "Prima heavy white gesso, 500 ml",
+"ar": "عجينة جسو ابيض بريما 500 مل"
+},
+"طقم حبال مقاومة للتمارين – 6 قطع بمقاسات متدرجة": {
+"en": "Resistance tubes set, 6 pieces",
+"ar": "طقم حبال مقاومة للتمارين – 6 قطع بمقاسات متدرجة"
+},
+"حبل قفز ألومنيوم أسود احترافي بخفة عالية": {
+"en": "Black aluminum speed jump rope",
+"ar": "حبل قفز ألومنيوم أسود احترافي بخفة عالية"
+},
+"حبل قفز ألومنيوم أسود بمقابض طويلة 18 سم من CROSSOVER": {
+"en": "Crossover black aluminum jump rope, 18 cm long handles",
+"ar": "حبل قفز ألومنيوم أسود بمقابض طويلة 18 سم من CROSSOVER"
+},
+"مقعد بنش متعدد الوظائف قابل للتعديل (-15° — 90°)": {
+"en": "Multi-function adjustable bench (-15° to 90°)",
+"ar": "مقعد بنش متعدد الوظائف قابل للتعديل (-15° — 90°)"
+},
+"حبل تمرين كيبل ترابيس": {
+"en": "Triceps cable rope",
+"ar": "حبل تمرين كيبل ترابيس"
+},
+"طقم كاتل بيل اكسفورس XFORCE من 2 إلى 12 كجم – 6 قطع": {
+"en": "Xforce kettlebell set, 2 to 12 kg, 6 pieces",
+"ar": "طقم كاتل بيل اكسفورس XFORCE من 2 إلى 12 كجم – 6 قطع"
+},
+"مقعد بنش قابل للتعديل (-15° — 90°)": {
+"en": "Adjustable bench (-15° to 90°)",
+"ar": "مقعد بنش قابل للتعديل (-15° — 90°)"
+},
+"حزام دعم أسفل الظهر لرفع الأثقال – EVA": {
+"en": "EVA lower back support belt for lifting",
+"ar": "حزام دعم أسفل الظهر لرفع الأثقال – EVA"
+},
+"طقم دنابل سداسية كروس أوفر من 2.5 إلى 12.5 كجم مع حامل رأسي": {
+"en": "Crossover hex dumbbell set, 2.5 to 12.5 kg, with rack",
+"ar": "طقم دنابل سداسية كروس أوفر من 2.5 إلى 12.5 كجم مع حامل رأسي"
+},
+"حزام رفع أثقال جلدي مبطّن": {
+"en": "Padded leather weightlifting belt",
+"ar": "حزام رفع أثقال جلدي مبطّن"
+},
+"طقم دنابل سداسية كروس أوفر من 2.5 إلى 20 كجم مع حامل بثلاثة مستويات": {
+"en": "Crossover hex dumbbell set, 2.5 to 20 kg, with 3-level rack",
+"ar": "طقم دنابل سداسية كروس أوفر من 2.5 إلى 20 كجم مع حامل بثلاثة مستويات"
+},
+"بار أولمبي لرفع الأثقال 20 كجم 220 سم 28 مم أسود xforce xf5000-1": {
+"en": "Xforce Olympic barbell, 20 kg, 220 cm, black",
+"ar": "بار أولمبي لرفع الأثقال 20 كجم 220 سم 28 مم أسود xforce xf5000-1"
+},
+"بار أولمبي سيراكوت أخضر وأسود 20 كجم 220 سم 28 مم xforce ok5002-1": {
+"en": "Xforce Cerakote Olympic barbell, 20 kg, green and black",
+"ar": "بار أولمبي سيراكوت أخضر وأسود 20 كجم 220 سم 28 مم xforce ok5002-1"
+},
+"بار أولمبي سيراكوت أحمر وأسود 20 كجم 220 سم 28 مم xforce ok5002-1": {
+"en": "Xforce Cerakote Olympic barbell, 20 kg, red and black",
+"ar": "بار أولمبي سيراكوت أحمر وأسود 20 كجم 220 سم 28 مم xforce ok5002-1"
+},
+"سير كهربائي بمحرك ac 6 حصان crossover r9 pro": {
+"en": "Crossover R9 Pro treadmill, 6 HP AC motor",
+"ar": "سير كهربائي بمحرك ac 6 حصان crossover r9 pro"
+},
+"مقعد بنش قابل للتعديل (-15° — 90°) مزود بمثبت للقدم": {
+"en": "Adjustable bench (-15° to 90°) with foot holder",
+"ar": "مقعد بنش قابل للتعديل (-15° — 90°) مزود بمثبت للقدم"
+},
+"صندوق قفز بليومتري 3 في 1 – 20 و24 و30 بوصة": {
+"en": "3-in-1 plyometric jump box, 20, 24 and 30 inch",
+"ar": "صندوق قفز بليومتري 3 في 1 – 20 و24 و30 بوصة"
+},
+"بارات متوازي أرضية للتمارين كاليستنكس CROSSOVER": {
+"en": "Crossover floor parallel bars for calisthenics",
+"ar": "بارات متوازي أرضية للتمارين كاليستنكس CROSSOVER"
+},
+"حبال مقاومة": {
+"en": "Resistance bands",
+"ar": "حبال مقاومة"
+},
+"دراجه هوائية – air bike": {
+"en": "Air bike",
+"ar": "دراجه هوائية – air bike"
+},
+"قبض عقلة باب لتمارين الصدر والأكتاف والذراعين (80-110 سم)": {
+"en": "Doorway pull-up bar, 80-110 cm",
+"ar": "قبض عقلة باب لتمارين الصدر والأكتاف والذراعين (80-110 سم)"
+},
+"قبض عقلة باب لتمارين الصدر والأكتاف والذراعين (60-100 سم)": {
+"en": "Doorway pull-up bar, 60-100 cm",
+"ar": "قبض عقلة باب لتمارين الصدر والأكتاف والذراعين (60-100 سم)"
+},
+"جهاز تجديف مائي خشبي – Classic": {
+"en": "Classic wooden water rowing machine",
+"ar": "جهاز تجديف مائي خشبي – Classic"
+},
+"متوازي متنقل لتمارين الكاليسثينيكس Crossover": {
+"en": "Crossover portable parallel bars for calisthenics",
+"ar": "متوازي متنقل لتمارين الكاليسثينيكس Crossover"
+},
+"بار متعرج زجزاج أولمبي 8.5 كجم طول 120 سم crossover ok5004-2": {
+"en": "Crossover Olympic EZ curl bar, 8.5 kg, 120 cm",
+"ar": "بار متعرج زجزاج أولمبي 8.5 كجم طول 120 سم crossover ok5004-2"
+},
+"قفازات ملاكمة VENUM سوداء": {
+"en": "Venum black boxing gloves",
+"ar": "قفازات ملاكمة VENUM سوداء"
+},
+"مثبت ذراع لرفع الأثقال": {
+"en": "Arm blaster for curls",
+"ar": "مثبت ذراع لرفع الأثقال"
+},
+"بار متعرج سوبر كيرل أولمبي 9.5 كجم طول 122 سم crossover ok5005": {
+"en": "Crossover Olympic super curl bar, 9.5 kg, 122 cm",
+"ar": "بار متعرج سوبر كيرل أولمبي 9.5 كجم طول 122 سم crossover ok5005"
+},
+"ديب بار متوازي قابل لتعديل 4 مستويات 77-98 سم": {
+"en": "Adjustable dip bars, 4 levels, 77-98 cm",
+"ar": "ديب بار متوازي قابل لتعديل 4 مستويات 77-98 سم"
+},
+"بار متعرج زجزاج أولمبي EZ Curl وزن 11.5 كجم طول 142 سم XFORCE OK5004-3": {
+"en": "Xforce Olympic EZ curl bar, 11.5 kg, 142 cm",
+"ar": "بار متعرج زجزاج أولمبي EZ Curl وزن 11.5 كجم طول 142 سم XFORCE OK5004-3"
+},
+"طقم دنابل سداسية كروس أوفر من 2.5 إلى 30 كجم مع حامل بثلاثة مستويات": {
+"en": "Crossover hex dumbbell set, 2.5 to 30 kg, with 3-level rack",
+"ar": "طقم دنابل سداسية كروس أوفر من 2.5 إلى 30 كجم مع حامل بثلاثة مستويات"
+},
+"أقماع تدريب رشاقة مع حامل 50 قطعة crossover ok8104b": {
+"en": "Agility training cones with holder, 50 pieces",
+"ar": "أقماع تدريب رشاقة مع حامل 50 قطعة crossover ok8104b"
+},
+"جهاز السير ماراثون M1 | جهاز مشي منزلي مطور 3 حصان مع خاصية الانحدار الكهربائي": {
+"en": "Marathon M1 home treadmill, 3 HP, electric incline",
+"ar": "جهاز السير ماراثون M1، جهاز مشي منزلي مطور 3 حصان مع خاصية الانحدار الكهربائي"
+},
+"طقم دنابل سداسية ( 2.5kg to 30kg ) مع الحامل": {
+"en": "Hex dumbbell set, 2.5 to 30 kg, with rack",
+"ar": "طقم دنابل سداسية ( 2.5kg to 30kg ) مع الحامل"
+},
+"طوّر يوم الأرجل بجهاز يجمع تمديد وثني الأرجل، مع أوزان مدمجة 100 كجم وتحكّم مريح في التمرين.": {
+"en": "Crossover leg extension and curl machine, 100 kg weights",
+"ar": "طوّر يوم الأرجل بجهاز يجمع تمديد وثني الأرجل، مع أوزان مدمجة 100 كجم وتحكّم مريح في التمرين"
+},
+"جهاز إليبتيكال مغناطيسي CROSSOVER E7 PRO": {
+"en": "Crossover E7 Pro magnetic elliptical",
+"ar": "جهاز إليبتيكال مغناطيسي CROSSOVER E7 PRO"
+},
+"سير كهربائي قابل للطي CROSSOVER GTS-6 بمحرك AC | عرض 52 سم وتحمّل 150 كجم": {
+"en": "Crossover GTS-6 folding treadmill, 52 cm wide, up to 150 kg",
+"ar": "سير كهربائي قابل للطي CROSSOVER GTS-6 بمحرك AC، عرض 52 سم وتحمّل 150 كجم"
+},
+"كيس ملاكمة واقف قابل للتعديل 175 سم crossover cr1814a": {
+"en": "Adjustable standing punching bag, 175 cm",
+"ar": "كيس ملاكمة واقف قابل للتعديل 175 سم crossover cr1814a"
+},
+"كيس ملاكمة واقف على شكل جسم 175 سم بقاعدة تعبئة ماء أو رمل CROSSOVER": {
+"en": "Crossover body-shaped standing punching bag, 175 cm",
+"ar": "كيس ملاكمة واقف على شكل جسم 175 سم بقاعدة تعبئة ماء أو رمل CROSSOVER"
+},
+"طقم أقراص أولمبية Bumper ملونة عالية الجودة – 5كجم إلى 25كجم (زوج) | Crossover Colour Rubber Bumper Plates": {
+"en": "Crossover color bumper plates, 5 to 25 kg, pairs",
+"ar": "طقم أقراص أولمبية Bumper ملونة عالية الجودة – 5كجم إلى 25كجم (زوج)، Crossover Colour Rubber Bumper Plates"
+},
+"Crossover GTS-8 سير جري احترافي بمحرك AC 4HP": {
+"en": "Crossover GTS-8 professional treadmill, 4 HP AC motor",
+"ar": "Crossover GTS-8 سير جري احترافي بمحرك AC 4HP"
+},
+"طقم ألعاب R8 GWK2000 4 في 1 – كيبورد مضيء، ماوس، سماعة وماوس باد": {
+"en": "R8 GWK2000 gaming set: keyboard, mouse, headset and mouse pad",
+"ar": "طقم ألعاب R8 GWK2000 4 في 1 – كيبورد مضيء، ماوس، سماعة وماوس باد"
+},
+"لوحة ماوس ألعاب كبيرة بإضاءة خلفية RGB من Xtrike Me - مقاس XL مضاد للانزلاق": {
+"en": "Xtrike Me RGB gaming mouse pad, XL",
+"ar": "لوحة ماوس ألعاب كبيرة بإضاءة خلفية RGB من Xtrike Me - مقاس XL مضاد للانزلاق"
+},
+"مكعبات بناء سيارة سباق رياضية تيربو فليم من بلوك فيرس - بيضاء 455 قطعة لعمر +6 سنوات": {
+"en": "BlokVerse Turbo Flame white race car blocks, 455 pieces",
+"ar": "مكعبات بناء سيارة سباق رياضية تيربو فليم من بلوك فيرس - بيضاء 455 قطعة لعمر +6 سنوات"
+},
+"بكج التحدي والتشتييت": {
+"en": "Board games bundle: Sequence, Lakhma and Black Night",
+"ar": "بكج التحدي والتشتييت"
+},
+"بلوك فيرس مزيج زهور مزهرية سوداء - حديقة زين": {
+"en": "BlokVerse flowers in a black vase, Zen Garden",
+"ar": "بلوك فيرس مزيج زهور مزهرية سوداء - حديقة زين"
+},
+"مجموعة جهاز حفظ المستندات الحراري مع أوراق التغليف الشفافة": {
+"en": "Thermal laminator with clear pouches",
+"ar": "مجموعة جهاز حفظ المستندات الحراري مع أوراق التغليف الشفافة"
+},
+"سماعة ألعاب سلكية إكسترايك مي GH-606 بإضاءة RGB وهيكل معدني - أسود": {
+"en": "Xtrike Me GH-606 wired RGB gaming headset, black",
+"ar": "سماعة ألعاب سلكية إكسترايك مي GH-606 بإضاءة RGB وهيكل معدني - أسود"
+},
+"سماعات ألعاب وسائط متعددة إكس ترايك مي SK-610 بنظام صوت ستيريو 2.1 وإضاءة RGB": {
+"en": "Xtrike Me SK-610 RGB gaming speakers, 2.1",
+"ar": "سماعات ألعاب وسائط متعددة إكس ترايك مي SK-610 بنظام صوت ستيريو 2.1 وإضاءة RGB"
+},
+"لوحة مفاتيح العاب بسلك مضادة للانسكاب مع اضاءة خلفية": {
+"en": "Xtrike Me GK985P wired backlit gaming keyboard",
+"ar": "لوحة مفاتيح العاب بسلك مضادة للانسكاب مع اضاءة خلفية"
+},
+"يد تحكم لاسلكية للألعاب XTRIKE ME GP-43 مع حامل هاتف مدمج للكمبيوتر والكونسول والهواتف": {
+"en": "Xtrike Me GP-43 wireless game controller with phone holder",
+"ar": "يد تحكم لاسلكية للألعاب XTRIKE ME GP-43 مع حامل هاتف مدمج للكمبيوتر والكونسول والهواتف"
+},
+"بلوك فيرس عجلة فيريس الرائعة - عالم بي إف إف - 795 قطعة لعمر 6 سنوات فأكثر": {
+"en": "BlokVerse BFF World Ferris wheel blocks, 795 pieces",
+"ar": "بلوك فيرس عجلة فيريس الرائعة - عالم بي إف إف - 795 قطعة لعمر 6 سنوات فأكثر"
+},
+"بلوك فيرس تكنو بيلد - سيارة جيب بالتحكم عن بعد 613 قطعة - لعمر 6 سنوات فما فوق": {
+"en": "BlokVerse remote control jeep blocks, 613 pieces",
+"ar": "بلوك فيرس تكنو بيلد - سيارة جيب بالتحكم عن بعد 613 قطعة - لعمر 6 سنوات فما فوق"
+},
+"R8 طقم جيمنج سلكي GW1003 – كيبورد 104 مفتاح وماوس ألعاب 6 أزرار": {
+"en": "R8 GW1003 wired gaming keyboard and mouse",
+"ar": "R8 طقم جيمنج سلكي GW1003 – كيبورد 104 مفتاح وماوس ألعاب 6 أزرار"
+},
+"بلوك فيرس كيندر بلوكس - مكعبات بناء ملونة للأطفال، 100 قطعة عمر +3 سنوات": {
+"en": "BlokVerse Kinder colorful blocks, 100 pieces, age 3+",
+"ar": "بلوك فيرس كيندر بلوكس - مكعبات بناء ملونة للأطفال، 100 قطعة عمر +3 سنوات"
+},
+"طقم مكعبات بناء حديقة زين من بلوك فيرس - 400 قطعة": {
+"en": "BlokVerse Zen Garden blocks, 400 pieces",
+"ar": "طقم مكعبات بناء حديقة زين من بلوك فيرس - 400 قطعة"
+},
+"طقم مسدس صمغ عالي الحرارة مع أعواد صمغ": {
+"en": "60W hot glue gun with glue sticks",
+"ar": "طقم مسدس صمغ عالي الحرارة مع أعواد صمغ"
+},
+"بكج التكتيك والتحدي": {
+"en": "Tactics and challenge board games bundle",
+"ar": "بكج التكتيك والتحدي"
+},
+"بكج قطاعة تيب احترافية مع شريط لاصق عالي الجودة": {
+"en": "Heavy duty tape dispenser with tape",
+"ar": "بكج قطاعة تيب احترافية مع شريط لاصق عالي الجودة"
+},
+"طقم جهاز تسعير مع بوكس رول": {
+"en": "Leeno price label gun with 36 sticker rolls",
+"ar": "طقم جهاز تسعير مع بوكس رول"
+},
+"بكج الشك والبديهة": {
+"en": "Mafia, Ekfash and Jackaroo games bundle",
+"ar": "بكج الشك والبديهة"
+},
+"مجموعة تنظيم المكتب - 4 قطع": {
+"en": "Desk set: organizer, stapler and punch, 4 pieces",
+"ar": "مجموعة تنظيم المكتب - 4 قطع"
+},
+"مجموعة الطباعة والتنظيم المكتبي": {
+"en": "A4 office stationery bundle",
+"ar": "مجموعة الطباعة والتنظيم المكتبي"
+},
+"فلاتر ورقية اسبرو": {
+"en": "Espro travel press paper filters",
+"ar": "فلاتر ورقية اسبرو"
+},
+"أكواب لاتيه اكمي": {
+"en": "Acme latte cup",
+"ar": "أكواب لاتيه اكمي"
+},
+"أكواب كابتشينو اكمي": {
+"en": "Acme cappuccino cup",
+"ar": "أكواب كابتشينو اكمي"
+},
+"أكواب فلات وايت اكمي": {
+"en": "Acme flat white cup",
+"ar": "أكواب فلات وايت اكمي"
+},
+"أكواب توليب اكمي": {
+"en": "Acme tulip cup",
+"ar": "أكواب توليب اكمي"
+},
+"أكواب اسبريسو اكمي": {
+"en": "Acme espresso cup",
+"ar": "أكواب اسبريسو اكمي"
+},
+"أداة تقطير سيراميك تايم مور": {
+"en": "Timemore ceramic coffee dripper",
+"ar": "أداة تقطير سيراميك تايم مور"
+},
+"كوب كيمكس الزجاجي": {
+"en": "Chemex glass cup",
+"ar": "كوب كيمكس الزجاجي"
+},
+"فلاتر كيمكس هاف مون الورقية (1-3 أكواب)": {
+"en": "Chemex half moon paper filters, 1-3 cups",
+"ar": "فلاتر كيمكس هاف مون الورقية (1-3 أكواب)"
+},
+"إيروبرس قو | أداة تحضير القهوة أثناء التنقل": {
+"en": "AeroPress Go travel coffee maker",
+"ar": "إيروبرس قو، أداة تحضير القهوة أثناء التنقل"
+},
+"مجموعة تذوق الكولد برو من تودي – طقم تحضير وتقييم مكوّن من 3 قطع": {
+"en": "Toddy cold brew tasting set, 3 pieces",
+"ar": "مجموعة تذوق الكولد برو من تودي – طقم تحضير وتقييم مكوّن من 3 قطع"
+},
+"فلاتر P70": {
+"en": "P70 coffee filters",
+"ar": "فلاتر P70"
+},
+"قمع تقطير القهوة C70 الخزفي": {
+"en": "C70 ceramic coffee dripper",
+"ar": "قمع تقطير القهوة C70 الخزفي"
+},
+"كولومبيا فريز 250 جرام": {
+"en": "Colombia Fraise coffee, 250 g",
+"ar": "كولومبيا فريز 250 جرام"
+},
+"كولومبيا فريز لا هوائي 1 كيلو": {
+"en": "Colombia Fraise anaerobic coffee, 1 kg",
+"ar": "كولومبيا فريز لا هوائي 1 كيلو"
+},
+"قرص صنفرة حوائط 9 بوصة 8 فتحات مقاسات 150": {
+"en": "Wall sanding disc, 9 inch, 8 holes, grit 150",
+"ar": "قرص صنفرة حوائط 9 بوصة 8 فتحات مقاسات 150"
+},
+"مفك بلف تنسيم كفر": {
+"en": "Tire valve core tool",
+"ar": "مفك بلف تنسيم كفر"
+},
+"فرش تنظيف 3 قطع": {
+"en": "Cleaning brushes, 3 pieces",
+"ar": "فرش تنظيف 3 قطع"
+},
+"أداة ممغنطة للسكاريب WADFOW": {
+"en": "Wadfow magnetic tool for screwdrivers",
+"ar": "أداة ممغنطة للسكاريب WADFOW"
+},
+"حبه لعاب 1/2 wadfow": {
+"en": "Wadfow universal joint, 1/2 inch",
+"ar": "حبه لعاب 1/2 wadfow"
+},
+"طقم خطاف wadfow": {
+"en": "Wadfow hook set",
+"ar": "طقم خطاف wadfow"
+},
+"مسدس تثبيت": {
+"en": "Rivet gun",
+"ar": "مسدس تثبيت"
+},
+"مفك ديكورات وكلبسات بلاستك": {
+"en": "Trim and plastic clip remover",
+"ar": "مفك ديكورات وكلبسات بلاستك"
+},
+"ريشة حفر جدار هلتي 160*10 wadfow": {
+"en": "Wadfow Hilti-type masonry bit, 160x10 mm",
+"ar": "ريشة حفر جدار هلتي 160*10 wadfow"
+},
+"طقم خطاف 6 قطع حجم كبير WADFOW": {
+"en": "Wadfow hook set, 6 pieces, large",
+"ar": "طقم خطاف 6 قطع حجم كبير WADFOW"
+},
+"فرش تنظيف صغير 3 حبات": {
+"en": "Small cleaning brushes, 3 pieces",
+"ar": "فرش تنظيف صغير 3 حبات"
+},
+"مجموعة تحويلات جميع المقاسات 1/2 3/8 1/4": {
+"en": "Socket adapters set, 1/2, 3/8 and 1/4 inch",
+"ar": "مجموعة تحويلات جميع المقاسات 1/2 3/8 1/4"
+},
+"ريشة حفر جدار هلتي 160*6 wadfow": {
+"en": "Wadfow Hilti-type masonry bit, 160x6 mm",
+"ar": "ريشة حفر جدار هلتي 160*6 wadfow"
+},
+"ريشة حفر جدار هلتي 160*12": {
+"en": "Hilti-type masonry bit, 160x12 mm",
+"ar": "ريشة حفر جدار هلتي 160*12"
+},
+"مفك بلف تنسيم مغناطيس": {
+"en": "Magnetic tire valve tool",
+"ar": "مفك بلف تنسيم مغناطيس"
+},
+"خوذة لحام ذاتية التعتيم": {
+"en": "Auto-darkening welding helmet",
+"ar": "خوذة لحام ذاتية التعتيم"
+},
+"شماسة بشعار- نيسان القديم": {
+"en": "Car sunshade with old Nissan logo",
+"ar": "شماسة بشعار- نيسان القديم"
+},
+"طقم اصلاح كفرات السيارات التيوبلس(رقعة)": {
+"en": "Tubeless tire repair kit",
+"ar": "طقم اصلاح كفرات السيارات التيوبلس(رقعة)"
+},
+"سكروب على شكل نجمه +": {
+"en": "Phillips screwdriver",
+"ar": "سكروب على شكل نجمه +"
+},
+"شماسة -gm": {
+"en": "GMC car sunshade",
+"ar": "شماسة -gm"
+},
+"شماسة بشعار -تويوتا": {
+"en": "Toyota car sunshade",
+"ar": "شماسة بشعار -تويوتا"
+},
+"سكروب عادي -": {
+"en": "Flat screwdriver",
+"ar": "سكروب عادي -"
+},
+"ريشة متعددة الاستخدام 120*10": {
+"en": "Multi-purpose drill bit, 120x10 mm",
+"ar": "ريشة متعددة الاستخدام 120*10"
+},
+"شماسة بشعار - هونداي": {
+"en": "Hyundai car sunshade",
+"ar": "شماسة بشعار - هونداي"
+},
+"زرادية اهواز WADFOW": {
+"en": "Wadfow water pump pliers",
+"ar": "زرادية اهواز WADFOW"
+},
+"مسدس تثبيت خرسانة وحديد يدوي (Powder Actuated Tool) مع حقيبة وملحقات": {
+"en": "Nail gun for concrete and steel, with case",
+"ar": "مسدس تثبيت خرسانة وحديد يدوي (Powder Actuated Tool) مع حقيبة وملحقات"
+},
+"واير سحب بطول 4 متر": {
+"en": "Cable pulling wire, 4 m",
+"ar": "واير سحب بطول 4 متر"
+},
+"مرش ماء 8 وضعيات TOLSEN": {
+"en": "Tolsen water spray nozzle, 8 modes",
+"ar": "مرش ماء 8 وضعيات TOLSEN"
+},
+"محقان زيت-بنزين": {
+"en": "Oil and fuel funnel",
+"ar": "محقان زيت-بنزين"
+},
+"طقم مفتاح سنه من 3م الى12م 20 قطعة DINGQI": {
+"en": "Dingqi hex wrench set, 3 to 12 mm, 20 pieces",
+"ar": "طقم مفتاح سنه من 3م الى12م 20 قطعة DINGQI"
+},
+"ريشة متعددة الاستخدام مقاس 100* WADFOW 6": {
+"en": "Wadfow multi-purpose drill bit, 100x6 mm",
+"ar": "ريشة متعددة الاستخدام مقاس 100* WADFOW 6"
+},
+"دريل 13 ملي inGco": {
+"en": "INGCO drill, 13 mm",
+"ar": "دريل 13 ملي inGco"
+},
+"قفاز غسيل ميكروفايبر": {
+"en": "Microfiber wash mitt",
+"ar": "قفاز غسيل ميكروفايبر"
+},
+"سماعة عمل للفني": {
+"en": "Mechanic's stethoscope",
+"ar": "سماعة عمل للفني"
+},
+"يد اوتماتيك 1/2 Gs king T72": {
+"en": "Gs King T72 ratchet, 1/2 inch",
+"ar": "يد اوتماتيك 1/2 Gs king T72"
+},
+"سافي واكس منظف زجاج متعدد الاستخدام": {
+"en": "Safi Wax multi-use glass cleaner",
+"ar": "سافي واكس منظف زجاج متعدد الاستخدام"
+},
+"كريك قابل للطي": {
+"en": "Folding shovel",
+"ar": "كريك قابل للطي"
+},
+"فرش تنظيف ثلاث قطع": {
+"en": "Cleaning brushes, 3 pieces",
+"ar": "فرش تنظيف ثلاث قطع"
+},
+"منظف الاجزاء الالكترونية": {
+"en": "Electronic parts cleaner",
+"ar": "منظف الاجزاء الالكترونية"
+},
+"كارزكس - منظف المحرك (600 مل)": {
+"en": "Carzex engine cleaner, 600 ml",
+"ar": "كارزكس - منظف المحرك (600 مل)"
+},
+"بدلة حماية من المواد الخطرة -": {
+"en": "Protective suit",
+"ar": "بدلة حماية من المواد الخطرة -"
+},
+"حبة طويلة 16mmمخصصه للبوجي WADFOW 1/2": {
+"en": "Wadfow deep spark plug socket, 16 mm, 1/2 inch",
+"ar": "حبة طويلة 16mmمخصصه للبوجي WADFOW 1/2"
+},
+"مفتاح بواجي مقاس 16-21 dingqi": {
+"en": "Dingqi spark plug wrench, 16-21 mm",
+"ar": "مفتاح بواجي مقاس 16-21 dingqi"
+},
+"مسامير مسدس طلق 100 مسمار": {
+"en": "Nails for nail gun, 100 pieces",
+"ar": "مسامير مسدس طلق 100 مسمار"
+},
+"طقم روس مسدس 15 قطعة تايوني": {
+"en": "Taiwanese hex bit sockets, 15 pieces",
+"ar": "طقم روس مسدس 15 قطعة تايوني"
+},
+"زرقينة ليات البنزين": {
+"en": "Fuel hose clamp pliers",
+"ar": "زرقينة ليات البنزين"
+},
+"النكي مشرشر WADFOW": {
+"en": "Wadfow Torx L-key set",
+"ar": "النكي مشرشر WADFOW"
+},
+"النكي سداسي WADFOW": {
+"en": "Wadfow hex L-key set",
+"ar": "النكي سداسي WADFOW"
+},
+"طقم مشرشر وسداسي 40 قطعه": {
+"en": "Torx and hex socket set, 40 pieces",
+"ar": "طقم مشرشر وسداسي 40 قطعه"
+},
+"طبق مغناطيس6 بوصه WADFOW": {
+"en": "Wadfow magnetic tray, 6 inch",
+"ar": "طبق مغناطيس6 بوصه WADFOW"
+},
+"حبات طويله نص بوصه Dingqi": {
+"en": "Dingqi deep sockets, 1/2 inch",
+"ar": "حبات طويله نص بوصه Dingqi"
+},
+"حوض تصريف زيت 6 لتر": {
+"en": "Oil drain pan, 6 L",
+"ar": "حوض تصريف زيت 6 لتر"
+},
+"عازل اسلاك كهرباء 530 قطعة حراري": {
+"en": "Heat shrink tubes, 530 pieces",
+"ar": "عازل اسلاك كهرباء 530 قطعة حراري"
+},
+"مسدس مسامير+ 30 مسمار مجاني": {
+"en": "Nail gun + 30 free nails",
+"ar": "مسدس مسامير+ 30 مسمار مجاني"
+},
+"مفك سكروب اوتو WADFOW": {
+"en": "Wadfow screwdriver",
+"ar": "مفك سكروب اوتو WADFOW"
+},
+"مقص كيبل+قشاره 8 بوصه DINGQI": {
+"en": "Dingqi cable cutter and stripper, 8 inch",
+"ar": "مقص كيبل+قشاره 8 بوصه DINGQI"
+},
+"زرادية تيلة مستقيم Dingqi 7:180mm": {
+"en": "Dingqi straight circlip pliers, 180 mm",
+"ar": "زرادية تيلة مستقيم Dingqi 7:180mm"
+},
+"طقم سكاريب 6 قطع ingco": {
+"en": "INGCO screwdriver set, 6 pieces",
+"ar": "طقم سكاريب 6 قطع ingco"
+},
+"مسدس طلقات تثبيت مسامير + 10 مسامير": {
+"en": "Nail gun + 10 nails",
+"ar": "مسدس طلقات تثبيت مسامير + 10 مسامير"
+},
+"زرادية قابلة للتعديل من WADFOW": {
+"en": "Wadfow adjustable pliers",
+"ar": "زرادية قابلة للتعديل من WADFOW"
+},
+"طقم روس مشرشر 15 قطعه تايوني": {
+"en": "Taiwanese Torx bit sockets, 15 pieces",
+"ar": "طقم روس مشرشر 15 قطعه تايوني"
+},
+"حبة طويلة 19 ملي لفك وحماية الجنوط من الخدش": {
+"en": "Deep wheel nut socket, 19 mm, protects rims",
+"ar": "حبة طويلة 19 ملي لفك وحماية الجنوط من الخدش"
+},
+"مفك كلبسات قطعتين من WADFOW": {
+"en": "Wadfow clip remover, 2 pieces",
+"ar": "مفك كلبسات قطعتين من WADFOW"
+},
+"3pcs Pliers Set 8\" Combination pliers 6\" Long nose pliers 6\" Diagonal cutting pliers طقم زرادية + قطاعة + زرادية بوز اسو": {
+"en": "Pliers set: combination, long nose and diagonal, 3 pieces",
+"ar": "3pcs Pliers Set 8\" Combination pliers 6\" Long nose pliers 6\" Diagonal cutting pliers طقم زرادية + قطاعة + زرادية بوز اسو"
+},
+"طبق مغناطيس WADFOW mm270×290": {
+"en": "Wadfow magnetic tray, 270x290 mm",
+"ar": "طبق مغناطيس WADFOW mm270×290"
+},
+"زرادية 5في1": {
+"en": "5-in-1 pliers",
+"ar": "زرادية 5في1"
+},
+"كارزيكس- ملمع ومرطب المطاط والبلاستيك (للمحترفين) - 470 مل": {
+"en": "Carzex professional rubber and plastic shine, 470 ml",
+"ar": "كارزيكس- ملمع ومرطب المطاط والبلاستيك (للمحترفين) - 470 مل"
+},
+"مرطب ومنعم وملمع جلدالسيارة من كارزيكس - 470 مل": {
+"en": "Carzex car leather conditioner, 470 ml",
+"ar": "مرطب ومنعم وملمع جلدالسيارة من كارزيكس - 470 مل"
+},
+"لمبة رحلات ابيض وكريمي": {
+"en": "Camping lamp, white and cream",
+"ar": "لمبة رحلات ابيض وكريمي"
+},
+"شنطة تخزين قماش 40&24 mm": {
+"en": "Fabric tool bag",
+"ar": "شنطة تخزين قماش 40&24 mm"
+},
+"حبة طويلة 21 ملي لفك وحماية الجنوط من الخدش": {
+"en": "Deep wheel nut socket, 21 mm, protects rims",
+"ar": "حبة طويلة 21 ملي لفك وحماية الجنوط من الخدش"
+},
+"كمبروسر من INTIMAX هواء كاتم للصوت 12 لتر": {
+"en": "Intimax silent air compressor, 12 L",
+"ar": "كمبروسر من INTIMAX هواء كاتم للصوت 12 لتر"
+},
+"كارزيكس - هيدرو شيلد برو - 600 مل": {
+"en": "Carzex Hydro Shield Pro, 600 ml",
+"ar": "كارزيكس - هيدرو شيلد برو - 600 مل"
+},
+"علم كبوت يوم التأسيس": {
+"en": "Founding Day car hood flag",
+"ar": "علم كبوت يوم التأسيس"
+},
+"منظف داخلي من كارزكس- 600 مل": {
+"en": "Carzex interior cleaner, 600 ml",
+"ar": "منظف داخلي من كارزكس- 600 مل"
+},
+"كارزيكس - منظف الجنوط والكفرات": {
+"en": "Carzex rim and tire cleaner",
+"ar": "كارزيكس - منظف الجنوط والكفرات"
+},
+"مجموعة مفكات براغي 7 قطع": {
+"en": "Screwdriver set, 7 pieces",
+"ar": "مجموعة مفكات براغي 7 قطع"
+},
+"رسفل منظف داخلي للسيارة": {
+"en": "Car interior cleaner",
+"ar": "رسفل منظف داخلي للسيارة"
+},
+"زرادية عادي 8 انش Dingqi": {
+"en": "Dingqi pliers, 8 inch",
+"ar": "زرادية عادي 8 انش Dingqi"
+},
+"كارزيكس - ملمع اطارات عالي اللمعان": {
+"en": "Carzex high-gloss tire shine",
+"ar": "كارزيكس - ملمع اطارات عالي اللمعان"
+},
+"طقم سكروب طويل +/- wadfow": {
+"en": "Wadfow long screwdriver set",
+"ar": "طقم سكروب طويل +/- wadfow"
+},
+"ملمع عام من كارزكس - 600 مل": {
+"en": "Carzex general polish, 600 ml",
+"ar": "ملمع عام من كارزكس - 600 مل"
+},
+"قطاعة 8 بوصة UT tools": {
+"en": "UT Tools cutting pliers, 8 inch",
+"ar": "قطاعة 8 بوصة UT tools"
+},
+"زرادية 8 بوصة UT tools": {
+"en": "UT Tools pliers, 8 inch",
+"ar": "زرادية 8 بوصة UT tools"
+},
+"زرادية بوز 8 بوصة UT tools": {
+"en": "UT Tools long nose pliers, 8 inch",
+"ar": "زرادية بوز 8 بوصة UT tools"
+},
+"حبه بواجي مقاس 16 تايوني 3/8": {
+"en": "Taiwanese spark plug socket, 16 mm, 3/8 inch",
+"ar": "حبه بواجي مقاس 16 تايوني 3/8"
+},
+"يد اتوماتيك 1/2 Dingqi": {
+"en": "Dingqi ratchet, 1/2 inch",
+"ar": "يد اتوماتيك 1/2 Dingqi"
+},
+"طقم مفك راس حبة انكو INGCO": {
+"en": "INGCO socket screwdriver set",
+"ar": "طقم مفك راس حبة انكو INGCO"
+},
+"مغناطيس متحرك مزود بكشاف": {
+"en": "Magnetic pick-up tool with light",
+"ar": "مغناطيس متحرك مزود بكشاف"
+},
+"مسدس هواء WADFOW": {
+"en": "Wadfow air blow gun",
+"ar": "مسدس هواء WADFOW"
+},
+"طقم توصيلات كروم 1/4": {
+"en": "Chrome extension set, 1/4 inch",
+"ar": "طقم توصيلات كروم 1/4"
+},
+"مفك بروس متعدده": {
+"en": "Multi-bit screwdriver",
+"ar": "مفك بروس متعدده"
+},
+"مسدس نفخ هواء بلاستيكي مقاس 110 ملم WADFOW": {
+"en": "Wadfow plastic air blow gun, 110 mm",
+"ar": "مسدس نفخ هواء بلاستيكي مقاس 110 ملم WADFOW"
+},
+"قشاطة اسلاك 2في Dingqi 1": {
+"en": "Dingqi 2-in-1 wire stripper",
+"ar": "قشاطة اسلاك 2في Dingqi 1"
+},
+"دريل شد كفرات بطارية 20V 300N.m مع كشاف وطقم حبوب TOSLI231004 توتال": {
+"en": "Total cordless impact wrench, 20V, 300 Nm, with sockets",
+"ar": "دريل شد كفرات بطارية 20V 300N.m مع كشاف وطقم حبوب TOSLI231004 توتال"
+},
+"نظارة لحام اوتماتيك": {
+"en": "Automatic welding glasses, auto-darkening",
+"ar": "نظارة لحام اوتماتيك"
+},
+"كرسي ميكانيكي متحرك قابل لتعديل الارتفاع مع قاعدة تخزين معدنية": {
+"en": "Rolling mechanic's stool, adjustable, with storage",
+"ar": "كرسي ميكانيكي متحرك قابل لتعديل الارتفاع مع قاعدة تخزين معدنية"
+},
+"منظف ومزيل الزيوت والاوساخ من نظام الفرامل-كي تو 500مل": {
+"en": "K2 brake cleaner, 500 ml",
+"ar": "منظف ومزيل الزيوت والاوساخ من نظام الفرامل-كي تو 500مل"
+},
+"كرتون رقعة خارجية X-pro امريكي 50 رقعة": {
+"en": "X-Pro American tire patches, 50 pieces",
+"ar": "كرتون رقعة خارجية X-pro امريكي 50 رقعة"
+},
+"فرش تنظيف على دريل": {
+"en": "Drill cleaning brushes",
+"ar": "فرش تنظيف على دريل"
+},
+"يد اوتماتك متحركه متعدد المقاس 1/2-1/4-3/8": {
+"en": "Multi-size flexible ratchet, 1/2, 1/4 and 3/8 inch",
+"ar": "يد اوتماتك متحركه متعدد المقاس 1/2-1/4-3/8"
+},
+"حبه بواجي مقاس 14 تايوني 3/8": {
+"en": "Taiwanese spark plug socket, 14 mm, 3/8 inch",
+"ar": "حبه بواجي مقاس 14 تايوني 3/8"
+},
+"مفتاح اوتماتيك طرفين 1/4& 3/8": {
+"en": "Two-head ratchet, 1/4 and 3/8 inch",
+"ar": "مفتاح اوتماتيك طرفين 1/4& 3/8"
+},
+"دريل كفرات 700 نيوتن SPIRE": {
+"en": "Spire impact wrench, 700 Nm",
+"ar": "دريل كفرات 700 نيوتن SPIRE"
+},
+"طقم مفاتيح 12 قطعة DINGQI": {
+"en": "Dingqi wrench set, 12 pieces",
+"ar": "طقم مفاتيح 12 قطعة DINGQI"
+},
+"بالون منفاخ لفتح الابواب": {
+"en": "Inflatable air wedge",
+"ar": "بالون منفاخ لفتح الابواب"
+},
+"غراء سكاي فكس 200 ملي sky fix": {
+"en": "Sky Fix glue, 200 ml",
+"ar": "غراء سكاي فكس 200 ملي sky fix"
+},
+"طبق مغناطيس WADFOW mm136×235": {
+"en": "Wadfow magnetic tray, 136x235 mm",
+"ar": "طبق مغناطيس WADFOW mm136×235"
 }
 }

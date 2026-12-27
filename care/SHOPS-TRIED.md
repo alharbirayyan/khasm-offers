@@ -59,3 +59,10 @@ Carrefour, Noon, Subway, Manuel, Al Raya, Mark & Save, Sarawat, Midas, Abdul Sam
 - **Website without offers:** Al Nokhba Markets (alnokhbamarkets.com, only its points card), Ramez (ramezgroup.com and ramezshopping.com are for Bahrain).
 - **Refused us:** Home Box, United Pharmacy, Carrefour (timed out; it has a card), LuLu.
 - **No official website found:** Green Center, We One, Hala Markets (halamarkets.com does not open), Al Bazar, Mazaya markets. Their flyers are on copy sites only.
+
+## Tried on 2026-12-27, sectors that were missing
+- **In the app now:** Al Mithaly (sports nutrition; slimming and hormone products are left out), Crossover Fitness (gym equipment), the equipment sale of Sun & Sand Sports, INGCO Salama and Fahad Tools (tools), Al Rugaib Furniture, Drip On and Camel Step (coffee), Jara Stationery, Wijdan Library (art and office supplies), Lumi car rental (care/car-rental.txt), card offers of Lumi and Theeb.
+- **Refused us:** Dr. Nutrition, Sporter, mymart.com.sa.
+- **No prices could be read:** Budget Saudi (discounts only), Total Tools (sold-out marks on every card), Maktabi, eduestorebu.com, Decathlon's nutrition page (no discounts).
+- **Few offers:** Delta Fitness (3, long texts for names), Al Rwad (3).
+- **Did not open, or another country:** iyelo.com, homesrus.sa, Danube Home (opens the Emirates), Midas (opens Kuwait).

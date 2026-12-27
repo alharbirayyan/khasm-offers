@@ -86,6 +86,8 @@ The updater reads most shops by itself. This check looks at offers of **all** se
 5. If two offers of the same shop are wrong in the same way, the updater probably reads that shop wrongly: look at two more of it, correct them, and say in the message which shop needs a change in the program.
 6. Items of flyers are not in this list. They have their own check: `care/FLYER-CHECK.md`.
 
+**Car rental** (`care/car-rental.txt`, `care/perks.txt`): Lumi (https://lumirental.com/en/offers) shows prices for one day and discounts with a code; Theeb (https://www.theebonline.com/offers-theeb/) shows discounts. Prices go in the first file, discounts without a price in the second.
+
 ## Reports from people who use the app
 
 In the app, anyone can report an offer (it ended, the price is wrong, wrong section, wrong photo or name, something else). The reports arrive in a private-by-link sheet; its address is in the scheduled task, not here. A report never removes an offer: only a new look at the shop does. One look is enough, however many people reported it.
