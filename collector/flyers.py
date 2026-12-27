@@ -1,6 +1,6 @@
 """Find each shop's current flyer. Only its address is saved: the app opens the shop's own file."""
 import re
-from datetime import date
+from datetime import date, datetime
 from email.utils import parsedate_to_datetime
 from urllib.parse import unquote
 
@@ -253,6 +253,72 @@ def nesto(browser, shop, bot):
     return list(out.values())
 
 
+def _flyer(shop, i, title, url, pdf, ends, cities, cover, **more):
+    return {"id": f"{shop['name'].lower().replace(' ', '-')}-{i}", "shop": shop["name"], "title": title, "cat": "Grocery", "pdf": pdf, "url": url, "pages": None, "starts": None, "ends": ends, "cities": cities, "cover": cover, **more}
+
+
+def muntazah(browser, shop, bot):
+    """One flyer for all branches. Beside it stands "valid until" with the day, the month and the year."""
+    ctx, go = _open(browser, shop, bot)
+    out = []
+    try:
+        page = go(shop["index"])
+        for pdf, text in page.evaluate("""() => [...document.querySelectorAll('a[href$=".pdf"]')].map(a => { let e = a; while (e.parentElement && !/حتى/.test(e.innerText)) e = e.parentElement; return [a.href, e.innerText]; })""") if page else []:
+            day = re.search(r"حتى\s*(\d{1,2})/(\d{1,2})/(20\d\d)", re.sub("[\u200e\u200f\u061c]", "", text))
+            ends = date(int(day[3]), int(day[2]), int(day[1])).isoformat() if day else None
+            if ends and ends >= date.today().isoformat() and not any(f["pdf"] == pdf for f in out):
+                out.append(_flyer(shop, pdf.split("_")[-1][:-4], "Weekly offers", shop["index"], pdf, ends, ["Eastern Region"], None))
+    finally:
+        ctx.close()
+    print(f"{shop['name']}: {len(out)} current flyer(s): {[(f['pdf'], f['ends']) for f in out]}")
+    return out
+
+
+def layan(browser, shop, bot):
+    """One branch, in Dammam. The page writes "23 – 29 December 2026"."""
+    ctx, go = _open(browser, shop, bot)
+    out = []
+    try:
+        page = go(shop["index"])
+        title, text, pdf, cover = page.evaluate("""() => [(document.querySelector('h1') || {}).innerText || '', document.body.innerText, (document.querySelector('a[href*="/flyers/"][href$=".pdf"]') || {}).href || '', (document.querySelector('img[src*="/flyers/"]') || {}).src || '']""") if page else ("", "", "", "")
+        day = re.search(r"[\u2013\u2014-]\s*(\d{1,2}) ([A-Z][a-z]{2})[a-z]* (20\d\d)", text)
+        ends = datetime.strptime(" ".join(day.groups()), "%d %b %Y").date().isoformat() if day else None
+        if pdf and ends and ends >= date.today().isoformat():
+            out = [_flyer(shop, pdf.split("/")[-1][:8], title.strip()[:50] or "Weekly offers", page.url, pdf, ends, ["Dammam"], cover or None)]
+    finally:
+        ctx.close()
+    print(f"{shop['name']}: {len(out)} current flyer(s): {[(f['title'], f['pdf'], f['ends']) for f in out]}")
+    return out
+
+
+def danube(browser, shop, bot):
+    """Each region has a weekly flyer and one for two weeks. They show no dates, so an old file is left out by the day it was put online."""
+    ctx, go = _open(browser, shop, bot)
+    out = []
+    try:
+        page = go(shop["index"])
+        tiles = page.evaluate("""() => [...document.querySelectorAll('a[href*="/brochures/"]')].filter(a => a.querySelector('img')).map(a => [a.href, a.querySelector('img').alt.replace(/\\s+/g, ' ').trim(), a.querySelector('img').src])""") if page else []
+        for url, name, cover in tiles:
+            weekly, region = "Weekly" in name, name.replace("Weekly", "").strip()
+            cities = None if region == "Best offers" else shop["regions"].get(region)
+            page = go(url) if cities or region == "Best offers" else None
+            pdf = re.search(r"https://[^\"' <>]+?/brochures/\d+/document/[^\"' <>]+?[.]pdf", page.content()) if page else None
+            if not pdf:
+                continue
+            head = ctx.request.fetch(pdf[0], method="HEAD", timeout=60000).headers
+            age = (date.today() - parsedate_to_datetime(head["last-modified"]).date()).days if "last-modified" in head else 99
+            if age > (7 if weekly else 14):
+                print(f"  too old: {name}, {age} days")
+                continue
+            title = "Weekly offers" if weekly else "Home and electronics offers" if cities is None else "Two-week offers"
+            big = int(head.get("content-length", 0)) > 50e6  # too heavy for the app: it opens on Danube's own page
+            out.append(_flyer(shop, pdf[0].split("/")[-1][:10], title, url, None if big else pdf[0], None, cities, cover, **({"outside": True} if big else {})))
+    finally:
+        ctx.close()
+    print(f"{shop['name']}: {len(out)} current flyer(s): {[(f['title'], f['cities'], bool(f['pdf'])) for f in out]}")
+    return out
+
+
 def card(browser, shop, bot):
     """A shop whose website does not take the updater: the app only shows a card that opens the shop's own page."""
     return [{"id": f"{shop['name'].lower().replace(' ', '-')}-page", "shop": shop["name"], "title": shop["title"], "cat": "Grocery", "pdf": None, "outside": True, "url": shop["index"],
@@ -278,4 +344,11 @@ FLYERS += [
 FLYERS += [
     {"name": "Nesto", "find": nesto, "logo": "https://d1dlo5wvi5kk4l.cloudfront.net/nestogroup/media/library/Asset_44_kouADkd.png", "robots": "https://nestooffers.com/robots.txt", "index": "https://nestooffers.com/",
      "api": "https://admin.nestooffers.com/api/", "cities": {"Al Kharj": "Al Kharj"}},
+]
+FLYERS += [
+    {"name": "Danube", "find": danube, "logo": "https://danube.sa/assets/logo/danube-logo-sa-en-black-db721eaac6dadc59a533fe965cbbef688824e7a3414948860a7ebfc3a5802fbc.svg", "robots": "https://www.danube.sa/robots.txt", "index": "https://www.danube.sa/en/brochures",
+     "regions": {"Western Region": places.of(["western"]), "Central Region": places.of(["central"]), "Eastern Region": ["Eastern Region"], "Southern Region": places.of(["southern"]), "Tabuk": ["Tabuk"]}},
+    {"name": "Muntazah Markets", "find": muntazah, "logo": None, "robots": "https://muntazah.com/robots.txt", "index": "https://muntazah.com/offers"},
+    {"name": "Layan Hyper", "find": layan, "logo": "https://layanhyper.com/brand/layan-logo.svg", "robots": "https://layanhyper.com/robots.txt", "index": "https://layanhyper.com/en/offers/current"},
+    {"name": "Astra Markets", "find": outside, "logo": None, "title": "Weekend and weekly offers", "cities": ["Tabuk"], "robots": "https://www.astramarkets.com/robots.txt", "index": "https://www.astramarkets.com/offers"},
 ]

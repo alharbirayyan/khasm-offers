@@ -195,3 +195,18 @@ SHOPS.append({**shop("Al Hussain Top Up", "Perfume", *["https://beautytopup.com/
     "1591731/men-perfumes", "1591731/men-perfumes?page=2", "1591731/men-perfumes?page=3", "1591730/women-perfumes", "1591730/women-perfumes?page=2", "1591729/unisex-perfumes", "1599307/perfume-gift-sets", "1595127/bakhoor-mamoul",
     "1591227/beauty-care", "1591227/beauty-care?page=2", "1591227/beauty-care?page=3", "1787675/personal-care", "1752048/mens-care", "1741508/mobile-accessories")], scroll=20),
     "logo": "https://hussentopup.com/storage/branding/logo_a0c50e39-d5b1-42e8-99bd-cd725b6f9367.webp"})
+
+
+def bh(card, today):
+    """BH Store writes its icons' styles among the texts, and "Saved Amount" for the discount."""
+    t = [x for x in card["t"] if "{" not in x and "}" not in x and ";" not in x and x not in ("SAR", "Saved Amount")]
+    return generic.read({**card, "t": t}, "BH Store", "Electronics", "https://bhstore.com.sa/sa-en")
+
+
+SHOPS += [
+    {**shop("BH Store", "Electronics", *["https://bhstore.com.sa/sa-en/browse" + p for p in ("?tags[]=topsale", "/3", "/1", "/189", "/6", "/4", "/190", "/2")], scroll=20), "parser": bh,
+     "logo": "https://assets.bhstore.com.sa/store/cms/assets/2024/10/03/1727971691394260326_65239.svg"},
+    shop("Ala Kaifak", "Home", "https://alakaifak.com/en/categories/1775552/offers", "https://alakaifak.com/en/categories/1777967/offers", scroll=20),
+    # In Innova's cards the brand's link comes before the item's.
+    shop("Innova Pharmacy", "Pharmacy", *["https://innovapharmacy.com/en/c/offer" + (f"?page={n}" if n > 1 else "") for n in range(1, 7)], scroll=20, script=generic.JS.replace("javascript/i", "javascript|\\/b\\/|\\/c\\//i")),
+]
