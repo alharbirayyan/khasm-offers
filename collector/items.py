@@ -296,7 +296,7 @@ def anchors(ts, tall, tall_page, skip90=False, im=None, arab=()):
         if any(x0 < i["core"][2] and i["core"][0] < x1 and -.02 < i["core"][3] - y1 < .22 and (i["n"].get("near") != "none" or not UNIT.search(name)) for i in out):  # words in the picture above a price
             continue
         t = part[0]
-        bare = [i for i in out if not i["part"] and -.01 < y0 - i["p"].y1 < (.09 if named else .24) and x0 < i["p"].x1 + .1 and i["p"].x0 - .1 < x1]
+        bare = [i for i in out if not i["part"] and -.01 < y0 - i["p"].y1 < (.09 if named else .24) and x0 < i["p"].x1 + (.1 if named else .2) and i["p"].x0 - .1 < x1]
         if bare:  # the price above it had no name yet
             i = min(bare, key=lambda i: abs((x0 + x1) / 2 - i["p"].xc) + (0 if named else y0 - i["p"].y1))
             p = i["p"]
@@ -687,6 +687,7 @@ def units(n):
 def tidy_name(name):
     """What is left of the price or of a badly read number in a name, and the words of data/spelling.txt."""
     n = re.sub(r"(?i)^val\w+ until \S+\s*", "", name)
+    n = re.sub(r"^ulg\w+ (?:[a-z]{1,4} )*(?=[A-Z0-9])", "", n)
     n = re.sub(r"(?i)^no arabic\s+", "", n)
     n = re.sub(r"(?i)^on purchase of.*?\bget(?: one)?\b", "", n)
     n = re.sub(r"\s*\b(?:SAR|SR)\.?\s*\d+(?:\.\d+)?(?:\s*only)?\b", "", n, flags=re.I)
