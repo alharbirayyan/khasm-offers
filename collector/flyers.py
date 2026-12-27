@@ -1,5 +1,6 @@
 """Find each shop's current flyer. Only its address is saved: the app opens the shop's own file."""
 import re
+from datetime import date
 from email.utils import parsedate_to_datetime
 from urllib.parse import unquote
 
@@ -215,6 +216,42 @@ def city_flower(browser, shop, bot):
     return list(out.values())
 
 
+def nesto(browser, shop, bot):
+    """The flyer site answers with a list for each store: dates, cover and PDF. Stores with the same PDF share one flyer."""
+    ctx, go = _open(browser, shop, bot)
+    out, today = {}, date.today().isoformat()
+
+    def ask(what, **say):
+        res = ctx.request.post(shop["api"] + what, data={"lang_id": 1, **say}, timeout=30000)
+        if not res.ok:
+            raise RuntimeError(f"{what} answered {res.status}")
+        return res.json().get("data") or []
+    try:
+        if not go(shop["index"]):
+            return []
+        for area in ask("locations", country_id=1):  # 1 is Saudi Arabia
+            for store in ask("stores", location_id=area["id"]):
+                branch = re.sub(r"^(?:Hyper )?Nesto(?: Hypermarket)?\s*", "", store["name"]).strip() or store["name"]
+                city = shop["cities"].get(branch) or next((c for c in (places.known(x) for x in (branch, area["name"])) if c), None)
+                for o in ask("deal-of-the-week", store_id=str(store["id"]), location_id=str(area["id"])) if city else ():
+                    starts, ends = o["start_date"][:10], o["end_date"][:10]
+                    for pdf in o["pdfs"] if ends >= today else ():
+                        head = ctx.request.fetch(pdf["pdf_url"], method="HEAD", timeout=60000)
+                        size = head.headers.get("content-length", "0") if head.ok else "0"
+                        i = f"nesto-{ends.replace('-', '')}-{size if size != '0' else pdf['id']}"
+                        f = out.setdefault(i, {"id": i, "shop": shop["name"], "title": re.sub(r"\s+at Nesto!?$|[,!].*$", "", pdf["title"] or o["name"]).strip()[:50] or "Offers", "cat": "Grocery", "pdf": pdf["pdf_url"],
+                                               "url": f"https://nestooffers.com/offer-details?store_id={store['id']}&offer={o['id']}&pdf={pdf['id']}&page=1", "pages": None, "starts": starts, "ends": ends,
+                                               "cities": [], "branches": [], "cover": o["image"] if (o["image"] or "").startswith("https://") else None})
+                        f["cities"] += [city] if city not in f["cities"] else []
+                        f["branches"] += [branch] if branch not in f["branches"] else []
+                if not city:
+                    print(f"  left out, city not known: {store['name']}, {area['name']}")
+    finally:
+        ctx.close()
+    print(f"{shop['name']}: {len(out)} current flyer(s): {[(f['title'], f['starts'], f['ends'], f['branches'], f['cities']) for f in out.values()]}")
+    return list(out.values())
+
+
 def card(browser, shop, bot):
     """A shop whose website does not take the updater: the app only shows a card that opens the shop's own page."""
     return [{"id": f"{shop['name'].lower().replace(' ', '-')}-page", "shop": shop["name"], "title": shop["title"], "cat": "Grocery", "pdf": None, "outside": True, "url": shop["index"],
@@ -236,4 +273,8 @@ FLYERS += [
 FLYERS += [
     {"name": "City Flower", "find": city_flower, "logo": None, "robots": "https://cityflowerksa.com/robots.txt", "index": "https://cityflowerksa.com/offers/"},
     {"name": "Abraj Hypermarket", "find": card, "logo": None, "title": "Offers of 3 branches", "cities": ["Makkah"], "index": "https://abrajhypermarket.com/"},
+]
+FLYERS += [
+    {"name": "Nesto", "find": nesto, "logo": "https://d1dlo5wvi5kk4l.cloudfront.net/nestogroup/media/library/Asset_44_kouADkd.png", "robots": "https://nestooffers.com/robots.txt", "index": "https://nestooffers.com/",
+     "api": "https://admin.nestooffers.com/api/", "cities": {"Al Kharj": "Al Kharj"}},
 ]

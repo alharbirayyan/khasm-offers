@@ -9,7 +9,8 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 from . import ninja
-from .run import visit
+from .flyers import FLYERS, find
+from .run import BOT, visit
 from .shops import SHOPS, shop
 
 
@@ -25,27 +26,14 @@ def loud(entry, limit=3):
     return {**entry, "parser": read}
 
 
-def seen(r):
-    try:
-        print("  NET", r.request.method, r.url[:200], (r.request.post_data or "")[:200], "=>", r.status, r.text()[:1500].replace("\n", " "))
-    except Exception as e:
-        print("  NET", r.url[:200], str(e)[:80])
-
-
 def main(urls):
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for url in urls:
-            if url.startswith("net:"):  # what a page loads behind the scenes, to learn how a shop hands out its flyers
-                page = browser.new_page()
-                page.on("response", lambda r: r.request.resource_type in ("xhr", "fetch") and seen(r))
-                print("##", url[4:])
-                page.goto(url[4:], wait_until="domcontentloaded", timeout=60000)
-                page.wait_for_timeout(8000)
-                for word in ("Saudi Arabia", "Riyadh", "Hypermarket Azizia"):
-                    if page.get_by_text(word).count():
-                        page.get_by_text(word).last.click()
-                        page.wait_for_timeout(4000)
+            if url.startswith("flyers:"):  # the flyers of one shop of the app, such as flyers:Nesto
+                entry = next(f for f in FLYERS if f["name"].replace(" ", "-") == url[7:])
+                for f in entry.get("find", find)(browser, entry, BOT):
+                    print("  FLYER", f)
                 continue
             name = urlparse(url).hostname
             print("##", url)
@@ -69,4 +57,4 @@ def main(urls):
 
 
 if __name__ == "__main__":
-    main([u for u in " ".join(sys.argv[1:]).split() if u.startswith(("https://", "net:https://"))][:15])
+    main([u for u in " ".join(sys.argv[1:]).split() if u.startswith(("https://", "flyers:"))][:15])
