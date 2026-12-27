@@ -15,6 +15,7 @@ from datetime import date
 import numpy as np
 
 WIDE = 1900
+FINE = 3400  # for the small Arabic letters
 VERSION = 2  # raise it to have every flyer read again
 BY_HAND = {"Othaim", "Chiffon Salon", "Nahdi Pharmacy"}  # their items are read by eye
 UNIT = re.compile(r"\d ?(?:g|gm|gr|gms|kg|kgs|ml|l|ltr|lt|pcs|pc|cm|m|mtr|inch|w|s|'s|oz|sheets|tabs|caps)\b", re.I)
@@ -473,8 +474,10 @@ def good_arabic(text, sure, name, words=frozenset()):
     text = re.sub(r"[\d٠-٩۰-۹.,،:×*+%'\"()\[\]A-Za-z-]+", " ", text)
     text = " ".join(w for w in re.split(r"\s+", text) if len(ARABIC.findall(w)) > 1 or w == "و")
     text = re.sub(r"(?:^|\s)(?:غ|غم|جم|جرام|غرام|مل|كجم|كج|كغ|لتر|تر|بوصة|فولت|حبة|منديل|كيس|قطعة|رول)(?=\s|$)", " ", text)
-    text = re.sub(r"\s+", " ", re.sub(r"\s*/\s*", " / ", text)).strip(" -–/")
-    parts = [w for w in re.split(r"[\s/]+", text) if len(w) > 1]
+    kilo = re.search(r"(?i)(?:/|per|1)\s?kg\b", name)
+    if kilo:  # "/ كيلو" is often read as "اكيلو"
+        text = re.sub(r"\s*[/اأ؛|]?\s*[كا]يلو\s*$", "", text)
+    text = re.sub(r"\s+", " ", re.sub(r"\s*/\s*", " / ", text)).strip(" -–/؛|")
     if len(ARABIC.findall(text)) < 4 or sure < .7:
         return 0
     try:
@@ -482,14 +485,17 @@ def good_arabic(text, sure, name, words=frozenset()):
         real = lambda w: zipf_frequency(w, "ar") >= 1.7
     except ImportError:
         real = lambda w: False
+    fix = lambda w: w[:-1] if len(w) > 4 and w.endswith("ا") and not (w in words or real(w)) and (w[:-1] in words or real(w[:-1])) else w
+    text = " ".join(fix(w) for w in text.split())
+    parts = [w for w in re.split(r"[\s/]+", text) if len(w) > 1]
     known = [w in words or real(w) or w.startswith("ال") and (w[2:] in words or real(w[2:])) or w.startswith("و") and real(w[1:]) for w in parts]
     if not all(known) and not (sure >= .93 and sum(known) >= len(known) * .5):
         return 0
     m = SIZE.search(name)
-    if m:
+    if m and not kilo:
         unit = m[2].lower()
         text += f" {re.sub(r' ', '', m[1]).replace('X', 'x').replace('*', 'x').replace('x', ' × ')} {IN_ARABIC.get(unit) or IN_ARABIC[unit[0]]}"
-    elif re.search(r"(?i)(?:/|per)\s?kg\b", name) and "كيلو" not in text:
+    elif kilo:
         text += " / كيلو"
     return text
 
@@ -524,7 +530,7 @@ def page_dates(ts, ends):
     return out, (next((int(g) for g in few.groups() if g), 0)) if few else None
 
 
-def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset()):
+def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None):
     """[[x, y, w, h, name, Arabic name or 0, now or 0, was (0: none, -1: not clear)], ...] and the page's own dates. The boxes are each item's own rectangle."""
     from .cells import cells
     ts, high = lines(eng, im), im.shape[0] / im.shape[1]
@@ -533,7 +539,7 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset()):
     every = [b for b in places(eng, im) if not clear(b)] if ara else []
     out = []
     for i, (x0, y0, x1, y1) in zip(check(eng, im, got, ara, ts, shop == "City Flower"), cells(im, [i["core"] for i in got]) if got else []):
-        ar, sure = arabic_name(ara, im, i["part"], every) if i["part"] else ("", 0)
+        ar, sure = arabic_name(ara, im if fine is None else fine, i["part"], every) if i["part"] else ("", 0)
         box = [round(float(v), 3) for v in (x0, y0 / high, x1 - x0, (y1 - y0) / high)]
         out.append([*box, i["name"], good_arabic(ar, sure, i["name"], words), i["now"] or 0, i["was"] or 0, int(bool(i.get("east"))), f"{ar} {sure:.2f} {i.get('votes')} {i.get('olds')}"])
     return out, page_dates(ts, ends)
@@ -547,17 +553,17 @@ def print_of(im):
 def read_flyer(eng, ara, f, bot, seen, only=None, loud=False, words=frozenset()):
     from .areas import pages
     out, notes, east = {}, {}, []
-    for n, im in enumerate(pages(f, bot, {}, WIDE, only), 1):
+    for n, im in enumerate(pages(f, bot, {}, FINE, only), 1):
         if im is None or only and n not in only:
             continue
-        if im.shape[1] != WIDE:
-            import cv2
-            im = cv2.resize(im, (WIDE, round(im.shape[0] * WIDE / im.shape[1])), interpolation=cv2.INTER_CUBIC)
+        import cv2
+        fine, k = im, WIDE / im.shape[1]
+        im = im if k == 1 else cv2.resize(im, (WIDE, round(im.shape[0] * k)), interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
         mark = print_of(im)
         same = next((r for m, r in seen if m.shape == mark.shape and np.abs(m - mark).max() < 14), None)  # the same page in another branch's flyer
         if same is None:
             try:
-                same = read_page(eng, im, None, f["shop"], f.get("ends"), ara, words)
+                same = read_page(eng, im, None, f["shop"], f.get("ends"), ara, words, fine)
             except Exception as e:
                 print(f"  page {n}: {str(e)[:120]}")
                 same = ([], (None, None))
