@@ -17,7 +17,7 @@ import numpy as np
 
 WIDE = 1900
 FINE = 3400  # for the small Arabic letters
-VERSION = 8
+VERSION = 9
 LATER = {}  # shops whose reading changed after that  # raise it to have every flyer read again
 BY_HAND = {"Othaim", "Chiffon Salon", "Nahdi Pharmacy"}  # their items are read by eye
 UNIT = re.compile(r"\d ?(?:g|gm|gr|gms|kg|kgs|ml|l|ltr|lt|pcs|pc|cm|m|mtr|inch|w|s|'s|oz|sheets|tabs|caps)\b", re.I)
@@ -472,6 +472,10 @@ def by_label(eng, im, fine, items, boxes, ts):
         mine = next((q for q in l if on(i, q)), l[0] if l else None)
         v, whole, place = digits.western(eng, fine, mine) if mine else (None, False, None)
         read = NUM.match(i["p"].s.replace(" ", "")) if i["p"].s and mine and on(i, mine) else None
+        if i["p"].s and mine and not on(i, mine) and ground(fine, i["p"]) == "red":  # its own label was not found: the other one is its neighbour's
+            if whole or not i["now"]:
+                i.update(now=None, was=None)
+            continue
         dotted = i["now"] and i["now"] % 1 and re.search(r"\d\s?[.,:·]\s?\d\d", i["p"].s or "")
         if dotted and (not any(on(i, q) for q in l) and ground(fine, i["p"]) != "side" or not v) and not any(on(i, q) for q in navy) and not digits.on_navy(fine, i["p"].x0, i["p"].y0, i["p"].x1, i["p"].y1):
             continue  # 9.99 in big outlined digits: the point was read
@@ -748,8 +752,23 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
         by_label(eng, im, im if fine is None else fine, got, boxes, ts)
     if got:
         by_tag(eng, im, got, boxes, ts, shop)
+    if shop in LABELS:  # a television: the price for everybody stands on its picture, beside words of the picture
+        big = lambda i: bool(DEAR.search(i["name"]) or BIG.search(i["name"]))
+        for k, i in enumerate(got):
+            if i["now"] or not i["part"] or not big(i):
+                continue
+            a = boxes[k]
+            for n, o in enumerate(got):
+                b = boxes[n]
+                if o is not i and o["now"] and o["now"] >= 100 and o["now"] % 1 == 0 and not big(o) and not UNIT.search(o["name"]) and abs(b[2] - a[0]) < .03 and min(a[3], b[3]) - max(a[1], b[1]) > (a[3] - a[1]) * .6:
+                    i.update(now=o["now"], was=o["was"], clear=o.get("clear"))
+                    boxes[k] = (b[0], min(a[1], b[1]), a[2], max(a[3], b[3]))
+                    o["gone"] = True
+                    break
+        boxes = [b for o, b in zip(got, boxes) if not o.get("gone")]
+        got = [o for o in got if not o.get("gone")]
     for i in got:  # the point itself was read
-        if i["now"] and i["now"] % 1 and not i.get("clear") and re.search(rf"(?<!\d){int(i['now'])}\s?[.,:·]\s?\d\d", i["p"].s or ""):
+        if i["now"] and not i.get("clear") and re.search(rf"(?<!\d){int(i['now'])}\s?[.,:·]\s?{round(i['now'] % 1 * 100):02d}", i["p"].s or ""):
             i["clear"] = 2
     for i, (x0, y0, x1, y1) in zip(got, boxes):
         ar, sure = arabic_name(ara, im if fine is None else fine, i["part"], every) if i["part"] else ("", 0)
