@@ -10,7 +10,7 @@ def test_price_without_its_point_is_not_said():
     assert sure("Toshiba W.Machine 10Kg", 3.99, 0, "Electronics") == (0, 0)
     assert sure("Philips G.Steamer", 1.99, 0, "Grocery") == (0, 0)
     assert sure("Onion /Kg", 3.99, 0, "Grocery") == (3.99, 0)
-    assert sure("Cutting Board", 13.99, 79.0, "Home") == (0, 0)
+    assert sure("Cutting Board", 13.99, 79.0, "Home") == (13.99, -1)
 
 
 def test_finish_twice_is_the_same():

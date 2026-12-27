@@ -616,8 +616,10 @@ def sure(name, now, was, sect):
     if not now:
         return 0, 0
     low = 60 if BIG.search(name) else 10 if sect == "Electronics" or not SIZED.search(name) else 0  # 199 and 1.99 look the same when the point is not drawn
-    if now < low and not re.search(r"\b(?:bags?|cleaner|tablets?|foil|cover|sheets?|candy|chocolate|mittens?|gloves?)\b(?<!vacuum cleaner)", name, re.I) or was > 0 and (was <= now or was > now * 4.5):
+    if now < low and not re.search(r"\b(?:bags?|cleaner|tablets?|foil|cover|sheets?|candy|chocolate|mittens?|gloves?)\b(?<!vacuum cleaner)", name, re.I) or 0 < was <= now:
         return 0, 0
+    if was > now * 3:  # rare, and mostly a digit that was read wrongly
+        return now, -1
     return now, was
 
 
@@ -674,6 +676,25 @@ def finish(have, flyers, good=()):
                 r[6], r[7] = sure(r[4], r[6], r[7], s)
                 rows.append(r + ([s] if s != cat[i] else []))
             v["pages"][n] = rows
+    # The same item at the same price in the flyers of other branches: the old price that most of them show.
+    from collections import defaultdict
+    group = defaultdict(list)
+    for i, v in have.items():
+        for r in (r for p in v["pages"].values() for r in p):
+            if r[4] and r[6]:
+                group[shop[i], r[4], r[6]].append(r)
+            if r[5] and re.search(r"(?i)\b1 ?kg\b", r[4]):
+                r[5] = re.sub(r" / كيلو$", " 1 كيلو", r[5])
+    for rows in group.values():
+        votes = Counter(r[7] for r in rows if r[7] > 0).most_common(2)
+        if len(votes) > 1 and votes[0][1] == votes[1][1]:
+            best = -1
+        elif votes:
+            best = votes[0][0]
+        else:
+            continue
+        for r in rows:
+            r[7] = best
     return have
 
 
