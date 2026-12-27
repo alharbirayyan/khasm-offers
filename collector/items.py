@@ -451,7 +451,7 @@ def by_label(eng, im, fine, items, boxes, ts):
         navy = digits.labels(fine, b, "navy")
         mine = next((q for q in l if on(i, q)), l[0] if l else None)
         v, whole, place = digits.western(eng, fine, mine) if mine else (None, False, None)
-        card_only = any(on(i, q) for q in navy)
+        card_only = any(on(i, q) for q in navy) or bool(i["p"].s) and digits.on_navy(fine, i["p"].x0, i["p"].y0, i["p"].x1, i["p"].y1)
         if v and (whole and v >= 10 or card_only or not i["now"] and not i["east"]):
             i.update(now=v, east=False, was=None)
             p = T(*(q / W for q in place), "", 1)
@@ -577,6 +577,10 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
     got = anchors(ts, tall or name_height([ts]), high, shop == "City Flower", im)
     clear = lambda b: any(t.p > .8 and sum(c.isascii() and c.isalpha() for c in t.s) > 3 and abs(t.yc - b.yc) < b.h * .4 and min(t.x1, b.x1) - max(t.x0, b.x0) > (b.x1 - b.x0) * .5 for t in ts)
     every = [b for b in places(eng, im) if not clear(b)] if ara else []
+    if shop in LABELS and ts:
+        from .digits import labels
+        if len(labels(im if fine is None else fine, (0, 0, 1, high), "navy")) > 1:  # each item has a red price and a card price: the name counts them
+            got = [i for i in got if i["part"]] or got
     out = []
     boxes = cells(im, [i["core"] for i in got]) if got else []
     check(eng, im, got, ara, ts, shop == "City Flower")

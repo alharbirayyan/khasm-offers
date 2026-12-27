@@ -108,7 +108,7 @@ def price(im, box, loud=False):
             mid = y + h / 2
             if w > tall * .4:
                 return None, arabic
-            if not cents and mid > foot - tall * .16:
+            if not cents and (mid > foot - tall * .16 or h < tall * .19):  # ٠ is much bigger than the point
                 text, cents = text + ".", True
             elif cents and (mid > foot - tall * .02 or text[-1] != "5"):  # ٥٠ is the only one with a dot
                 return None, arabic
@@ -133,6 +133,8 @@ def price(im, box, loud=False):
     if loud:
         print("  ", text, arabic)
     whole, _, part = text.partition(".")
+    if len(whole) > 3 or len(whole) == 3 and arabic and whole[-1] == "0" and part:
+        return None, arabic
     if not 1 <= len(whole) <= 4 or len(part) not in (0, 2) or whole[0] == "0" or part and part not in ("99", "95", "50", "75", "90", "25", "00"):
         return None, arabic
     return float(text), arabic
@@ -174,3 +176,13 @@ def western(eng, im, box, navy=False):
     if text[-2:] not in ("99", "95", "90", "75", "50", "25", "00"):
         return None, False, place
     return float(f"{text[:-2]}.{text[-2:]}"), False, place
+
+
+def on_navy(im, x0, y0, x1, y1):
+    """Whether this number stands on the dark blue of a card price."""
+    W = im.shape[1]
+    cut = im[int(max(0, y0) * W):int(y1 * W), int(max(0, x0) * W):int(x1 * W)].reshape(-1, 3).astype(np.int16)
+    if len(cut) < 20:
+        return False
+    dark = cut[cut.max(1) < 110]
+    return len(dark) > len(cut) * .35 and float(np.median(dark[:, 0] - dark[:, 2])) > 5
