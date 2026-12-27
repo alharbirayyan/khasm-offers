@@ -87,6 +87,11 @@ def learn(cards, offers):
     return done
 
 
+def translate(name, full):
+    from .translate import arabic
+    return arabic(name, full)
+
+
 def fill(data, listed=None):
     """Puts the Arabic from data/arabic.json on everything that has none yet."""
     listed = listed or (json.loads(LIST.read_text("utf-8")) if LIST.exists() else {})
@@ -96,6 +101,10 @@ def fill(data, listed=None):
             o["ar"] = names[o["name"]]
         elif not o.get("ar") and has_arabic(o["name"]):
             o["ar"] = o["name"]
+        elif not o.get("ar") and not o.get("hand"):
+            o["ar"] = translate(o["name"], full=True) or None
+            if not o["ar"]:
+                del o["ar"]
         if o.get("note") in notes:
             o["noteAr"] = notes[o["note"]]
     for n, info in data["shops"].items():

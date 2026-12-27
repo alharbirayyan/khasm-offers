@@ -600,6 +600,8 @@ def tidy_name(name):
     n = re.sub(r"(?i)^val\w+ until \S+\s*", "", name)
     n = re.sub(r"\s*\b(?:SAR|SR)\.?\s*\d+(?:\.\d+)?(?:\s*only)?\b", "", n, flags=re.I)
     n = re.sub(r"\b(\d*)([SO]*O[SO]*)(?=\s?(?:gm?|ml|kg|pcs)\b)", lambda m: m[1] + m[2].replace("O", "0").replace("S", "5") if m[1] or m[2][0] == "S" else m[0], n, flags=re.I)
+    n = re.sub(r"(?<![A-Za-z0-9.])[Il](?=(?:kg|ltr|lt)\b)", "1", n, flags=re.I)
+    n = re.sub(r"(?<=\d\.)S(?=\s?(?:l|k)[a-z]*\b)|(?<![A-Za-z0-9])S(?=(?:kg|ltr)\b)", "5", n)
     n = re.sub(r"\b(?:on purchase of|only|offer)\s*$", "", n, flags=re.I)
     return re.sub(r"\s{2,}", " ", n).strip(" -,.&/+")
 
@@ -658,6 +660,7 @@ def speller(names, good):
 def finish(have, flyers, good=()):
     """Every row: a tidy name, and its section when that is not the flyer's."""
     from .sections import section
+    from .translate import JUNK, arabic
     cat = {f["id"]: f.get("cat") or "Grocery" for f in flyers}
     shop = {f["id"]: f["shop"] for f in flyers}
     spell = speller([r[4] for v in have.values() for p in v["pages"].values() for r in p], good)
@@ -669,6 +672,9 @@ def finish(have, flyers, good=()):
                 r[4] = spell(tidy_name(r[4]))
                 if not re.search(r"[A-Za-z]{4}", r[4]) or re.search(r"(?i)^(?:item|offer|price|days?)$", r[4]):
                     r[4] = ""  # no real word: the picture shows what it is
+                if JUNK.search(r[4]) and not r[5]:  # what a phone can do, not its name
+                    r[4] = ""
+                r[5] = arabic(r[4], full=True) or (0 if re.search("عرام|طليب|شعور|ببسي|غرام$", str(r[5])) else r[5]) or arabic(r[4]) if r[4] else 0
                 own = "Grocery" if cat[i] == "Home" else cat[i]
                 s = section({"name": r[4], "shop": shop[i], "cat": own}, {})
                 if s == own:
@@ -683,8 +689,6 @@ def finish(have, flyers, good=()):
         for r in (r for p in v["pages"].values() for r in p):
             if r[4] and r[6]:
                 group[shop[i], r[4], r[6]].append(r)
-            if r[5] and re.search(r"(?i)\b1 ?kg\b", r[4]):
-                r[5] = re.sub(r" / كيلو$", " 1 كيلو", r[5])
     for rows in group.values():
         votes = Counter(r[7] for r in rows if r[7] > 0).most_common(2)
         if len(votes) > 1 and votes[0][1] == votes[1][1]:

@@ -17,6 +17,6 @@ def test_finish_twice_is_the_same():
     f = [{"id": "a", "shop": "Nesto", "cat": "Grocery"}]
     have = {"a": {"v": 1, "pages": {"1": [[0, 0, .1, .1, "Ladies Sports Shoe", 0, 35.0, 0], [0, 0, .1, .1, "blg Vo", 0, 5.0, 0]]}}}
     once = finish(have, f)
-    assert once["a"]["pages"]["1"] == [[0, 0, .1, .1, "Ladies Sports Shoe", 0, 35.0, 0, "Clothes"], [0, 0, .1, .1, "", 0, 0, 0]]
+    assert once["a"]["pages"]["1"] == [[0, 0, .1, .1, "Ladies Sports Shoe", "حذاء رياضي نسائي", 35.0, 0, "Clothes"], [0, 0, .1, .1, "", 0, 0, 0]]
     import copy
     assert finish(copy.deepcopy(once), f) == once
