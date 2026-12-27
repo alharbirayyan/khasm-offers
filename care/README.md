@@ -86,6 +86,8 @@ The updater reads most shops by itself. This check looks at offers of **all** se
 5. If two offers of the same shop are wrong in the same way, the updater probably reads that shop wrongly: look at two more of it, correct them, and say in the message which shop needs a change in the program.
 6. Items of flyers are not in this list. They have their own check: `care/FLYER-CHECK.md`.
 
+**White logos**: a logo that is white on nothing cannot be seen in the app. Write `#dark` after its address in `data/logos.json` and the app (from version 1.7) draws it in black.
+
 **Car rental** (`care/car-rental.txt`, `care/perks.txt`): Lumi (https://lumirental.com/en/offers) shows prices for one day and discounts with a code; Theeb (https://www.theebonline.com/offers-theeb/) shows discounts. Prices go in the first file, discounts without a price in the second.
 
 ## Reports from people who use the app
