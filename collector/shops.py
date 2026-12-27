@@ -264,7 +264,8 @@ def under(name, cat, page, most, off=0):
 
     def small(card, today):
         o = read(card, today)
-        return o if o and o["now"] <= most and o["now"] <= o["was"] * (1 - off) and "login" not in o["url"] else None
+        return o if o and o["now"] <= most and o["now"] <= o["was"] * (1 - off) and "login" not in o["url"] \
+            and not re.search("أعلمني|نفد|Notify me|Sold out", o["name"], re.I) else None
     return small
 
 
