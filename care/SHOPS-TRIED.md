@@ -55,3 +55,7 @@ Carrefour, Noon, Subway, Manuel, Al Raya, Mark & Save, Sarawat, Midas, Abdul Sam
 - **In the app now:** Nesto (nestooffers.com: flyers of 16 stores, its rules allow everything), Al Hussain Top Up (its online shop beautytopup.com, reached from its own site hussentopup.com).
 - **Only on social media, not used:** Al Hussain Top Up's paper flyers.
 - **Flyer page still empty:** Mark & Save (branches Al Ahsa, Khurais Riyadh, Al Khobar, Flamingo Jeddah). Try again every week.
+- **Also in the app now:** Danube (flyers of 5 regions), Muntazah Markets (Eastern Region), Layan Hyper (Dammam), Astra Markets (Tabuk, a card), BH Store, Ala Kaifak, Innova Pharmacy.
+- **Website without offers:** Al Nokhba Markets (alnokhbamarkets.com, only its points card), Ramez (ramezgroup.com and ramezshopping.com are for Bahrain).
+- **Refused us:** Home Box, United Pharmacy, Carrefour (timed out; it has a card), LuLu.
+- **No official website found:** Green Center, We One, Hala Markets (halamarkets.com does not open), Al Bazar, Mazaya markets. Their flyers are on copy sites only.
