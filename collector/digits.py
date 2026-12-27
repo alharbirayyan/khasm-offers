@@ -75,7 +75,10 @@ def pieces(im, box, navy=False):
         if area < 60 or b + d < 240 * .42 or a < 8 and c < 40 or c > 240:  # dust, "now", the edge
             continue
         out.append((a / 240, b / 240, c / 240, d / 240, (lab[b:b + d, a:a + c] == i).astype(np.uint8)))
-    return sorted(out, key=lambda p: p[0])
+    out = sorted(out, key=lambda p: p[0])
+    if out and not navy:
+        out = _cut_now(out, max(out, key=lambda p: p[3]), 1 / 240)[0]
+    return out
 
 
 def shape(pic):
@@ -146,7 +149,7 @@ def price(im, box, loud=False):
         k, sure, more = name_of(pic)
         if loud:
             print("    ", k, round(sure, 2), round(more, 2), end=";")
-        if sure < .8 or more < .06:
+        if (sure < .8 or more < .06) and (sure < .66 or more < .3):
             return None, arabic
         text += k[1:]
         arabic = arabic or k in ("a2", "a3", "a4", "a6", "a7", "a8")
@@ -155,7 +158,7 @@ def price(im, box, loud=False):
     if loud:
         print("  ", text, arabic)
     whole, _, part = text.partition(".")
-    if len(whole) > 3 or len(whole) == 3 and "0" in whole:  # a speck taken for ٠
+    if len(whole) > 4 or len(whole) == 4 and (part or whole[-1] not in "059") or len(whole) in (3, 4) and "0" in whole[:-1] and "0" in whole:  # a speck taken for ٠
         return None, arabic
     if not 1 <= len(whole) <= 4 or len(part) not in (0, 2) or whole[0] == "0" or part and part not in ("99", "95", "50", "75", "90", "25", "00"):
         return None, arabic
@@ -207,7 +210,7 @@ def on_navy(im, x0, y0, x1, y1):
     if len(cut) < 20:
         return False
     dark = cut[cut.max(1) < 110]
-    return len(dark) > len(cut) * .35 and float(np.median(dark[:, 0] - dark[:, 2])) > 5
+    return len(dark) > len(cut) * .35 and float(np.median(dark[:, 0] - dark[:, 2])) > 5 and float(np.median(dark[:, 1] - dark[:, 0])) < 15  # not dark green
 
 
 # ---- any shop: Western digits on a red label, understood by the size of the digits (699 or 6.99) ----
@@ -248,7 +251,7 @@ def tags(im, box, green=False):
 ENDS = ("00", "25", "45", "49", "50", "75", "79", "85", "89", "90", "95", "97", "98", "99")  # how shops end a price: 12.91 is a misread 12.99
 
 
-def _cut_now(line, top):
+def _cut_now(line, top, unit=1):
     """The word "now" that touches a digit is cut off it: otherwise that digit is taller than the others and they are lost."""
     feet = [p[1] + p[3] for p in line if p[3] > top[3] * .6]
     same = [p for p in line if p[3] > top[3] * .6 and abs(p[1] + p[3] - np.median(feet)) < top[3] * .1]
@@ -258,9 +261,9 @@ def _cut_now(line, top):
     out = []
     for p in line:
         if any(p is o for o in same) and head - p[1] > top[3] * .07:
-            mask = p[4][head - p[1]:]
+            mask = p[4][round((head - p[1]) / unit):]
             xs = np.flatnonzero(mask.any(0))
-            p = (p[0] + int(xs[0]), head, int(xs[-1] - xs[0]) + 1, mask.shape[0], mask[:, xs[0]:xs[-1] + 1])
+            p = (p[0] + int(xs[0]) * unit, head, (int(xs[-1] - xs[0]) + 1) * unit, mask.shape[0] * unit, mask[:, xs[0]:xs[-1] + 1])
         out.append(p)
     return out, max((p for p in out if p[1] + p[3] > head), key=lambda p: p[3])
 

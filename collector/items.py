@@ -412,6 +412,8 @@ def olds(eng, im, t, now, whole=False):
                 v = float(m[0])
                 break
         for m in () if whole else re.finditer(r"(\d{1,4})\s?[.,:]\s?(\d\d)|(\d{1,3})(\d\d)(?!\d)", text):
+            if m[4] == "00":  # 1000 g
+                continue
             x = float(f"{m[1] or m[3]}.{m[2] or m[4]}")
             if now * 1.02 < x < now * 4.5 and fair(x):
                 v = x
@@ -463,7 +465,7 @@ def by_label(eng, im, fine, items, boxes, ts):
     said = [[digits.price(fine, b) for b in l] for l in red]
     if sum(any(a for _, a in l) for l in said) >= max(2, len(items) * .2):
         for i, l, q in zip(items, red, said):
-            i.update(now=q[0][0] if q else None, was=-1 if q else None, east=False, votes=q, arabic=True)
+            i.update(now=next((v for v, _ in q if v), None), was=-1 if q else None, east=False, votes=q, arabic=True)
         return items
     for i, l, b in zip(items, red, boxes):
         navy = digits.labels(fine, b, "navy")
@@ -473,7 +475,7 @@ def by_label(eng, im, fine, items, boxes, ts):
         if v and whole and read and read[2] and int(read[1]) == v:  # its halalas were read before: 142.99 is not 142
             v = float(f"{read[1]}.{read[2]}") if len(read[2]) == 2 else None
         card_only = any(on(i, q) for q in navy) or bool(i["p"].s) and digits.on_navy(fine, i["p"].x0, i["p"].y0, i["p"].x1, i["p"].y1)
-        away = bool(i["p"].s) and bool(l) and not any(on(i, q) for q in l)  # the number is on another label, such as the one for instalments
+        away = bool(i["p"].s) and bool(l) and not any(on(i, q) for q in l) and ground(fine, i["p"]) != "red"  # the number is on another label, such as the one for instalments
         if v and (whole and v >= 10 or card_only or away or not i["now"] and not i["east"]):
             i.update(now=v, east=False, was=None)
             p = T(*(q / W for q in place), "", 1)
@@ -488,6 +490,18 @@ def by_label(eng, im, fine, items, boxes, ts):
             if c and i["now"] * .5 < c < i["now"] and (c % 1 == 0) == (i["now"] % 1 == 0):
                 i["card"] = c
     return items
+
+
+def ground(im, t):
+    """What a number stands on: "red" is a price label, "side" the blue of a card price or the green of instalments."""
+    W = im.shape[1]
+    c = im[int(max(0, t.y0) * W):int(t.y1 * W), int(max(0, t.x0) * W):int(t.x1 * W)].astype(int)
+    if not c.size:
+        return ""
+    b, g, r = c[..., 0], c[..., 1], c[..., 2]
+    if ((r > 185) & (g < 100) & (b < 110)).mean() > .3:
+        return "red"
+    return "side" if ((r < 130) & (np.maximum(b, g) > r + 30) | (np.maximum(np.maximum(b, g), r) < 90)).mean() > .35 else ""
 
 
 def by_tag(eng, im, items, boxes, ts, shop):
@@ -519,9 +533,9 @@ def by_tag(eng, im, items, boxes, ts, shop):
             c = im[q[1]:q[1] + q[3], q[0]:q[0] + q[2]].astype(int)
             if c.size and ((c[..., 2] > 185) & (c[..., 1] < 100) & (c[..., 0] < 110)).mean() > .35:
                 told[q] = digits.tag_price(eng, im, q, shop != "City Flower")
-                if told[q]:
+                if told[q] and told[q][2]:
                     l.append((q, *told[q]))
-        if not l:
+        if not l and not i["now"]:
             l = half
     halalas = sum(c for l in all_ for *_, c in l)
     pairs = [(i["now"], x[1]) for i, l in zip(items, all_) for x in l if i["now"] and i["p"].s and on(i["p"], x[0])]
@@ -548,10 +562,8 @@ def by_tag(eng, im, items, boxes, ts, shop):
         if len(others) > 1 and not (i["p"].s and on(i["p"], q)):  # two items with a price each: which one is it?
             continue
         t = i["p"]
-        if t.s and not on(t, q):  # its own price stands on red too: this label is its neighbour's
-            c = im[int(max(0, t.y0) * W):int(t.y1 * W), int(max(0, t.x0) * W):int(t.x1 * W)].astype(int)
-            if c.size and ((c[..., 2] > 185) & (c[..., 1] < 100) & (c[..., 0] < 110)).mean() > .3:
-                continue
+        if t.s and not on(t, q) and (ground(im, t) == "red" or i["now"] and ground(im, t) != "side"):  # it has a price of its own: this label is its neighbour's
+            continue
         first = [re.sub(r"\D", "", i["p"].s)] if i["p"].s and on(i["p"], q) else []
         said = re.sub(r"\D", "", f"{v:.2f}" if v % 1 or mine[3] else str(int(v)))
         if first and first[0].endswith(said) and first[0] == "1" + said:  # 1199 whose first 1 stands on the edge of the label
