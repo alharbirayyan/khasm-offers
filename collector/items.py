@@ -608,7 +608,7 @@ def by_tag(eng, im, items, boxes, ts, shop):
         if v in (95, 99) and not mine[3] and not (i["was"] or 0) > v:
             i.update(now=None, was=None)
             continue
-        i["clear"], i["at"] = 1, ((q[0] + q[2] / 2) / W, (q[1] + q[3] / 2) / W)
+        i["clear"], i["tall"] = 1, tall
     return items
 
 
@@ -757,15 +757,16 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
         by_tag(eng, im, got, boxes, ts, shop)
     if shop in LABELS:  # a television: the price for everybody stands on its picture, beside words of the picture
         big = lambda i: bool(DEAR.search(i["name"]) or BIG.search(i["name"]) or re.search(r"(?i)uhd.*\bsm\w*rt\b", i["name"]))
+        usual = float(np.median([i["tall"] for i in got if i.get("tall")] or [0]))  # that label is smaller than the others
         for k, i in enumerate(got):
             if i["now"] or not i["part"] or not big(i):
                 continue
             a = boxes[k]
             for n, o in enumerate(got):
                 b = boxes[n]
-                if o is not i and o["now"] and o["now"] >= 100 and o["now"] % 1 == 0 and not big(o) and not UNIT.search(o["name"]) and (
+                if o is not i and o["now"] and o.get("tall", 9e9) < usual * .8 and o["now"] >= 100 and o["now"] % 1 == 0 and not big(o) and not UNIT.search(o["name"]) and (
                         abs(b[2] - a[0]) < .03 and min(a[3], b[3]) - max(a[1], b[1]) > (a[3] - a[1]) * .6
-                        or abs(b[3] - a[1]) < .02 and min(a[2], b[2]) - max(a[0], b[0]) > (a[2] - a[0]) * .8 and o.get("at") and any(abs(t.xc - o["at"][0]) < .07 and -.05 < t.yc - o["at"][1] < .05 for t in pay)):
+                        or abs(b[3] - a[1]) < .02 and min(a[2], b[2]) - max(a[0], b[0]) > (a[2] - a[0]) * .8 ):
                     i.update(now=o["now"], was=o["was"], clear=o.get("clear"))
                     boxes[k] = (min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3]))
                     o["gone"] = True
