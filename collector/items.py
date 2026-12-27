@@ -18,7 +18,7 @@ WIDE = 1900
 VERSION = 1  # raise it to have every flyer read again
 BY_HAND = {"Othaim", "Chiffon Salon", "Nahdi Pharmacy"}  # their items are read by eye
 UNIT = re.compile(r"\d ?(?:g|gm|gr|gms|kg|kgs|ml|l|ltr|lt|pcs|pc|cm|m|mtr|inch|w|s|'s|oz|sheets|tabs|caps)\b", re.I)
-STOP = re.compile(r"(?i)^(?:each|now|promo pack|special offer|best offers?|per kg|only|fresh|assorted|piece|pack|value pack|offers? per customer|free|new|save|sar)$|www\.|\.com|@|\+?966|download|app\b.*store|\bvalid\b|customer|reward|all items offers|days only|days offer|terms|while stocks|purchase|vat\b|branch|scan here|follow us|whole new way|every point|closer to more|city ?fl?ow\w*[ _]?ar|inaam|experience nesto|unbeatable|year ?end|last chance")
+STOP = re.compile(r"(?i)^(?:each|now|promo pack|special offer|best offers?|per kg|only|fresh|assorted|piece|pack|value pack|offers? per customer|free|new|save|sar)$|www\.|\.com|@|\+?966|download|app\b.*store|\bvalid\b|customer|reward|all items offers|days only|(?:two |three |\\d+ )?days? offer|days offer|terms|while stocks|purchase|vat\b|branch|scan here|follow us|whole new way|every point|closer to more|city ?fl?ow\w*[ _]?ar|inaam|experience nesto|unbeatable|year ?end|last chance")
 NUM = re.compile(r"^\D{0,3}?(\d{1,4})(?:\s*[.,:·]\s*(\d{2}))?\D{0,2}$")
 CENTS = re.compile(r"^\D{0,1}[.,:·]\s*(\d{2})\D{0,2}$")
 
@@ -456,6 +456,44 @@ def read_flyer(eng, ara, f, bot, seen, only=None, loud=False):
     return out, notes
 
 
+ELECTRIC = re.compile(r"\b(?:tv|television|smart ?watch|headphones?|headset|ear ?buds|earphones?|speaker|power ?bank|charger|usb|laptop|iphone|galaxy|smart ?phone|refrigerator|freezer|washing machine|"
+                      r"vacuum cleaner|blender|hand mixer|stand mixer|steam iron|dry iron|kettle|air ?fryer|microwave|electric oven|toaster|coffee grinder|trimmer|shaver|hair dryer|hair straightener|room heater|extension (?:cord|socket)|"
+                      r"power (?:strip|extension)|rice cooker|chopper)\b", re.I)
+HOUSE = re.compile(r"\b(?:frying pan|fry ?pan|casserole|cookware|cooking pot|dinner set|dinnerware|melamine|flask|tumbler|lunch box|mug|blanket|comforter|pillow|bed ?sheet|bath towel|towel|carpet|curtain|mattress|storage box|"
+                   r"laundry basket|dust ?bin|mop|broom|hanger|ladder|cutlery|knife|led bulb)\b", re.I)
+WEAR = re.compile(r"\b(?:t-?shirts?|shirts?|trousers?|pants|jeans|jackets?|hoodies?|sweat(?:er|shirt)s?|pyjamas?|pajamas?|socks|shoes?|sandals?|slippers?|sneakers?|abaya|thobe|underwear|vest|boxers?|leggings)\b", re.I)
+
+
+def tidy_name(name):
+    """What is left of the price or of a badly read number in a name."""
+    n = re.sub(r"\s*\b(?:SAR|SR)\.?\s*\d+(?:\.\d+)?(?:\s*only)?\b", "", name, flags=re.I)
+    n = re.sub(r"\b(\d*)([SO]*O[SO]*)(?=\s?(?:gm?|ml|kg|pcs)\b)", lambda m: m[1] + m[2].replace("O", "0").replace("S", "5") if m[1] or m[2][0] == "S" else m[0], n, flags=re.I)
+    n = re.sub(r"\b(?:on purchase of|only|offer)\s*$", "", n, flags=re.I)
+    return re.sub(r"\s{2,}", " ", n).strip(" -,.&/+")
+
+
+def finish(have, flyers):
+    """Every row: a tidy name, and its section when that is not the flyer's."""
+    from .sections import section
+    cat = {f["id"]: f.get("cat") or "Grocery" for f in flyers}
+    shop = {f["id"]: f["shop"] for f in flyers}
+    for i, v in have.items():
+        for n, page in v["pages"].items():
+            rows = []
+            for r in page:
+                r = list(r[:8])
+                r[4] = tidy_name(r[4])
+                if len(re.findall(r"[A-Za-z]", r[4])) < 3 and not r[5]:
+                    continue
+                own = "Grocery" if cat[i] == "Home" else cat[i]
+                s = section({"name": r[4], "shop": shop[i], "cat": own}, {})
+                if s == own:
+                    s = "Electronics" if ELECTRIC.search(r[4]) else "Home" if HOUSE.search(r[4]) else "Clothes" if WEAR.search(r[4]) and not re.search(r"pampers|baby|diaper", r[4], re.I) else cat[i]
+                rows.append(r + ([s] if s != cat[i] else []))
+            v["pages"][n] = rows
+    return have
+
+
 def main(argv):
     """python -m collector.items plan | read <shop> | join   (or: try "Nesto" 1,4)"""
     from .run import BOT, OUT
@@ -489,6 +527,7 @@ def main(argv):
             have.update(json.loads(pathlib.Path(p).read_text("utf-8")))
         now = {f["id"] for f in data["flyers"]}
         have = {i: v for i, v in have.items() if i in now}
+        have = finish(have, data["flyers"])
         file.write_text("{" + ",\n".join(json.dumps(i) + ":" + json.dumps(v, ensure_ascii=False, separators=(",", ":")) for i, v in have.items()) + "}\n", "utf-8")
         print(len(have), "flyers with items")
 
