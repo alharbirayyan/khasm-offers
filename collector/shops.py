@@ -211,3 +211,78 @@ SHOPS += [
     # In Innova's cards the brand's link comes before the item's.
     shop("Innova Pharmacy", "Pharmacy", *["https://innovapharmacy.com/en/c/" + p for p in ("offer", "skin-care", "hair-care", "vitamins-supplements", "mom-baby", "personal-care", "oral-care", "makeup-accessories")], scroll=6, script=generic.JS.replace("javascript/i", "javascript|\\/b\\/|\\/c\\//i")),
 ]
+
+
+# Added on 2026-12-27: sports nutrition and equipment, tools, furniture, stationery and coffee.
+# Some shops write their prices in Arabic digits: they are turned into 0-9 before the page is read.
+EASTERN_JS = "() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode; if (/[\u0660-\u0669]/.test(n.data)) n.data = n.data.replace(/[\u0660-\u0669]/g, c => c.charCodeAt(0) - 0x660).replace(/\u066b/g, '.').replace(/\u066c/g, ','); } return (" + generic.JS.replace("wishlist|javascript/i", "wishlist|javascript|login/i") + ")(); }"
+
+# Shops made with Shopify that write "Sale price 1,589 Regular price 2,091" without crossing it out.
+SALE_JS = r"""() => {
+  const seen = new Set(), out = [];
+  for (const a of document.querySelectorAll('a[href*="/products/"]')) {
+    const url = a.href.split('?')[0];
+    if (seen.has(url)) continue;
+    let x = a;
+    for (let i = 0; i < 8 && x.parentElement && !/Regular price/i.test(x.textContent); i++) x = x.parentElement;
+    if ([...new Set([...x.querySelectorAll('a[href*="/products/"]')].map(k => k.href.split('?')[0].split('/products/')[1]))].length > 1) continue;
+    const s = x.textContent.replace(/\s+/g, ' '), m = s.match(/Sale price\s*(?:SAR|SR)?\s*([\d,]+(?:\.\d+)?)[^\d]*Regular price\s*(?:SAR|SR)?\s*([\d,]+(?:\.\d+)?)/i);
+    if (!m || /sold out/i.test(s)) continue;
+    seen.add(url);
+    const names = [...x.querySelectorAll('a[href*="/products/"]')].map(k => k.textContent.replace(/\s+/g, ' ').trim()).filter(t => t.length > 4 && !/add to|quick/i.test(t)).sort((p, q) => q.length - p.length), i = x.querySelector('img');
+    const name = names[0] || (i && i.alt) || '', t = [name, m[1], '~' + m[2]];
+    if (name) out.push({url, img: i ? (i.currentSrc || i.src || '') : '', alts: [name], t, text: t.join(' '), name: ''});
+  }
+  return out;
+}"""
+
+NOT_SPORT = re.compile(r"(?i)slim|lipo|fat burn|\bdiet\b|\blean\b|carver|blocker|\bcla\b|meta ?boost|slender|weight ?loss|carnitine|testo|keto|cut\b")
+
+
+def nutrition(card, today):
+    """Al Mithaly: protein, creatine, vitamins and drinks. Slimming and hormone products are left out."""
+    o = generic.read(card, "Al Mithaly", "Sports", MITHALY)
+    return None if not o or NOT_SPORT.search(" ".join(card["t"]) + " " + o["url"]) else o
+
+
+def gym_tools(card, today):
+    """Crossover: a card of a whole category is not an item, and the address holds the English name."""
+    if "/product/" not in card["url"] or any(re.search(r"نفد|غير متوفر", x) for x in card["t"]):
+        return None
+    t = [x for x in card["t"] if not re.search(r"السعر (?:الأصلي|الحالي)|^~?ر\.س\.?$", x)]
+    heads = [x for x in t if generic.words(x) >= 3 and not x.startswith("~") and x.lower() not in ("sale", "تخفيض")]
+    if heads:
+        t = [x for x in t if x not in heads] + [min(heads, key=len) if len(max(heads, key=len)) > 95 and len(min(heads, key=len)) > 8 else max(heads, key=len)]
+    return generic.read({**card, "t": t, "alts": [], "text": " ".join(t)}, "Crossover Fitness", "Sports", CROSSOVER)
+
+
+def under(name, cat, page, most):
+    """Leaves out machines for cafes and shops."""
+    read = riyals(name, cat, page)
+
+    def small(card, today):
+        o = read(card, today)
+        return o if o and o["now"] <= most and "login" not in o["url"] else None
+    return small
+
+
+MITHALY, CROSSOVER = "https://mithaly.sa/en/offers", "https://crossover-sa.com/"
+RUGAIB = ["https://www.alrugaibfurniture.com/collections/" + p for p in ("in-house", "beds", "sofas-and-loveseats", "chairs", "dressers", "nightstands")]
+SHOPS += [
+    {**shop("Al Mithaly", "Sports", MITHALY, scroll=30), "parser": nutrition},
+    {**shop("Crossover Fitness", "Sports", CROSSOVER, scroll=25), "parser": gym_tools},
+    shop("Al Rugaib Furniture", "Home", *RUGAIB, scroll=12, script=SALE_JS),
+    *[{**shop(n, c, *u, scroll=20, script=EASTERN_JS), "parser": under(n, c, u[0], most)} for n, c, most, u in (
+        ("INGCO Salama", "Home", 5000, ["https://ingcoksa.com/en/offers"]),
+        ("Fahad Tools", "Home", 5000, ["https://addfahad.com/offers"]),
+        ("Drip On", "Grocery", 2000, ["https://driponcoffeesa.com/en/offers"]),
+        ("Camel Step", "Grocery", 2000, ["https://camelstep.com/en/offers"]),
+        ("Jara Stationery", "Books", 2000, ["https://jara.sa/categories/592939/%D8%B9%D8%B1%D9%88%D8%B6-2026", "https://jara.sa/en/offers"]),
+        ("Wijdan Library", "Books", 2000, ["https://salla.sa/wijdanlibrary/offers"]),
+        ("Maktabi", "Books", 2000, ["https://salla.sa/maktabimak/offers"]))],
+]
+for s in SHOPS:
+    if s["name"] == "Sun & Sand Sports":
+        s["pages"] += ["https://en-sa.sssports.com/sale/equipment", "https://en-sa.sssports.com/sale/equipment?start=36&sz=36"]
+    if s["name"] == "Decathlon":
+        s["pages"].append("https://decathlon.com.sa/en/collections/sports-equipment")

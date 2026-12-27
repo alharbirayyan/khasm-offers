@@ -1,0 +1,5 @@
+@Lumi|Cars|All|https://lumirental.com/en/offers|2026-12-31|Price for one day. Use the promo code of this offer on Lumi's offers page when you book
+Car rental, 1 day: BMW X1|399
+Car rental, 1 day: BMW 3 Series|299
+Car rental, 1 day: BMW 5 Series|499
+Car rental, 1 day: BMW 7 Series|1650

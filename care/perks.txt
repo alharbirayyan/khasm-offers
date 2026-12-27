@@ -78,3 +78,9 @@ Naf Gold|Jewellery||100 SAR|N100|||On your first order|https://nafgold.com/
 eyewa|Eyewear||Buy 1 get 1 free|B1G1|||On the glasses in its mega deals|https://eyewa.com/sa-en/mega-deals.html
 Accor hotels, Makkah and Madinah|Travel||50%||||On the second room, for families with a child up to 15 years old|https://makkah-madinah.accor.com/offers/family-stays-in-makkah-and-madinah/
 Conrad Jabal Omar, Makkah|Travel||up to 20%||||The Hilton Sale, on rooms. Prices change by date|https://www.hilton.com/en/hotels/makcici-conrad-jabal-omar-makkah/offers/
+Lumi car rental|Cars||20%|||2027-01-31|Economy and mid-size cars, central and southern branches. Copy the code on the offers page|https://lumirental.com/en/offers
+Lumi car rental, family cars|Cars||up to 35%|||2027-01-31|35% at central and southern branches, 30% at the others. Copy the code on the offers page|https://lumirental.com/en/offers
+Lumi car rental, luxury cars|Cars||up to 40%|||2027-01-31|40% at central and southern branches, 35% at the others. Copy the code on the offers page|https://lumirental.com/en/offers
+Theeb car rental|Cars||20%|||2027-07-23|Show the Sahseh app at the branch. Daily, weekly and monthly rates|https://www.theebonline.com/offers-theeb/
+Theeb car rental, visitors in Jeddah|Cars|Jeddah|15%|||2027-08-09|Show the Roznamet Jeddah app at the branch. Daily, weekly and monthly rates|https://www.theebonline.com/offers-theeb/
+Theeb car rental, education staff|Cars||20%|||2026-12-31|Show proof of your work at the branch. Daily rates|https://www.theebonline.com/offers-theeb/
