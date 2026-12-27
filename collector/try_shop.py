@@ -41,9 +41,13 @@ def look(browser, url):
             res = page.goto(url, wait_until="domcontentloaded", timeout=45000)
             page.wait_for_timeout(5000)
             print("  ", res.status, page.url, "|", page.title()[:100])
-            print("  ", " ".join(page.inner_text("body").split())[:250])
+            print("  ", " ".join(page.inner_text("body").split())[:900])
             links = page.evaluate("""() => [...document.querySelectorAll('a[href]')].map(a => [a.innerText.trim().replace(/\\s+/g, ' ').slice(0, 40), a.href]).filter(x => /offer|promo|flyer|deal|sale|leaflet|catalog|magazine|brochure|عروض|عرض|تخفيض|مجل|[.]pdf/i.test(x.join(' ')))""")
-            for name, to in list({t: (n, t) for n, t in links}.values())[:14]:
+            for x in page.evaluate("""() => [...document.querySelectorAll('img, iframe, embed, object, canvas')].map(e => [e.tagName, e.currentSrc || e.src || e.data || '', e.alt || '', e.naturalWidth || 0, e.naturalHeight || 0, (e.closest('a') || {}).href || '']).filter(x => x[0] != 'IMG' || x[3] > 150)""")[:25]:
+                print("      PIC", " | ".join(str(y)[:190] for y in x))
+            data = page.evaluate("() => (document.documentElement.innerHTML.match(/https?:[^\"' <>]+?[.]pdf/g) || []).slice(0, 12)")
+            print("      PDF", data)
+            for name, to in list({t: (n, t) for n, t in links}.values())[:40]:
                 print("     ", name, "->", to[:150])
     except Exception as e:
         print("LOOK", url, "| did not open:", str(e).splitlines()[0][:120])
