@@ -477,7 +477,7 @@ def by_label(eng, im, fine, items, boxes, ts):
                 i.update(now=None, was=None)
             continue
         dotted = i["now"] and i["now"] % 1 and re.search(r"\d\s?[.,:·]\s?\d\d", i["p"].s or "")
-        if dotted and (not any(on(i, q) for q in l) and ground(fine, i["p"]) != "side" or not v) and not any(on(i, q) for q in navy) and not digits.on_navy(fine, i["p"].x0, i["p"].y0, i["p"].x1, i["p"].y1):
+        if dotted and ground(fine, i["p"]) != "side" and (not any(on(i, q) for q in l) or not v) and not any(on(i, q) for q in navy) and not digits.on_navy(fine, i["p"].x0, i["p"].y0, i["p"].x1, i["p"].y1):
             continue  # 9.99 in big outlined digits: the point was read
         if v and whole and read and read[2] and int(read[1]) == v:  # its halalas were read before: 142.99 is not 142
             v = float(f"{read[1]}.{read[2]}") if len(read[2]) == 2 else None
@@ -518,11 +518,11 @@ def by_tag(eng, im, items, boxes, ts, shop):
         return items
     W, told = im.shape[1], {}
     on = lambda t, q: q[0] - 4 <= t.xc * W <= q[0] + q[2] + 4 and q[1] - 4 <= t.yc * W <= q[1] + q[3] + 4
-    all_ = []
+    all_, page = [], (0, 0, 1, im.shape[0] / W)  # looked for on the whole page: a label cut by the edge of a rectangle loses digits
+    tags = digits.tags(im, page) + (digits.tags(im, page, True) if shop == "City Flower" else [])
     for i, b in zip(items, boxes):
         l = []
-        near = (b[0] - .005, b[1] - .005, b[2] + .005, b[3] + .005)
-        for q in digits.tags(im, near) + (digits.tags(im, near, True) if shop == "City Flower" else []):
+        for q in tags:
             if not b[0] <= (q[0] + q[2] / 2) / W <= b[2] or not b[1] <= (q[1] + q[3] / 2) / W <= b[3]:
                 continue
             if q not in told:
@@ -608,7 +608,7 @@ def by_tag(eng, im, items, boxes, ts, shop):
         if v in (95, 99) and not mine[3] and not (i["was"] or 0) > v:
             i.update(now=None, was=None)
             continue
-        i["clear"] = 1
+        i["clear"], i["at"] = 1, ((q[0] + q[2] / 2) / W, (q[1] + q[3] / 2) / W)
     return items
 
 
@@ -745,6 +745,9 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
         side = [i for i in got if small(i) and not UNIT.search(i["name"])]
         if len(got) - len(side) >= 2:
             got = [i for i in got if not any(i is o for o in side)]
+        for i in got:  # 382.25 a month is not the price
+            if i["p"].s and any(abs(t.xc - i["p"].xc) < .08 and abs(t.yc - i["p"].yc) < .04 for t in pay) and ground(im, i["p"]) == "side":
+                i["now"], i["sure"], i["p"] = 0.0, False, T(i["p"].x0, i["p"].y0, i["p"].x1, i["p"].y1, "", 0)
     out = []
     got, boxes = places_of(im, got)
     check(eng, im, got, ara, ts, shop == "City Flower")
@@ -753,16 +756,18 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
     if got:
         by_tag(eng, im, got, boxes, ts, shop)
     if shop in LABELS:  # a television: the price for everybody stands on its picture, beside words of the picture
-        big = lambda i: bool(DEAR.search(i["name"]) or BIG.search(i["name"]))
+        big = lambda i: bool(DEAR.search(i["name"]) or BIG.search(i["name"]) or re.search(r"(?i)uhd.*\bsm\w*rt\b", i["name"]))
         for k, i in enumerate(got):
             if i["now"] or not i["part"] or not big(i):
                 continue
             a = boxes[k]
             for n, o in enumerate(got):
                 b = boxes[n]
-                if o is not i and o["now"] and o["now"] >= 100 and o["now"] % 1 == 0 and not big(o) and not UNIT.search(o["name"]) and abs(b[2] - a[0]) < .03 and min(a[3], b[3]) - max(a[1], b[1]) > (a[3] - a[1]) * .6:
+                if o is not i and o["now"] and o["now"] >= 100 and o["now"] % 1 == 0 and not big(o) and not UNIT.search(o["name"]) and (
+                        abs(b[2] - a[0]) < .03 and min(a[3], b[3]) - max(a[1], b[1]) > (a[3] - a[1]) * .6
+                        or abs(b[3] - a[1]) < .02 and min(a[2], b[2]) - max(a[0], b[0]) > (a[2] - a[0]) * .8 and o.get("at") and any(abs(t.xc - o["at"][0]) < .07 and -.05 < t.yc - o["at"][1] < .05 for t in pay)):
                     i.update(now=o["now"], was=o["was"], clear=o.get("clear"))
-                    boxes[k] = (b[0], min(a[1], b[1]), a[2], max(a[3], b[3]))
+                    boxes[k] = (min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3]))
                     o["gone"] = True
                     break
         boxes = [b for o, b in zip(got, boxes) if not o.get("gone")]
