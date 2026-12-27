@@ -286,7 +286,7 @@ def anchors(ts, tall, tall_page, skip90=False, im=None, arab=()):
     used = {id(t) for i in out for t in i["part"]}
     left = [t for t in ts if id(t) not in used and looks_like_name(t, tall) and .8 < t.h / tall < 1.3 and t.y1 < tall_page * .965]
     # the price of such an item stands as far above its name as with the others
-    rise = float(np.median([min(t.y0 for t in i["part"]) - i["core"][1] for i in named])) if named else 0
+    rise = float(np.median([min(t.y0 for t in i["part"]) - i["core"][1] for i in named])) if named else .15
     for part, name in sorted(blocks(left), key=lambda b: -max(t.y1 for t in b[0])):
         x0, y0, x1, y1 = min(t.x0 for t in part), min(t.y0 for t in part), max(t.x1 for t in part), max(t.y1 for t in part)
         if NOT_NAME.search(name) or len(name.split()) < 2 or len(name) < 9 or len(part) > 4:
