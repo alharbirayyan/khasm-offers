@@ -1,0 +1,75 @@
+name: Read flyers
+on:
+  workflow_dispatch:
+    inputs:
+      try: {description: "Only a trial that saves nothing: shop and pages, such as Nesto:1,4;Danube:3", required: false}
+  workflow_run:
+    workflows: [Collect offers]
+    types: [completed]
+permissions:
+  contents: write
+concurrency:
+  group: read-flyers
+jobs:
+  trial:
+    if: inputs.try
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt -r requirements-reader.txt && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ara
+      - env: {TRY: "${{ inputs.try }}"}
+        run: |
+          IFS=';' read -ra all <<< "$TRY"
+          for one in "${all[@]}"; do python -m collector.items try "${one%%:*}" "${one##*:}"; done
+  plan:
+    if: ${{ !inputs.try }}
+    runs-on: ubuntu-latest
+    outputs: {shops: "${{ steps.p.outputs.shops }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - id: p
+        run: echo "shops=$(python -m collector.items plan)" | tee -a "$GITHUB_OUTPUT"
+  read:
+    needs: plan
+    if: needs.plan.outputs.shops != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: {shop: "${{ fromJSON(needs.plan.outputs.shops) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt -r requirements-reader.txt && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ara
+      - env: {SHOP: "${{ matrix.shop }}"}
+        run: python -m collector.items read "$SHOP" items-part.json
+      - uses: actions/upload-artifact@v4
+        with: {name: "items-${{ strategy.job-index }}", path: items-part.json, retention-days: 1}
+  save:
+    needs: read
+    if: always() && needs.read.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {path: parts}
+      - run: |
+          python -m collector.items join parts/*/items-part.json
+          git config user.name "Khasm collector"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/items.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Items of the flyers"
+          for try in 1 2 3; do git push && exit 0; git pull --rebase; done
+          git push
