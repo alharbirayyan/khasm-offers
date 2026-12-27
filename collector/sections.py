@@ -30,6 +30,8 @@ WEAR = rule(r"(?:t-?)?shirts?|shorts|leggings|tights|pants|trousers|jackets?|hoo
 GEAR = rule(r"swimming|swim|helmet|boxing|racket|ball|bike")
 GLASSES = rule(r"sun ?glasses|eyeglasses|contact lenses|reading glasses")
 CHILD_ROOM = re.compile(r"\b(?:children's|child(?:ren)?|doll[’']s|cot|toy storage|toy)\b|^(?:KURA|SNIGLAR|BUSUNGE|SUNDVIK|TROFAST|SLÄKT|SMÅGÖRA|SMÅSTAD|FLISAT|MAMMUT|STUVA)\b", re.I)
+GADGET = rule(r"chargers?|power bank|earbuds|earphones|headphones|cable|speaker|holder")
+CARE = rule(r"creams?|lotion|shampoo|conditioner|body (?:mist|care|scrub|wash)|face wash|sunscreen|serum|mask|gel|soap|comb|dermatological|ampoule|toner|hair (?:oil|perfume)|cleanser|sebionex|bioderma|cerave|cetaphil|eucerin")
 CAMP = rule(r"camping")
 PET = rule(r"(?:cat|dog|puppy|kitten|pet|bird|fish) (?:food|litter|treats?|snacks?|bed|toys?|shampoo|collar)|whiskas|friskies|pedigree|sheba|fancy feast|cutey cat")
 CAR = rule(r"engine oil|motor oil|car (?:shampoo|wax|polish|vacuum|battery|seat covers?|air freshener|freshener|perfume|tint)|ty(?:re|re) inflator|tire inflator|jump starter|dash ?cam")
@@ -54,6 +56,8 @@ def section(o, fix=None):
         return "Pets"
     if shop in ("Alwsam Gold", "Aziz Jewelry"):
         return "Jewellery"
+    if shop == "Al Hussain Top Up":  # a perfume shop: most names say only "X inspired by Y"
+        return "Electronics" if GADGET.search(name) else "Beauty" if CARE.search(name) else "Perfume"
     if PET.search(name):
         return "Pets"
     if CAR.search(name):

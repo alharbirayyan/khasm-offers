@@ -192,6 +192,6 @@ SHOPS += [
 
 # Al Hussain Top Up: its own site (hussentopup.com) leads to this online shop. Its paper flyers are only on social media.
 SHOPS.append({**shop("Al Hussain Top Up", "Perfume", *["https://beautytopup.com/en/categories/" + p for p in (
-    "1591731/men-perfumes", "1591730/women-perfumes", "1591729/unisex-perfumes", "1599307/perfume-gift-sets", "1595127/bakhoor-mamoul",
-    "1591227/beauty-care", "1787675/personal-care", "1752048/mens-care", "1741508/mobile-accessories")], scroll=20),
+    "1591731/men-perfumes", "1591731/men-perfumes?page=2", "1591731/men-perfumes?page=3", "1591730/women-perfumes", "1591730/women-perfumes?page=2", "1591729/unisex-perfumes", "1599307/perfume-gift-sets", "1595127/bakhoor-mamoul",
+    "1591227/beauty-care", "1591227/beauty-care?page=2", "1591227/beauty-care?page=3", "1787675/personal-care", "1752048/mens-care", "1741508/mobile-accessories")], scroll=20),
     "logo": "https://hussentopup.com/storage/branding/logo_a0c50e39-d5b1-42e8-99bd-cd725b6f9367.webp"})

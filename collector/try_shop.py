@@ -9,6 +9,7 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 from . import ninja
+from .areas import add_areas
 from .flyers import FLYERS, find
 from .run import BOT, visit
 from .shops import SHOPS, shop
@@ -32,7 +33,9 @@ def main(urls):
         for url in urls:
             if url.startswith("flyers:"):  # the flyers of one shop of the app, such as flyers:Nesto
                 entry = next(f for f in FLYERS if f["name"].replace(" ", "-") == url[7:])
-                for f in entry.get("find", find)(browser, entry, BOT):
+                flyers = entry.get("find", find)(browser, entry, BOT)
+                add_areas(flyers, BOT)
+                for f in flyers:
                     print("  FLYER", f)
                 continue
             name = urlparse(url).hostname
