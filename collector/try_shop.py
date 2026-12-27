@@ -45,6 +45,8 @@ def look(browser, url):
             links = page.evaluate("""() => [...document.querySelectorAll('a[href]')].map(a => [a.innerText.trim().replace(/\\s+/g, ' ').slice(0, 40), a.href]).filter(x => /offer|promo|flyer|deal|sale|leaflet|catalog|magazine|brochure|عروض|عرض|تخفيض|مجل|[.]pdf/i.test(x.join(' ')))""")
             for x in page.evaluate("""() => [...document.querySelectorAll('img, iframe, embed, object, canvas')].map(e => [e.tagName, e.currentSrc || e.src || e.data || '', e.alt || '', e.naturalWidth || 0, e.naturalHeight || 0, (e.closest('a') || {}).href || '']).filter(x => x[0] != 'IMG' || x[3] > 150)""")[:25]:
                 print("      PIC", " | ".join(str(y)[:190] for y in x))
+            print("      DATES", page.evaluate("() => (document.body.innerText.match(/[^\\n]*(?:ساري|valid|202[67])[^\\n]*/gi) || []).slice(0, 8)"))
+            print("      CARD", page.evaluate(r"""() => { const e = [...document.querySelectorAll('del, s, [class*="line-through"], [class*="old"], [class*="before"]')].find(x => /\d/.test(x.innerText || '')); let c = e; for (let i = 0; i < 7 && c && !(c.querySelector('img') && c.querySelector('a[href]')); i++) c = c.parentElement; return c ? c.outerHTML.replace(/<svg.*?<\/svg>/gs, '').replace(/<style.*?<\/style>/gs, '').slice(0, 2500) : ''; }"""))
             data = page.evaluate("() => (document.documentElement.innerHTML.match(/https?:[^\"' <>]+?[.]pdf/g) || []).slice(0, 12)")
             print("      PDF", data)
             for name, to in list({t: (n, t) for n, t in links}.values())[:40]:
@@ -63,7 +65,7 @@ def pdf_dates(browser, url):
     try:
         if url.split("/")[-2] == "brochures":
             text = ctx.request.get(url).text()
-            url = re.sub("(?<!:)//", "/", re.search(r"https?:[^\"' <>]+?[.]pdf", text)[0])
+            url = re.search(r"https?:[^\"' <>]+?[.]pdf", text)[0]
         res = ctx.request.get(url, timeout=90000)
         body = res.body()
         pdf = pypdfium2.PdfDocument(io.BytesIO(body))
