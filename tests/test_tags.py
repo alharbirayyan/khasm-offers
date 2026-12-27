@@ -13,29 +13,29 @@ def eng():
 
 
 def label(big, small="", dot=False, now=False, left=30, wide=None):
-    F, im = cv2.FONT_HERSHEY_DUPLEX, np.full((300, 1000, 3), 255, np.uint8)
+    F, im = cv2.FONT_HERSHEY_DUPLEX, np.full((300, 1600, 3), 255, np.uint8)
     w = cv2.getTextSize(big, F, 3, 9)[0][0]
     s = cv2.getTextSize(small, F, 1.1, 4)[0][0] if small else 0
     x0, x1 = 100, 100 + left + w + s + (14 if small else 0) + 30
-    im[60:180, x0:x1] = (30, 20, 235)
+    im[45:180, x0:x1] = (30, 20, 235)
     cv2.putText(im, big, (x0 + left, 160), F, 3, (255, 255, 255), 9, cv2.LINE_AA)
     if small:
         cv2.putText(im, small, (x0 + left + w + 14, 160), F, 1.1, (255, 255, 255), 4, cv2.LINE_AA)
     if now:
-        cv2.putText(im, "now", (x1 - 75, 92), F, .9, (255, 255, 255), 3, cv2.LINE_AA)
+        cv2.putText(im, "now", (x1 - 78, 90), F, .9, (255, 255, 255), 3, cv2.LINE_AA)
     return im
 
 
 @pytest.mark.parametrize("args,price", [(("699",), 699), (("6", "99"), 6.99), (("1199",), 1199), (("142", "99"), 142.99), (("45",), 45)])
 def test_the_size_of_the_digits_tells_riyals_from_halalas(eng, args, price):
     im = label(*args)
-    q = digits.tags(im, (0, 0, 1, .3))
+    q = digits.tags(im, (0, 0, 1, .18))
     assert len(q) == 1 and digits.tag_price(eng, im, q[0])[0] == price
 
 
 def test_the_word_now_that_touches_a_digit_loses_none(eng):
     im = label("1199", now=True)
-    got = digits.tag_price(eng, im, digits.tags(im, (0, 0, 1, .3))[0])
+    got = digits.tag_price(eng, im, digits.tags(im, (0, 0, 1, .18))[0])
     assert got is None or got[0] == 1199
 
 

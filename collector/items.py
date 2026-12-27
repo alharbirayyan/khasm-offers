@@ -523,7 +523,7 @@ def by_tag(eng, im, items, boxes, ts, shop):
     for i, l in zip(items, all_):
         i["tags"] = [x[1] for x in l]
         # a shop that writes 6.99 everywhere: a big number without the point is one whose point was not seen
-        l = [x for x in l if x[3] or x[1] >= 10 and (shop in LABELS or halalas < 3 and (DEAR.search(i["name"]) or BIG.search(i["name"])))]
+        l = [x for x in l if x[3] or x[1] >= 10 and (shop in LABELS or halalas < 3 and (shop not in ("City Flower", "Farm Superstores") or DEAR.search(i["name"]) or BIG.search(i["name"])))]
         if len({x[1] for x in l}) > 2:  # 105, 125 and 145 for three sizes
             i.update(now=None, was=None)
             continue
