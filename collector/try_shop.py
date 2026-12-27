@@ -6,6 +6,7 @@ import sys
 from datetime import date
 from urllib.parse import urlparse
 
+from protego import Protego
 from playwright.sync_api import sync_playwright
 
 from . import ninja
@@ -27,10 +28,36 @@ def loud(entry, limit=3):
     return {**entry, "parser": read}
 
 
+def look(browser, url):
+    ctx = browser.new_context(user_agent=f"{browser.new_page().evaluate('navigator.userAgent')} {BOT}/0.1", locale="en-SA")
+    try:
+        root = "/".join(url.split("/")[:3])
+        res = ctx.request.get(root + "/robots.txt", timeout=20000)
+        text = res.text() if res.ok else ""
+        ok = res.status in (200, 404, 410) and Protego.parse("" if "<html" in text[:300].lower() else text).can_fetch(url, BOT)
+        print("LOOK", url, "| rules:", res.status, "allowed" if ok else "NOT ALLOWED")
+        if ok:
+            page = ctx.new_page()
+            res = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+            page.wait_for_timeout(5000)
+            print("  ", res.status, page.url, "|", page.title()[:100])
+            print("  ", " ".join(page.inner_text("body").split())[:250])
+            links = page.evaluate("""() => [...document.querySelectorAll('a[href]')].map(a => [a.innerText.trim().replace(/\\s+/g, ' ').slice(0, 40), a.href]).filter(x => /offer|promo|flyer|deal|sale|leaflet|catalog|magazine|brochure|عروض|عرض|تخفيض|مجل|[.]pdf/i.test(x.join(' ')))""")
+            for name, to in list({t: (n, t) for n, t in links}.values())[:14]:
+                print("     ", name, "->", to[:150])
+    except Exception as e:
+        print("LOOK", url, "| did not open:", str(e).splitlines()[0][:120])
+    finally:
+        ctx.close()
+
+
 def main(urls):
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for url in urls:
+            if url.startswith("look:"):  # a shop's website: does it open, what does its rules file say, and which pages speak of offers
+                look(browser, url[5:])
+                continue
             if url.startswith("flyers:"):  # the flyers of one shop of the app, such as flyers:Nesto
                 entry = next(f for f in FLYERS if f["name"].replace(" ", "-") == url[7:])
                 flyers = entry.get("find", find)(browser, entry, BOT)
@@ -60,4 +87,4 @@ def main(urls):
 
 
 if __name__ == "__main__":
-    main([u for u in " ".join(sys.argv[1:]).split() if u.startswith(("https://", "flyers:"))][:15])
+    main([u for u in " ".join(sys.argv[1:]).split() if u.startswith(("https://", "flyers:", "look:https://"))][:60])
