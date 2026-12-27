@@ -4,7 +4,7 @@ Their rules do not allow collecting posts, so nothing is ever read from these si
 shop's own website and are kept in data/social.json, which Claude writes:
   shops   {"the shop's exact name": {"instagram": "https://...", "x": "https://..."}}
   brands  the same for a chain: every shop whose name starts so gets it
-  only    shops with no offers website: [{"shop", "ar", "cat", "links"}]
+  only    shops with no offers website: [{"shop", "ar", "cat", "links", "logo" if it has one}]
 Try a website:  python -m collector.try_shop "social:https://shop.sa/"
 """
 import json, pathlib, re
@@ -44,13 +44,19 @@ def listed():
 
 
 def fill(data, known=None):
+    """data["accounts"]: every shop with an official account, also shops that have no offer in the app today."""
     known = listed() if known is None else known
+    cats, out = {}, {}
+    for o in data.get("offers", []):
+        cats.setdefault(o["shop"], o["cat"])
+    links_of = lambda links: [links[k] for k in ORDER if k in links]
+    for x in known.get("only", []):
+        out[x["shop"]] = {"shop": x["shop"], "ar": x["ar"], "cat": x["cat"], **({"logo": x["logo"]} if x.get("logo") else {}), "links": links_of(x["links"])}
     for name, info in data["shops"].items():
         links = known.get("shops", {}).get(name) or next((v for k, v in known.get("brands", {}).items() if name.startswith(k)), None)
-        info.pop("social", None)
-        if links:
-            info["social"] = {k: links[k] for k in ORDER if k in links}
-    data["accounts"] = [x for x in known.get("only", []) if x["shop"] not in data["shops"]]
+        if links and name not in out:
+            out[name] = {"shop": name, **({"ar": info["ar"]} if info.get("ar") else {}), **({"cat": cats[name]} if name in cats else {}), "links": links_of(links)}
+    data["accounts"] = sorted(out.values(), key=lambda a: a["shop"].lower())
     return data
 
 

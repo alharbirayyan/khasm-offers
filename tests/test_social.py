@@ -13,9 +13,12 @@ class Social(unittest.TestCase):
             self.assertIsNone(a(bad), bad)
 
     def test_fill(self):
-        known = {"shops": {"A": {"x": "2", "instagram": "1"}}, "brands": {"Braira": {"x": "3"}}, "only": [{"shop": "Z"}, {"shop": "A"}]}
-        d = social.fill({"shops": {"A": {}, "Braira Abha": {}, "B": {"social": {}}}}, known)
-        self.assertEqual(list(d["shops"]["A"]["social"]), ["instagram", "x"])
-        self.assertEqual(d["shops"]["Braira Abha"]["social"], {"x": "3"})
-        self.assertNotIn("social", d["shops"]["B"])
-        self.assertEqual(d["accounts"], [{"shop": "Z"}])
+        known = {"shops": {"A": {"x": "2", "instagram": "1"}}, "brands": {"Braira": {"x": "3"}}, "only": [{"shop": "Z", "ar": "z", "cat": "Dining", "links": {"x": "4"}}]}
+        d = social.fill({"offers": [{"shop": "A", "cat": "Grocery"}], "shops": {"A": {"ar": "a"}, "Braira Abha": {}, "B": {}, "Z": {}}}, known)
+        self.assertEqual(d["accounts"], [{"shop": "A", "ar": "a", "cat": "Grocery", "links": ["1", "2"]}, {"shop": "Braira Abha", "links": ["3"]}, {"shop": "Z", "ar": "z", "cat": "Dining", "links": ["4"]}])
+
+    def test_the_list(self):
+        known = social.listed()
+        for links in [*known["shops"].values(), *(x["links"] for x in known["only"])]:
+            for kind, url in links.items():
+                self.assertEqual(social.account(url), (kind, url))

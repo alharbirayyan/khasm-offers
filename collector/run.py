@@ -114,6 +114,7 @@ def main():
     data["perks"] = old.get("perks", [])
     perks.fill(data, now.date().isoformat(), arabic.words())
     data["places"] = cities.for_app()
+    social.fill(data)
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(pack(data), "utf-8")
     print({k: v["count"] for k, v in data["shops"].items()}, "offers saved")
