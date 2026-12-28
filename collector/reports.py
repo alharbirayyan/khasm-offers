@@ -14,7 +14,7 @@ import csv, json, pathlib, re, sys
 from datetime import datetime, timedelta
 
 LIST = pathlib.Path(__file__).resolve().parent.parent / "data" / "reports.json"
-LINE = re.compile(r"1\|([\w.-]{3,160})\|(ended|price|section|photo|other)\|(\d{1,6}(?:\.\d{1,2})?)\Z")
+LINE = re.compile(r"1\|([\w.-]{3,160})\|(ended|price|section|photo|place|other)\|(\d{1,6}(?:\.\d{1,2})?)\Z")
 MOST = 300  # in one reading, so that a flood of rows cannot stop the check
 
 
@@ -89,7 +89,7 @@ def read(text, data, state, now, automatic=()):
         o = known.get(i)
         if not o:
             settle(data, state, i, "gone", stamp)  # it left the app since then
-        elif float(o["now"]) != r["price"] and not {*r["why"]} & {"section", "photo", "other"}:
+        elif float(o["now"]) != r["price"] and not {*r["why"]} & {"section", "photo", "place", "other"}:
             settle(data, state, i, "fixed", stamp)  # the updater has corrected the price since then
         else:
             fresh = o["shop"] in automatic and not o.get("flyer") and datetime.fromisoformat(o["seen"]) > datetime.fromisoformat(r["at"]) - timedelta(minutes=40)
