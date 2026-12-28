@@ -1,6 +1,7 @@
 """Pictures of flyer pages and offer pages for the check by eye, when it has no browser of its own.
 
     python3 -m collector.look ask <flyer>:<page> ... "https://the offer's own page" ...      (20 flyer pages and 30 addresses at most)
+    python3 -m collector.look ask contact:https://the-shop.sa/ ...      (45 websites at most: the addresses that a shop gives on its own contact pages)
 
 GitHub opens them by the same rules as every update: a page that the site does not allow, or that refuses, is left alone.
 This repository is public and the pictures are the shops' own. So they are locked with a key that is made for this one time and never leaves the
@@ -20,6 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO = "alharbirayyan/khasm-offers"
 MOST = 20
 MANY = 30  # addresses
+SITES = 45  # websites whose contact pages are read
 LEAVE = ("othaimmarkets.com", "othaimmarkets.sa", "othaim.com")  # its permission is still to be asked
 
 
@@ -36,6 +38,11 @@ def sort(asked, data, more=frozenset()):
     sites = {u.split("/")[2] for u in urls if u and u.startswith("https://")}
     flyers, pages, count = {}, [], 0
     for a in dict.fromkeys(asked):
+        to = a.removeprefix("contact:")
+        if a != to and to.startswith("https://") and to.split("/")[2] in sites and not to.split("/")[2].endswith(LEAVE):
+            if sum(x.startswith("contact:") for x in pages) < SITES:
+                pages.append(a)
+            continue
         i, _, n = a.rpartition(":")
         if i in known and n.isdigit():
             if count < MOST:
@@ -99,6 +106,62 @@ def offer_page(browser, url, n, out, bot):
         ctx.close()
 
 
+def contact_pages(browser, url, n, out, bot):
+    """What a shop says about how to write to it: its first page and at most four pages called contact, about, privacy or the like."""
+    import re
+    from protego import Protego
+    mail = re.compile(r"[A-Za-z0-9][\w.+-]*@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+    word = re.compile(r"contact|customer.?(care|service)|about|support|help|privacy|terms|partner|اتصل|تواصل|من نحن|خدمة العملاء|الخصوصية|الشروط", re.I)
+    ctx = browser.new_context(user_agent=f"{browser.new_page().evaluate('navigator.userAgent')} {bot}/0.1", locale="en-SA", viewport={"width": 1200, "height": 1000})
+    found, forms, seen = {}, [], []
+    try:
+        home = "/".join(url.split("/")[:3])
+        res = ctx.request.get(home + "/robots.txt", timeout=20000)
+        text = res.text() if res.ok else ""
+        if res.status not in (200, 404, 410):
+            return "not allowed by the site"
+        rules = Protego.parse("" if "<html" in text[:300].lower() else text)
+        site = ".".join(url.split("/")[2].removeprefix("www.").split(".")[-3:])
+        todo = [url]
+        page = ctx.new_page()
+        while todo and len(seen) < 5:
+            u = todo.pop(0)
+            if u in seen or not rules.can_fetch(u, bot):
+                continue
+            seen.append(u)
+            try:
+                res = page.goto(u, wait_until="domcontentloaded", timeout=40000)
+                if not res or not res.ok:
+                    if len(seen) == 1:
+                        return f"refused ({res.status if res else 'no answer'})"
+                    continue
+                page.wait_for_timeout(3500)
+                page.mouse.wheel(0, 30000)
+                page.wait_for_timeout(1500)
+                body = page.inner_text("body")
+                links = page.evaluate("() => [...document.querySelectorAll('a[href]')].map(a => [a.href, (a.innerText || a.title || '').trim().slice(0, 80)])")
+            except Exception:
+                continue
+            for l, _ in links:
+                if l.startswith("mailto:"):
+                    for m in mail.findall(l):
+                        found.setdefault(m.lower(), u)
+            for m in mail.findall(body):
+                found.setdefault(m.lower(), u)
+            if re.search("contact|تواصل|اتصل", u, re.I):
+                forms.append(u)
+            if len(seen) == 1:
+                own = [l.split("#")[0] for l, t in links if l.startswith("https://") and site in l.split("/")[2] and word.search(l.split("//")[1].partition("/")[2] + " " + t)]
+                first = lambda l: 0 if re.search("contact|تواصل|اتصل", l, re.I) else 1 if re.search("about|care|service|support", l, re.I) else 2
+                todo += sorted(dict.fromkeys(own), key=first)[:4]
+        (out / f"page{n}.json").write_text(json.dumps({"site": url, "emails": found, "contact pages": forms, "read": seen}, ensure_ascii=False, indent=1), "utf-8")
+        return "ok"
+    except Exception as e:
+        return "did not open: " + str(e).splitlines()[0][:100]
+    finally:
+        ctx.close()
+
+
 def make():
     """On GitHub: ASK is the list, CERT the one-time lock."""
     from .run import BOT, OUT
@@ -119,13 +182,13 @@ def make():
         from concurrent.futures import ThreadPoolExecutor
         sites = defaultdict(list)
         for n, u in enumerate(urls, 1):
-            sites[u.split("/")[2]].append((n, u))
+            sites[u.removeprefix("contact:").split("/")[2]].append((n, u))
 
         def site(l):  # one page of a site at a time, some sites at once
             from playwright.sync_api import sync_playwright
             with sync_playwright() as p:
                 b = p.chromium.launch()
-                return {u: offer_page(b, u, n, out, BOT) + f" | page{n}" for n, u in l}
+                return {u: (contact_pages(b, u[8:], n, out, BOT) if u.startswith("contact:") else offer_page(b, u, n, out, BOT)) + f" | page{n}" for n, u in l}
         with ThreadPoolExecutor(4) as pool:
             for r in pool.map(site, sites.values()):
                 said.update(r)
@@ -168,7 +231,7 @@ def ask(asked):
     run("openssl", "req", "-x509", "-newkey", "rsa:3072", "-nodes", "-days", "2", "-subj", "/CN=look", "-keyout", str(key), "-out", str(cert))
     want = [f"{i}:{n}" for i, l in flyers.items() for n in l] + urls
     run("gh", "workflow", "run", "look.yml", "-R", REPO, "--ref", "main", "-f", "ask=" + json.dumps(want), "-f", "cert=" + base64.b64encode(cert.read_bytes()).decode(), "-f", "name=" + out.name)
-    end, job = time.time() + 540, None
+    end, job = time.time() + 840, None
     while time.time() < end:
         time.sleep(10)
         job = next((r for r in json.loads(run("gh", "run", "list", "-R", REPO, "-w", "look.yml", "-L", "10", "--json", "databaseId,displayTitle,status,conclusion")) if out.name in r["displayTitle"]), None)
