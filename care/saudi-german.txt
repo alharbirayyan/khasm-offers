@@ -51,6 +51,19 @@ Breast cancer check, both sides|599||https://dammam.saudigermanhealth.com/en/off
 Breast cancer check, one side|550||https://dammam.saudigermanhealth.com/en/offer/breast-cancer-detection-unilateral
 Hernia surgery|8888||https://dammam.saudigermanhealth.com/en/offer/inguinal-umbilical-or-femoral-hernia
 Hernia surgery, laparoscopic|12999||https://dammam.saudigermanhealth.com/en/offer/laparascopic-hernia
+Dental check-up and teeth cleaning|120||https://dammam.saudigermanhealth.com/en/offer/dental-scaling-0
+Teeth cleaning and whitening|555||https://dammam.saudigermanhealth.com/en/offer/dental-scaling-whitening-0
+Hair removal, full body without back and belly|190||https://dammam.saudigermanhealth.com/en/offer/full-body-hair-removal-without-back-abdomen
+Hair removal, body without back and belly, 3 sessions and a doctor visit|526||https://dammam.saudigermanhealth.com/en/offer/3-sessions-full-body-hair-removal-smooth-skin
+4D pregnancy ultrasound with doctor visit|599||https://dammam.saudigermanhealth.com/en/offer/4d-ultrasound-now-discounted-price
+Cataract surgery|9000||https://dammam.saudigermanhealth.com/en/offer/cataract-extraction
+Gastric sleeve surgery|11999||https://dammam.saudigermanhealth.com/en/offer/gastric-sleeve-surgery
+Normal delivery|5500||https://dammam.saudigermanhealth.com/en/offer/normal-delivery-4
+General check-up|299||https://dammam.saudigermanhealth.com/en/offer/general-check-0
+Vitamin D check-up|249||https://dammam.saudigermanhealth.com/en/offer/vitamin-d-check
+Thyroid check-up|299||https://dammam.saudigermanhealth.com/en/offer/thyroid-dysfunction-check
+Diabetes check-up|550||https://dammam.saudigermanhealth.com/en/offer/diabetes-check
+Children's general check-up package|399||https://dammam.saudigermanhealth.com/en/offer/pediatric-general-check-package-0
 @Saudi German Hospital|Health care|Riyadh|https://riyadh.saudigermanhealth.com/en/offers||
 Repeat cesarean delivery|12999||https://riyadh.saudigermanhealth.com/en/offer/repeated-caesarian-delivery-1
 Delivery with epidural|7799||https://riyadh.saudigermanhealth.com/en/offer/delivery-epidural-anesthesia-0
