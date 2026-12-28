@@ -1,0 +1,4 @@
+# Shops whose own website names their cities but gives no map link. The app shows these cities without a map button, and no other city.
+# Shop|cities, separated by commas|the page that says so|day it was looked at
+Electroon|Jeddah|https://electroon.sa/|2026-12-28
+Aziz Jewelry|Riyadh,Dammam|https://azizjewelry.com/|2026-12-28

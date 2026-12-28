@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "branches.json"
 HAND = ROOT / "care" / "branches.txt"
+ONLY = ROOT / "care" / "branch-cities.txt"
 LEFT = ROOT / "care" / "branches-out.txt"
 LOG = ROOT / "care" / "branch-log.txt"
 RIYADH = timezone(timedelta(hours=3))
@@ -420,6 +421,19 @@ def hand():
     return out
 
 
+def only():
+    """care/branch-cities.txt: the cities of shops that give no map link."""
+    out = {}
+    for n, line in enumerate(ONLY.read_text("utf-8").splitlines() if ONLY.exists() else [], 1):
+        if line.strip() and not line.startswith("#"):
+            c = [x.strip() for x in line.split("|")]
+            towns = [city_in(x, True) for x in c[1].split(",")] if len(c) == 4 else [None]
+            if None in towns or not c[2].startswith("https://"):
+                raise ValueError(f"care/branch-cities.txt, line {n}: {line[:80]}")
+            out[c[0]] = towns
+    return out
+
+
 # Where each city is (from GeoNames; small towns by hand). Only to check a shop's point against the city it names.
 CENTRE = {"Abha": (18.22, 42.51), "Abqaiq": (25.93, 49.67), "Abu Arish": (16.97, 42.83), "Ad Darb": (17.72, 42.25), "Afif": (23.91, 42.92), "Ahad Rafidah": (18.21, 42.84), "Al Aflaj": (22.28, 46.73), "Al Ahsa": (25.36, 49.59), "Al Badai": (25.98, 43.73), "Al Baha": (20.01, 41.47), "Al Bukayriyah": (26.14, 43.66), "Al Dawadmi": (24.51, 44.39), "Al Dilam": (23.99, 47.16), "Al Jumum": (21.62, 39.7), "Al Khafji": (28.44, 48.49), "Al Kharj": (24.16, 47.33), "Al Khobar": (26.28, 50.21), "Al Khurmah": (21.91, 42.05), "Al Lith": (20.15, 40.27), "Al Mahd": (23.49, 40.86), "Al Majaridah": (19.12, 41.91), "Al Majmaah": (25.91, 45.36), "Al Makhwah": (19.77, 41.43), "Al Mithnab": (25.86, 44.22), "Al Muzahimiyah": (24.47, 46.27), "Al Qunfudhah": (19.13, 41.08), "Al Qurayyat": (31.33, 37.34), "Al Quwayiyah": (24.05, 45.27), "Al Rass": (25.87, 43.5), "Al Wajh": (26.25, 36.45), "Al Zulfi": (26.3, 44.82), "AlUla": (26.61, 37.92), "An Namas": (19.15, 42.12), "An Nuayriyah": (27.47, 48.49), "Arar": (30.98, 41.04), "As Sulayyil": (20.46, 45.58), "Badr": (23.78, 38.79), "Bahrah": (21.4, 39.46), "Baish": (17.37, 42.54), "Baljurashi": (19.86, 41.57), "Bariq": (18.93, 41.93), "Bisha": (20, 42.61), "Buraidah": (26.33, 43.97), "Dammam": (26.43, 50.1), "Dhahran": (26.29, 50.11), "Dhahran Al Janub": (17.67, 43.51), "Diriyah": (24.74, 46.57), "Duba": (27.35, 35.69), "Dumat Al Jandal": (29.81, 39.87), "Farasan": (16.7, 42.12), "Hafr Al Batin": (28.43, 45.97), "Hail": (27.52, 41.69), "Haql": (29.29, 34.94), "Hotat Bani Tamim": (23.52, 46.84), "Huraymila": (25.13, 46.12), "Jazan": (16.89, 42.55), "Jeddah": (21.49, 39.19), "Jubail": (27.02, 49.62), "Khamis Mushait": (18.3, 42.73), "Khaybar": (25.69, 39.29), "Khulais": (22.15, 39.33), "King Abdullah Economic City": (22.4, 39.09), "Madinah": (24.47, 39.61), "Makkah": (21.43, 39.83), "Marat": (25.07, 45.46), "Muhayil Asir": (18.55, 42.05), "NEOM": (28, 35.2), "Najran": (17.49, 44.13), "Qatif": (26.57, 50.01), "Rabigh": (22.8, 39.03), "Rafha": (29.63, 43.5), "Ranyah": (21.25, 42.85), "Ras Tanura": (26.71, 50.06), "Riyadh": (24.69, 46.72), "Rumah": (25.56, 47.16), "Sabya": (17.15, 42.63), "Safwa": (26.65, 49.96), "Saihat": (26.48, 50.05), "Sajir": (25.18, 44.6), "Sakaka": (29.97, 40.21), "Samtah": (16.6, 42.94), "Sarat Abidah": (18.17, 43), "Shaqra": (25.25, 45.25), "Sharurah": (17.49, 47.11), "Tabarjal": (30.5, 38.22), "Tabuk": (28.4, 36.57), "Taif": (21.27, 40.42), "Tanomah": (27.1, 44.13), "Tathlith": (19.53, 43.5), "Tayma": (27.63, 38.55), "Thuwal": (22.28, 39.1), "Turaif": (31.67, 38.66), "Umluj": (25.02, 37.27), "Unaizah": (26.09, 43.96), "Wadi Al Dawasir": (20.49, 44.8), "Yanbu": (24.09, 38.06)}
 
@@ -538,7 +552,7 @@ def merge(old, found, asked, now):
             shops[s] = {"from": SOURCES[s][0][0], "seen": now, "list": new}
     notes += malls(shops)
     kept = [n for n in old.get("notes", []) if n.split(":")[0] not in asked and n.split(":")[0] in shops]
-    return {"updated": now, "shops": dict(sorted(shops.items())), "notes": sorted({*kept, *notes})}
+    return {"updated": now, "shops": dict(sorted(shops.items())), "only": {s: c for s, c in only().items() if s not in shops}, "notes": sorted({*kept, *notes})}
 
 
 def save(data):
@@ -589,7 +603,7 @@ def todo(n):
         print("Not read for 9 days:", ", ".join(late))
     print("\nNotes of the last reading:")
     print("\n".join(x for x in data["notes"] if "no branches" in x or "The old list stays" in x) or "none")
-    new = [s for s in live if s not in data["shops"] and s not in log]
+    new = [s for s in live if s not in data["shops"] and s not in data.get("only", {}) and s not in log]
     print("\nShops with offers, no list and not looked at yet:", ", ".join(sorted(new, key=lambda s: -live[s])[:n * 2]) or "none")
     print("\nCompare these with the shop's own page:")
     for s in sorted((s for s in data["shops"] if live[s]), key=lambda s: (log.get(s, ""), -live[s]))[:n]:
