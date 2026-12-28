@@ -68,7 +68,10 @@ SOURCES = {
     "Toyota Abdul Latif Jameel": (["https://www.toyota.com.sa/en/find-a-center"], "toyota"),
     "Haval and Tank ADMC": (["https://www.haval.com.sa/locations"], "haval"),
     "Suzuki Najeeb Auto": (["https://www.suzukinajeebauto.com/our-locations"], "links"),
-    "Arabian Oud": (["https://sa.arabianoud.com/ar"], "links"),
+    "Arabian Oud": (["https://sa.arabianoud.com/en/find-store/page-55501949", "https://sa.arabianoud.com/en/find-store"], "links"),
+    "Panda": (["https://www.panda.com.sa/en/store-locate"], "links"),
+    "Nahdi Pharmacy": (["https://www.nahdionline.com/en-sa/locator"], "links"),
+    "Carrefour": (["https://www.carrefourksa.com/mafsau/en/n/c/clp_carrefour-store-finder-ksa"], "links"),
 }
 
 # Websites of other shops in the app, only to look for a page with their branches (python -m collector.look ask branches:https://...)
