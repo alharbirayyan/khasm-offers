@@ -1,6 +1,6 @@
 """Pictures of flyer pages and offer pages for the check by eye, when it has no browser of its own.
 
-    python3 -m collector.look ask <flyer>:<page> ... "https://the offer's own page" ...      (20 at most)
+    python3 -m collector.look ask <flyer>:<page> ... "https://the offer's own page" ...      (20 flyer pages and 30 addresses at most)
 
 GitHub opens them by the same rules as every update: a page that the site does not allow, or that refuses, is left alone.
 This repository is public and the pictures are the shops' own. So they are locked with a key that is made for this one time and never leaves the
@@ -19,19 +19,30 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO = "alharbirayyan/khasm-offers"
 MOST = 20
+MANY = 30  # addresses
 LEAVE = ("othaimmarkets.com", "othaimmarkets.sa", "othaim.com")  # its permission is still to be asked
 
 
-def sort(asked, data):
-    """Only what is in the app's own data: ({flyer: pages}, addresses)."""
-    known, urls = {f["id"] for f in data["flyers"]}, {o.get("url") for o in data["offers"]}
-    flyers, pages = {}, []
-    for a in list(dict.fromkeys(asked))[:MOST]:
+def sources():
+    """The public pages that care/README.md and the care files name."""
+    import re
+    texts = [(ROOT / "care/README.md").read_text("utf-8"), *(p.read_text("utf-8") for p in (ROOT / "care").glob("*.txt"))]
+    return {u.rstrip(".,;:)") for t in texts for u in re.findall(r"https://[^\s|`\"<>]+", t)}
+
+
+def sort(asked, data, more=frozenset()):
+    """Only what is in the app's own data or its list of sources: ({flyer: pages}, addresses)."""
+    known, urls = {f["id"] for f in data["flyers"]}, {o.get("url") for o in data["offers"]} | {f.get("url") for f in data["flyers"]} | set(more)
+    flyers, pages, count = {}, [], 0
+    for a in dict.fromkeys(asked):
         i, _, n = a.rpartition(":")
         if i in known and n.isdigit():
-            flyers.setdefault(i, []).append(int(n))
+            if count < MOST:
+                flyers.setdefault(i, []).append(int(n))
+                count += 1
         elif a.startswith("https://") and a in urls and not a.split("/")[2].endswith(LEAVE):
-            pages.append(a)
+            if len(pages) < MANY:
+                pages.append(a)
         else:
             print("not in the app's data:", a[:200])
     return flyers, pages
@@ -64,7 +75,14 @@ def offer_page(browser, url, n, out, bot):
         if not res or not res.ok:
             return f"refused ({res.status if res else 'no answer'})"
         page.wait_for_timeout(5000)
-        page.screenshot(path=str(out / f"page{n}.jpg"), type="jpeg", quality=85)
+        for _ in range(6):  # lists that load on the way down
+            page.mouse.wheel(0, 1500)
+            page.wait_for_timeout(500)
+        page.evaluate("scrollTo(0, 0)")
+        page.wait_for_timeout(500)
+        tall = min(6000, page.evaluate("document.documentElement.scrollHeight"))
+        page.screenshot(path=str(out / f"page{n}.jpg"), type="jpeg", quality=70, full_page=True, clip={"x": 0, "y": 0, "width": 1200, "height": max(tall, 700)})
+        links = page.evaluate(r"""() => { const seen = {}; for (const a of document.querySelectorAll('a[href^="http"], a[href^="/"]')) { const t = a.innerText.trim().replace(/\s+/g, ' ').slice(0, 160); if (t.length > 3 && !seen[a.href]) seen[a.href] = t; } return Object.entries(seen).slice(0, 250); }""")
         pics = page.evaluate(r"""() => { const out = []; const add = (e, address, size) => { const b = e.getBoundingClientRect();
             if (/^https:/.test(address) && b.width > 90 && b.height > 60 && !out.some(o => o.address === address)) out.push({address, alt: e.alt || '', size, at: [b.x, b.y, b.width, b.height].map(Math.round)}); };
             for (const e of document.querySelectorAll('body *')) {
@@ -72,7 +90,7 @@ def offer_page(browser, url, n, out, bot):
                 else { const m = getComputedStyle(e).backgroundImage.match(/url\("?(.*?)"?\)/); if (m) add(e, m[1], null); } }
             return out.slice(0, 25); }""")
         share = page.evaluate("() => (document.querySelector('meta[property=\"og:image\"]') || {}).content || ''")
-        (out / f"page{n}.json").write_text(json.dumps({"page": url, "opened": page.url, "title": page.title(), "text": " ".join(page.inner_text("body").split())[:3000], "share picture": share, "pictures": pics}, ensure_ascii=False, indent=1), "utf-8")
+        (out / f"page{n}.json").write_text(json.dumps({"page": url, "opened": page.url, "title": page.title(), "text": " ".join(page.inner_text("body").split())[:40000], "links": links, "share picture": share, "pictures": pics}, ensure_ascii=False, indent=1), "utf-8")
         return "ok"
     except Exception as e:
         return "did not open: " + str(e).splitlines()[0][:100]
@@ -84,7 +102,7 @@ def make():
     """On GitHub: ASK is the list, CERT the one-time lock."""
     from .run import BOT, OUT
     data = json.loads(OUT.read_text("utf-8"))
-    flyers, urls = sort(json.loads(os.environ["ASK"]), data)
+    flyers, urls = sort(json.loads(os.environ["ASK"]), data, sources())
     out = pathlib.Path("look-pictures")
     out.mkdir()
     said = {}
@@ -96,11 +114,20 @@ def make():
             except Exception as e:
                 said.update({f"{f['id']}:{n}": "did not open: " + str(e)[:100] for n in flyers[f["id"]]})
     if urls:
-        from playwright.sync_api import sync_playwright
-        with sync_playwright() as p:
-            b = p.chromium.launch()
-            for n, u in enumerate(urls, 1):
-                said[u] = offer_page(b, u, n, out, BOT) + f" | page{n}"
+        from collections import defaultdict
+        from concurrent.futures import ThreadPoolExecutor
+        sites = defaultdict(list)
+        for n, u in enumerate(urls, 1):
+            sites[u.split("/")[2]].append((n, u))
+
+        def site(l):  # one page of a site at a time, some sites at once
+            from playwright.sync_api import sync_playwright
+            with sync_playwright() as p:
+                b = p.chromium.launch()
+                return {u: offer_page(b, u, n, out, BOT) + f" | page{n}" for n, u in l}
+        with ThreadPoolExecutor(4) as pool:
+            for r in pool.map(site, sites.values()):
+                said.update(r)
     (out / "result.json").write_text(json.dumps(said, ensure_ascii=False, indent=1), "utf-8")
     with zipfile.ZipFile("look.zip", "w") as z:
         for q in sorted(out.iterdir()):
@@ -130,7 +157,7 @@ def draw(out, flyers):
 
 
 def ask(asked):
-    flyers, urls = sort(asked, json.loads((ROOT / "data/offers.json").read_text("utf-8")))
+    flyers, urls = sort(asked, json.loads((ROOT / "data/offers.json").read_text("utf-8")), sources())
     if not flyers and not urls:
         sys.exit("nothing to look at")
     run = lambda *a, **k: subprocess.run(a, check=True, capture_output=True, text=True, **k).stdout
