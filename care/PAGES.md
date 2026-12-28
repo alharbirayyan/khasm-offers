@@ -36,7 +36,7 @@ At most 30 addresses in one command, and only pages of websites that are already
 
 ## These refuse GitHub
 
-Leave them in a run without the user. In a chat where the user answers, they can be opened with WebFetch after an approval. Single offers of Motory open, its list does not.
+The user's rule of 28 December 2026: what needs no permission is done by itself in every run. What needs the user's permission waits until the user writes "check now" in the chat of that run. So leave these pages in the run itself, and say at the end how many offers wait. After "check now", open them with WebFetch, which asks the user: first the lists whose offers were seen longest ago, then the own pages of offers that changed or are new, and offers of these sites that somebody reported (`python3 -m collector.check todo 40 every` also lists single offers). Compare them with their care file, save as always, and say what was checked and what is left. If the user does not approve, stop. Never open them in another way. Single offers of Motory open through GitHub, its list does not.
 
 - https://refine.sa/
 - https://www.flyadeal.com/flights/en-sa/
