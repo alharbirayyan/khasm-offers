@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "Khasm collector"
           git config user.email "actions@users.noreply.github.com"
-          git add data/offers.json
+          git add data/offers.json data/news.json data/news-prices.json
           git diff --cached --quiet && exit 0
           cp data/offers.json /tmp/mine.json
           git commit -m "Update offers"
@@ -43,6 +43,7 @@ jobs:
             git push && exit 0
             git fetch origin main && git reset --hard origin/main   # the check of clinics and salons saved first
             python -m collector.join /tmp/mine.json
-            git add data/offers.json && git commit -m "Update offers"
+            python -m collector.news
+            git add data/offers.json data/news.json data/news-prices.json && git commit -m "Update offers"
           done
           git push

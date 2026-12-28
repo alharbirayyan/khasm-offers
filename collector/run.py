@@ -122,6 +122,11 @@ def main():
     data["places"] = cities.for_app()
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(pack(data), "utf-8")
+    try:
+        from . import news
+        news.save(data, json.loads(read.read_text("utf-8")) if read.exists() else {}, OUT.parent, now)
+    except Exception as e:  # the offers are saved in any case
+        print(f"the news for phones was not made: {e}")
     print({k: v["count"] for k, v in data["shops"].items()}, "offers saved")
     if not any(found.values()) and not any(flyers.values()):
         sys.exit("No shop could be read this time. The earlier offers were kept.")

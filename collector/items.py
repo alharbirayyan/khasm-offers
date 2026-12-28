@@ -1421,6 +1421,8 @@ def main(argv):
         if flyer_days(data["flyers"], have):
             from .run import pack
             OUT.write_text(pack(data), "utf-8")
+        from . import news
+        news.save(data, have, OUT.parent)
 
 
 if __name__ == "__main__":
