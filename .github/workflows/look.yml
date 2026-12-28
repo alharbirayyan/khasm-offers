@@ -1,0 +1,25 @@
+name: Look at pages
+run-name: "Look at pages ${{ inputs.name }}"
+on:
+  workflow_dispatch:
+    inputs:
+      ask: {description: "The pages (made by python3 -m collector.look ask)", required: true}
+      cert: {description: "The one-time lock", required: true}
+      name: {description: "Name of this look", required: true}
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt -r requirements-reader.txt
+      - if: contains(inputs.ask, 'https://')
+        run: playwright install --with-deps chromium
+      - env: {ASK: "${{ inputs.ask }}", CERT: "${{ inputs.cert }}"}
+        run: python -m collector.look make
+      - uses: actions/upload-artifact@v4
+        with: {name: look, path: look.locked, retention-days: 1}

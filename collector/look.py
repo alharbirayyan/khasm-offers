@@ -1,0 +1,159 @@
+"""Pictures of flyer pages and offer pages for the check by eye, when it has no browser of its own.
+
+    python3 -m collector.look ask <flyer>:<page> ... "https://the offer's own page" ...      (30 at most)
+
+GitHub opens them by the same rules as every update: a page that the site does not allow, or that refuses, is left alone.
+This repository is public and the pictures are the shops' own. So they are locked with a key that is made for this one time and never leaves the
+place that asked. Only that place can open them, and GitHub deletes the locked file after a day. Nothing of them is written in the log or the repository.
+"""
+import base64
+import json
+import os
+import pathlib
+import subprocess
+import sys
+import time
+import uuid
+import zipfile
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+REPO = "alharbirayyan/khasm-offers"
+MOST = 30
+
+
+def sort(asked, data):
+    """Only what is in the app's own data: ({flyer: pages}, addresses)."""
+    known, urls = {f["id"] for f in data["flyers"]}, {o.get("url") for o in data["offers"]}
+    flyers, pages = {}, []
+    for a in list(dict.fromkeys(asked))[:MOST]:
+        i, _, n = a.rpartition(":")
+        if i in known and n.isdigit():
+            flyers.setdefault(i, []).append(int(n))
+        elif a.startswith("https://") and a in urls:
+            pages.append(a)
+        else:
+            print("not in the app's data:", a[:200])
+    return flyers, pages
+
+
+def flyer_pages(f, numbers, out, bot):
+    import cv2
+    from .areas import pages
+    for n, im in enumerate(pages(f, bot, {}, 2000, set(numbers)), 1):
+        if im is None or n not in numbers:
+            continue
+        h, w = im.shape[:2]
+        save = lambda name, p: cv2.imwrite(str(out / f"{f['id']}_{n}_{name}.jpg"), p, [cv2.IMWRITE_JPEG_QUALITY, 88])
+        save("whole", cv2.resize(im, (1000, round(h * 1000 / w)), interpolation=cv2.INTER_AREA))
+        for k in range(3):  # three sharp parts, one under the other, each a little over the next
+            save(f"part{k + 1}", im[max(0, round(h * (k / 3 - .03))):round(h * ((k + 1) / 3 + .03))])
+        yield n
+
+
+def offer_page(browser, url, n, out, bot):
+    from protego import Protego
+    ctx = browser.new_context(user_agent=f"{browser.new_page().evaluate('navigator.userAgent')} {bot}/0.1", locale="en-SA", viewport={"width": 1200, "height": 1000})
+    try:
+        res = ctx.request.get("/".join(url.split("/")[:3]) + "/robots.txt", timeout=20000)
+        text = res.text() if res.ok else ""
+        if res.status not in (200, 404, 410) or not Protego.parse("" if "<html" in text[:300].lower() else text).can_fetch(url, bot):
+            return "not allowed by the site"
+        page = ctx.new_page()
+        res = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+        if not res or not res.ok:
+            return f"refused ({res.status if res else 'no answer'})"
+        page.wait_for_timeout(5000)
+        page.screenshot(path=str(out / f"page{n}.jpg"), type="jpeg", quality=85)
+        pics = page.evaluate("""() => [...document.querySelectorAll('img')].filter(e => e.naturalWidth > 150 && e.naturalHeight > 100).slice(0, 25).map(e => {
+            const b = e.getBoundingClientRect(); return {address: e.currentSrc || e.src, alt: e.alt || '', size: [e.naturalWidth, e.naturalHeight], at: [Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)]}; })""")
+        share = page.evaluate("() => (document.querySelector('meta[property=\"og:image\"]') || {}).content || ''")
+        (out / f"page{n}.json").write_text(json.dumps({"page": url, "opened": page.url, "title": page.title(), "text": " ".join(page.inner_text("body").split())[:3000], "share picture": share, "pictures": pics}, ensure_ascii=False, indent=1), "utf-8")
+        return "ok"
+    except Exception as e:
+        return "did not open: " + str(e).splitlines()[0][:100]
+    finally:
+        ctx.close()
+
+
+def make():
+    """On GitHub: ASK is the list, CERT the one-time lock."""
+    from .run import BOT, OUT
+    data = json.loads(OUT.read_text("utf-8"))
+    flyers, urls = sort(json.loads(os.environ["ASK"]), data)
+    out = pathlib.Path("look-pictures")
+    out.mkdir()
+    said = {}
+    for f in data["flyers"]:
+        if f["id"] in flyers:
+            try:
+                done = set(flyer_pages(f, flyers[f["id"]], out, BOT))
+                said.update({f"{f['id']}:{n}": "ok" if n in done else "no such page" for n in flyers[f["id"]]})
+            except Exception as e:
+                said.update({f"{f['id']}:{n}": "did not open: " + str(e)[:100] for n in flyers[f["id"]]})
+    if urls:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            for n, u in enumerate(urls, 1):
+                said[u] = offer_page(b, u, n, out, BOT) + f" | page{n}"
+    (out / "result.json").write_text(json.dumps(said, ensure_ascii=False, indent=1), "utf-8")
+    with zipfile.ZipFile("look.zip", "w") as z:
+        for q in sorted(out.iterdir()):
+            z.write(q, q.name)
+    pathlib.Path("look.pem").write_bytes(base64.b64decode(os.environ["CERT"]))
+    subprocess.run(["openssl", "cms", "-encrypt", "-binary", "-aes256", "-outform", "DER", "-in", "look.zip", "-out", "look.locked", "look.pem"], check=True)
+    print(sum(v.startswith("ok") for v in said.values()), "of", len(said), "opened")
+
+
+def draw(out, flyers):
+    """The places that the app has now, drawn on the whole page, with numbers as in the printed list."""
+    from PIL import Image, ImageDraw
+    have = json.loads((ROOT / "data/items.json").read_text("utf-8"))
+    for i, pages in flyers.items():
+        for n in pages:
+            p = out / f"{i}_{n}_whole.jpg"
+            if not p.exists():
+                continue
+            im = Image.open(p).convert("RGB")
+            g, (w, h) = ImageDraw.Draw(im), im.size
+            for x, y, bw, bh, *_ in sorted(have.get(i, {}).get("pages", {}).get(str(n), []), key=lambda r: (round(r[1], 1), r[0])):
+                g.rectangle((x * w + 3, y * h + 3, (x + bw) * w - 3, (y + bh) * h - 3), outline=(255, 0, 200), width=4)
+            for k in range(1, 10):  # a ruler
+                g.text((2, k * h / 10 - 6), f"{k / 10:.1f} -", fill=(255, 0, 0))
+                g.text((k * w / 10 - 8, 2), f"{k / 10:.1f}", fill=(255, 0, 0))
+            im.save(out / f"{i}_{n}_places.jpg", quality=88)
+
+
+def ask(asked):
+    flyers, urls = sort(asked, json.loads((ROOT / "data/offers.json").read_text("utf-8")))
+    if not flyers and not urls:
+        sys.exit("nothing to look at")
+    run = lambda *a, **k: subprocess.run(a, check=True, capture_output=True, text=True, **k).stdout
+    out = pathlib.Path("/tmp/khasm-look") / uuid.uuid4().hex[:8]
+    out.mkdir(parents=True)
+    key, cert = out / "key.pem", out / "cert.pem"
+    run("openssl", "req", "-x509", "-newkey", "rsa:3072", "-nodes", "-days", "2", "-subj", "/CN=look", "-keyout", str(key), "-out", str(cert))
+    want = [f"{i}:{n}" for i, l in flyers.items() for n in l] + urls
+    run("gh", "workflow", "run", "look.yml", "-R", REPO, "--ref", "main", "-f", "ask=" + json.dumps(want), "-f", "cert=" + base64.b64encode(cert.read_bytes()).decode(), "-f", "name=" + out.name)
+    end, job = time.time() + 540, None
+    while time.time() < end:
+        time.sleep(10)
+        job = next((r for r in json.loads(run("gh", "run", "list", "-R", REPO, "-w", "look.yml", "-L", "10", "--json", "databaseId,displayTitle,status,conclusion")) if out.name in r["displayTitle"]), None)
+        if job and job["status"] == "completed":
+            break
+    if not job or job["conclusion"] != "success":
+        sys.exit(f"GitHub could not make the pictures: {job}")
+    run("gh", "run", "download", str(job["databaseId"]), "-R", REPO, "-n", "look", "-D", str(out))
+    run("openssl", "cms", "-decrypt", "-binary", "-inform", "DER", "-in", str(out / "look.locked"), "-inkey", str(key), "-recip", str(cert), "-out", str(out / "look.zip"))
+    with zipfile.ZipFile(out / "look.zip") as z:
+        z.extractall(out)
+    for p in (key, cert, out / "look.locked", out / "look.zip"):
+        p.unlink()
+    draw(out, flyers)
+    print((out / "result.json").read_text("utf-8"))
+    print("The pictures are here:", out)
+    print("\n".join(sorted(p.name for p in out.iterdir())))
+
+
+if __name__ == "__main__":
+    make() if sys.argv[1] == "make" else ask(sys.argv[2:])
