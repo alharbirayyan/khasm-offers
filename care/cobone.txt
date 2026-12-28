@@ -1,33 +1,50 @@
 @Solmolo Home Spa|Lady care|Riyadh|https://www.cobone.com/en/deals/beauty-spa-riyadh||Voucher sold by Cobone
-Ladies home massage|269|320|https://www.cobone.com/en/deals/beauty-spa-riyadh/1-ladies-massage-solmolo-home-spa/224741
+Home massage for women, relaxation, 60 minutes|269|320|https://www.cobone.com/en/deals/beauty-spa-riyadh/1-ladies-massage-solmolo-home-spa/224741
+Home massage for women, Swedish or Thai, 60 minutes|299|360|https://www.cobone.com/en/deals/beauty-spa-riyadh/1-ladies-massage-solmolo-home-spa/224741
+Home massage for women, hot stones, 60 minutes|349|430|https://www.cobone.com/en/deals/beauty-spa-riyadh/1-ladies-massage-solmolo-home-spa/224741
 @Magic Care Spa|Lady care|Riyadh|https://www.cobone.com/en/deals/beauty-spa-riyadh||Voucher sold by Cobone
 Beauty and care packages|99|250|https://www.cobone.com/en/deals/beauty-spa-riyadh/1-massage-bath-hair-manicure-magic-care/159588
-Home massage and care packages|199|299|https://www.cobone.com/en/deals/beauty-spa-riyadh/1-home-massage-magic-care/224266
+Home massage, 50 minutes, with manicure|199|299|https://www.cobone.com/en/deals/beauty-spa-riyadh/1-home-massage-magic-care/224266|2026-12-31
 @Anaml Joud Salon|Lady care|Riyadh|https://www.cobone.com/en/deals/beauty-spa-riyadh||Voucher sold by Cobone
-Massage, manicure and pedicure|59|100|https://www.cobone.com/en/deals/beauty-spa-riyadh/hand-foot-pedicure-at-anaml-joud-salon/202731
+Manicure and pedicure with colour and paraffin wax|59|100|https://www.cobone.com/en/deals/beauty-spa-riyadh/hand-foot-pedicure-at-anaml-joud-salon/202731
+Manicure, pedicure and 50 minute massage|149|240|https://www.cobone.com/en/deals/beauty-spa-riyadh/hand-foot-pedicure-at-anaml-joud-salon/202731
 5 beauty services|99|220|https://www.cobone.com/en/deals/beauty-spa-riyadh/5-beauty-services-anaml-joud-salon/220145
 @Jo Spa|Lady care|Riyadh|https://www.cobone.com/en/deals/beauty-spa-riyadh||Voucher sold by Cobone
-Massage session|245|275|https://www.cobone.com/en/deals/beauty-spa-riyadh/1-reflexology-massage-jo-spa/160741
+Reflexology massage, 45 minutes|245|275|https://www.cobone.com/en/deals/beauty-spa-riyadh/1-reflexology-massage-jo-spa/160741
+Aromatherapy massage, 45 minutes|378|420|https://www.cobone.com/en/deals/beauty-spa-riyadh/1-reflexology-massage-jo-spa/160741
+Hot stone or bamboo massage, 45 minutes|432|480|https://www.cobone.com/en/deals/beauty-spa-riyadh/1-reflexology-massage-jo-spa/160741
 @Pauldevartens Beauty|Lady care|Riyadh|https://www.cobone.com/en/deals/beauty-spa-riyadh||Voucher sold by Cobone
-Facial and skin care at home|159|250|https://www.cobone.com/en/deals/beauty-spa-riyadh/1-home-service-hydrafacial-deep-cleansingmaskpaul/218675
+Classic facial cleaning at home|159|250|https://www.cobone.com/en/deals/beauty-spa-riyadh/1-home-service-hydrafacial-deep-cleansingmaskpaul/218675
+Skin hydration session at home|195|300|https://www.cobone.com/en/deals/beauty-spa-riyadh/1-home-service-hydrafacial-deep-cleansingmaskpaul/218675
+Deep facial cleaning with HydraFacial at home|319|612|https://www.cobone.com/en/deals/beauty-spa-riyadh/1-home-service-hydrafacial-deep-cleansingmaskpaul/218675
 @Lamsat Zamank Salon|Lady care|Jeddah|https://www.cobone.com/en/deals/beauty-spa-jeddah||Voucher sold by Cobone
-Japanese massage for women|99|300|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lamsat-zamank-ladies/222535
+Japanese massage for women, 30 minutes|99|300|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lamsat-zamank-ladies/222535
+Japanese hot stone and relaxation massage, 60 minutes|189|599|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lamsat-zamank-ladies/222535
 4-in-1 beauty package|99|499|https://www.cobone.com/en/deals/beauty-spa-jeddah/4-in-1-beauty-package-lamsat-zamank/222548
-Moroccan bath, mask and massage|90|200|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-moroccan-bath-mask-massage-lamsat-zamank/222530
-Hair and nail care|69|250|https://www.cobone.com/en/deals/beauty-spa-jeddah/lamsat-zamank-hair-nail-trio/222537
+Moroccan bath|90|200|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-moroccan-bath-mask-massage-lamsat-zamank/222530
+Moroccan bath with body mask|189|399|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-moroccan-bath-mask-massage-lamsat-zamank/222530
+Moroccan bath with 30 minute massage|195|499|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-moroccan-bath-mask-massage-lamsat-zamank/222530
+Hair trim and blow-dry|69|250|https://www.cobone.com/en/deals/beauty-spa-jeddah/lamsat-zamank-hair-nail-trio/222537
+Hair care with manicure and pedicure|159|600|https://www.cobone.com/en/deals/beauty-spa-jeddah/lamsat-zamank-hair-nail-trio/222537
+Hair highlights, full or half|189|899|https://www.cobone.com/en/deals/beauty-spa-jeddah/lamsat-zamank-hair-nail-trio/222537
 @Ezdan Salon|Lady care|Jeddah|https://www.cobone.com/en/deals/beauty-spa-jeddah||Voucher sold by Cobone
 45 minute relaxation massage|99|150|https://www.cobone.com/en/deals/beauty-spa-jeddah/massage-relaxing-ladies-ezdan-salon/165039
 Manicure and pedicure|120|180|https://www.cobone.com/en/deals/beauty-spa-jeddah/manicure-pedicure-ezdan-salon/165040
 Moroccan bath|189|250|https://www.cobone.com/en/deals/beauty-spa-jeddah/morrocan-bath-women-salon-beauty/165041
-Hair care|120|200|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-hair-blow-dry-women-beauty/165042
-@Rmoosh Al Reem Salon|Lady care|Jeddah|https://www.cobone.com/en/deals/beauty-spa-jeddah||Voucher sold by Cobone
-5 beauty services|96|150|https://www.cobone.com/en/deals/beauty-spa-jeddah/7-services-skicare-haircare-rmoosh-alreem/221632
+Blow-dry, any hair length|120|200|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-hair-blow-dry-women-beauty/165042
+Scalp detox|120|200|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-hair-blow-dry-women-beauty/165042
+@Rmoosh Al Reem Salon|Lady care|Riyadh|https://www.cobone.com/en/deals/beauty-spa-jeddah||Voucher sold by Cobone
+5 beauty services|96|150|https://www.cobone.com/en/deals/beauty-spa-jeddah/7-services-skicare-haircare-rmoosh-alreem/221632|2026-12-31
 @Lava Salon and Spa|Lady care|Jeddah|https://www.cobone.com/en/deals/beauty-spa-jeddah||Voucher sold by Cobone
-Spa packages for women|499|1000|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lava-spa-packages-at-lava-salon-and-spa-women/198254
+Moroccan bath, massage, manicure and pedicure|489|999|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lava-spa-packages-at-lava-salon-and-spa-women/198254
+Herbal Moroccan bath, jacuzzi and massage|499|1000|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lava-spa-packages-at-lava-salon-and-spa-women/198254
+Moroccan bath, massage and blow-dry|599|1200|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lava-spa-packages-at-lava-salon-and-spa-women/198254
 @Active Plus, Sofitel Al Khobar|Lady care|Al Khobar|https://www.cobone.com/en/deals/beauty-spa-dammam||Voucher sold by Cobone
 Massage or Moroccan bath for women|149|288|https://www.cobone.com/en/deals/beauty-spa-dammam/massage-moroccan-bath-women-sofitel-al-khobar/215422
 @Kempinski Al Othman, Al Khobar|Lady care|Al Khobar|https://www.cobone.com/en/deals/beauty-spa-dammam||Voucher sold by Cobone
 Ladies massage and jacuzzi|250|400|https://www.cobone.com/en/deals/beauty-spa-dammam/back-massage-kempinski-alothman-hotel/217020
-Ladies spa packages|550|810|https://www.cobone.com/en/deals/beauty-spa-dammam/1-spa-package-women-kempinski-alothman-hotel/217017
+Essence spa package for women, 120 minutes|550|810|https://www.cobone.com/en/deals/beauty-spa-dammam/1-spa-package-women-kempinski-alothman-hotel/217017
+Serene spa package for women, 120 minutes|650|1000|https://www.cobone.com/en/deals/beauty-spa-dammam/1-spa-package-women-kempinski-alothman-hotel/217017
+Renewal spa package for women, 150 minutes|850|1400|https://www.cobone.com/en/deals/beauty-spa-dammam/1-spa-package-women-kempinski-alothman-hotel/217017
 @Radisson Blu Resort Dammam|Lady care|Dammam|https://www.cobone.com/en/deals/beauty-spa-dammam||Voucher sold by Cobone
 Ladies spa session with pool|225|300|https://www.cobone.com/en/deals/beauty-spa-dammam/1-spa-beach-pool-radisson-blu-resort/217531

@@ -3515,7 +3515,36 @@
 "Burrito, nacho chips and a drink": "بوريتو ورقائق ناتشو ومشروب",
 "Kids meal: pasta and a drink": "وجبة أطفال: باستا ومشروب",
 "Pizza, garlic bread and a drink": "بيتزا وخبز بالثوم ومشروب",
-"Pasta, salad and a drink": "باستا وسلطة ومشروب"
+"Pasta, salad and a drink": "باستا وسلطة ومشروب",
+"Home massage for women, relaxation, 60 minutes": "مساج منزلي للنساء، استرخاء، 60 دقيقة",
+"Home massage for women, Swedish or Thai, 60 minutes": "مساج منزلي للنساء، سويدي أو تايلندي، 60 دقيقة",
+"Home massage for women, hot stones, 60 minutes": "مساج منزلي للنساء، أحجار ساخنة، 60 دقيقة",
+"Home massage, 50 minutes, with manicure": "مساج منزلي 50 دقيقة مع مانيكير",
+"Manicure and pedicure with colour and paraffin wax": "مانيكير وباديكير مع لون وشمع البارافين",
+"Manicure, pedicure and 50 minute massage": "مانيكير وباديكير ومساج 50 دقيقة",
+"Reflexology massage, 45 minutes": "مساج ريفلكسولوجي، 45 دقيقة",
+"Aromatherapy massage, 45 minutes": "مساج بالزيوت العطرية، 45 دقيقة",
+"Hot stone or bamboo massage, 45 minutes": "مساج بالأحجار الساخنة أو البامبو، 45 دقيقة",
+"Classic facial cleaning at home": "تنظيف بشرة كلاسيكي في المنزل",
+"Skin hydration session at home": "جلسة ترطيب البشرة في المنزل",
+"Deep facial cleaning with HydraFacial at home": "تنظيف بشرة عميق بجهاز هيدرافيشل في المنزل",
+"Japanese massage for women, 30 minutes": "مساج ياباني للنساء، 30 دقيقة",
+"Japanese hot stone and relaxation massage, 60 minutes": "مساج ياباني بالأحجار الساخنة مع استرخاء، 60 دقيقة",
+"Moroccan bath with body mask": "حمام مغربي مع ماسك للجسم",
+"Moroccan bath with 30 minute massage": "حمام مغربي مع مساج 30 دقيقة",
+"Hair trim and blow-dry": "قص أطراف الشعر واستشوار",
+"Hair care with manicure and pedicure": "عناية بالشعر مع مانيكير وباديكير",
+"Hair highlights, full or half": "هايلايت للشعر، كامل أو نصف",
+"Blow-dry, any hair length": "استشوار لأي طول شعر",
+"Scalp detox": "ديتوكس لفروة الرأس",
+"Moroccan bath, massage, manicure and pedicure": "حمام مغربي ومساج ومانيكير وباديكير",
+"Herbal Moroccan bath, jacuzzi and massage": "حمام مغربي بالأعشاب وجاكوزي ومساج",
+"Moroccan bath, massage and blow-dry": "حمام مغربي ومساج واستشوار",
+"Essence spa package for women, 120 minutes": "باقة سبا إيسنس للنساء، 120 دقيقة",
+"Serene spa package for women, 120 minutes": "باقة سبا سيرين للنساء، 120 دقيقة",
+"Renewal spa package for women, 150 minutes": "باقة سبا رينيوال للنساء، 150 دقيقة",
+"Heat insulation window tint, with front and rear windshield": "تظليل عازل للحرارة، مع الزجاج الأمامي والخلفي",
+"Gym, 1 day, 1 child under 12": "نادي رياضي، يوم واحد، طفل دون 12 سنة"
 },
 "shops": {
 "1000 Burger": "1000 برجر",
@@ -4099,6 +4128,7 @@
 "Voucher sold by Cobone. Book first, daily 9 am to 6 pm": "قسيمة تُباع عبر كوبون. احجز أولًا، يوميًا من 9 صباحًا إلى 6 مساءً",
 "Voucher sold by Cobone. Tala, Al Qasr, Haifa, Jouri and Al Ahsa malls. Socks cost extra": "قسيمة تُباع عبر كوبون. تالا مول والقصر مول وهيفاء مول وجوري مول والأحساء مول. الجوارب بتكلفة إضافية",
 "Voucher sold by Cobone. Makkah Mall and Al Nakheel Mall Dammam. Socks cost extra": "قسيمة تُباع عبر كوبون. مكة مول والنخيل مول الدمام. الجوارب بتكلفة إضافية",
-"Voucher sold by Cobone. The card itself costs 5 SAR more there": "قسيمة تُباع عبر كوبون. البطاقة نفسها بـ 5 ريالات إضافية هناك"
+"Voucher sold by Cobone. The card itself costs 5 SAR more there": "قسيمة تُباع عبر كوبون. البطاقة نفسها بـ 5 ريالات إضافية هناك",
+"Voucher sold by Cobone. Daily except Friday, 8 am to 8 pm": "قسيمة تُباع عبر كوبون. يوميًا ما عدا الجمعة، من 8 صباحًا إلى 8 مساءً"
 }
 }

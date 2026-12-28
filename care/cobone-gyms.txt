@@ -1,5 +1,6 @@
 @Courtyard Riyadh Diplomatic Quarter|Gyms|Riyadh|https://www.cobone.com/en/deals/wellness-riyadh||Voucher sold by Cobone
 Gym, 1 day, men only|138|173|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-courtyard-marriott-diplomatic/211533
+Gym, 1 day, 1 child under 12|78|98|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-courtyard-marriott-diplomatic/211533
 Gym, 1 month, men only|828|1035|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-courtyard-marriott-diplomatic/211533
 Gym, 3 months, men only|2199|2760|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-courtyard-marriott-diplomatic/211533
 Gym, 6 months, men only|3440|4301|https://www.cobone.com/en/deals/wellness-riyadh/1-gym-membership-courtyard-marriott-diplomatic/211533

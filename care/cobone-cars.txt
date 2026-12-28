@@ -82,8 +82,8 @@ Full window tint and protection|599|1300|https://www.cobone.com/en/deals/auto-je
 Full window tint, wash, tyre shine and fragrance|499|1400|https://www.cobone.com/en/deals/auto-jeddah/johnson-sari-street-alrabwah/223442
 @Johnson Souq 7|Cars|Jeddah|https://www.cobone.com/en/deals/auto-jeddah||Voucher sold by Cobone. Price for a small car, larger cars can cost more
 Full car paint protection film|5500|8800|https://www.cobone.com/en/deals/auto-jeddah/small-cars-ppf-johnson-souq-7/225962
-Full car window tint|595|1150|https://www.cobone.com/en/deals/auto-jeddah/small-cars-ppf-johnson-souq-7/225962
-Protection, window tint and nano ceramic|1499|2200|https://www.cobone.com/en/deals/auto-jeddah/small-cars-ppf-johnson-souq-7/225962
+Full car window tint|595|1150|https://www.cobone.com/en/deals/auto-jeddah/small-sedan-cars-tinting-johnson-souq-7/225960
+Protection, window tint and nano ceramic|1499|2200|https://www.cobone.com/en/deals/auto-jeddah/small-cars-protection-tinting-nano-ceramic/225965
 @3M Al Safa|Cars|Jeddah|https://www.cobone.com/en/deals/auto-jeddah||Voucher sold by Cobone. Price for a small car, larger cars can cost more
 Headlight polishing and more|96|250|https://www.cobone.com/en/deals/auto-jeddah/national-day-headlight-polishing-at-3m-al-safa/221037
 Outside polishing|349|650|https://www.cobone.com/en/deals/auto-jeddah/1-interior-and-exterior-polishing-and/224578
@@ -151,3 +151,15 @@ Nano ceramic window tint|450|900|https://www.cobone.com/en/deals/auto-dammam/spe
 American nano ceramic window tint|599|1100|https://www.cobone.com/en/deals/auto-dammam/vedlem-car-window-tinting/219243
 @Vedlem Car|Cars|Riyadh|https://www.cobone.com/en/deals/auto-riyadh||Voucher sold by Cobone. Price for a small car, larger cars can cost more
 American nano ceramic window tint|599|1100|https://www.cobone.com/en/deals/auto-dammam/vedlem-car-window-tinting/219243
+@Ziebart|Cars|Abha|https://www.cobone.com/en/deals/auto-jeddah||Voucher sold by Cobone. Daily except Friday, 8 am to 8 pm
+Protection for headlights, door edges, handles and mirrors|299|500|https://www.cobone.com/en/deals/auto-jeddah/headlight-protection-ksa/207661
+Nano ceramic paint protection|1020|1700|https://www.cobone.com/en/deals/auto-jeddah/nano-ceramic-ksa/207660
+Heat insulation window tint, with front and rear windshield|1372|2287|https://www.cobone.com/en/deals/auto-jeddah/tinting-ziebart-ksa/207659
+@Ziebart|Cars|Qatif|https://www.cobone.com/en/deals/auto-dammam||Voucher sold by Cobone. Daily except Friday, 8 am to 8 pm
+Protection for headlights, door edges, handles and mirrors|299|500|https://www.cobone.com/en/deals/auto-dammam/headlight-protection-ksa/207658
+Nano ceramic paint protection|1020|1700|https://www.cobone.com/en/deals/auto-dammam/nano-ceramic-ksa/207657
+Heat insulation window tint, with front and rear windshield|1372|2287|https://www.cobone.com/en/deals/auto-dammam/tinting-ziebart-ksa/207656
+@Ziebart|Cars|Al Ahsa|https://www.cobone.com/en/deals/auto-dammam||Voucher sold by Cobone. Daily except Friday, 8 am to 8 pm
+Protection for headlights, door edges, handles and mirrors|299|500|https://www.cobone.com/en/deals/auto-dammam/headlight-protection-ksa/207655
+Nano ceramic paint protection|1020|1700|https://www.cobone.com/en/deals/auto-dammam/nano-ceramic-ksa/207654
+Heat insulation window tint, with front and rear windshield|1372|2287|https://www.cobone.com/en/deals/auto-dammam/tinting-ziebart-ksa/207653
