@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: pip install -r requirements.txt -r requirements-reader.txt
-      - if: contains(inputs.ask, 'https://')
+      - if: contains(inputs.ask, 'https://') || contains(inputs.ask, 'raw:')
         run: playwright install --with-deps chromium
       - env: {ASK: "${{ inputs.ask }}", CERT: "${{ inputs.cert }}"}
         run: python -m collector.look make
