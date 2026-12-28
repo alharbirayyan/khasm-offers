@@ -41,3 +41,8 @@ def test_the_file_and_the_hand_list():
             assert name and city in cities.CITY, (shop, name)
             assert link.startswith("https://") or B.re.match(r"^\d\d(\.\d+)?,\d\d(\.\d+)?$", link), (shop, link)
             assert "query=" not in link and "maps/search" not in link, (shop, link)
+
+
+def test_a_mall_has_one_place():
+    shops = {s: {"list": [["Jeddah Park", "", "Jeddah", p], ["Other", "", "Jeddah", "21.5,39.2"]]} for s, p in (("A", "21.55,39.18"), ("B", "21.5501,39.1801"), ("C", "21.7,39.1"))}
+    assert len(B.malls(shops)) == 1 and [len(x["list"]) for x in shops.values()] == [2, 2, 1]

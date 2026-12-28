@@ -494,6 +494,29 @@ def load():
     return json.loads(OUT.read_text("utf-8")) if OUT.exists() else {"updated": "", "shops": {}, "notes": []}
 
 
+MALL = re.compile(r"(\w{3,})(?: mall| مول)|((?:riyadh|jeddah|tabuk) park|panorama|بانوراما)")
+
+
+def malls(shops):
+    """Shops in the same mall must agree on where it is. One that stands far from the others is wrong: it leaves the list."""
+    seen = defaultdict(list)
+    for shop, x in shops.items():
+        for b in x["list"]:
+            if not b[3].startswith("http"):
+                for m in {m[1] or m[2] for t in b[:2] for m in MALL.finditer(plain(t))}:
+                    seen[b[2], m].append((tuple(map(float, b[3].split(","))), shop, b))
+    bad = []
+    for (city, mall), l in seen.items():
+        mid = tuple(sorted(p[i] for p, _, _ in l)[len(l) // 2] for i in (0, 1))
+        near = {s for p, s, _ in l if far(p, mid) < .8}
+        if len(near) > 1 and len(near) * 3 >= len(l) * 2:
+            for p, shop, b in l:
+                if far(p, mid) > 1.5 and b in shops[shop]["list"]:
+                    shops[shop]["list"].remove(b)
+                    bad.append(f"{shop}: {b[0]}: {far(p, mid):.0f} km from where {len(near)} other shops have this mall in {city}")
+    return bad
+
+
 def merge(old, found, asked, now):
     """The new list. A shop whose page did not answer, or suddenly shows under half of its branches, keeps its old list."""
     hands = defaultdict(list)
@@ -504,7 +527,7 @@ def merge(old, found, asked, now):
     lists = {s: [x for x in l if (s, x[0]) not in out] for s, l in lists.items()}
     shops = {s: {**v, "list": [x for x in v["list"] if (s, x[0]) not in out]} for s, v in old["shops"].items() if s in SOURCES or s in hands}
     for s in {*asked, *hands}:
-        new, was = [x[:4] for x in lists.get(s, [])], shops.get(s)
+        new, was = [list(x[:4]) for x in lists.get(s, [])], shops.get(s)
         if s in hands and s not in SOURCES:
             shops[s] = {"from": hands[s][0]["src"], "seen": max(r["seen"] for r in hands[s]), "list": new}
         elif not new:
@@ -513,6 +536,7 @@ def merge(old, found, asked, now):
             notes.append(f"{s}: only {len(new)} branches now, {len(was['list'])} before. The old list stays. If the shop really has so few, run this with: fewer:{s}")
         else:
             shops[s] = {"from": SOURCES[s][0][0], "seen": now, "list": new}
+    notes += malls(shops)
     kept = [n for n in old.get("notes", []) if n.split(":")[0] not in asked and n.split(":")[0] in shops]
     return {"updated": now, "shops": dict(sorted(shops.items())), "notes": sorted({*kept, *notes})}
 
