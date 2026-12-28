@@ -5,6 +5,12 @@ Add a line for each shop that you try, with the date, so that it is not tried ag
 ## Never add (the owner of the app decided, 2026-12-28)
 - Yammak (يمّك), also called Urban Company: yammak.com, urbancompany.com. Do not add it, do not try its pages again, also not from another website or a card offer. `LEFT_OUT` in collector/run.py keeps it out.
 
+## New shops need permission first (the owner decided, 2026-12-28)
+No new shop is shown in the app before it gave its permission. Find it, test it and write it here under "Waiting for permission", but the app shows it only after `python3 -m collector.allow "Name"`, and that only when the owner said yes or marked it "Approved" on the owner's own list. No e-mail address of a shop is ever written in this public repository.
+
+## Waiting for permission
+(nobody yet)
+
 ## In the app
 IKEA, eXtra, Panda, Tamimi Markets, BlackBox, Almanea, Alkhunaizan, Whites Pharmacy, Faces, Arabian Oud, Reef Perfumes, Decathlon, Sun & Sand Sports, Burger King, Papa Johns, Othaim (flyers sent by the user), IMC Hospital, First Clinic, Saudi German Hospital, Mazaya Clinics, Al Yarmouk Clinic, SAG Spa, Chiffon Salon, the salons, restaurants and kids' places on Cobone, Farm Superstores, Nahdi, Alwafa Hypermarket, Mumzworld and eyewa. As cards that open the shop's own page: Panda, Al Raya and Carrefour. New sections: Petzone, Alwsam Gold, Aziz Jewelry, flyadeal, Mobily, stc, Gold's Gym Jeddah, car dealers on Motory. Added on 2026-12-26, chosen by the user: Aldo, Baylasan, Alshiaka, Abaya Sadeem, Electroon, Meead, Qava and Dar Al Inayah Clinic.
 

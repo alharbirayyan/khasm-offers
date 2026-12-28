@@ -75,9 +75,33 @@ def leave_out(data):
     return data
 
 
-def pack(data):
+ALLOWED = OUT.with_name("shops-allowed.json")
+
+
+def wait(data, allowed=None):
+    """The owner asks each new shop for its permission first (2026-12-28). A shop that is not in data/shops-allowed.json is not shown:
+    its offers are left out, and its name waits under "waiting" until `python3 -m collector.allow "Name"`."""
+    if allowed is None:
+        allowed = set(json.loads(ALLOWED.read_text("utf-8")))
+    new = {w["shop"]: w for w in data.get("waiting", []) if w["shop"] not in allowed}
+    for kind in ("offers", "flyers", "perks"):
+        for x in data.get(kind, []):
+            if x["shop"] not in allowed:
+                w = new.setdefault(x["shop"], {"shop": x["shop"], "cat": x.get("cat") or "", "url": x.get("url") or "", "cities": x.get("cities") or None, "since": datetime.now(RIYADH).date().isoformat()})
+                w["seen"] = datetime.now(RIYADH).date().isoformat()
+        if kind in data:
+            data[kind] = [x for x in data[kind] if x["shop"] in allowed]
+    data["shops"] = {s: v for s, v in data.get("shops", {}).items() if s in allowed}
+    if new:
+        data["waiting"] = sorted(new.values(), key=lambda w: w["shop"])
+    else:
+        data.pop("waiting", None)
+    return data
+
+
+def pack(data, allowed=None):
     """One offer on each line: small for phones, and each change is easy to see on GitHub."""
-    leave_out(data)
+    wait(leave_out(data), allowed)
     line = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
     parts = [line(k) + ":" + ("[\n" + ",\n".join(map(line, v)) + "\n]" if isinstance(v, list) else line(v)) for k, v in data.items()]
     return "{" + ",\n".join(parts) + "}\n"
