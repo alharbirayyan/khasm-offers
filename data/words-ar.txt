@@ -1872,6 +1872,29 @@ remover = مزيل
 food = طعام
 protein bar = لوح بروتين
 protein = بروتين
+egg boiler = سلاقة بيض
+wax warmer = جهاز تسخين الشمع
+wax heater = جهاز تسخين الشمع
+wax heater kit = طقم جهاز تسخين الشمع
+ceramic grill = شواية سيراميك
+white board = سبورة بيضاء
+whiteboard = سبورة بيضاء
+colour art set = طقم ألوان ورسم
+color art set = طقم ألوان ورسم
+bangles = أساور +f
+gold bangles = أساور ذهبية +f
+chapati = خبز شباتي
+khudri dates = تمر خضري
+cow ghee = سمن بقري
+pure cow ghee = سمن بقري نقي
+fighter jet = طائرة مقاتلة
+booster cable = كيبل اشتراك بطارية
+waste bin = سلة مهملات
+kioxia usb flash drive = فلاش ميموري كيوكسيا
+meat fatayer = فطائر باللحم +f
+munaifi = تمر منيفي
+muneefi = تمر منيفي
+cleansing bar = صابونة تنظيف
 [adjectives]
 low sodium = قليل الصوديوم / قليلة الصوديوم
 multi functional = متعدد الوظائف / متعددة الوظائف
@@ -2767,6 +2790,10 @@ diamond = دايموند
 falcon = فالكون
 reynolds = رينولدز
 cool & cool = كول آند كول
+kojic = كوجيك
+labello = لابيلو
+aquafresh = أكوافريش
+cetaphil = سيتافيل
 [skip]
 al
 el
