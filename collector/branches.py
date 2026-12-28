@@ -242,7 +242,7 @@ def row(name, lat=None, lng=None, link="", city="", addr="", sure=False, ar=""):
         at = None
     if at and not (16 < at[0] < 33 and 34 < at[1] < 56):
         at = None if re.search(r"goo\.gl|share\.google", link or "") and at[0] < 1 else False  # 0,0 = not filled in; else abroad
-    return {"name": re.sub(r"\s+", " ", H.unescape(str(name or ""))).strip(" -–—|:،,📍"), "ar": ar or "", "at": at, "link": re.sub(r"[?&](utm_\w+|g_st)=[^&]*", "", link or "").rstrip("?&"), "city": city or "", "sure": sure, "addr": re.sub(r"\s+", " ", str(addr or "")).strip()}
+    return {"name": re.sub(r"\s+", " ", H.unescape(str(name or ""))).strip(" -–—|:،,📍"), "ar": ar or "", "at": at, "link": re.sub(r"[?&](utm_\w+|g_st)=[^&]*", "", (link or "").strip()).rstrip("?&"), "city": city or "", "sure": sure, "addr": re.sub(r"\s+", " ", str(addr or "")).strip()}
 
 
 def strings(h, start, end="]"):
