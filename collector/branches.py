@@ -372,11 +372,13 @@ def parse(shop, got, how):
             name = re.search(r'Label_Title">([^<]*)<', x)
             if v and mid and name and re.search("[\u0621-\u064a]", name[1]):
                 yield row(re.sub(r"^\(\d+\)\s*-?", "", name[1].strip()), link="https://www.google.com/maps/d/viewer?mid=" + mid[1], city=city_in(towns.get(v[1], ""), True), sure=True)
-    elif how == "chiffon":
-        for x in got["links"]:
-            if "تواصل" in "".join(x["lines"][-1:]) or x["lines"] and "الرئيسية /" in x["lines"][0]:
-                name = next((l for l in x["lines"] if l.startswith("شيفون ")), "")
-                yield row(name.replace("شيفون ", "فرع "), link=x["to"], city=city_in(name) or city_in(x["lines"][1]), addr=" ".join(x["lines"][1:2]))
+    elif how == "chiffon":  # a page for each branch: "صالون شيفون فرع الريان | الرياض"
+        en = {"rayan": "Al Rayan", "shuhada": "Al Shuhada", "suwaidi-gharbi": "West Al Suwaidi", "qasr": "Al Suwaidi, Al Qasr", "midhnab": "Al Mithnab", "rass": "Al Rass"}
+        for u, x in zip(got["read"], got["html"]):
+            slug = re.search(r"/branches/([\w-]+)\.html", u)
+            title, link = re.search(r"<title>[^<]*?(فرع [^<|]+?)\s*\|\s*([^<|]+?)\s*(?:\||<)", x), re.search(r'href="(https://(?:maps\.app\.goo\.gl|goo\.gl/maps)/[\w-]+)', x)
+            if slug and title and link:
+                yield row(en.get(slug[1], slug[1].replace("-", " ").title()), link=link[1], city=city_in(title[2], True) or city_in(title[1]), sure=True, ar=title[1])
     elif how == "bh":
         for d in lists("commerce/locations"):
             for x in d["data"]:
