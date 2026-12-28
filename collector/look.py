@@ -64,8 +64,12 @@ def offer_page(browser, url, n, out, bot):
             return f"refused ({res.status if res else 'no answer'})"
         page.wait_for_timeout(5000)
         page.screenshot(path=str(out / f"page{n}.jpg"), type="jpeg", quality=85)
-        pics = page.evaluate("""() => [...document.querySelectorAll('img')].filter(e => e.naturalWidth > 150 && e.naturalHeight > 100).slice(0, 25).map(e => {
-            const b = e.getBoundingClientRect(); return {address: e.currentSrc || e.src, alt: e.alt || '', size: [e.naturalWidth, e.naturalHeight], at: [Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)]}; })""")
+        pics = page.evaluate(r"""() => { const out = []; const add = (e, address, size) => { const b = e.getBoundingClientRect();
+            if (/^https:/.test(address) && b.width > 90 && b.height > 60 && !out.some(o => o.address === address)) out.push({address, alt: e.alt || '', size, at: [b.x, b.y, b.width, b.height].map(Math.round)}); };
+            for (const e of document.querySelectorAll('body *')) {
+                if (e.tagName === 'IMG') { if (e.naturalWidth > 150 && e.naturalHeight > 100) add(e, e.currentSrc || e.src, [e.naturalWidth, e.naturalHeight]); }
+                else { const m = getComputedStyle(e).backgroundImage.match(/url\("?(.*?)"?\)/); if (m) add(e, m[1], null); } }
+            return out.slice(0, 25); }""")
         share = page.evaluate("() => (document.querySelector('meta[property=\"og:image\"]') || {}).content || ''")
         (out / f"page{n}.json").write_text(json.dumps({"page": url, "opened": page.url, "title": page.title(), "text": " ".join(page.inner_text("body").split())[:3000], "share picture": share, "pictures": pics}, ensure_ascii=False, indent=1), "utf-8")
         return "ok"

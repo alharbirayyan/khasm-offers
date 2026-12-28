@@ -141,6 +141,12 @@ def load():
     return data, json.loads((DATA / "items.json").read_text("utf-8"))
 
 
+def seen_refused(days=14):
+    """Offer pages that did not open for us in the last two weeks."""
+    from datetime import date, timedelta
+    return {u for u, d in looked().get("refused", {}).items() if d > str(date.today() - timedelta(days))}
+
+
 def no_photo(data, seen):
     """Offers that show only the shop's logo: {address: [offers]}, those with a photo of their own page first."""
     from urllib.parse import urlparse
@@ -149,11 +155,12 @@ def no_photo(data, seen):
         u = urlparse(o["url"])
         if not o.get("img") and not o.get("box") and u.netloc not in BY_APP and o["url"] not in seen:
             out[o["url"]].append(o)
-    return dict(sorted(out.items(), key=lambda q: len(q[1])))
+    late = seen_refused()  # sites that refused lately come last
+    return dict(sorted(out.items(), key=lambda q: (q[0] in late, len(q[1]))))
 
 
 def main(argv):
-    """todo [pages]: what to look at now.   show <flyer> <page>: every item of a page.   done <flyer> <page> ...: these were checked.   nophoto <address>: it has none."""
+    """todo [pages]: what to look at now.   show <flyer> <page>: every item of a page.   done <flyer> <page> ...: these were checked.   nophoto <address>: it has none.   refused <address> ...: the site did not open."""
     data, have = load()
     seen = looked()
     if argv[0] == "todo":
@@ -185,10 +192,14 @@ def main(argv):
     elif argv[0] == "nophoto":
         seen["photos"] = sorted({*seen["photos"], *argv[1:]})
         write(LOOKED, seen)
+    elif argv[0] == "refused":
+        from datetime import date
+        seen["refused"] = {**seen.get("refused", {}), **{u: str(date.today()) for u in argv[1:]}}
+        write(LOOKED, seen)
     elif argv[0] == "tidy":  # flyers that are over
         now = {f["id"] for f in data["flyers"]}
         at = {o["url"] for o in data["offers"]}
-        write(LOOKED, {**seen, "pages": {i: v for i, v in seen["pages"].items() if i in now}, "photos": [u for u in seen["photos"] if u in at]})
+        write(LOOKED, {**seen, "pages": {i: v for i, v in seen["pages"].items() if i in now}, "photos": [u for u in seen["photos"] if u in at], "refused": {u: d for u, d in seen.get("refused", {}).items() if u in at}})
         write(DATA / "fixes.json", check({i: v for i, v in fixes().items() if i in now}))
 
 
