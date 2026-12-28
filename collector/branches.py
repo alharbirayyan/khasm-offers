@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "branches.json"
 HAND = ROOT / "care" / "branches.txt"
+LEFT = ROOT / "care" / "branches-out.txt"
 LOG = ROOT / "care" / "branch-log.txt"
 RIYADH = timezone(timedelta(hours=3))
 
@@ -499,7 +500,9 @@ def merge(old, found, asked, now):
     for shop, r in hand():
         hands[shop].append(r)
     lists, notes = settle({**found, **{s: found.get(s, []) + r for s, r in hands.items()}})
-    shops = {s: v for s, v in old["shops"].items() if s in SOURCES or s in hands}
+    out = {tuple(x.strip() for x in l.split("|")[:2]) for l in (LEFT.read_text("utf-8").splitlines() if LEFT.exists() else []) if "|" in l and not l.startswith("#")}
+    lists = {s: [x for x in l if (s, x[0]) not in out] for s, l in lists.items()}
+    shops = {s: {**v, "list": [x for x in v["list"] if (s, x[0]) not in out]} for s, v in old["shops"].items() if s in SOURCES or s in hands}
     for s in {*asked, *hands}:
         new, was = [x[:4] for x in lists.get(s, [])], shops.get(s)
         if s in hands and s not in SOURCES:

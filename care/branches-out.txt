@@ -1,0 +1,1 @@
+# Branches that the shop's own page gives wrongly. They stay out of the app. Shop|branch exactly as in the list|why|day
