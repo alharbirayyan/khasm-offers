@@ -1,4 +1,4 @@
-@Sparky's|Kids|Riyadh,Jeddah,Dammam,Dhahran,Qatif,Madinah|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
+@Sparky's|Kids|Riyadh,Jeddah,Dammam,Dhahran,Qatif,Madinah|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone. The card itself costs 5 SAR more there
 200 SAR game card|129|200|https://www.cobone.com/en/deals/activities-riyadh/game-card-mechincal-video-games-sparkys/158120|
 @Chuck E. Cheese|Kids|Riyadh Region,Eastern Region,Qassim Region,Tabuk,Taif,Madinah,Yanbu|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
 Game points, pizza and drink|69|277|https://www.cobone.com/en/deals/activities-riyadh/game-points-pizza-chuck-e-cheese/176472|
@@ -6,8 +6,14 @@ Unlimited soft play|49|99|https://www.cobone.com/en/deals/activities-riyadh/unli
 @Chuck E. Cheese|Kids|Jeddah|https://www.cobone.com/en/deals/activities-jeddah||Voucher sold by Cobone
 2 hours of full play|99|119|https://www.cobone.com/en/deals/activities-jeddah/2-hours-full-play-chuck-e-cheeses/220248|
 Soft play, full day|35|50|https://www.cobone.com/en/deals/activities-jeddah/full-day-access-soft-play-chuck-e-cheese/206198|
-@Billy Beez|Kids|Riyadh,Jeddah,Taif,Al Ahsa|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
-Entry ticket|19|25|https://www.cobone.com/en/deals/activities-riyadh/1-billy-beez-ksa-access/218792|
+@Billy Beez|Kids|Riyadh,Jeddah,Taif,Al Ahsa|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone. Tala, Al Qasr, Haifa, Jouri and Al Ahsa malls. Socks cost extra
+Entry for 1 adult who comes with a child|19|25|https://www.cobone.com/en/deals/activities-riyadh/1-billy-beez-ksa-access/218792|2027-01-31
+Full day entry, 1 child aged 1 or 2|53|70|https://www.cobone.com/en/deals/activities-riyadh/1-billy-beez-ksa-access/218792|2027-01-31
+Full day entry, 1 child up to 12|75|100|https://www.cobone.com/en/deals/activities-riyadh/1-billy-beez-ksa-access/218792|2027-01-31
+@Billy Beez|Kids|Makkah,Dammam|https://www.cobone.com/en/deals/makkah-ksa-other-cities||Voucher sold by Cobone. Makkah Mall and Al Nakheel Mall Dammam. Socks cost extra
+Entry for 1 adult who comes with a child|19|25|https://www.cobone.com/en/deals/makkah-ksa-other-cities/1-billy-beez-ksa-adult-accompanying-access/218800|2027-08-31
+Full day entry, 1 child aged 1 or 2|53|70|https://www.cobone.com/en/deals/makkah-ksa-other-cities/1-billy-beez-ksa-adult-accompanying-access/218800|2027-08-31
+Full day entry, 1 child up to 12|83|110|https://www.cobone.com/en/deals/makkah-ksa-other-cities/1-billy-beez-ksa-adult-accompanying-access/218800|2027-08-31
 @Adventure World|Kids|Jeddah,Dammam,Al Ahsa,Al Khafji,Hafr Al Batin,An Nuayriyah,Yanbu,Hail,Arar,Al Qurayyat,Jazan,Baljurashi|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
 150 SAR game card|75|150|https://www.cobone.com/en/deals/activities-riyadh/1-game-card-adventure-world/206520|
 @My Town|Kids|Riyadh|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
@@ -48,6 +54,7 @@ Entry ticket|39|45|https://www.cobone.com/en/deals/activities-riyadh/1-wanasawor
 One round of bowling|34|45|https://www.cobone.com/en/deals/activities-riyadh/1-one-round-bowling-x300/218326|
 @Fun Land|Kids|Riyadh|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
 150 SAR game card|75|150|https://www.cobone.com/en/deals/activities-riyadh/1-game-card-fun-land-170/221756|
+300 SAR game card|129|300|https://www.cobone.com/en/deals/activities-riyadh/1-game-card-fun-land-170/221756|
 @Happy For Entertainment|Kids|Riyadh|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone
 2 hours of play|49|70|https://www.cobone.com/en/deals/activities-riyadh/two-hour-admission-happy-for-entertainment/162176|
 @Mama GiGi|Kids|Riyadh|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone

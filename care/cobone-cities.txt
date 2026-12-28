@@ -24,11 +24,13 @@ Dinner buffet|149|185|https://www.cobone.com/en/deals/makkah-ksa-other-cities/1-
 @TIME Ruba Hotel Makkah|Dining|Makkah|https://www.cobone.com/en/deals/makkah-ksa-other-cities/||Voucher sold by Cobone
 Coffee with a Danish pastry|11|20|https://www.cobone.com/en/deals/rest-ksa/1-coffee-danish-time-ruba-hotel-makkah/199958|
 Breakfast buffet, 1 adult|49|110|https://www.cobone.com/en/deals/food-dining-jeddah/1-timeruba-breakfast-adult/219784|
+Breakfast buffet, 1 child aged 6 to 12|24|55|https://www.cobone.com/en/deals/food-dining-jeddah/1-timeruba-breakfast-adult/219784|
 @Golden Balcony Hotel Abha|Dining|Abha|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
 Breakfast buffet, adult|45|60|https://www.cobone.com/en/deals/makkah-ksa-other-cities/1-international-breakfast-golden-balcony-hotel/209719|
 Breakfast buffet, child|23|30|https://www.cobone.com/en/deals/makkah-ksa-other-cities/1-international-breakfast-golden-balcony-hotel/209719|
 @Braira Hotel Abha|Dining|Abha|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
 Breakfast buffet|60|75|https://www.cobone.com/en/deals/jeddah/1-breakfast-buffet-at-braira-abha/210308|
+Breakfast buffet, 1 child aged 6 to 11|30|56|https://www.cobone.com/en/deals/jeddah/1-breakfast-buffet-at-braira-abha/210308|
 @Mercure Khamis Mushait|Dining|Khamis Mushait|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
 Arabic or English breakfast|46|75|https://www.cobone.com/en/deals/rest-ksa/breakfast-english-arabic-mercure-khamis-mushait/226394|
 Weekend international and Arabic buffet|99|125|https://www.cobone.com/en/deals/rest-ksa/1-weekend-buffet-mercure-khamis-mushait/225342|
@@ -44,20 +46,10 @@ Breakfast buffet|65|86|https://www.cobone.com/en/deals/jubail-ksa-other-cities/1
 Breakfast buffet|79|120|https://www.cobone.com/en/deals/jubail-ksa-other-cities/1-crowne-plaza-al-jubail-breakfast-buffet/216065|
 @Boudl Hotel Al Jubail|Dining|Jubail|https://www.cobone.com/en/deals/jubail-ksa-other-cities/||Voucher sold by Cobone
 International breakfast buffet|59|75|https://www.cobone.com/en/deals/rest-ksa/breakfast-buffet-at-boudl-hotel-jubail/222993|
-@Trampo Park Taif|Kids|Taif|https://www.cobone.com/en/deals/taif-ksa-other-cities/||Voucher sold by Cobone
-Full day access|99|115|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-limited-time-offers-at-trampo-park/219927|
-1 hour access|10|49|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-limited-time-offers-at-trampo-park/219927|
-@Jumpers Taif|Kids|Taif|https://www.cobone.com/en/deals/taif-ksa-other-cities/||Voucher sold by Cobone
-1 hour access, buy 1 get 1 free|45|55|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-access-jumpers-1-hour/220227|
-Full day access|59|119|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-access-jumpers-1-hour/220227|
 @Bowling City Taif|Kids|Taif|https://www.cobone.com/en/deals/taif-ksa-other-cities/||Voucher sold by Cobone
 1 bowling round|22|45|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-bowling-city-taif-1round-2nd-round-for-sar-11/223889|
 Extra bowling round, after the first round|11|45|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-bowling-city-taif-1round-2nd-round-for-sar-11/223889|
 Bowling round, buy 1 get 1 free|43|86|https://www.cobone.com/en/deals/taif-ksa-other-cities/buy-1-get-1-free-at-bowling-city-taif/219958|
-@Adventure Gate Taif|Kids|Taif|https://www.cobone.com/en/deals/taif-ksa-other-cities/||Voucher sold by Cobone
-Entry ticket|48|56|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-tickets-to-adventure-gate-taif-champions/220424|
-@Marah Play 3 Taif|Kids|Taif|https://www.cobone.com/en/deals/taif-ksa-other-cities/||Voucher sold by Cobone
-Entry ticket|50|65|https://www.cobone.com/en/deals/taif-ksa-other-cities/1-hours-access-to-marah-play-3-taif/221178|
 @Bob's Famous|Kids|Taif,Al Ahsa|https://www.cobone.com/en/deals/taif-ksa-other-cities/||Voucher sold by Cobone
 Bowling|39|55|https://www.cobone.com/en/deals/rest-ksa/bowling-bobs-famous-sala-entertainment/189669|
 @Chuck E. Cheese|Kids|Jeddah,Makkah|https://www.cobone.com/en/deals/taif-ksa-other-cities/||Voucher sold by Cobone
@@ -79,8 +71,8 @@ Teeth cleaning|75|150|https://www.cobone.com/en/deals/rest-ksa/1-teeth-cleaning-
 Laser teeth whitening|375|600|https://www.cobone.com/en/deals/rest-ksa/1-teeth-cleaning-whitening-health-hub-poly-clinic/225535|
 Teeth polishing|25|100|https://www.cobone.com/en/deals/rest-ksa/teeth-health-hub-poly-clinic/225531|
 @Ghost One Car Care|Cars|Al Ahsa|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
-Full car window tint, small car|449|1200|https://www.cobone.com/en/deals/rest-ksa/car-tinting-at-ghost-one/186870|
-Full car window tint, medium or large car|549|1400|https://www.cobone.com/en/deals/rest-ksa/car-tinting-at-ghost-one/186870|
+Car window tint, sides and rear, small car|449|1200|https://www.cobone.com/en/deals/rest-ksa/car-tinting-at-ghost-one/186870|
+Car window tint, sides and rear, medium or large car|549|1400|https://www.cobone.com/en/deals/rest-ksa/car-tinting-at-ghost-one/186870|
 @Rose Land Hotel Umluj|Travel|Umluj|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
 1 night for 2 people|295|350|https://www.cobone.com/en/deals/rest-ksa/1-stay-rose-land-hotel/217803|
 @Sweet Land Hotel Umluj|Travel|Umluj|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
@@ -100,6 +92,7 @@ Breakfast buffet, 1 adult|70|120|https://www.cobone.com/en/deals/food-dining-jed
 Breakfast buffet, 1 child aged 6 to 11|40|70|https://www.cobone.com/en/deals/food-dining-jeddah/marriott-jabal-omar-makkah/221531|
 @Red Sea Beach|Kids|Tabuk|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone. Boys aged 1 to 11, girls aged 1 to 12
 Full day access, 1 child, Al Sanabel Mall|49|55|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
+Full day access, 1 child, Tabuk Park|70|79|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
 @Red Sea Beach|Kids|Abha|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone. Boys aged 1 to 11, girls aged 1 to 12
 Full day access, 1 child, Lavanda Park Mall|70|79|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
 @Red Sea Beach|Kids|Qatif|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone. Boys aged 1 to 11, girls aged 1 to 12
@@ -108,3 +101,27 @@ Full day access, 1 child, City Mall|70|79|https://www.cobone.com/en/deals/rest-k
 Full day access, 1 child, Noor Mall|79|88|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
 @Red Sea Beach|Kids|Jubail|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone. Boys aged 1 to 11, girls aged 1 to 12
 Full day access, 1 child, Jubail Mall|79|88|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
+@Red Sea Beach|Kids|Yanbu|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone. Boys aged 1 to 11, girls aged 1 to 12
+Full day access, 1 child, Dana Mall|79|88|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
+@Red Sea Beach|Kids|Taif|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone. Boys aged 1 to 11, girls aged 1 to 12
+Full day access, 1 child, Joury Mall|79|88|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
+@Red Sea Beach|Kids|Dhahran|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone. Boys aged 1 to 11, girls aged 1 to 12
+Full day access, 1 child, Dhahran Mall|79|88|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
+@Red Sea Beach|Kids|Dammam|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone. Boys aged 1 to 11, girls aged 1 to 12
+Full day access, 1 child, Othaim Mall|70|79|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
+Full day access, 1 child, Dareen Mall|70|79|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
+@Red Sea Beach|Kids|Riyadh|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone. Boys aged 1 to 11, girls aged 1 to 12
+Full day access, 1 child, Othaim Mall Khurais|49|55|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
+Full day access, 1 child, Othaim Mall Riyadh|70|79|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
+Full day access, 1 child, Hamra Mall|79|88|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
+Full day access, 1 child, Park Avenue|79|88|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
+Full day access, 1 child, Hayat Mall|79|88|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
+@Red Sea Beach|Kids|Jeddah|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone. Boys aged 1 to 11, girls aged 1 to 12
+Full day access, 1 child, The Village|70|79|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
+Full day access, 1 child, Salam Mall|70|79|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
+Full day access, 1 child, Haifa Mall|70|79|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
+Full day access, 1 child, Jeddah Park|79|88|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
+Full day access, 1 child, Aziz Mall|79|88|https://www.cobone.com/en/deals/rest-ksa/1-full-day-access-red-sea-beach-sanabel/218444|
+@Braira Hotel Al Rass|Dining|Al Rass|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone. Book first, daily 9 am to 6 pm
+Pool and set lunch, 1 adult|110|150|https://www.cobone.com/en/deals/rest-ksa/1-family-summer-package-by-braira-al-rass-hotel/210878
+Pool and set lunch, 1 child aged 5 to 11|60|110|https://www.cobone.com/en/deals/rest-ksa/1-family-summer-package-by-braira-al-rass-hotel/210878
