@@ -52,17 +52,23 @@ def found(ts):
     return out
 
 
-def page_info(ts, closer=None):
+def page_info(ts, closer=None, foot=None):
     """What one page prints about its days: {"ranges": [[first, last]], "until": last or None, "few": 4 or None}.
-    closer(x0, y0, x1, y1): reads a part of the page again, enlarged, for small print."""
+    closer(x0, y0, x1, y1): reads a part of the page again, enlarged, for small print. foot: how far down the page a strip with the days begins."""
     ds, ranges = found(ts), []
     if closer and len({d for d, *_ in ds}) < 2:
-        near = [t for t in ts if re.search(r"(?i)offer va|promo\w* va|valid (?:from|unt)", t.s) and not re.search(r"\d\d/\d\d", t.s)][:2]
+        near = [t for t in ts if re.search(r"(?i)offer ?va|promo\w* ?va|valid (?:from|unt)", t.s) and not re.search(r"\d\d/\d\d", t.s)][:2]
         for t in near:
             more = found(closer(t.x0 - .03, t.y0 - .02, max(t.x1, t.x0 + .3) + .05, t.y1 + .09))
             if len({d for d, *_ in more}) > 1:
                 ds += more
                 break
+        if foot and len({d for d, *_ in ds}) < 2:
+            for a, b in ((0, .4), (0, 1)):
+                more = found(closer(a, foot, b, foot + .13))
+                if len({d for d, *_ in more}) > 1:
+                    ds += more
+                    break
     for k, (a, x, y, _) in enumerate(ds):
         for b, x2, y2, _ in ds[k + 1:]:
             if a != b and abs(x - x2) < .35 and abs(y - y2) < .06 and abs((a - b).days) < 62:
@@ -85,7 +91,7 @@ def page_info(ts, closer=None):
                 few = int(re.search(r"\d", min(n, key=lambda o: t.xc - o.xc).s)[0]) if n else few or 0
                 if not few and closer:  # the number stands on a badge between the words
                     for left in (.3, .12, .06):
-                        m = re.search(r"(?i)([2-9])\W*days? ?only", " ".join(o.s for o in sorted(closer(t.x0 - left, t.y0 - t.h * .8, t.x1 + .01, t.y1 + t.h * .8), key=lambda o: o.x0)))
+                        m = re.search(r"(?i)([2-7])\W*days? ?only", " ".join(o.s for o in sorted(closer(t.x0 - left, t.y0 - t.h * .8, t.x1 + .01, t.y1 + t.h * .8), key=lambda o: o.x0)))
                         if m:
                             few = int(m[1])
                             break
@@ -153,3 +159,24 @@ def item_end(info, first, last):
     if not own and info.get("few") and a:
         own = a + timedelta(days=info["few"] - 1) if info["few"] > 1 else None
     return own.isoformat() if own and (b is None or own < b) else 0
+
+
+def alike(have, flyers):
+    """"4 days only" whose number could not be read: the branches of a shop print the same page for the same days. {flyer: its days} is changed in place."""
+    from collections import defaultdict
+    shop, ends = {f["id"]: f["shop"] for f in flyers}, {f["id"]: f.get("ends") for f in flyers}
+    told = defaultdict(set)
+    for i, v in have.items():
+        first, last = v.get("valid") or (None, None)
+        for own, _ in v.get("days", {}).values():
+            if own and i in shop:
+                told[shop[i], first].add(own)
+                told[shop[i], "ends", last or ends[i]].add(own)
+    for i, v in have.items():
+        first, last = v.get("valid") or (None, None)
+        for n, (own, few) in v.get("days", {}).items():
+            if not own and i in shop:
+                same = told[shop[i], first] if first else told[shop[i], "ends", last or ends[i]]
+                if len(same) == 1:
+                    v["days"][n] = [next(iter(same)), 0]
+    return have

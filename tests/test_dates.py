@@ -72,3 +72,13 @@ def test_a_correction_keeps_the_last_day_and_members():
     assert fix(now=9.5)[6:8] == [9.5, 0] and len(fix(now=9.5)) < 13
     r = correct({"x": {"pages": {"1": [[0, 0, .5, .5, "Oil", 0, 3.95, 0]]}}}, {"x": {"1": [{"at": [.2, .2], "members": 150, "card": 3.95}]}})["x"]["pages"]["1"][0]
     assert r[6:] == [0, 0, "", 3.95, 0, 0, 150]
+
+
+def test_days_that_could_not_be_read_come_from_the_other_branches():
+    f = [{"id": i, "shop": "S", "ends": "2026-12-29"} for i in "abc"]
+    have = {"a": {"valid": ["2026-12-23", "2026-12-29"], "days": {"3": ["2026-12-26", 0]}}, "b": {"valid": ["2026-12-23", "2026-12-29"], "days": {"2": [0, 0]}}, "c": {"days": {"4": [0, 4]}}}
+    dates.alike(have, f)
+    assert have["b"]["days"]["2"] == ["2026-12-26", 0] == have["c"]["days"]["4"]
+    have["a"]["days"]["5"] = ["2026-12-25", 0]
+    have["b"]["days"]["2"] = [0, 0]
+    assert dates.alike(have, f)["b"]["days"]["2"] == [0, 0]

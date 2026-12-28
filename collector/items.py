@@ -15,12 +15,12 @@ from datetime import date
 
 import numpy as np
 
-from .dates import item_end, item_info, page_info, settle
+from .dates import alike, item_end, item_info, page_info, settle
 
 WIDE = 1900
 FINE = 3400  # for the small Arabic letters
 VERSION = 13
-LATER = {}  # shops whose reading changed after that  # raise it to have every flyer read again
+LATER = {"City Flower": 14}  # shops whose reading changed after that  # raise it to have every flyer read again
 BY_HAND = {"Othaim", "Chiffon Salon", "Nahdi Pharmacy"}  # their items are read by eye
 UNIT = re.compile(r"\d ?(?:g|gm|gr|gms|kg|kgs|ml|l|ltr|lt|pcs|pc|cm|m|mtr|inch|w|s|'s|oz|sheets|tabs|caps)\b", re.I)
 STOP = re.compile(r"(?i)^(?:each|now|promo pack|special offer|best offers?|per kg|only|fresh|assorted|piece|pack|value pack|offers? per customer|free|new|save|sar)$|www\.|\.com|@|\+?966|download|app\b.*store|\bvalid\b|(?:sun|mon|tues|wednes|thurs|fri|satur)day|anniversary|booklet|^\W*\d+ ?(?:pcs?|pieces?)(?: ?[sš]ets?)?\W*$|piece for each|promotional|customer|reward|all items offers|days only|(?:two |three |\\d+ )?days? offer|days offer|terms|while stocks|purchase|vat\b|branch|scan here|follow us|whole new way|every point|closer to more|better value|city ?fl?ow\w*[ _]?ar|inaam|experience nesto|unbeatable|year ?end|last chance|\bnet ?work\b.{0,3}\d ?g|(?:front|back|rear) camera|\bstorage\b|^\W*(?:ram|rom)\b|\d ?gb (?:ram|rom)|\d ?mah\b|^\W*(?:front|rear) \d+ ?mp|\d[\"'*”]* ?screen\b|tamara|tamora|\bt[ao]bby\b|limited stock|entry gates|first floor")
@@ -1019,7 +1019,7 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
         got = lines(eng, cv2.resize(c, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC))
         size = c.shape[1] / w
         return [T(a + t.x0 * size, b + t.y0 * size, a + t.x1 * size, b + t.y1 * size, t.s, t.p) for t in got]
-    return out, page_info(ts, closer)
+    return out, page_info(ts, closer, high * .92 if shop in CLUBS else None)
 
 
 def club_panel(im, out, ts, high):
@@ -1407,7 +1407,7 @@ def main(argv):
         have = {i: v for i, v in have.items() if i in now}
         have = finish(have, data["flyers"], [o["name"] for o in data["offers"]], words | arabic_words())
         from .doubts import MOST, correct, doubts
-        have = correct(have)
+        have = alike(correct(have), data["flyers"])
         today = date.today().isoformat()
         for v in have.values():
             for r in (r for p in v["pages"].values() for r in p):
