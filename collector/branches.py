@@ -442,12 +442,13 @@ def hand():
 
 
 def only():
-    """care/branch-cities.txt: the cities of shops that give no map link."""
+    """care/branch-cities.txt: the cities (or whole regions) of shops that give no map link."""
+    from .cities import REGIONS
     out = {}
     for n, line in enumerate(ONLY.read_text("utf-8").splitlines() if ONLY.exists() else [], 1):
         if line.strip() and not line.startswith("#"):
             c = [x.strip() for x in line.split("|")]
-            towns = [city_in(x, True) for x in c[1].split(",")] if len(c) == 4 else [None]
+            towns = [x if x in REGIONS else city_in(x, True) for x in c[1].split(",")] if len(c) == 4 else [None]
             if None in towns or not c[2].startswith("https://"):
                 raise ValueError(f"care/branch-cities.txt, line {n}: {line[:80]}")
             out[c[0]] = towns

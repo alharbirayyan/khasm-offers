@@ -2,5 +2,5 @@
 # Shop|cities, separated by commas|the page that says so|day it was looked at
 Electroon|Jeddah|https://electroon.sa/|2026-12-28
 Aziz Jewelry|Riyadh,Dammam|https://azizjewelry.com/|2026-12-28
-Panda|Riyadh,Jeddah,Dammam,Al Ahsa,Buraidah,Al Kharj,Hail,Dhahran,Hafr Al Batin,Al Rass,Jazan,Abu Arish,Abqaiq,Al Badai,Al Baha,Al Bukayriyah,Al Majaridah,Al Majmaah,Al Qunfudhah,Bisha,Baljurashi,Al Dawadmi|https://www.panda.com.sa/en/store-locate|2026-12-28
-Carrefour|Riyadh,Jeddah,Al Khobar,Dammam,Madinah,Sakaka,Hail,Al Kharj|https://www.carrefourksa.com/mafsau/en/n/c/clp_carrefour-store-finder-ksa|2026-12-28
+Panda|Riyadh,Jeddah,Dammam,Al Ahsa,Buraidah,Al Kharj,Hail,Dhahran,Hafr Al Batin,Al Rass,Jazan,Abu Arish,Abqaiq,Al Badai,Al Baha,Al Bukayriyah,Al Majaridah,Al Majmaah,Al Qunfudhah,Bisha,Baljurashi,Al Dawadmi,Makkah,Madinah,Taif,Al Khobar,Khamis Mushait,Tabuk,Abha,Jubail,Yanbu,Najran,Unaizah,Qatif,Al Khafji,Ras Tanura,Rabigh,Muhayil Asir,Sarat Abidah,Al Aflaj|https://www.panda.com.sa/en/store-locate|2026-12-28
+Carrefour|Riyadh,Jeddah,Al Khobar,Dammam,Madinah,Qassim Region,Sakaka,Hail,Al Kharj|https://www.carrefourksa.com/mafsau/en/n/c/clp_carrefour-store-finder-ksa|2026-12-28
