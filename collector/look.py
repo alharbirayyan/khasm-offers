@@ -39,10 +39,10 @@ def sort(asked, data, more=frozenset()):
     flyers, pages, count = {}, [], 0
     for a in dict.fromkeys(asked):
         if a.startswith("app:") and len(a) < 60:  # the address that a company gives in the listing of its own app
-            pages.append("contact:https://play.google.com/store/search?c=apps&hl=en&gl=SA&q=" + __import__("urllib.parse").parse.quote(a[4:]))
+            pages.append("contact:https://play.google.com/store/apps/details?hl=en&gl=SA&id=" + "".join(c for c in a[4:] if c.isalnum() or c in "._"))
             continue
         to = a.removeprefix("contact:")
-        if a != to and to.startswith("https://") and (to.split("/")[2] in sites or to.startswith("https://play.google.com/store/search?")) and not to.split("/")[2].endswith(LEAVE):
+        if a != to and to.startswith("https://") and (to.split("/")[2] in sites or to.startswith("https://play.google.com/store/apps/details?")) and not to.split("/")[2].endswith(LEAVE):
             if sum(x.startswith("contact:") for x in pages) < SITES:
                 pages.append(a)
             continue
@@ -132,16 +132,12 @@ def contact_pages(browser, url, n, out, bot):
                 return "not allowed by the site"
             page.goto(url, wait_until="domcontentloaded", timeout=40000)
             page.wait_for_timeout(3000)
-            apps = list(dict.fromkeys(page.evaluate("() => [...document.querySelectorAll('a[href*=\"details?id=\"]')].map(a => a.href.split('&')[0])")))[:3]
-            for a in apps:
-                if not rules.can_fetch(a, bot):
-                    return "not allowed by the site"
-                page.goto(a + "&hl=en&gl=SA", wait_until="domcontentloaded", timeout=40000)
-                page.wait_for_timeout(2500)
-                for l in page.evaluate("() => [...document.querySelectorAll('a[href^=\"mailto:\"]')].map(a => a.href)"):
-                    for m in mail.findall(l):
-                        found.setdefault(m.lower(), a + " | " + page.title())
-                seen.append(a + " | " + page.title())
+            for l in page.evaluate("() => [...document.querySelectorAll('a[href^=\"mailto:\"]')].map(a => a.href)"):
+                for m in mail.findall(l):
+                    found.setdefault(m.lower(), url)
+            for m in mail.findall(page.content()):  # the part "App support" is closed at first
+                found.setdefault(m.lower(), url)
+            seen.append(url + " | " + page.title())
             todo = []
         while todo and len(seen) < 5:
             u = todo.pop(0)
