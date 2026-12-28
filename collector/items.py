@@ -1011,7 +1011,7 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
             a = boxes[k]
             for n, o in enumerate(got):
                 b = boxes[n]
-                if o is not i and o["now"] and o.get("tall", 9e9) < usual * .8 and o["now"] >= 100 and o["now"] % 1 == 0 and not big(o) and not UNIT.search(o["name"]) and (
+                if o is not i and o["now"] and o.get("tall", 9e9) < usual * .8 and o["now"] >= 100 and o["now"] % 1 == 0 and not big(o) and not UNIT.search(o["name"]) and not any(q[2] > .078 * im.shape[1] and told[q] and told[q][0] == o["now"] for q in told) and (
                         abs(b[2] - a[0]) < .03 and min(a[3], b[3]) - max(a[1], b[1]) > (a[3] - a[1]) * .6
                         or abs(b[3] - a[1]) < .02 and min(a[2], b[2]) - max(a[0], b[0]) > (a[2] - a[0]) * .8 ):
                     i.update(now=o["now"], was=o["was"], clear=o.get("clear"))
@@ -1024,6 +1024,8 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
         if i["now"] and not i.get("clear") and re.search(rf"(?<!\d){int(i['now'])}\s?[.,:·]\s?{round(i['now'] % 1 * 100):02d}", i["p"].s or ""):
             i["clear"] = 2
     for i, (x0, y0, x1, y1) in zip(got, boxes):
+        if not i["now"] and not i["part"] and y0 < .02 * high:  # the heading of the page
+            continue
         ar, sure = arabic_name(ara, im if fine is None else fine, i["part"], every) if i["part"] else ("", 0)
         box = [round(float(v), 3) for v in (x0, y0 / high, x1 - x0, (y1 - y0) / high)]
         out.append([*box, i["name"], good_arabic(ar, sure, i["name"], words), i["now"] or 0, i["was"] or 0, int(bool(i.get("east"))), f"{ar} {sure:.2f} {i.get('votes')} {i.get('olds')} card {i.get('card')} labels {i.get('tags')}", i.get("card") or 0, i.get("clear") or 0])
@@ -1081,7 +1083,7 @@ WEAR = re.compile(r"\b(?:t-?shirts?|shirts?|trousers?|pants|jeans|jackets?|hoodi
 
 
 SPELLING = pathlib.Path(__file__).resolve().parent.parent / "data" / "spelling.txt"
-NOT_NAME = re.compile(r"(?i)^(?:\W*\d+ ?(?:pcs?|pieces?)(?: ?[sš]ets?)?|.*offers? ?(?:valid|avail?able).*|items over limited.*|limited stock.*|.*parking available.*|.*mega ?mall.*|.*(?:buraydah|jubail|jizan|yarmouk|khaldiah).*|(?:sun|mon|tues|wednes|thurs|fri|satur)day\b.*|offers? available.*|pay in \d.*|also available|only on selected.*|onlyon.*|net (?:weight|wetght).*|size \d.*|tizen.*|whiter teeth.*|booklet.*|anniversary.*|.*conditions? apply.*|.*\bstreet\b.*|.*driving school.*|.*offe?rs? from \d.*|"
+NOT_NAME = re.compile(r"(?i)^(?:\W*\d+ ?['x*×] ?\d+ ?(?:small|med(?:ium)?|large)?\W*$|\W*\d+ ?(?:pcs?|pieces?)(?: ?[sš]ets?)?|.*offers? ?(?:valid|avail?able).*|items over limited.*|limited stock.*|.*parking available.*|.*mega ?mall.*|.*(?:buraydah|jubail|jizan|yarmouk|khaldiah).*|(?:sun|mon|tues|wednes|thurs|fri|satur)day\b.*|offers? available.*|pay in \d.*|also available|only on selected.*|onlyon.*|net (?:weight|wetght).*|size \d.*|tizen.*|whiter teeth.*|booklet.*|anniversary.*|.*conditions? apply.*|.*\bstreet\b.*|.*driving school.*|.*offe?rs? from \d.*|"
                       r"while stock.*|(?:one|two|three) p[il]+e?ce.*|best price|better value.*|made in.*|.*installments?.*|.*\bos updates|free gift|gift inside|new arrivals?|special price|hot deals?|big deals?|assorted.{0,6}|pack.{0,4})$")
 LOOKS = str.maketrans("OSIlBTZ", "0511812")
 
@@ -1169,7 +1171,7 @@ SIZED = re.compile(r"\d ?(?:gm?s?|ml|mi|kgs?|lt?r?s?|pcs?|oz|sheets?|m|mtr?|roll
 
 def sure(name, now, was, sect, clear=0):
     """A price that cannot be right for the item (499 read as 4.99) is not said: the picture shows it."""
-    if not now:
+    if not now or now < 200 and re.search(r"(?i)\b(?:4k|uhd|qled|smart (?:led )?tv)\b", name) and not re.search(r"(?i)box|stick|bracket|cable|remote|mount|projector|receiver", name):
         return 0, 0
     low = 60 if BIG.search(name) else 10 if sect == "Electronics" or not SIZED.search(name) else 0  # 199 and 1.99 look the same when the point is not drawn
     if (not clear or clear == 2 and low == 60) and now < low and not re.search(r"\b(?:bags?|cleaner|tablets?|foil|cover|sheets?|candy|chocolate|mittens?|gloves?)\b(?<!vacuum cleaner)", name, re.I) or not clear and 0 < was <= now:

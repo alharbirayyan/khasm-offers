@@ -23,3 +23,10 @@ The updater reads the flyers by itself and makes mistakes. This check looks at t
 
 `collector/digits.py` finds the red labels (`tags`) and understands the number by the size of its digits (`tag_price`): big digits with small ones beside them are riyals and halalas, digits of one size are a whole price. An unclear label gives no price. In `data/items.json` an 11th value of 1 means that the size was seen, 2 that the point was read.
 When the same mistake is on many pages, do not correct each page: write it in the summary with the flyer and page, so that the reader itself is changed. Known weak places: "Buy 1 @11, buy 2 @18" labels, suitcases with a price for each size (left without a price on purpose), prices in big outlined digits, televisions whose small red label lies far from the name.
+
+## Labels, cards and pairs (December 2026)
+- Nesto, Alwafa: every big red label is an item and its name stands right under it (`by_shelf`). Without this, clothes, toys and bags have no box of their own.
+- Appliance pages: the blue label is the card price; the price for everybody is the small red label up and left of it (`by_pair`). They only match when red is a little more than blue.
+- Danube home flyer: price at the top of a white card, name at its foot (`by_card`).
+- City Flower: tilted tags; riyals and halalas are checked apart (`two_parts`). "150" on a sticker is the reward condition, not a price.
+- After changing the reading, compare the pages before and after: more nameless items or a changed price means a look at the real page.
