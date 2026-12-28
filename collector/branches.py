@@ -61,6 +61,11 @@ SOURCES = {
     "Arabian Oud": (["https://sa.arabianoud.com/ar/stores"], "links"),
 }
 
+# Websites of other shops in the app, only to look for a page with their branches (python -m collector.look ask branches:https://...)
+OWN = """nestogroup.com panda.com.sa arabianoud.com www.arabianoud.com www.kudu.com.sa www.pizzahut.com.sa ksa.pizzahut.me www.altazaj.com.sa www.altazaj.com ksa.kfc.me www.kfc.com.sa www.hardees.com.sa ksa.hardees.me www.dunkin.sa www.dunkindonuts.sa
+www.maestropizza.com www.timhortonsksa.com www.saadeddin.com www.toyota.com.sa hyundai.mynaghi.com www.popeyes.com.sa www.shawarmer.com www.mamanoura.com.sa www.burgerizzr.com www.javacafe.com.sa www.anoosh.com www.krispykreme.com.sa www.munchbakery.com
+www.shawarmahouse.com.sa www.cinnabon.com.sa www.baskinrobbins.com.sa www.dietcenter.com.sa www.piatto.com.sa www.littlecaesars.com.sa www.subway.com www.shakeshack.com wingstop.sa www.charleys.com www.mitsubishi-alesayi.com www.suzuki.com.sa www.honda.com.sa www.haval.com.sa""".split()
+
 LINKS = r"""() => { const SEL = 'a[href], iframe[src], [data-lat], [data-latitude]';
   const MAP = /(google\.[a-z.]+\/maps|maps\.google|goo\.gl\/maps|maps\.app\.goo\.gl|g\.page|share\.google\/)/;
   const to = e => { const d = e.dataset || {}; if (d.lat || d.latitude) return 'geo:' + (d.lat || d.latitude) + ',' + (d.lng || d.lon || d.long || d.longitude); const h = e.href || e.src || ''; return MAP.test(h) && !/apiv3|maps\/@|dir\/\/$/.test(h) ? h : ''; };
@@ -78,13 +83,15 @@ def capture(browser, urls, how, bot):
     """What the shop's pages hold: the map links with their words, the whole page, and the lists that the page loads."""
     from protego import Protego
     ctx = browser.new_context(user_agent=f"{browser.new_page().evaluate('navigator.userAgent')} {bot}/0.1", locale="ar-SA" if "/ar" in urls[0] else "en-SA", viewport={"width": 1300, "height": 1100})
-    got = {"links": [], "html": [], "lists": [], "read": [], "why": ""}
+    got = {"links": [], "html": [], "lists": [], "read": [], "heard": [], "why": ""}
     try:
         page = ctx.new_page()
 
         def heard(r):
             try:
                 kind = r.headers.get("content-type") or ""
+                if "json" in kind or "javascript" in kind and r.url.split("/")[2] == urls[0].split("/")[2]:
+                    got["heard"].append([r.url[:200], kind, len(r.text())])
                 if "javascript" in kind and r.url.split("/")[2] == urls[0].split("/")[2]:  # a site that keeps the list in its own program
                     t = r.text()
                     at = [m.start() for m in re.finditer(r"\blat(?:itude)?[\"']?:\s*[\"']?\d\d\.\d", t)]
@@ -293,6 +300,13 @@ def parse(shop, got, how):
             seen.add((name, lat))
             link = re.search(r'"website":"(https://(?:maps\.app\.goo\.gl|goo\.gl/maps)/[\w-]+)', rest)
             yield row(name, lat, lng, link[1] if link else "", city_in(town, True), addr, True)
+    elif how == "farm":  # each branch has a page with a small map of its own
+        towns = {v: label for label, block in re.findall(r'<optgroup label="([^"]*)">(.*?)</optgroup>', got["html"][0], re.S) for v in re.findall(r'value="(\d+)"', block)}
+        for x in got["html"][1:]:
+            v, mid = re.search(r"/(\d+) -->", x), re.search(r"google\.com/maps/d/[^\"]*?mid=([\w-]{20,})", x)
+            name = re.search(r'Label_Title">([^<]*)<', x)
+            if v and mid and name and re.search("[\u0621-\u064a]", name[1]):
+                yield row(re.sub(r"^\(\d+\)\s*-?", "", name[1].strip()), link="https://www.google.com/maps/d/viewer?mid=" + mid[1], city=city_in(towns.get(v[1], ""), True), sure=True)
     elif how == "chiffon":
         for x in got["links"]:
             if "تواصل" in "".join(x["lines"][-1:]) or x["lines"] and "الرئيسية /" in x["lines"][0]:
@@ -406,7 +420,7 @@ def settle(found):
             if not city:
                 bad.append(f"{shop}: {name}: no city")
                 continue
-            link = r["link"] if re.search(r"goo\.gl|share\.google|g\.page|/maps/place/[^/]*[A-Za-z%]{3}", r["link"]) or not r["at"] else ""
+            link = r["link"] if re.search(r"goo\.gl|share\.google|g\.page|/maps/d/|/maps/place/[^/]*[A-Za-z%]{3}", r["link"]) or not r["at"] else ""
             place = re.search(r"!1s0x[0-9a-f]+(?::|%3A)(0x[0-9a-f]+)", link)
             if place:
                 link = "https://maps.google.com/?cid=%d" % int(place[1], 16)

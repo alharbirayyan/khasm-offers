@@ -45,7 +45,8 @@ def sort(asked, data, more=frozenset()):
             pages.append("contact:https://play.google.com/store/apps/details?hl=en&gl=SA&id=" + "".join(c for c in a[4:] if c.isalnum() or c in "._"))
             continue
         to = a.removeprefix("contact:").removeprefix("branches:")
-        if a != to and to.startswith("https://") and (to.split("/")[2] in sites or to.startswith("https://play.google.com/store/apps/details?")) and not to.split("/")[2].endswith(LEAVE):
+        from .branches import OWN
+        if a != to and to.startswith("https://") and (to.split("/")[2] in sites or to.split("/")[2] in OWN or to.startswith("https://play.google.com/store/apps/details?")) and not to.split("/")[2].endswith(LEAVE):
             if sum(x.startswith(("contact:", "branches:")) for x in pages) < SITES:
                 pages.append(a)
             continue
@@ -244,7 +245,7 @@ def branch_pages(browser, url, n, out, bot):
                     todo += own[:5] or [home + x for x in ("/stores", "/branches", "/pages/branches", "/store-locator", "/pages/stores", "/pages/our-stores")]
             except Exception:
                 continue
-        (out / f"page{n}.json").write_text(json.dumps({"site": url, "read": seen, "maps": maps, "lists": lists}, ensure_ascii=False), "utf-8")
+        (out / f"page{n}.json").write_text(json.dumps({"site": url, "read": seen, "maps": maps, "lists": lists, "links": sorted({tuple(x) for x in links if word.search(x[1]) or word.search(x[0])})[:80] if not first else []}, ensure_ascii=False), "utf-8")
         return f"ok {len(maps)} maps, {len(lists)} lists"
     except Exception as e:
         return "did not open: " + str(e).splitlines()[0][:100]
