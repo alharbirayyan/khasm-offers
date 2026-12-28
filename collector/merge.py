@@ -2,6 +2,10 @@
 from datetime import datetime, timedelta
 
 
+# What the page of these shops does not show any more leaves at once, not after two days: their list is read whole every time.
+AT_ONCE = {"Crossover Fitness"}
+
+
 def merge(old, found, now, flyers=None):
     """found: {shop: [offers]}. An offer not seen for two days, or past its end date, is dropped.
     Offers added by hand (hand: true) stay for two weeks.
@@ -27,7 +31,10 @@ def merge(old, found, now, flyers=None):
                 known = {k: v for k, v in books.get(f["id"], {}).items() if v is not None}
                 books[f["id"]] = {**f, **known, "seen": stamp}
     books = {i: f for i, f in books.items() if not f.get("ends") or f["ends"] >= today}
+    gone = {s for s in AT_ONCE if shops.get(s, {}).get("ok") and s in found}
     for i, o in before.items():
+        if o["shop"] in gone and i not in offers:
+            continue
         if o.get("flyer") in books:
             offers[i] = o
         elif i not in offers and not o.get("flyer") and now - datetime.fromisoformat(o["seen"]) < timedelta(days=14 if o.get("hand") else 2):

@@ -45,6 +45,10 @@ class Merging(unittest.TestCase):
         self.assertEqual(len(again["offers"]), 1)
         self.assertFalse(again["shops"]["IKEA"]["ok"])
         self.assertEqual(again["shops"]["IKEA"]["checked"], first["shops"]["IKEA"]["checked"])
+        one = lambda i: {"id": i, "shop": "Crossover Fitness", "name": i, "now": 1, "was": 2, "ends": None}
+        gym = merge({}, {"Crossover Fitness": [one("a"), one("b")]}, now)
+        self.assertEqual([o["id"] for o in merge(gym, {"Crossover Fitness": [one("a")]}, now + timedelta(hours=12))["offers"]], ["a"])  # sold out: gone at once
+        self.assertEqual(len(merge(gym, {"Crossover Fitness": []}, now + timedelta(hours=12))["offers"]), 2)  # the page did not open
         self.assertEqual(merge(again, {"IKEA": []}, now + timedelta(days=3))["offers"], [])
 
 

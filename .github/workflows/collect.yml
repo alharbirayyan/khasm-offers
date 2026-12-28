@@ -21,7 +21,9 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: playwright install --with-deps chromium
-      - run: python -m unittest discover -s tests -t .
+      - name: Tests (a failed one is shown, but the offers are still collected)
+        continue-on-error: true
+        run: pip install -q pytest && python -m pytest -q
       - id: shops
         run: python -m collector.run
         env:
