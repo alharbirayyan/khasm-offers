@@ -17,7 +17,7 @@ import numpy as np
 
 WIDE = 1900
 FINE = 3400  # for the small Arabic letters
-VERSION = 10
+VERSION = 11
 LATER = {}  # shops whose reading changed after that  # raise it to have every flyer read again
 BY_HAND = {"Othaim", "Chiffon Salon", "Nahdi Pharmacy"}  # their items are read by eye
 UNIT = re.compile(r"\d ?(?:g|gm|gr|gms|kg|kgs|ml|l|ltr|lt|pcs|pc|cm|m|mtr|inch|w|s|'s|oz|sheets|tabs|caps)\b", re.I)
@@ -124,6 +124,7 @@ def whole(ts, ps):
 
 def split(ps, skip90=False):
     """The big numbers are prices now, and a number that touches one is its old price. When both are written as big, the lower one is the price now."""
+    ps = [q for q in ps if not (skip90 and q[0].s.strip() == "150")]  # City Flower: "shop for SAR 150" on a sticker
     ends = Counter(round(q[1] % 1 * 100) for q in ps)
     if skip90 or ends[95] >= 4 and ends[90] >= ends[95] * .4:  # City Flower writes each price in Arabic digits too, and those are read as "x.90"
         ps = [q for q in ps if round(q[1] % 1 * 100) != 90]
@@ -429,6 +430,28 @@ def olds(eng, im, t, now, whole=False):
     return None, got
 
 
+def two_parts(eng, im, t, ts, v):
+    """Tilted tags: the line of the whole price cannot be read again in one piece, but its big riyals and small halalas were each read clearly.
+    True when both were, and the riyals alone are read the same again from every side."""
+    import cv2
+    big = next((o for o in ts if o.p > .95 and re.fullmatch(r"\d{1,3}", o.s) and o.s == str(int(v)) and t.x0 - .002 <= o.x0 and o.x1 <= t.x1 + .002 and t.y0 - .002 <= o.y0 and o.y1 <= t.y1 + .002), None)
+    end = next((o for o in ts if big and o is not big and o.p > .95 and re.fullmatch(r"[.,]\d\d", o.s) and o.s[1:] == f"{round(v % 1 * 100):02d}" and t.x0 <= o.x0 and o.x1 <= t.x1 + .002 and t.y0 - .002 <= o.y0 and o.y1 <= t.y1 + .002), None)
+    if not end or v % 1 < .25:
+        return False
+    W, n = im.shape[1], 0
+    for turn, room in ((-6, .02), (0, .06), (6, .02), (0, .14)):
+        w, h = (big.x1 - big.x0) * W * (1 + room), big.h * W * (1 + room)
+        m = cv2.getRotationMatrix2D((big.xc * W, big.yc * W), turn, 1)
+        m[0, 2] += w / 2 - big.xc * W
+        m[1, 2] += h / 2 - big.yc * W
+        c = cv2.warpAffine(im, m, (int(w), int(h)), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        k = 48 / c.shape[0]
+        r = eng(cv2.resize(c, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC), use_det=False, use_cls=False, use_rec=True)
+        said = re.match(r"\D*(\d+)", (r.txts or [""])[0])
+        n += bool(said) and said[1] == big.s
+    return n >= 3
+
+
 def check(eng, im, items, ara=None, ts=(), skip90=False):
     """A price is kept when three of four readings agree. An old price that is there but not clear is -1. Arabic digits are not trusted."""
     for i in items:
@@ -442,7 +465,10 @@ def check(eng, im, items, ara=None, ts=(), skip90=False):
             votes = Counter([i["now"]] * bool(i["sure"]) + [v for v in again(eng, im, i["p"], ((48, .04), (64, .12), (40, .2))) if v])
             v, n = votes.most_common(1)[0] if votes else (None, 0)
             i["votes"] = dict(votes)
+            told = i["now"]
             i["now"] = v if n >= 3 and fair(v) else None
+            if not i["now"] and skip90 and i["sure"] and n < 3 and two_parts(eng, im, i["p"], ts, told):
+                i.update(now=told, clear=2)
         i["east"] = bool(ara) and second(ara, im, i["p"])[1]
         if i["east"]:  # 25.99 written as ٢٥.99 is read as something else
             i["now"] = None
