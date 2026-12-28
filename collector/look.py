@@ -38,6 +38,9 @@ def sort(asked, data, more=frozenset()):
     sites = {u.split("/")[2] for u in urls if u and u.startswith("https://")}
     flyers, pages, count = {}, [], 0
     for a in dict.fromkeys(asked):
+        if a.startswith("raw:"):  # raw:Shop name  -> the pages of collector/branches.py as they came
+            pages.append(a)
+            continue
         if a.startswith("app:") and len(a) < 60:  # the address that a company gives in the listing of its own app
             pages.append("contact:https://play.google.com/store/apps/details?hl=en&gl=SA&id=" + "".join(c for c in a[4:] if c.isalnum() or c in "._"))
             continue
@@ -269,13 +272,19 @@ def make():
         from concurrent.futures import ThreadPoolExecutor
         sites = defaultdict(list)
         for n, u in enumerate(urls, 1):
-            sites[u.removeprefix("contact:").removeprefix("branches:").split("/")[2]].append((n, u))
+            sites[u if u.startswith("raw:") else u.removeprefix("contact:").removeprefix("branches:").split("/")[2]].append((n, u))
+
+        def raw(b, shop, n):
+            from . import branches
+            got = branches.capture(b, *branches.SOURCES[shop], BOT)
+            (out / f"raw{n}.json").write_text(json.dumps({"shop": shop, **got}, ensure_ascii=False), "utf-8")
+            return got["why"] or f"ok {len(got['links'])} links, {len(got['lists'])} lists"
 
         def site(l):  # one page of a site at a time, some sites at once
             from playwright.sync_api import sync_playwright
             with sync_playwright() as p:
                 b = p.chromium.launch()
-                return {u: (contact_pages(b, u[8:], n, out, BOT) if u.startswith("contact:") else branch_pages(b, u[9:], n, out, BOT) if u.startswith("branches:") else offer_page(b, u, n, out, BOT)) + f" | page{n}" for n, u in l}
+                return {u: raw(b, u[4:], n) + f" | raw{n}" if u.startswith("raw:") else (contact_pages(b, u[8:], n, out, BOT) if u.startswith("contact:") else branch_pages(b, u[9:], n, out, BOT) if u.startswith("branches:") else offer_page(b, u, n, out, BOT)) + f" | page{n}" for n, u in l}
         with ThreadPoolExecutor(4) as pool:
             for r in pool.map(site, sites.values()):
                 said.update(r)
