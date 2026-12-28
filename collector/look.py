@@ -1,10 +1,10 @@
 """Pictures of flyer pages and offer pages for the check by eye, when it has no browser of its own.
 
-    python3 -m collector.look ask <flyer>:<page> ... "https://the offer's own page" ...      (30 at most)
+    python3 -m collector.look ask <flyer>:<page> ... "https://the offer's own page" ...      (20 at most)
 
 GitHub opens them by the same rules as every update: a page that the site does not allow, or that refuses, is left alone.
 This repository is public and the pictures are the shops' own. So they are locked with a key that is made for this one time and never leaves the
-place that asked. Only that place can open them, and GitHub deletes the locked file after a day. Nothing of them is written in the log or the repository.
+place that asked. Only that place can open them. The locked file waits in the branch "look", which holds nothing else: each new look replaces it.
 """
 import base64
 import json
@@ -18,7 +18,7 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO = "alharbirayyan/khasm-offers"
-MOST = 30
+MOST = 20
 
 
 def sort(asked, data):
@@ -143,7 +143,8 @@ def ask(asked):
             break
     if not job or job["conclusion"] != "success":
         sys.exit(f"GitHub could not make the pictures: {job}")
-    run("gh", "run", "download", str(job["databaseId"]), "-R", REPO, "-n", "look", "-D", str(out))
+    run("git", "fetch", "-q", "--depth", "1", "origin", "+refs/heads/look:refs/remotes/origin/look", cwd=ROOT)
+    (out / "look.locked").write_bytes(subprocess.run(["git", "show", f"origin/look:{out.name}.locked"], cwd=ROOT, check=True, capture_output=True).stdout)
     run("openssl", "cms", "-decrypt", "-binary", "-inform", "DER", "-in", str(out / "look.locked"), "-inkey", str(key), "-recip", str(cert), "-out", str(out / "look.zip"))
     with zipfile.ZipFile(out / "look.zip") as z:
         z.extractall(out)

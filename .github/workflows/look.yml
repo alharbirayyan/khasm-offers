@@ -7,7 +7,9 @@ on:
       cert: {description: "The one-time lock", required: true}
       name: {description: "Name of this look", required: true}
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: look
 jobs:
   look:
     runs-on: ubuntu-latest
@@ -21,5 +23,13 @@ jobs:
         run: playwright install --with-deps chromium
       - env: {ASK: "${{ inputs.ask }}", CERT: "${{ inputs.cert }}"}
         run: python -m collector.look make
-      - uses: actions/upload-artifact@v4
-        with: {name: look, path: look.locked, retention-days: 1}
+      - env: {NAME: "${{ inputs.name }}"}
+        run: |
+          [[ "$NAME" =~ ^[0-9a-f]{8}$ ]]
+          mkdir /tmp/look && mv look.locked "/tmp/look/$NAME.locked"
+          git config user.name "Khasm collector"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan look-new && git rm -rfq --cached . 
+          git --work-tree=/tmp/look add -A
+          git commit -qm "Locked pictures of the last look"
+          git push -qf origin look-new:look
