@@ -17,3 +17,10 @@ GitHub reads the pages in `SOURCES` of `collector/branches.py` every Friday nigh
 7. Save with `sh care/save.sh`, which also saves these files.
 
 Shops whose websites refuse GitHub, or places without a website (most Cobone places), wait for "check now". Then their own website can be opened with WebFetch, and one or two places go in `care/branches.txt`.
+
+## Tried on 2026-12-28
+
+- Their websites refuse GitHub or do not answer it: IKEA, Carrefour, Panda (panda.com.sa), Shake Shack, Subway, Refine Clinics, Abraj Hypermarket, Mobily, stc, Al Tazaj, Hardee's, Mama Noura, Shawarma House, Piatto. They wait for "check now".
+- No list with map links on their own page: Nesto, Al Raya, Burger King, Arabian Oud, Nahdi, Kudu, Burgerizzr, Wingstop, Java Cafe, Charleys, Astra Markets (names only), Petzone (only Kuwait), Electroon (only "Jeddah"), Layan Hyper and Gold's Gym Jeddah (their link only searches for a name).
+- Othaim: its website is never opened.
+- Offers in the Ninja app are delivery only: the app shows the city and no map button, also for a restaurant that has a list.
