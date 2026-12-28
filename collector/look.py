@@ -41,9 +41,9 @@ def sort(asked, data, more=frozenset()):
         if a.startswith("app:") and len(a) < 60:  # the address that a company gives in the listing of its own app
             pages.append("contact:https://play.google.com/store/apps/details?hl=en&gl=SA&id=" + "".join(c for c in a[4:] if c.isalnum() or c in "._"))
             continue
-        to = a.removeprefix("contact:")
+        to = a.removeprefix("contact:").removeprefix("branches:")
         if a != to and to.startswith("https://") and (to.split("/")[2] in sites or to.startswith("https://play.google.com/store/apps/details?")) and not to.split("/")[2].endswith(LEAVE):
-            if sum(x.startswith("contact:") for x in pages) < SITES:
+            if sum(x.startswith(("contact:", "branches:")) for x in pages) < SITES:
                 pages.append(a)
             continue
         i, _, n = a.rpartition(":")
@@ -177,6 +177,78 @@ def contact_pages(browser, url, n, out, bot):
         ctx.close()
 
 
+MAPS = r"""() => { const out = []; const put = (href, e) => { let b = e, t = ''; for (let i = 0; i < 8 && b; i++, b = b.parentElement) { t = (b.innerText || '').trim().replace(/\\s+/g, ' '); if (t.length > 25) break; } out.push([href, t.slice(0, 400)]); };
+    for (const e of document.querySelectorAll('a[href], iframe[src], [data-lat], [data-latitude], [onclick*="map"]')) { const h = e.href || e.src || e.getAttribute('onclick') || '';
+        if (/(google\\.[a-z.]+\\/maps|maps\\.google|goo\\.gl\\/maps|maps\\.app\\.goo\\.gl|g\\.page|share\\.google)/.test(h)) put(h, e);
+        else if (e.dataset && (e.dataset.lat || e.dataset.latitude)) put('geo:' + (e.dataset.lat || e.dataset.latitude) + ',' + (e.dataset.lng || e.dataset.lon || e.dataset.long || e.dataset.longitude), e); }
+    return out.slice(0, 700); }""".replace("\\\\", "\\")
+
+
+def branch_pages(browser, url, n, out, bot):
+    """Where a shop itself says that its branches are: map links with the words beside them, and the lists with coordinates that its page loads."""
+    import re
+    from protego import Protego
+    word = re.compile(r"branch|store-?s?\b|stores|locat|showroom|find.?us|find-a|our-shops|clinics?$|فروع|معارض|مواقع|الفرع|أقرب|موقعنا", re.I)
+    ctx = browser.new_context(user_agent=f"{browser.new_page().evaluate('navigator.userAgent')} {bot}/0.1", locale="en-SA", viewport={"width": 1200, "height": 1000})
+    seen, maps, lists, tried = [], [], [], []
+    try:
+        home = "/".join(url.split("/")[:3])
+        res = ctx.request.get(home + "/robots.txt", timeout=20000)
+        text = res.text() if res.ok else ""
+        if res.status not in (200, 404, 410):
+            return "not allowed by the site"
+        rules = Protego.parse("" if "<html" in text[:300].lower() else text)
+        site = ".".join(url.split("/")[2].removeprefix("www.").split(".")[-3 if url.split("/")[2].endswith((".com.sa", ".med.sa")) else -2:])
+        page = ctx.new_page()
+
+        def heard(r):
+            try:
+                if "json" in (r.headers.get("content-type") or "") and len(lists) < 40:
+                    t = r.text()
+                    if re.search(r'"(?:lat|latitude|Latitude|lat_long|coordinates|location_lat)"', t) and len(t) < 6000000:
+                        lists.append([r.url[:300], t[:900000]])
+            except Exception:
+                pass
+        page.on("response", heard)
+        todo, first = [url], True
+        while todo and len(seen) < 5:
+            u = todo.pop(0)
+            if u in tried or not rules.can_fetch(u, bot):
+                continue
+            tried.append(u)
+            try:
+                res = page.goto(u, wait_until="domcontentloaded", timeout=45000)
+                if not res or not res.ok:
+                    if first:
+                        return f"refused ({res.status if res else 'no answer'})"
+                    continue
+                page.wait_for_timeout(5000)
+                for _ in range(5):
+                    page.mouse.wheel(0, 2500)
+                    page.wait_for_timeout(500)
+                maps += [[u, *m] for m in page.evaluate(MAPS)]
+                html = page.content()
+                for m in re.finditer(r'"geo"\s*:\s*\{[^}]*\}', html):
+                    lists.append([u + " (geo)", html[max(0, m.start() - 600):m.end()]])
+                if len(re.findall(r"(?:lat|latitude)[\"']?\s*[:=]\s*[\"']?\d\d\.\d{3}", html, re.I)) > 1:
+                    lists.append([u + " (html)", html[:1500000]])
+                seen.append([u, page.title(), " ".join(page.inner_text("body").split())[:6000]])
+                if first:
+                    first = False
+                    links = page.evaluate("() => [...document.querySelectorAll('a[href]')].map(a => [a.href, (a.innerText || a.title || '').trim().slice(0, 60)])")
+                    own = [l.split("#")[0] for l, t in links if l.startswith("https://") and site in l.split("/")[2] and l.split("#")[0] != url and (word.search(l.split("//")[1].partition("/")[2]) or word.search(t))]
+                    own = [l for l in dict.fromkeys(own) if not re.search(r"/product|/p/|restore|/item|\?q=", l)]
+                    todo += own[:5] or [home + x for x in ("/stores", "/branches", "/pages/branches", "/store-locator", "/pages/stores", "/pages/our-stores")]
+            except Exception:
+                continue
+        (out / f"page{n}.json").write_text(json.dumps({"site": url, "read": seen, "maps": maps, "lists": lists}, ensure_ascii=False), "utf-8")
+        return f"ok {len(maps)} maps, {len(lists)} lists"
+    except Exception as e:
+        return "did not open: " + str(e).splitlines()[0][:100]
+    finally:
+        ctx.close()
+
+
 def make():
     """On GitHub: ASK is the list, CERT the one-time lock."""
     from .run import BOT, OUT
@@ -197,13 +269,13 @@ def make():
         from concurrent.futures import ThreadPoolExecutor
         sites = defaultdict(list)
         for n, u in enumerate(urls, 1):
-            sites[u.removeprefix("contact:").split("/")[2]].append((n, u))
+            sites[u.removeprefix("contact:").removeprefix("branches:").split("/")[2]].append((n, u))
 
         def site(l):  # one page of a site at a time, some sites at once
             from playwright.sync_api import sync_playwright
             with sync_playwright() as p:
                 b = p.chromium.launch()
-                return {u: (contact_pages(b, u[8:], n, out, BOT) if u.startswith("contact:") else offer_page(b, u, n, out, BOT)) + f" | page{n}" for n, u in l}
+                return {u: (contact_pages(b, u[8:], n, out, BOT) if u.startswith("contact:") else branch_pages(b, u[9:], n, out, BOT) if u.startswith("branches:") else offer_page(b, u, n, out, BOT)) + f" | page{n}" for n, u in l}
         with ThreadPoolExecutor(4) as pool:
             for r in pool.map(site, sites.values()):
                 said.update(r)
