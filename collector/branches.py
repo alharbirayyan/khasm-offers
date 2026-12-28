@@ -1,6 +1,7 @@
 """data/branches.json: where the branches of each shop are, as the shop's own website says.
 
     python -m collector.branches                (on GitHub, once a week: reads the pages of SOURCES and care/branches.txt)
+    python3 -m collector.branches hand          (after a change in care/branches.txt: only those shops)
     python -m collector.branches todo 8         (the check by eye: shops to look at, see care/BRANCHES.md)
 
 The app opens exactly these map links. A shop or a city that is not here gets no map button: the app then only names the city.
@@ -9,7 +10,7 @@ A branch needs a map link or a point that the shop itself gives. Nothing comes f
 import html as H
 import json
 import math
-import os
+import random
 import re
 import sys
 from collections import Counter, defaultdict
@@ -19,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "branches.json"
 HAND = ROOT / "care" / "branches.txt"
+LOG = ROOT / "care" / "branch-log.txt"
 RIYADH = timezone(timedelta(hours=3))
 
 # shop: (its own pages, how they are read)
@@ -59,10 +61,10 @@ SOURCES = {
     "Saadeddin": (["https://saadeddin.com/pages/branches"], "saadeddin"),
     "Popeyes": (["https://www.popeyes.com.sa/en/store-locations"], "popeyes"),
     "Shawarmer": (["https://www.shawarmer.com/"], "shawarmer"),
-    "Munch Bakery": (["https://www.munchbakery.com/ar/locations"], "links"),
+    "Munch Bakery": (["https://www.munchbakery.com/ar/locations"], "munch"),
     "Diet Center": (["https://www.dietcenter.com.sa/shops/"], "links"),
     "Toyota Abdul Latif Jameel": (["https://www.toyota.com.sa/en/find-a-center"], "toyota"),
-    "Haval and Tank ADMC": (["https://www.haval.com.sa/locations"], "links"),
+    "Haval and Tank ADMC": (["https://www.haval.com.sa/locations"], "haval"),
     "Suzuki Najeeb Auto": (["https://www.suzukinajeebauto.com/our-locations"], "links"),
     "Arabian Oud": (["https://sa.arabianoud.com/ar"], "links"),
 }
@@ -180,7 +182,7 @@ def capture(browser, urls, how, bot):
 MORE = {"الهفوف": "Al Ahsa", "المبرز": "Al Ahsa", "الاحساء": "Al Ahsa", "العيون الاحساء": "Al Ahsa", "محايل": "Muhayil Asir", "Mohayel Aseer": "Muhayil Asir", "Muhail": "Muhayil Asir", "جيزان": "Jazan", "Dere'iyeh": "Diriyah", "Dereiyah": "Diriyah",
         "Qurayyat": "Al Qurayyat", "القريات": "Al Qurayyat", "Aqiq Riyadh": "Riyadh", "الرياض": "Riyadh", "Mubaraz": "Al Ahsa", "Khamis Mushayt": "Khamis Mushait", "خميس مشيط": "Khamis Mushait", "Hafer Al Batin": "Hafr Al Batin", "Hafar Al Batin": "Hafr Al Batin",
         "Buraida": "Buraidah", "Buraydah": "Buraidah", "Unayzah": "Unaizah", "Onaizah": "Unaizah", "Bukeiriah": "Al Bukayriyah", "Dawadmi": "Al Dawadmi", "Zulfi": "Al Zulfi", "Baha": "Al Baha", "Sakakah": "Sakaka", "Sekaka": "Sakaka",
-        "Al Khobr": "Al Khobar", "Khafji": "Al Khafji", "Wadi Dawasir": "Wadi Al Dawasir", "Majmaah": "Al Majmaah", "المدينه المنوره": "Madinah", "المدينة المنوورة": "Madinah", "المدينة": "Madinah", "مكة": "Makkah", "Medinah": "Madinah", "Al Madinah": "Madinah", "Makka": "Makkah", "Jeddha": "Jeddah", "Tabouk": "Tabuk", "Yanbo": "Yanbu", "Al Jubail": "Jubail", "Skaka": "Sakaka", "Mahayel Aseer": "Muhayil Asir", "Mahayel": "Muhayil Asir", "محائل": "Muhayil Asir", "مهد الذهب": "Al Mahd", "التثليث": "Tathlith", "الخماسين": "Wadi Al Dawasir", "اللدام": "Wadi Al Dawasir", "Howtat Bani Tamim": "Hotat Bani Tamim", "Muzahimiyah": "Al Muzahimiyah", "Al Majma'ah": "Al Majmaah", "Al Ula": "AlUla", "Neom": "NEOM", "حدا": ""}
+        "Al Khobr": "Al Khobar", "Khafji": "Al Khafji", "Wadi Dawasir": "Wadi Al Dawasir", "Majmaah": "Al Majmaah", "المدينه المنوره": "Madinah", "المدينة المنوورة": "Madinah", "المدينة": "Madinah", "مكة": "Makkah", "Medinah": "Madinah", "Al Madinah": "Madinah", "Makka": "Makkah", "Jeddha": "Jeddah", "Tabouk": "Tabuk", "Yanbo": "Yanbu", "Al Jubail": "Jubail", "Skaka": "Sakaka", "Hafuf": "Al Ahsa", "Madina": "Madinah", "Mecca": "Makkah", "Muzamiah": "Al Muzahimiyah", "Khamis Mishit": "Khamis Mushait", "Khamis Mushayt": "Khamis Mushait", "Unaiza": "Unaizah", "Onaiza": "Unaizah", "Ahd Rofidah": "Ahad Rafidah", "Buradiah": "Buraidah", "Al Duwadimi": "Al Dawadmi", "Al Quwaiiyah": "Al Quwayiyah", "Wadi ad Dawasir": "Wadi Al Dawasir", "Mahayel Aseer": "Muhayil Asir", "Mahayel": "Muhayil Asir", "محائل": "Muhayil Asir", "مهد الذهب": "Al Mahd", "التثليث": "Tathlith", "الخماسين": "Wadi Al Dawasir", "اللدام": "Wadi Al Dawasir", "Howtat Bani Tamim": "Hotat Bani Tamim", "Muzahimiyah": "Al Muzahimiyah", "Al Majma'ah": "Al Majmaah", "Al Ula": "AlUla", "Neom": "NEOM", "حدا": ""}
 STREET = r"(?:rd|road|st|str|street|branch road|highway|gate)\b"
 
 
@@ -250,7 +252,7 @@ def strings(h, start, end="]"):
     return json.JSONDecoder().raw_decode(h[i:])[0]
 
 
-BUTTON = re.compile(r"(?i)^(directions?|get directions|open map|call|google maps.*|open in google maps|view .*map.*|الاتجاهات.*|اتجاهات|احصل على الاتجاهات|تفاصيل|الوصول|عرض.*|.*انقر هنا|📞.*|🗺.*|☎.*|daily.*|open.*|sat.*:.*|fri.*:.*|اليوم.*|ساعات العمل.*|مفتوح.*|hypermarket|department store|address:?|timings:?|phone:?|[\d\s:+apm.–-]+)$")
+BUTTON = re.compile(r"(?i)^(directions?|get directions|open map|call|google maps.*|open in google maps|view .*map.*|الاتجاهات.*|الإتجاهات|telephone|working hours:?|اتجاهات|احصل على الاتجاهات|تفاصيل|الوصول|عرض.*|.*انقر هنا|📞.*|🗺.*|☎.*|daily.*|open.*|sat.*:.*|fri.*:.*|اليوم.*|ساعات العمل.*|مفتوح.*|hypermarket|department store|address:?|timings:?|phone:?|[\d\s:+apm.–-]+)$")
 
 
 def read_links(got, shop):
@@ -306,6 +308,41 @@ def parse(shop, got, how):
             seen.add((name, lat))
             link = re.search(r'"website":"(https://(?:maps\.app\.goo\.gl|goo\.gl/maps)/[\w-]+)', rest)
             yield row(name, lat, lng, link[1] if link else "", city_in(town, True), addr, True)
+    elif how == "saadeddin":
+        for x in lists("locations-meta")[0]["locations"]:
+            m, a = {f["key"]: f["value"] for f in x["metafields"]}, x["address"]
+            if a["country"] == "Saudi Arabia":
+                yield row(re.sub(r"(?i)\s*branch$", "", x["name"]), a["latitude"], a["longitude"], m.get("google_maps_link") if "goo" in (m.get("google_maps_link") or "") else "", city_in(m.get("city") or a["city"] or "", True) or city_in(a["city"] or "", True), a["address1"], True, ar=m.get("name_in_arabic"))
+    elif how == "popeyes":
+        for x in lists("customer/stores")[0]["data"]:
+            if x["is_active"]:
+                yield row(re.sub(r"\s+-\s+[\w ]+$", "", x["store_name"]), x["lat"], x["lng"], city=city_in(x["city"], True), addr=x["address"], sure=True)
+    elif how == "shawarmer":
+        for x in lists("public/stores")[0]:
+            yield row(x["name_en"], x["lat"], x["lng"], city=city_in(x["city_en"], True), sure=True, ar=x["name_ar"])
+    elif how == "toyota":
+        def fields(x):
+            if isinstance(x, list):
+                for v in x:
+                    yield from fields(v)
+            elif isinstance(x, dict):
+                if "centerType" in x and "latitude" in x:
+                    yield x
+                for v in x.values():
+                    yield from fields(v)
+        ar = {(x["latitude"]["value"], x["longitude"]["value"]): x["name"]["value"] for x in fields(lists("/ar/find-a-center")[0])}
+        for x in fields(lists("/en/find-a-center")[0]):
+            if any(t["name"] == "Showrooms" for t in x["centerType"]):
+                at = (x["latitude"]["value"], x["longitude"]["value"])
+                yield row(x["name"]["value"], *at, addr=" , ".join(str((x.get(k) or {}).get("value") or "") for k in ("address1", "address2", "address3")), ar=ar.get(at))
+    elif how == "munch":
+        for x in got["links"]:
+            w = [l for l in x["lines"] if l != "الاتجاهات"]
+            yield row(w[-1], *point(x["to"]), city=city_in(w[0], True) if len(w) > 1 else city_in(x["head"], True), sure=True)
+    elif how == "haval":  # the showrooms; its service centres sell no cars
+        for x in got["links"]:
+            if len(x["lines"]) > 1 and x["lines"][0].endswith("Showroom") and len(x["lines"][0]) < 50:
+                yield row(x["lines"][0], link=x["to"], addr=x["lines"][1])
     elif how == "farm":  # each branch has a page with a small map of its own
         towns = {v: label for label, block in re.findall(r'<optgroup label="([^"]*)">(.*?)</optgroup>', got["html"][0], re.S) for v in re.findall(r'value="(\d+)"', block)}
         for x in got["html"][1:]:
@@ -388,7 +425,7 @@ CENTRE = {"Abha": (18.22, 42.51), "Abqaiq": (25.93, 49.67), "Abu Arish": (16.97,
 
 BIG = ("Riyadh", "Jeddah", "Dammam", "Al Khobar", "Makkah", "Madinah", "Taif", "Al Ahsa", "Tabuk", "Buraidah", "Hail", "Al Kharj", "Jazan", "Yanbu", "Jubail")
 SKIP = re.compile(r"(?i)coming soon|قريب[اً]+|upcoming|الإمارات|dubai|البحرين|bahrain|kuwait|الكويت|qatar|قطر|العنوان$|مستودع|warehouse|compound|compund|residents only|^bae$|^0?$|^aramco$")
-CLEAN = [(r"^Domino's Pizza دومينوز بيتزا$", ""), (r"(?i)^eyewa\s*-\s*ksa\s*-\s*", ""), (r"(?i)\s+ksa\s*-\s*.*$", ""), (r"(?i)^alrugaib furniture\s*[—-]\s*", ""), (r"(?i)^saudi german hospital\s*-\s*", ""), (r"^فرع\s*-\s*", ""), (r"^ديكاتلون\s+", ""), (r"\s*:?\s*انقر هنا.*$", ""), (r"\s+SSS$", ""), (r"\s{2,}", " ")]
+CLEAN = [(r"^Domino's Pizza دومينوز بيتزا$", ""), (r"(?i)^eyewa\s*-\s*ksa\s*-\s*", ""), (r"(?i)\s+ksa\s*-\s*.*$", ""), (r"(?i)^alrugaib furniture\s*[—-]\s*", ""), (r"(?i)^saudi german hospital\s*-\s*", ""), (r"^فرع\s*-\s*", ""), (r"(?i)^diet center\s*[-–]?\s*", ""), (r"^ديكاتلون\s+", ""), (r"\s*:?\s*انقر هنا.*$", ""), (r"\s+SSS$", ""), (r"\s{2,}", " ")]
 
 
 def settle(found):
@@ -402,6 +439,9 @@ def settle(found):
                 name = re.sub(a, b, name).strip()
             if r["name"] and not name:
                 name = {v: k for k, v in reversed(list(NAMES.items()))}.get(r["city"] or city_in(r["addr"]), "") or r["city"]
+            if not r["at"] and re.search(r"/maps/(?:search|dir)/|[?&]q(?:uery)?=", r["link"]):
+                bad.append(f"{shop}: {name}: its link only searches for an address")
+                continue
             if not name or SKIP.search(name + " " + r["addr"][:40]) or r["at"] is False or not r["at"] and not r["link"]:
                 continue
             head = r["addr"].rpartition("|")[2].strip()
@@ -415,9 +455,11 @@ def settle(found):
                 if not city and told and told[0] not in mid and (not near or far(mid[near], r["at"]) > 25):
                     city = told[0]  # a small town that no other shop has
                 named = told[0] if (r["city"] or city_in(name)) and told and told[0] in mid else None
+                if own in mid and far(mid[own], r["at"]) < 15:
+                    city = own
                 if not city and not named:
                     big = min(BIG, key=lambda c: far(mid[c], r["at"]))
-                    city = near if far(mid[near], r["at"]) < 12 else big if far(mid[big], r["at"]) < 35 else None
+                    city = near if far(mid[near], r["at"]) < 6 else big if far(mid[big], r["at"]) < 35 else near if far(mid[near], r["at"]) < 12 else None
                 elif not city:
                     bad.append(f"{shop}: {name}: the point is {far(mid[told[0]], r['at']):.0f} km from {told[0]}")
                     if not re.search(r"goo\.gl|share\.google", r["link"]):
@@ -433,7 +475,7 @@ def settle(found):
             if place:
                 link = "https://maps.google.com/?cid=%d" % int(place[1], 16)
             if not link:
-                link = "https://www.google.com/maps/search/?api=1&query=%s,%s" % tuple(f"{x:.6f}".rstrip("0").rstrip(".") for x in r["at"])
+                link = "%s,%s" % tuple(f"{x:.6f}".rstrip("0").rstrip(".") for x in r["at"])
             same = next((k for k in keep if k[3] == link or r["at"] and k[4] and k[2] == city and far((k[4], k[5]), r["at"]) < .12), None)
             if same:
                 if "goo" in link and "goo" not in same[3]:
@@ -443,3 +485,96 @@ def settle(found):
         if keep:
             out[shop] = sorted(keep, key=lambda k: (k[2], k[0]))
     return out, bad
+
+
+# --- the file and the check --------------------------------------------------------------------------------------------
+
+def load():
+    return json.loads(OUT.read_text("utf-8")) if OUT.exists() else {"updated": "", "shops": {}, "notes": []}
+
+
+def merge(old, found, asked, now):
+    """The new list. A shop whose page did not answer, or suddenly shows under half of its branches, keeps its old list."""
+    hands = defaultdict(list)
+    for shop, r in hand():
+        hands[shop].append(r)
+    lists, notes = settle({**found, **{s: found.get(s, []) + r for s, r in hands.items()}})
+    shops = {s: v for s, v in old["shops"].items() if s in SOURCES or s in hands}
+    for s in {*asked, *hands}:
+        new, was = [x[:4] for x in lists.get(s, [])], shops.get(s)
+        if s in hands and s not in SOURCES:
+            shops[s] = {"from": hands[s][0]["src"], "seen": max(r["seen"] for r in hands[s]), "list": new}
+        elif not new:
+            notes.append(f"{s}: no branches could be read" + (f", the list of {was['seen'][:10]} stays" if was else ""))
+        elif was and len(new) * 2 < len(was["list"]):
+            notes.append(f"{s}: only {len(new)} branches now, {len(was['list'])} before. The old list stays. If the shop really has so few, run this with: fewer:{s}")
+        else:
+            shops[s] = {"from": SOURCES[s][0][0], "seen": now, "list": new}
+    kept = [n for n in old.get("notes", []) if n.split(":")[0] not in asked and n.split(":")[0] in shops]
+    return {"updated": now, "shops": dict(sorted(shops.items())), "notes": sorted({*kept, *notes})}
+
+
+def save(data):
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    text = re.sub(r'("shops":\{|\]\]\},|"notes":\[)', "\\1\n", text)  # a line for each shop
+    json.loads(text)
+    OUT.write_text(text + "\n", "utf-8")
+
+
+def main(names):
+    old, now = load(), datetime.now(RIYADH).isoformat(timespec="seconds")
+    for n in [n for n in names if n.startswith("fewer:")]:
+        old["shops"].pop(n[6:], None)
+    names = [n.removeprefix("fewer:") for n in names] or list(SOURCES)
+    found = {}
+    if any(n in SOURCES for n in names):
+        from playwright.sync_api import sync_playwright
+        from .run import BOT
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            for shop in names:
+                if shop not in SOURCES:
+                    continue
+                got = capture(b, *SOURCES[shop], BOT)
+                try:
+                    found[shop] = list(parse(shop, got, SOURCES[shop][1])) if got["read"] else []
+                except Exception as e:  # the page has a new form
+                    found[shop], got["why"] = [], f"could not be read: {type(e).__name__} {e}"[:120]
+                print(shop, len(found[shop]), got["why"], flush=True)
+    data = merge(old, found, [n for n in names if n in SOURCES], now)
+    save(data)
+    print(len(data["shops"]), "shops,", sum(len(x["list"]) for x in data["shops"].values()), "branches")
+    print("\n".join(data["notes"]))
+
+
+def todo(n):
+    """What the check by eye has to look at."""
+    data, offers = load(), json.loads((ROOT / "data" / "offers.json").read_text("utf-8"))
+    log = {}
+    for line in LOG.read_text("utf-8").splitlines() if LOG.exists() else []:
+        c = line.split("|")
+        if len(c) >= 3 and not line.startswith("#"):
+            log[c[0].strip()] = c[1].strip()
+    live = Counter(o["shop"] for o in offers["offers"]) + Counter(f["shop"] for f in offers["flyers"])
+    print("The list is from", data["updated"][:16], "with", len(data["shops"]), "shops and", sum(len(x["list"]) for x in data["shops"].values()), "branches.")
+    late = [s for s, x in data["shops"].items() if s in SOURCES and x["seen"] < (datetime.now(RIYADH) - timedelta(days=9)).isoformat()]
+    if late:
+        print("Not read for 9 days:", ", ".join(late))
+    print("\nNotes of the last reading:")
+    print("\n".join(x for x in data["notes"] if "no branches" in x or "The old list stays" in x) or "none")
+    new = [s for s in live if s not in data["shops"] and s not in log]
+    print("\nShops with offers, no list and not looked at yet:", ", ".join(sorted(new, key=lambda s: -live[s])[:n * 2]) or "none")
+    print("\nCompare these with the shop's own page:")
+    for s in sorted((s for s in data["shops"] if live[s]), key=lambda s: (log.get(s, ""), -live[s]))[:n]:
+        x = data["shops"][s]
+        k = random.Random(s + data["updated"][:10]).sample(x["list"], min(3, len(x["list"])))
+        print(f"{s} | {len(x['list'])} branches | {x['from']}")
+        for b in k:
+            print("   ", " | ".join(b))
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["todo"]:
+        todo(int(sys.argv[2]) if len(sys.argv) > 2 else 6)
+    else:
+        main(sys.argv[1:])

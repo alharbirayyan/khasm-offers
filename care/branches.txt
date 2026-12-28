@@ -1,0 +1,10 @@
+# Branches written by hand, for shops with one or two places. Only what the shop's own website says. Never from a map search.
+# Shop|branch|Arabic name|city|map link that the shop gives, or its point lat,lng|the page that says so|day it was looked at
+Crossover Fitness|Al Naseem|حي النسيم|Jeddah|https://maps.app.goo.gl/dDfeqGtvpJkdQTKu8|https://crossover-sa.com/|2026-12-28
+Al Yarmouk Clinic|Al Yarmouk|حي اليرموك|Riyadh|24.8094576,46.7895604|https://ymp.com.sa/|2026-12-28
+Abaya Sadeem|Royal Mall|رويال مول|Riyadh|https://maps.app.goo.gl/xnAXBkPVxRfegPVYA|https://abayasadeem.com/|2026-12-28
+Al Nukhba Dental Center|Al Uqaylat Street|شارع العقيلات|Buraidah|https://maps.app.goo.gl/spAv8NG2D6vH9p5s8|https://n-c.sa/|2026-12-28
+Mazaya Clinics|King Saud Street, Uhud|شارع الملك سعود، حي أحد|Dammam|https://maps.app.goo.gl/bPP1VKkP4MeRT71v7|https://mazayaclinics.net/|2026-12-28
+SAG Spa|King Abdullah Road, Al Hamra|طريق الملك عبدالله، الحمراء|Riyadh|https://maps.app.goo.gl/dyGPFo4H9XB3oGLaA|https://sag4spa.com/|2026-12-28
+IMC Hospital|Hail Street, Al Ruwais|شارع حائل، الرويس|Jeddah|21.51361,39.17444|https://imcoffers.com/|2026-12-28
+Dar Al Inayah Clinic|Eastern Riyadh|شرق الرياض|Riyadh|24.7690278,46.8096654|https://dar-alinayah.com/|2026-12-28
