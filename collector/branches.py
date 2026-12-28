@@ -55,10 +55,16 @@ SOURCES = {
     "eyewa": (["https://eyewa.com/sa-en/stores"], "ld"),
     "Saudi German Hospital": (["https://dammam.saudigermanhealth.com/"], "links"),
     "Burger King": (["https://www.burgerking.com.sa/en/store-locator"], "links"),
-    "Nesto": (["https://www.nestogroup.com/saudi-arabia/stores", "https://nestogroup.com/store-locator"], "links"),
-    "Panda": (["https://panda.com.sa/store-locator", "https://www.panda.sa/en/stores"], "links"),
-    "Nahdi Pharmacy": (["https://www.nahdionline.com/ar-sa/store-locator"], "links"),
-    "Arabian Oud": (["https://sa.arabianoud.com/ar/stores"], "links"),
+    "Nesto": (["https://nestogroup.com/"], "links"),
+    "Saadeddin": (["https://saadeddin.com/pages/branches"], "saadeddin"),
+    "Popeyes": (["https://www.popeyes.com.sa/en/store-locations"], "popeyes"),
+    "Shawarmer": (["https://www.shawarmer.com/"], "shawarmer"),
+    "Munch Bakery": (["https://www.munchbakery.com/ar/locations"], "links"),
+    "Diet Center": (["https://www.dietcenter.com.sa/shops/"], "links"),
+    "Toyota Abdul Latif Jameel": (["https://www.toyota.com.sa/en/find-a-center"], "toyota"),
+    "Haval and Tank ADMC": (["https://www.haval.com.sa/locations"], "links"),
+    "Suzuki Najeeb Auto": (["https://www.suzukinajeebauto.com/our-locations"], "links"),
+    "Arabian Oud": (["https://sa.arabianoud.com/ar"], "links"),
 }
 
 # Websites of other shops in the app, only to look for a page with their branches (python -m collector.look ask branches:https://...)
@@ -66,9 +72,9 @@ OWN = """nestogroup.com panda.com.sa arabianoud.com www.arabianoud.com www.kudu.
 www.maestropizza.com www.timhortonsksa.com www.saadeddin.com www.toyota.com.sa hyundai.mynaghi.com www.popeyes.com.sa www.shawarmer.com www.mamanoura.com.sa www.burgerizzr.com www.javacafe.com.sa www.anoosh.com www.krispykreme.com.sa www.munchbakery.com
 www.shawarmahouse.com.sa www.cinnabon.com.sa www.baskinrobbins.com.sa www.dietcenter.com.sa www.piatto.com.sa www.littlecaesars.com.sa www.subway.com www.shakeshack.com wingstop.sa www.charleys.com www.mitsubishi-alesayi.com www.suzuki.com.sa www.honda.com.sa www.haval.com.sa""".split()
 
-LINKS = r"""() => { const SEL = 'a[href], iframe[src], [data-lat], [data-latitude]';
+LINKS = r"""() => { const SEL = 'a[href], iframe[src], [onclick*="goo"], [data-lat], [data-latitude]';
   const MAP = /(google\.[a-z.]+\/maps|maps\.google|goo\.gl\/maps|maps\.app\.goo\.gl|g\.page|share\.google\/)/;
-  const to = e => { const d = e.dataset || {}; if (d.lat || d.latitude) return 'geo:' + (d.lat || d.latitude) + ',' + (d.lng || d.lon || d.long || d.longitude); const h = e.href || e.src || ''; return MAP.test(h) && !/apiv3|maps\/@|dir\/\/$/.test(h) ? h : ''; };
+  const to = e => { const d = e.dataset || {}; if (d.lat || d.latitude) return 'geo:' + (d.lat || d.latitude) + ',' + (d.lng || d.lon || d.long || d.longitude); const c = (e.getAttribute('onclick') || '').match(/https:\/\/[^'\"]+/); const h = c ? c[0] : e.href || e.src || ''; return MAP.test(h) && !/apiv3|maps\/@|dir\/\/$/.test(h) ? h : ''; };
   const all = [...document.querySelectorAll(SEL)].map(e => [e, to(e)]).filter(x => x[1]), out = [];
   for (const [e, h] of all) { let b = e;
     for (let i = 0; i < 10 && b.parentElement && b.parentElement !== document.body; i++) { const p = b.parentElement; const near = new Set(all.filter(x => p.contains(x[0])).map(x => x[1])); if (near.size > 2 || near.size === 2 && [...near].every(x => !/embed/.test(x)) || (p.innerText || '').length > 900) break; b = p; }
@@ -382,7 +388,7 @@ CENTRE = {"Abha": (18.22, 42.51), "Abqaiq": (25.93, 49.67), "Abu Arish": (16.97,
 
 BIG = ("Riyadh", "Jeddah", "Dammam", "Al Khobar", "Makkah", "Madinah", "Taif", "Al Ahsa", "Tabuk", "Buraidah", "Hail", "Al Kharj", "Jazan", "Yanbu", "Jubail")
 SKIP = re.compile(r"(?i)coming soon|قريب[اً]+|upcoming|الإمارات|dubai|البحرين|bahrain|kuwait|الكويت|qatar|قطر|العنوان$|مستودع|warehouse|compound|compund|residents only|^bae$|^0?$|^aramco$")
-CLEAN = [(r"(?i)^eyewa\s*-\s*ksa\s*-\s*", ""), (r"(?i)\s+ksa\s*-\s*.*$", ""), (r"(?i)^alrugaib furniture\s*[—-]\s*", ""), (r"(?i)^saudi german hospital\s*-\s*", ""), (r"^فرع\s*-\s*", ""), (r"^ديكاتلون\s+", ""), (r"\s*:?\s*انقر هنا.*$", ""), (r"\s+SSS$", ""), (r"\s{2,}", " ")]
+CLEAN = [(r"^Domino's Pizza دومينوز بيتزا$", ""), (r"(?i)^eyewa\s*-\s*ksa\s*-\s*", ""), (r"(?i)\s+ksa\s*-\s*.*$", ""), (r"(?i)^alrugaib furniture\s*[—-]\s*", ""), (r"(?i)^saudi german hospital\s*-\s*", ""), (r"^فرع\s*-\s*", ""), (r"^ديكاتلون\s+", ""), (r"\s*:?\s*انقر هنا.*$", ""), (r"\s+SSS$", ""), (r"\s{2,}", " ")]
 
 
 def settle(found):
@@ -394,6 +400,8 @@ def settle(found):
             name = r["name"]
             for a, b in CLEAN:
                 name = re.sub(a, b, name).strip()
+            if r["name"] and not name:
+                name = {v: k for k, v in reversed(list(NAMES.items()))}.get(r["city"] or city_in(r["addr"]), "") or r["city"]
             if not name or SKIP.search(name + " " + r["addr"][:40]) or r["at"] is False or not r["at"] and not r["link"]:
                 continue
             head = r["addr"].rpartition("|")[2].strip()
