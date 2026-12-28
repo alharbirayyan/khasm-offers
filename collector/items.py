@@ -17,7 +17,7 @@ import numpy as np
 
 WIDE = 1900
 FINE = 3400  # for the small Arabic letters
-VERSION = 9
+VERSION = 10
 LATER = {}  # shops whose reading changed after that  # raise it to have every flyer read again
 BY_HAND = {"Othaim", "Chiffon Salon", "Nahdi Pharmacy"}  # their items are read by eye
 UNIT = re.compile(r"\d ?(?:g|gm|gr|gms|kg|kgs|ml|l|ltr|lt|pcs|pc|cm|m|mtr|inch|w|s|'s|oz|sheets|tabs|caps)\b", re.I)
@@ -558,6 +558,9 @@ def by_shelf(eng, im, ts, got, tall, told):
                 if len(inside) < len(have["part"]) or not have["part"]:  # words of a picture were taken for its name
                     have.update(part=part, name=name)
             i = have
+            if not on(i["p"], b) and not any(on(i["p"], B(x)) for x in ls):  # its number stood in a picture (5:55 on a watch)
+                t = T(*map(float, b), "", 0)
+                i.update(n={"t": t, "now": 0.0, "near": []}, p=t, now=0.0, sure=False, whole=None, old=None, was=None, new=True)
         else:
             t = T(*map(float, b), "", 0)
             i = {"n": {"t": t, "now": 0.0, "near": []}, "part": part, "name": name if part else "", "now": 0.0, "sure": False, "whole": None, "old": None, "was": None, "p": t, "side": "right", "new": True}
