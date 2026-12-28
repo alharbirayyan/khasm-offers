@@ -42,7 +42,7 @@ def sort(asked, data, more=frozenset()):
             pages.append("contact:https://play.google.com/store/search?c=apps&hl=en&gl=SA&q=" + __import__("urllib.parse").parse.quote(a[4:]))
             continue
         to = a.removeprefix("contact:")
-        if a != to and to.startswith("https://") and to.split("/")[2] in sites and not to.split("/")[2].endswith(LEAVE):
+        if a != to and to.startswith("https://") and (to.split("/")[2] in sites or to.startswith("https://play.google.com/store/search?")) and not to.split("/")[2].endswith(LEAVE):
             if sum(x.startswith("contact:") for x in pages) < SITES:
                 pages.append(a)
             continue
