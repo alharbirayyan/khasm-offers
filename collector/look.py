@@ -73,7 +73,7 @@ def offer_page(browser, url, n, out, bot):
         page = ctx.new_page()
         res = page.goto(url, wait_until="domcontentloaded", timeout=45000)
         if not res or not res.ok:
-            return f"refused ({res.status if res else 'no answer'})"
+            return f"the page is not there any more ({res.status})" if res and res.status in (404, 410) else f"refused ({res.status if res else 'no answer'})"
         page.wait_for_timeout(5000)
         for _ in range(6):  # lists that load on the way down
             page.mouse.wheel(0, 1500)
