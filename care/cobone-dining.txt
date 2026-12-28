@@ -130,8 +130,6 @@ New Year's Day lunch buffet, 1 adult, 12:30 pm to 4 pm|79|150|https://www.cobone
 Sushi buffet|169|199|https://www.cobone.com/en/deals/dammam/1-sushi-buffet-warwick-alkhobar/215292|
 @Crowne Plaza Al Khobar|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Friday dinner buffet|115|150|https://www.cobone.com/en/deals/dammam/1-friday-buffet-crowne-plaza-hotel-alkhobar/225747|
-@Zara Continental Al Khobar|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
-Breakfast buffet|29|60|https://www.cobone.com/en/deals/food-dining-dammam/1-breakfast-buffet-zara-continental-hotel-alkhobar/226326|2026-12-27
 @Park Inn by Radisson Dammam|Dining|Dammam|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Lunch or dinner|59|85|https://www.cobone.com/en/deals/dammam/1-park-inn-by-radisson-dammam/206778|
 @DoubleTree by Hilton Dhahran|Dining|Dhahran|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
@@ -164,3 +162,5 @@ New Year's Eve dinner buffet, 1 adult, 7:30 pm to 1 am|200|230|https://www.cobon
 @Hilton Garden Inn Al Khobar|Dining|Al Khobar|https://www.cobone.com/en/deals/food-dining-dammam||Voucher sold by Cobone
 Grill night buffet, every Thursday, 6 pm to 10 pm, 1 adult|99|129|https://www.cobone.com/en/deals/food-dining-dammam/1-hilton-garden-inn-king-fahd-causewey/223144|
 Dinner buffet, every Friday and Saturday, 6 pm to 10 pm, 1 adult|69|119|https://www.cobone.com/en/deals/food-dining-dammam/1-hilton-garden-inn-king-fahd-causewey/219901|
+@Hyatt House Jeddah Sari Street|Dining|Jeddah|https://www.cobone.com/en/deals/food-dining-jeddah||Voucher sold by Cobone
+Arabic and international breakfast buffet, 1 adult|59|138|https://www.cobone.com/en/deals/food-dining-jeddah/1-breakfast-buffet-hyatt-house-jeddah/146463|

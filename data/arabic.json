@@ -3451,7 +3451,16 @@
 "Philips Hand Blender 1200W, Chopping, Stirring, Pureeing, Beating, Mixing, Black - HR2684/00": "فيليبس خلاط يدوي 1200 واط، تقطيع وتقليب وهرس وخفق وخلط، أسود - HR2684/00",
 "Philips OneUp Electric Mop, 3000 Series, 312 ml, 50 min Battery, Cordless, Blue - XV3101/01": "فيليبس ون أب ممسحة كهربائية سلسلة 3000، 312 مل، بطارية 50 دقيقة، لاسلكية، أزرق - XV3101/01",
 "Philips OneUp Electric Mop, 5000 Series, Cordless, 281 ml, 70 min Battery, Blue - XV5113/01": "فيليبس ون أب ممسحة كهربائية سلسلة 5000، لاسلكية، 281 مل، بطارية 70 دقيقة، أزرق - XV5113/01",
-"Philips PerfectCare Steam Generator 2700W, 1.5L, 155g Steam Boost, Black - PSG7300/26": "فيليبس بيرفكت كير مولد بخار 2700 واط، 1.5 لتر، دفعة بخار 155 جم، أسود - PSG7300/26"
+"Philips PerfectCare Steam Generator 2700W, 1.5L, 155g Steam Boost, Black - PSG7300/26": "فيليبس بيرفكت كير مولد بخار 2700 واط، 1.5 لتر، دفعة بخار 155 جم، أسود - PSG7300/26",
+"Arabic and international breakfast buffet, 1 adult": "بوفيه إفطار عربي وعالمي، شخص بالغ",
+"Breakfast buffet, 1 adult": "بوفيه إفطار، شخص بالغ",
+"Lunch buffet, 1 adult": "بوفيه غداء، شخص بالغ",
+"Breakfast buffet, 1 child aged 6 to 11": "بوفيه إفطار، طفل من 6 إلى 11 سنة",
+"Full day access, 1 child, Al Sanabel Mall": "دخول يوم كامل، طفل واحد، السنابل مول",
+"Full day access, 1 child, Lavanda Park Mall": "دخول يوم كامل، طفل واحد، لافندا بارك مول",
+"Full day access, 1 child, City Mall": "دخول يوم كامل، طفل واحد، سيتي مول",
+"Full day access, 1 child, Noor Mall": "دخول يوم كامل، طفل واحد، النور مول",
+"Full day access, 1 child, Jubail Mall": "دخول يوم كامل، طفل واحد، الجبيل مول"
 },
 "shops": {
 "1000 Burger": "1000 برجر",
@@ -3890,7 +3899,10 @@
 "Lumi car rental, luxury cars": "لومي، السيارات الفاخرة",
 "Theeb car rental": "ذيب لتأجير السيارات",
 "Theeb car rental, visitors in Jeddah": "ذيب لتأجير السيارات، لزوار جدة",
-"Theeb car rental, education staff": "ذيب لتأجير السيارات، لمنسوبي التعليم"
+"Theeb car rental, education staff": "ذيب لتأجير السيارات، لمنسوبي التعليم",
+"Hyatt House Jeddah Sari Street": "حياة هاوس جدة شارع صاري",
+"Marriott Jabal Omar Makkah": "ماريوت جبل عمر مكة",
+"Red Sea Beach": "ريد سي بيتش"
 },
 "notes": {
 "Al Rayan branch, Saturday to Wednesday. Women only": "فرع الريان، من السبت إلى الأربعاء. للنساء فقط",
@@ -4022,6 +4034,7 @@
 "40% at central and southern branches, 35% at the others. Copy the code on the offers page": "40% في فروع الوسطى والجنوب و35% في بقية الفروع. انسخ الرمز من صفحة العروض",
 "Show the Sahseh app at the branch. Daily, weekly and monthly rates": "أظهر تطبيق صحصح في الفرع. للإيجار اليومي والأسبوعي والشهري",
 "Show the Roznamet Jeddah app at the branch. Daily, weekly and monthly rates": "أظهر تطبيق روزنامة جدة في الفرع. للإيجار اليومي والأسبوعي والشهري",
-"Show proof of your work at the branch. Daily rates": "أظهر إثبات العمل في الفرع. للإيجار اليومي"
+"Show proof of your work at the branch. Daily rates": "أظهر إثبات العمل في الفرع. للإيجار اليومي",
+"Voucher sold by Cobone. Boys aged 1 to 11, girls aged 1 to 12": "قسيمة تُباع عبر كوبون. للأولاد من 1 إلى 11 سنة وللبنات من 1 إلى 12 سنة"
 }
 }
