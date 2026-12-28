@@ -4,7 +4,7 @@ How to open them, without a browser and without an approval (since 28 December 2
 
     python3 -m collector.look ask "https://page one" "https://page two" ...
 
-At most 30 addresses in one command, and only addresses of offers in the app or of this list. It takes 2 to 5 minutes (give it 10) and prints what opened and the folder. For each page: `pageN.json` has all its words (`text`), its links (`links`: address, words) and its pictures; `pageN.jpg` shows it. Read the words first, and the picture when the words are not clear. The words of a product page can also name other products and "from SAR ..." messages: take the price of the item itself, and look at the picture when in doubt. A page in another currency, or empty, is `unread`.
+At most 30 addresses in one command, and only pages of websites that are already in the app or in this list. So the own page of a new offer is opened before the offer is added. It takes 2 to 5 minutes (give it 10) and prints what opened and the folder. For each page: `pageN.json` has all its words (`text`), its links (`links`: address, words) and its pictures; `pageN.jpg` shows it. Read the words first, and the picture when the words are not clear. The words of a product page can also name other products and "from SAR ..." messages: take the price of the item itself, and look at the picture when in doubt. A page in another currency, or empty, is `unread`.
 
 "The page is not there any more" for a product: the product is gone. "Refused", "not allowed by the site" or "did not open": leave it, do not try another way.
 

@@ -31,8 +31,9 @@ def sources():
 
 
 def sort(asked, data, more=frozenset()):
-    """Only what is in the app's own data or its list of sources: ({flyer: pages}, addresses)."""
+    """Only flyers of the app, and pages of websites that are in the app or its list of sources: ({flyer: pages}, addresses)."""
     known, urls = {f["id"] for f in data["flyers"]}, {o.get("url") for o in data["offers"]} | {f.get("url") for f in data["flyers"]} | set(more)
+    sites = {u.split("/")[2] for u in urls if u and u.startswith("https://")}
     flyers, pages, count = {}, [], 0
     for a in dict.fromkeys(asked):
         i, _, n = a.rpartition(":")
@@ -40,11 +41,11 @@ def sort(asked, data, more=frozenset()):
             if count < MOST:
                 flyers.setdefault(i, []).append(int(n))
                 count += 1
-        elif a.startswith("https://") and a in urls and not a.split("/")[2].endswith(LEAVE):
+        elif a.startswith("https://") and (a in urls or a.split("/")[2] in sites) and not a.split("/")[2].endswith(LEAVE):
             if len(pages) < MANY:
                 pages.append(a)
         else:
-            print("not in the app's data:", a[:200])
+            print("not a website of the app:", a[:200])
     return flyers, pages
 
 

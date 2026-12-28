@@ -9,8 +9,8 @@ DATA = {"flyers": [{"id": "shop-1"}], "offers": [{"url": "https://shop.sa/offer"
 
 
 def test_only_pages_of_the_app_are_opened():
-    flyers, urls = look.sort(["shop-1:3", "shop-1:4", "other:1", "shop-1:x", "https://shop.sa/offer", "https://else.sa/", "http://127.0.0.1/"], DATA)
-    assert flyers == {"shop-1": [3, 4]} and urls == ["https://shop.sa/offer"]
+    flyers, urls = look.sort(["shop-1:3", "shop-1:4", "other:1", "shop-1:x", "https://shop.sa/offer", "https://shop.sa/new", "https://else.sa/", "http://127.0.0.1/"], DATA)
+    assert flyers == {"shop-1": [3, 4]} and urls == ["https://shop.sa/offer", "https://shop.sa/new"]
 
 
 def test_not_too_many():
