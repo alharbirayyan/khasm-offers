@@ -2,8 +2,11 @@
 
 Add a line for each shop that you try, with the date, so that it is not tried again too soon. A shop that refuses us is not tried again unless the user says that it gave permission. Try the "could not read prices" ones again after about two months.
 
+## Never add (the owner of the app decided, 2026-12-28)
+- Yammak (يمّك), also called Urban Company: yammak.com, urbancompany.com. Do not add it, do not try its pages again, also not from another website or a card offer. `LEFT_OUT` in collector/run.py keeps it out.
+
 ## In the app
-IKEA, eXtra, Panda, Tamimi Markets, BlackBox, Almanea, Alkhunaizan, Whites Pharmacy, Faces, Arabian Oud, Reef Perfumes, Decathlon, Sun & Sand Sports, Burger King, Papa Johns, Othaim (flyers sent by the user), IMC Hospital, First Clinic, Saudi German Hospital, Mazaya Clinics, Al Yarmouk Clinic, SAG Spa, Chiffon Salon, the salons, restaurants and kids' places on Cobone, Farm Superstores, Nahdi, Alwafa Hypermarket, Mumzworld and eyewa. As cards that open the shop's own page: Panda, Al Raya and Carrefour. New sections: Petzone, Alwsam Gold, Aziz Jewelry, flyadeal, Mobily, stc, Yammak, Gold's Gym Jeddah, car dealers on Motory. Added on 2026-12-26, chosen by the user: Aldo, Baylasan, Alshiaka, Abaya Sadeem, Electroon, Meead, Qava and Dar Al Inayah Clinic.
+IKEA, eXtra, Panda, Tamimi Markets, BlackBox, Almanea, Alkhunaizan, Whites Pharmacy, Faces, Arabian Oud, Reef Perfumes, Decathlon, Sun & Sand Sports, Burger King, Papa Johns, Othaim (flyers sent by the user), IMC Hospital, First Clinic, Saudi German Hospital, Mazaya Clinics, Al Yarmouk Clinic, SAG Spa, Chiffon Salon, the salons, restaurants and kids' places on Cobone, Farm Superstores, Nahdi, Alwafa Hypermarket, Mumzworld and eyewa. As cards that open the shop's own page: Panda, Al Raya and Carrefour. New sections: Petzone, Alwsam Gold, Aziz Jewelry, flyadeal, Mobily, stc, Gold's Gym Jeddah, car dealers on Motory. Added on 2026-12-26, chosen by the user: Aldo, Baylasan, Alshiaka, Abaya Sadeem, Electroon, Meead, Qava and Dar Al Inayah Clinic.
 
 ## Refused us (2026-12-25)
 Othaim's website, Al-Dawaa, Centrepoint, Max, Home Centre, HomeBox, H&M, Mothercare, Bath & Body Works, Nice One, Golden Scent, Redtag, SWSG, KFC, Pizza Hut, Hardee's, McDonald's, LuLu, Jarir, Spar (sparksa.com), and Cobone's pages from the updater.

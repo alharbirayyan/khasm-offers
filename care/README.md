@@ -47,7 +47,6 @@ The app covers **every city and town** in `collector/cities.py` (13 regions, abo
 | golds-gym | Read by the updater, see below. https://www.ggjeddah.com/ |
 | flyadeal | https://www.flyadeal.com/flights/en-sa/ Flights from every Saudi city on the page. Prices and dates change every day, so replace them all |
 | mobile | The pages in the file. Mobily's fibre pages change often: write only what the page shows today |
-| home-services | https://www.yammak.com/riyadh-maid-service, /jeddah-maid-service, /riyadh-ac-service-repair and /riyadh-professional-sofa-cleaning |
 | cobone-courses | https://www.cobone.com/en/deals/activities-riyadh and -jeddah. Courses and classes only. Section Courses |
 | perks | Discounts with a bank card or a code, with their own format (below). The banks' websites do not answer Claude's browser and their saved copies can be a year old, so **check this file once a week, on Sundays at 4 am only**: search for new pages of alrajhibank.com.sa, alahli.com, sab.com, riyadbank.com, stcbank.com.sa and d360.com (WebSearch in extended mode shows their current text with the end date). Ended ones leave the app by themselves on their end date |
 | alwafa | https://alwafahyper.com/offers, the PDF of the Exit 16, Khurais Mall and Shola branches. The updater finds the flyers by itself. Type the main pages only when there is a new flyer, with the id that `data/offers.json` gives it |

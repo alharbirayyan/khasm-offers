@@ -1,5 +1,5 @@
 """Visit each shop's offers pages, politely, and write data/offers.json."""
-import json, os, pathlib, sys, time
+import json, os, pathlib, re, sys, time
 from datetime import datetime, timedelta, timezone
 
 from playwright.sync_api import sync_playwright
@@ -61,8 +61,23 @@ def visit(browser, shop, today, pause=PAUSE):
     return shop["join"](found.values()) if shop.get("join") else list(found.values())
 
 
+# These are never in the app, whoever finds them and wherever their offers come from. Only the owner of the app takes a line out.
+LEFT_OUT = {"yammak": "yammak.com", "urban company": "urbancompany.com"}
+
+
+def leave_out(data):
+    """Takes the shops of LEFT_OUT out of everything: by name, and by the address of their website."""
+    out = lambda x: x.get("shop", "").strip().lower() in LEFT_OUT or any(re.search(rf"(^|[/.]){re.escape(h)}(/|$)", str(x.get("url") or "")) for h in LEFT_OUT.values())
+    for kind in ("offers", "flyers", "perks"):
+        if kind in data:
+            data[kind] = [x for x in data[kind] if not out(x)]
+    data["shops"] = {s: v for s, v in data.get("shops", {}).items() if s.strip().lower() not in LEFT_OUT}
+    return data
+
+
 def pack(data):
     """One offer on each line: small for phones, and each change is easy to see on GitHub."""
+    leave_out(data)
     line = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
     parts = [line(k) + ":" + ("[\n" + ",\n".join(map(line, v)) + "\n]" if isinstance(v, list) else line(v)) for k, v in data.items()]
     return "{" + ",\n".join(parts) + "}\n"

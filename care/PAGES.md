@@ -27,10 +27,6 @@ At most 30 addresses in one command, and only pages of websites that are already
 - https://chiffon-ksa.com/branches/rayan.html
 - https://alwafahyper.com/offers
 - https://www.ggjeddah.com/
-- https://www.yammak.com/riyadh-maid-service
-- https://www.yammak.com/jeddah-maid-service
-- https://www.yammak.com/riyadh-ac-service-repair
-- https://www.yammak.com/riyadh-professional-sofa-cleaning
 - https://lumirental.com/en/offers
 - https://www.theebonline.com/offers-theeb/
 
