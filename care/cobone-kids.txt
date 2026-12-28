@@ -101,9 +101,25 @@ Sensory and physical play ticket|45|59|https://www.cobone.com/en/deals/dammam/1-
 3 hours of access, Sunday to Wednesday|59|96|https://www.cobone.com/en/deals/activities-dammam/1-tory-land-dammam-access-3-hours/222317
 Full day access, Sunday to Wednesday|75|135|https://www.cobone.com/en/deals/activities-dammam/1-tory-land-dammam-access-3-hours/222317
 3 hours of access with a snack, Thursday to Saturday|75|96|https://www.cobone.com/en/deals/activities-dammam/1-tory-land-dammam-access-3-hours/222317
+Full day access with a nuggets meal, Thursday to Saturday|109|135|https://www.cobone.com/en/deals/activities-dammam/1-tory-land-dammam-access-3-hours/222317
 @Takyat Bahar|Kids|Dammam|https://www.cobone.com/en/deals/activities-dammam||Voucher sold by Cobone. Dammam Corniche, valid for 7 days
 Entry ticket, 1 person, Sunday to Wednesday|17|20|https://www.cobone.com/en/deals/activities-dammam/1-takyt-bahar-dammam-access/223592
 Entry ticket, 1 child aged 2 to 12, all week|12|15|https://www.cobone.com/en/deals/activities-dammam/1-takyt-bahar-dammam-access/223592
+Entry for 5 people, Sunday to Wednesday|75|100|https://www.cobone.com/en/deals/activities-dammam/1-takyt-bahar-dammam-access/223592
+Entry for 4 people, Thursday to Saturday|75|100|https://www.cobone.com/en/deals/activities-dammam/1-takyt-bahar-dammam-access/223592
 @Takyah Game Al Khobar|Kids|Al Khobar|https://www.cobone.com/en/deals/activities-dammam||Voucher sold by Cobone. Book first, daily 4 pm to 11 pm
 Board games for 2 people, 1 hour|20|40|https://www.cobone.com/en/deals/activities-dammam/1-gaming-playing-access-takyah-game-alkhobar/203725
 Board games for 2 people, 2 hours|35|70|https://www.cobone.com/en/deals/activities-dammam/1-gaming-playing-access-takyah-game-alkhobar/203725
+@Mahara Karting Dammam 2|Kids|Dammam|https://www.cobone.com/en/deals/activities-dammam||Voucher sold by Cobone. Al Basatin, daily 2 pm to 12 am. Motorized rides only
+Unlimited motorized rides with a meal|60|150|https://www.cobone.com/en/deals/activities-dammam/mahara-karting-game-access-meal/201087
+@The DockX|Kids|Jeddah|https://www.cobone.com/en/deals/activities-jeddah||Voucher sold by Cobone. Red Sea Mall, school days only, not Thursday or Friday. Swing Smash not included
+1 hour of access, 1 person|99|300|https://www.cobone.com/en/deals/activities-jeddah/one-hour-access-the-dockx/220596
+@Hello Park|Kids|Riyadh|https://www.cobone.com/en/deals/activities-riyadh||Voucher sold by Cobone. Panorama Mall, ages 2 to 12
+2 hours of access|109|184|https://www.cobone.com/en/deals/activities-riyadh/hello-park-playground-access/143031
+@Xtreme Play|Kids|Jeddah|https://www.cobone.com/en/deals/activities-jeddah||Voucher sold by Cobone. Weekdays only, not on public holidays
+Weekday full access, 1 child, trampolines and inflatables|65|89|https://www.cobone.com/en/deals/activities-jeddah/xtreme-play-jump-kids-family-sar/223704
+@Art Dose|Kids|Jeddah|https://www.cobone.com/en/deals/activities-jeddah||Voucher sold by Cobone. Al Shati, ages 4 to 13. An adult who goes in with a child under 3 pays 20 SAR there
+Soft play, 1 hour, 1 child|39|50|https://www.cobone.com/en/deals/activities-jeddah/one-hour-soft-play-art-dose/220679
+Soft play, unlimited time, 1 child|74|95|https://www.cobone.com/en/deals/activities-jeddah/unlimited-soft-play-art-dose/220680
+@Art Dose|Kids|Jeddah|https://www.cobone.com/en/deals/activities-jeddah||Voucher sold by Cobone. Al Shati, daily from 5 pm
+Slime making with a guide, 1 person|62|80|https://www.cobone.com/en/deals/activities-jeddah/slime-making-experience-art-dose/220683
