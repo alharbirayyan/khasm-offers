@@ -26,7 +26,7 @@ LEAVE = ("othaimmarkets.com", "othaimmarkets.sa", "othaim.com")  # its permissio
 def sources():
     """The public pages that care/README.md and the care files name."""
     import re
-    texts = [(ROOT / "care/README.md").read_text("utf-8"), *(p.read_text("utf-8") for p in (ROOT / "care").glob("*.txt"))]
+    texts = [(ROOT / "care/README.md").read_text("utf-8"), (ROOT / "care/PAGES.md").read_text("utf-8"), *(p.read_text("utf-8") for p in (ROOT / "care").glob("*.txt"))]
     return {u.rstrip(".,;:)") for t in texts for u in re.findall(r"https://[^\s|`\"<>]+", t)}
 
 

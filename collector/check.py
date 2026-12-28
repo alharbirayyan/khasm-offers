@@ -16,6 +16,8 @@ from datetime import datetime, timedelta
 from .doubts import BY_APP, LOOKED, looked, write
 
 NOT_HERE = {"Othaim"}  # its website refuses, so it is not opened
+REFUSE = ("www.cobone.com", "www.flyadeal.com", "mobily.com.sa", "www.stc.com.sa", "refine.sa")  # these refuse GitHub: only a run with somebody there can open them
+closed = lambda o: o["url"].split("/")[2:3] and o["url"].split("/")[2] in REFUSE
 
 
 def doubt(o, now, usual):
@@ -45,7 +47,7 @@ def doubt(o, now, usual):
     return out
 
 
-def pick(data, n, now, seen):
+def pick(data, n, now, seen, every=False):
     """n offers from all sections in turn: the doubtful ones first, then those nobody looked at for the longest time. One of a page, few of a shop."""
     from statistics import median
     prices = defaultdict(list)
@@ -55,7 +57,7 @@ def pick(data, n, now, seen):
     rows = defaultdict(list)
     recent = (now - timedelta(days=4)).isoformat()
     for o in data["offers"]:
-        if o.get("box") or o.get("flyer") or o["shop"] in NOT_HERE or seen.get(o["id"], "") > recent:
+        if o.get("box") or o.get("flyer") or o["shop"] in NOT_HERE or not every and closed(o) or seen.get(o["id"], "") > recent:
             continue
         why = doubt(o, now, usual[o["shop"]])
         rows[o["cat"]].append((-sum(p for p, _ in why), seen.get(o["id"], ""), o["id"], o, [w for _, w in why]))
@@ -93,8 +95,11 @@ def main(args):
         print(f"\n{len(bad)} shops that were not read for 2 days or whose last reading failed:")
         for s, v in bad:
             print(f"  {s}: {v.get('count')} offers, last read {str(v.get('checked'))[:16]}" + ("" if v.get("ok") else ", failed"))
+        away = [o for o in data["offers"] if closed(o)]
+        if away:
+            print(f"\n{len(away)} offers are on sites that refuse GitHub ({', '.join(REFUSE)}), so they are not in the list below. The one that waits longest was seen {min(o['seen'] for o in away)[:10]}; offers leave the app two weeks after that. (todo 40 every: with them)")
         print("\nLook at these:")
-        for o, why in pick(data, int(args[1]) if len(args) > 1 else 40, now, seen):
+        for o, why in pick(data, int(args[1]) if len(args) > 1 else 40, now, seen, "every" in args):
             print(f"\n{o['id']}\n   {o['cat']} | {o['shop']} | {o['name']} | {o.get('ar') or 'no Arabic'}\n   now {o['now']} was {o['was']} | ends {o['ends']} | {o['url']}" + (f"\n   why: {'; '.join(why)}" if why else ""))
         return
     if len(args) < 2 or args[1] not in ("still", "gone", "price", "fixed", "unread") or args[1] == "price" and len(args) < 3:
