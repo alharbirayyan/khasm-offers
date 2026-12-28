@@ -579,6 +579,76 @@ def by_shelf(eng, im, ts, got, tall, told):
     return out
 
 
+def unseen(eng, im, got, high, told):
+    """A red label with a price on it (with its small halalas) where no item has its price: that is an item too."""
+    from . import digits
+    W = im.shape[1]
+    ls = digits.tags(im, (0, 0, 1, high))
+    in_ = lambda t, q: q[0] - 6 < t.xc * W < q[0] + q[2] + 6 and q[1] - 6 < t.yc * W < q[1] + q[3] + 6
+    good = [q for q in ls if any(i["now"] and in_(i["p"], q) for i in got)]
+    if len(good) < 3:
+        return got
+    w, h = float(np.median([q[2] for q in good])), float(np.median([q[3] for q in good]))
+    out = list(got)
+    for q in ls:
+        have = next((i for i in out if in_(i["p"], q)), None)
+        if have and have["now"] or not (.8 < q[2] / w < 1.25 and .8 < q[3] / h < 1.25):
+            continue
+        told[q] = digits.tag_price(eng, im, q)
+        if not told[q] or not told[q][2]:
+            continue
+        if have:
+            have.update(now=told[q][0], sure=True, clear=2)
+            continue
+        t = T(q[0] / W, q[1] / W, (q[0] + q[2]) / W, (q[1] + q[3]) / W, "", 0)
+        out.append({"n": {"t": t, "now": told[q][0], "near": []}, "part": [], "name": "", "now": told[q][0], "sure": True, "whole": None, "old": None, "was": None, "p": t, "side": "right", "new": True, "clear": 2,
+                    "core": (t.x0, t.y0, t.x1, t.y1)})
+    return out
+
+
+def by_card(ts, got, tall, high, every):
+    """Pages of white cards (Danube's home and electronics flyer): the price stands in the card's top corner and the name at its foot, far below.
+    Only where most prices of the page were left without a name."""
+    ps = [i for i in got if i["now"]]
+    if len(ps) < 4 or sum(not i["part"] for i in ps) < len(ps) * .4:
+        return got
+    words = [t for t in ts if t.p > .5 and re.search(r"[A-Za-z]{3}", t.s) and .7 < t.h / tall < 1.6 and t.x1 - t.x0 > t.h * 1.5 and t.y1 < high * .963 and not NOT_NAME.search(t.s)]
+    under = lambda t: any(-t.h < t.y0 - b.y1 < t.h * 1.2 and b.yc < t.yc and min(b.x1, t.x1) - max(b.x0, t.x0) > min(b.x1 - b.x0, t.x1 - t.x0) * .4 for b in every)
+    found, late, fall = {}, [], []
+    for i in ps:
+        p = i["p"]
+        x1 = min([o["p"].x0 - .015 for o in ps if o is not i and o["p"].x0 > p.x1 and abs(o["p"].yc - p.yc) < .07] or [1.0])
+        y1 = min([o["p"].y0 for o in ps if o is not i and o["p"].y0 > p.y1 + .06 and o["p"].x0 < x1 and p.x0 < o["p"].x1] or [high])
+        cell = sorted((t for t in words if p.x0 - .05 < t.x0 and t.x1 < x1 + .01 and p.y1 + .04 < t.y0 and t.y1 < y1 + .005), key=lambda t: -t.y1)
+        foot = next((t for t in cell if under(t)), None)
+        if foot is None:
+            late.append((i, cell))
+            continue
+        fall.append(foot.yc - p.yc)
+        part = [t for t in cell if t is foot or abs(t.yc - foot.yc) < foot.h * .6 or 0 < t.yc - foot.yc < foot.h * 2.6 and min(t.x1, foot.x1) - max(t.x0, foot.x0) > 0]
+        found[id(i)] = sorted(part, key=lambda t: (round(t.yc / foot.h), t.x0))
+    for i, cell in late:  # its Arabic was not seen: the line that stands as far below the price as with the others
+        t = next((t for t in cell if fall and abs(t.yc - i["p"].yc - float(np.median(fall))) < .02), None)
+        if t:
+            found[id(i)] = [t]
+    if len(found) < len(ps) * .6:
+        return got
+    took = {id(t) for l in found.values() for t in l}
+    out = []
+    for i in got:
+        if id(i) in found:
+            part = found[id(i)]
+            i.update(part=part, name=tidy(" ".join(t.s for t in part)))
+            all_ = [i["p"], *part]
+            i["core"] = (min(t.x0 for t in all_), min(t.y0 for t in all_), max(t.x1 for t in all_), max(t.y1 for t in all_))
+        elif any(id(t) in took for t in i["part"]):
+            if not i["now"]:
+                continue
+            i.update(part=[], name="")
+        out.append(i)
+    return out
+
+
 def by_tag(eng, im, items, boxes, ts, shop, told=None):
     """The price on the red label in each item's own rectangle. It also settles what the first reader cannot know: 699 or 6.99."""
     from . import digits
@@ -818,6 +888,10 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
             if i["p"].s and any(abs(t.xc - i["p"].xc) < .08 and abs(t.yc - i["p"].yc) < .04 for t in pay) and ground(im, i["p"]) == "side":
                 i["now"], i["sure"], i["p"] = 0.0, False, T(i["p"].x0, i["p"].y0, i["p"].x1, i["p"].y1, "", 0)
         got = by_shelf(eng, im, ts, got, tall or name_height([ts]), told)
+    elif ts and got:
+        got = unseen(eng, im, got, high, told)
+    if shop == "Danube" and ts:
+        got = by_card(ts, got, tall or name_height([ts]), high, every)
     out = []
     got, boxes = places_of(im, got)
     check(eng, im, got, ara, ts, shop == "City Flower")
