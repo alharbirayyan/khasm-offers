@@ -1,13 +1,86 @@
 {
  "pages": {
   "nesto-20261229-5138743": [
-   1
+   1,
+   5
   ],
   "alwafa-20261229-7615449": [
    24
+  ],
+  "farm-335-20261222": [
+   17,
+   15
+  ],
+  "danube-3918bce416": [
+   5,
+   38
+  ],
+  "danube-eb4b3e4784": [
+   17,
+   18
+  ],
+  "city-flower-17348-1798009220": [
+   5
+  ],
+  "city-flower-17355-1798009375": [
+   5
+  ],
+  "city-flower-17363-1797400747": [
+   4
+  ],
+  "nesto-20261229-6758661": [
+   3
+  ],
+  "farm-1011-20261222": [
+   15,
+   17
+  ],
+  "city-flower-17353-1798009305": [
+   5
+  ],
+  "city-flower-17358-1798009340": [
+   5
+  ],
+  "city-flower-17351-1797401270": [
+   4
+  ],
+  "city-flower-17361-1797400781": [
+   4
+  ],
+  "city-flower-17365-1797400683": [
+   4
+  ],
+  "city-flower-17367-1797400591": [
+   4
+  ],
+  "city-flower-17369-1797400505": [
+   4
+  ],
+  "nesto-20261229-6938920": [
+   3
+  ],
+  "nesto-20261229-6681681": [
+   3
+  ],
+  "nesto-20261229-6642261": [
+   6
+  ],
+  "nesto-20261229-6581654": [
+   3
+  ],
+  "nesto-20261229-6133403": [
+   6
+  ],
+  "nesto-20261229-6515969": [
+   6
+  ],
+  "nesto-20261229-6318150": [
+   6
   ]
  },
- "photos": [],
+ "photos": [
+  "https://www.ggjeddah.com/"
+ ],
  "offers": {
   "arabian-oud-0301020324-bella-100-ml": "2026-12-27T18:33:37+03:00",
   "ikea-40581803": "2026-12-27T18:33:37+03:00",
@@ -55,5 +128,10 @@
   "braira-al-wazarat-riyadh-gym-1-day-men-only": "2026-12-28T05:09:31+03:00",
   "alwsam-gold-p1626237341": "2026-12-28T05:12:18+03:00",
   "alwsam-gold-p1214307729": "2026-12-28T05:12:18+03:00"
+ },
+ "refused": {
+  "https://mobily.com.sa/wps/portal/web/personal/home-services/mobily-air-fiber/details/5g%20air%20fiber%20200mb/5g%20air%20fiber%20200mb": "2026-12-28",
+  "https://mobily.com.sa/web/en/personal/home/fiber-prepaid/fiber-prepaid-1gb": "2026-12-28",
+  "https://mobily.com.sa/web/en/personal/home/fiber-prepaid/fiber-prepaid-500": "2026-12-28"
  }
 }
