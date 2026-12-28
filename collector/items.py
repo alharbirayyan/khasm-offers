@@ -511,12 +511,77 @@ def ground(im, t):
     return "side" if ((r < 130) & (np.maximum(b, g) > r + 30) | (np.maximum(np.maximum(b, g), r) < 90)).mean() > .35 else ""
 
 
-def by_tag(eng, im, items, boxes, ts, shop):
+def by_shelf(eng, im, ts, got, tall, told):
+    """Nesto and Alwafa: every big red label with a number is an item, and its name stands right under it. Clothes, toys and bags have
+    no size in their names, so that the words alone do not show them."""
+    from . import digits
+    W, high = im.shape[1], im.shape[0] / im.shape[1]
+    ls, rest = [], []
+    for q in digits.tags(im, (0, 0, 1, high)):
+        told[q] = digits.tag_price(eng, im, q)
+        (ls if told[q] or any(digits.price(im, q)) else rest).append(q)
+    if len(ls) < 4:
+        return got
+    usual, wide = float(np.median([q[3] for q in ls])), float(np.median([q[2] for q in ls]))
+    for q in rest:  # a label like the others whose number is not clear, without words such as "lowest price"
+        said = [t.s for t in ts if t.p > .5 and q[0] < t.xc * W < q[0] + q[2] and q[1] < t.yc * W < q[1] + q[3]]
+        if abs(q[3] - usual) < usual * .15 and .6 < q[2] / wide < 1.5 and not any(re.search(r"[A-Za-z]{2}", re.sub(r"(?i)n[o0]w", "", x)) for x in said):
+            ls.append(q)
+    ls = [q for q in ls if q[3] > usual * .8]
+    ls = [q for k, q in enumerate(ls) if not any(o is not q and abs(o[0] - q[0]) < q[2] * .5 and abs(o[1] - q[1]) < q[3] * .5 for o in ls[:k])]
+    if len(ls) < 4:
+        return got
+    B = lambda q: (q[0] / W, q[1] / W, (q[0] + q[2]) / W, (q[1] + q[3]) / W)
+    on = lambda t, b: t.p >= 0 and b[0] - .004 < t.xc < b[2] + .004 and b[1] - .004 < t.yc < b[3] + .004
+    words = [t for t in ts if t.p > .5 and re.search(r"[A-Za-z]{2}", t.s) and .7 < t.h / tall < 1.5 and not NOT_NAME.search(t.s)]
+    out, mine = [], {}
+    for q in ls:
+        b = B(q)
+        under = sorted((t for t in words if b[3] - .006 < t.y0 < b[3] + .05 and t.x0 < b[2] and abs(t.x1 - b[2]) < .035 and t.x1 > b[0]), key=lambda t: t.y0)
+        part = []
+        for t in under:
+            if part and (t.y0 - part[-1].y1 > t.h * .9 or len(part) > 3):
+                break
+            part.append(t)
+        if part and part[0].y0 - b[3] > .034:
+            part = []
+        have = next((i for i in got if on(i["p"], b)), None)
+        if part:
+            name = tidy(" ".join(t.s for t in part))
+            if len(name) < 5 or not re.search(r"[A-Za-z]{3}", name):
+                part = []
+        if part and not have:  # its name is there, its price was given to something else
+            have = next((i for i in got if any(t is o for t in i["part"] for o in part) and not any(on(i["p"], B(x)) for x in ls)), None)
+        if have:
+            if part and {id(t) for t in part} != {id(t) for t in have["part"]}:
+                inside = [t for t in have["part"] if b[3] - .006 < t.y0 < b[3] + .06 and abs(t.x1 - b[2]) < .06]
+                if len(inside) < len(have["part"]) or not have["part"]:  # words of a picture were taken for its name
+                    have.update(part=part, name=name)
+            i = have
+        else:
+            t = T(*map(float, b), "", 0)
+            i = {"n": {"t": t, "now": 0.0, "near": []}, "part": part, "name": name if part else "", "now": 0.0, "sure": False, "whole": None, "old": None, "was": None, "p": t, "side": "right", "new": True}
+        all_ = [T(*map(float, b), "", 0), *i["part"]]
+        i["core"] = (min(t.x0 for t in all_), min(t.y0 for t in all_) - .02, max(t.x1 for t in all_), max(max(t.y1 for t in all_), b[3] + .012))
+        out.append(i)
+    taken = {id(t) for i in out for t in i["part"]}
+    for i in got:
+        if any(i is o for o in out) or any(id(t) in taken for t in i["part"]):
+            continue
+        c = i["core"]
+        if not i["part"] or not UNIT.search(i["name"]) and not digits.on_navy(im, i["p"].x0, i["p"].y0, i["p"].x1, i["p"].y1) and ground(im, i["p"]) != "side":  # words and numbers of a picture
+            if any(c[0] < o["core"][2] and o["core"][0] - .1 < c[2] and -.02 < o["core"][1] - c[3] < .2 for o in out):
+                continue
+        out.append(i)
+    return out
+
+
+def by_tag(eng, im, items, boxes, ts, shop, told=None):
     """The price on the red label in each item's own rectangle. It also settles what the first reader cannot know: 699 or 6.99."""
     from . import digits
     if any(i.get("arabic") for i in items):
         return items
-    W, told = im.shape[1], {}
+    W, told = im.shape[1], told or {}
     on = lambda t, q: q[0] - 4 <= t.xc * W <= q[0] + q[2] + 4 and q[1] - 4 <= t.yc * W <= q[1] + q[3] + 4
     all_, page = [], (0, 0, 1, im.shape[0] / W)  # looked for on the whole page: a label cut by the edge of a rectangle loses digits
     tags = digits.tags(im, page) + (digits.tags(im, page, True) if shop == "City Flower" else [])
@@ -739,6 +804,7 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
         from .digits import labels
         if len(labels(im if fine is None else fine, (0, 0, 1, high), "navy")) > 1:  # each item has a red price and a card price: the name counts them
             got = [i for i in got if i["part"]] or got
+    told = {}
     if shop in LABELS:  # "tamara, tabby" under a red label: it is the second price of the item with the big blue label
         pay = [t for t in ts if re.search(r"(?i)\b(?:tamara|tamora|t[ao]bby|hobby|fobity)\b", t.s)]
         small = lambda i: any(abs(t.xc - i["p"].xc) < .06 and -.01 < t.yc - i["p"].yc < .05 or abs(t.xc - i["p"].xc) < .12 and abs(t.yc - i["p"].yc) < .012 for t in pay)
@@ -748,13 +814,14 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
         for i in got:  # 382.25 a month is not the price
             if i["p"].s and any(abs(t.xc - i["p"].xc) < .08 and abs(t.yc - i["p"].yc) < .04 for t in pay) and ground(im, i["p"]) == "side":
                 i["now"], i["sure"], i["p"] = 0.0, False, T(i["p"].x0, i["p"].y0, i["p"].x1, i["p"].y1, "", 0)
+        got = by_shelf(eng, im, ts, got, tall or name_height([ts]), told)
     out = []
     got, boxes = places_of(im, got)
     check(eng, im, got, ara, ts, shop == "City Flower")
     if shop in LABELS and got:
         by_label(eng, im, im if fine is None else fine, got, boxes, ts)
     if got:
-        by_tag(eng, im, got, boxes, ts, shop)
+        by_tag(eng, im, got, boxes, ts, shop, told)
     if shop in LABELS:  # a television: the price for everybody stands on its picture, beside words of the picture
         big = lambda i: bool(DEAR.search(i["name"]) or BIG.search(i["name"]) or re.search(r"(?i)uhd.*\bsm\w*rt\b", i["name"]))
         usual = float(np.median([i["tall"] for i in got if i.get("tall")] or [0]))  # that label is smaller than the others
