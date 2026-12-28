@@ -68,9 +68,9 @@ SOURCES = {
     "Toyota Abdul Latif Jameel": (["https://www.toyota.com.sa/en/find-a-center"], "toyota"),
     "Haval and Tank ADMC": (["https://www.haval.com.sa/locations"], "haval"),
     "Suzuki Najeeb Auto": (["https://www.suzukinajeebauto.com/our-locations"], "links"),
-    "Arabian Oud": (["https://sa.arabianoud.com/en/find-store/page-55501949", "https://sa.arabianoud.com/en/find-store"], "links"),
+    "Arabian Oud": (["https://sa.arabianoud.com/en/find-store/page-55501949"], "salla"),
     "Panda": (["https://www.panda.com.sa/en/store-locate"], "links"),
-    "Nahdi Pharmacy": (["https://www.nahdionline.com/en-sa/locator"], "links"),
+    "Nahdi Pharmacy": (["https://www.nahdionline.com/en-sa/locator"], "nahdi"),
     "Carrefour": (["https://www.carrefourksa.com/mafsau/en/n/c/clp_carrefour-store-finder-ksa"], "links"),
 }
 
@@ -110,7 +110,7 @@ def capture(browser, urls, how, bot):
                     at = [m.start() for m in re.finditer(r"\blat(?:itude)?[\"']?:\s*[\"']?\d\d\.\d", t)]
                     if len(at) > 4:
                         got["lists"].append([r.url[:300], t[max(0, at[0] - 3000):at[-1] + 3000]])
-                if "json" in kind and len(got["lists"]) < 30:
+                if "json" in kind and len(got["lists"]) < (200 if how == "salla" else 30):
                     t = r.text()
                     if 300 < len(t) < 8000000 and re.search(r'"(?:lat|latitude|lat_long|coordinates|location_lat|geo)\w*"', t, re.I):
                         got["lists"].append([r.url[:300], t])
@@ -153,6 +153,12 @@ def capture(browser, urls, how, bot):
                     if res.ok:
                         got["html"].append(f"<!-- {x} -->\n" + res.text()[:1500000])
                     page.wait_for_timeout(700)
+            if how == "salla":  # the page asks for its branches 20 at a time, by itself
+                for _ in range(150):
+                    last = [t for u2, t in got["lists"] if "/branches?" in u2][-1:]
+                    if last and not (json.loads(last[0]).get("cursor") or {}).get("next"):
+                        break
+                    page.wait_for_timeout(1500)
             if how == "press":  # one map link at a time: the list has a button for each branch
                 buttons = page.get_by_text("عرض الخريطة")
                 for i in range(min(buttons.count(), 60)):
@@ -318,6 +324,17 @@ def parse(shop, got, how):
             m, a = {f["key"]: f["value"] for f in x["metafields"]}, x["address"]
             if a["country"] == "Saudi Arabia":
                 yield row(re.sub(r"(?i)\s*branch$", "", x["name"]), a["latitude"], a["longitude"], m.get("google_maps_link") if "goo" in (m.get("google_maps_link") or "") else "", city_in(m.get("city") or a["city"] or "", True) or city_in(a["city"] or "", True), a["address1"], True, ar=m.get("name_in_arabic"))
+    elif how == "salla":
+        for d in lists("/store/v1/branches"):
+            for x in d["data"]:
+                if x["status"] == "active" and x["type"] == "branch":
+                    town = (x.get("region") or {}).get("name") or ""
+                    yield row(x["name"], x["location"]["lat"], x["location"]["lng"], city=city_in(town, True), addr=x.get("address_description"), sure=bool(town))
+    elif how == "nahdi":
+        for zone in lists("store%252Faddress")[0]:
+            for x in zone["districts"]:
+                n = x["name"]
+                yield row(n.get("en") or n.get("ar"), x["latitude"], x["longitude"], city=city_in(n.get("en") or "") or city_in(n.get("ar") or ""), ar=n.get("ar"))
     elif how == "popeyes":
         for x in lists("customer/stores")[0]["data"]:
             if x["is_active"]:
@@ -457,7 +474,7 @@ def settle(found):
                 name = re.sub(a, b, name).strip()
             if r["name"] and not name:
                 name = {v: k for k, v in reversed(list(NAMES.items()))}.get(r["city"] or city_in(r["addr"]), "") or r["city"]
-            if not r["at"] and re.search(r"/maps/(?:search|dir)/|[?&]q(?:uery)?=", r["link"]):
+            if not r["at"] and "query_place_id=" not in r["link"] and re.search(r"/maps/(?:search|dir)/|[?&]q(?:uery)?=", r["link"]):
                 bad.append(f"{shop}: {name}: its link only searches for an address")
                 continue
             if not name or SKIP.search(name + " " + r["addr"][:40]) or r["at"] is False or not r["at"] and not r["link"]:
@@ -488,7 +505,7 @@ def settle(found):
             if not city:
                 bad.append(f"{shop}: {name}: no city")
                 continue
-            link = r["link"] if re.search(r"goo\.gl|share\.google|g\.page|/maps/d/|/maps/place/[^/]*[A-Za-z%]{3}", r["link"]) or not r["at"] else ""
+            link = r["link"] if re.search(r"goo\.gl|share\.google|g\.page|query_place_id=|/maps/d/|/maps/place/[^/]*[A-Za-z%]{3}", r["link"]) or not r["at"] else ""
             place = re.search(r"!1s0x[0-9a-f]+(?::|%3A)(0x[0-9a-f]+)", link)
             if place:
                 link = "https://maps.google.com/?cid=%d" % int(place[1], 16)

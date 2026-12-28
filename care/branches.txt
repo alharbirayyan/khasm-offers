@@ -8,3 +8,15 @@ Mazaya Clinics|King Saud Street, Uhud|شارع الملك سعود، حي أحد
 SAG Spa|King Abdullah Road, Al Hamra|طريق الملك عبدالله، الحمراء|Riyadh|https://maps.app.goo.gl/dyGPFo4H9XB3oGLaA|https://sag4spa.com/|2026-12-28
 IMC Hospital|Hail Street, Al Ruwais|شارع حائل، الرويس|Jeddah|21.51361,39.17444|https://imcoffers.com/|2026-12-28
 Dar Al Inayah Clinic|Eastern Riyadh|شرق الرياض|Riyadh|24.7690278,46.8096654|https://dar-alinayah.com/|2026-12-28
+IKEA|IKEA Riyadh, Eastern Ring Road|ايكيا الرياض، الطريق الدائري الشرقي|Riyadh|24.6594,46.7873|https://www.ikea.com/sa/en/stores/riyadh/|2026-12-28
+IKEA|IKEA Thumamah|ايكيا الثمامة|Riyadh|https://www.google.com/maps/search/?api=1&query=IKEA&query_place_id=ChIJQYBLDM__Lj4RSOSDkz1ZfrM|https://www.ikea.com/sa/en/stores/thumamah/|2026-12-28
+IKEA|IKEA Jeddah, Tahlia|ايكيا جدة، التحلية|Jeddah|https://www.google.com/maps/search/?api=1&query=IKEA&query_place_id=ChIJ74i2ijjQwxURCu8QVQl53CQ|https://www.ikea.com/sa/en/stores/jeddah-al-tahlyah/|2026-12-28
+IKEA|IKEA Planning Studio, Yasmin Mall|استوديو ايكيا للتخطيط، الياسمين مول|Jeddah|https://www.google.com/maps/search/?api=1&query=IKEA&query_place_id=ChIJo2aUfQDRwxURDUrHdIK1OPA|https://www.ikea.com/sa/en/stores/yasmin-mall/|2026-12-28
+IKEA|IKEA Dhahran|ايكيا الظهران|Dhahran|26.3097,50.1675|https://www.ikea.com/sa/en/stores/dhahran/|2026-12-28
+IKEA|IKEA Al Khobar, Al Shubaily Mall|ايكيا الخبر، الشبيلي مول|Al Khobar|https://maps.app.goo.gl/thGVBCJW1jcw8FXF7|https://www.ikea.com/sa/en/stores/alkhobar-store/|2026-12-28
+IKEA|IKEA Hofuf, Al Othaim Mall|ايكيا الهفوف، العثيم مول|Al Ahsa|25.400436,49.577898|https://www.ikea.com/sa/en/stores/hofuf/|2026-12-28
+IKEA|IKEA Madinah|ايكيا المدينة المنورة|Madinah|24.4522,39.6985|https://www.ikea.com/sa/en/stores/madinah/|2026-12-28
+IKEA|IKEA Qassim|ايكيا القصيم|Unaizah|https://www.google.com/maps/search/?api=1&query=IKEA&query_place_id=ChIJGREHnfjrgRURhy8DO2THu2A|https://www.ikea.com/sa/en/stores/order-collection-points/qassim/|2026-12-28
+IKEA|IKEA Tabuk|ايكيا تبوك|Tabuk|28.4287,36.5742|https://www.ikea.com/sa/en/stores/tabuk/|2026-12-28
+IKEA|IKEA Abha, Al Rashid Mall|ايكيا أبها، الراشد مول|Abha|https://www.google.com/maps/search/?api=1&query=IKEA&query_place_id=ChIJN3DvQgCr_BURRFeXCdLwVR8|https://www.ikea.com/sa/en/stores/abha/|2026-12-28
+IKEA|IKEA Jazan, Al Rashid Mall|ايكيا جازان، الراشد مول|Jazan|https://www.google.com/maps/search/?api=1&query=IKEA&query_place_id=ChIJJ6SyJgDjBxYR8AWYYm3QtGI|https://www.ikea.com/sa/en/stores/jazan/|2026-12-28

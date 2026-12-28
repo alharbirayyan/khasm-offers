@@ -40,7 +40,7 @@ def test_the_file_and_the_hand_list():
         for name, ar, city, link in x["list"]:
             assert name and city in cities.CITY, (shop, name)
             assert link.startswith("https://") or B.re.match(r"^\d\d(\.\d+)?,\d\d(\.\d+)?$", link), (shop, link)
-            assert "query=" not in link and "maps/search" not in link, (shop, link)
+            assert "query_place_id=" in link or "query=" not in link and "maps/search" not in link, (shop, link)
 
 
 def test_a_mall_has_one_place():
