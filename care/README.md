@@ -1,4 +1,6 @@
-# Check at 4 am and 4 pm: clinics, salons, spas and restaurants
+# The care files: clinics, salons, spas, restaurants and all sections
+
+The order of the whole check is in `care/FULL-CHECK.md`.
 
 Each `care/*.txt` file holds the offers from one source, read by eye from its public pages. The Khasm app (every city of Saudi Arabia, big or small) shows them under the section named in each file.
 
@@ -83,7 +85,7 @@ The updater reads most shops by itself. This check looks at offers of **all** se
 3. Close each one: `python3 -m collector.check ID still`, `gone`, `price NOW BEFORE`, `fixed` (after you corrected `data/names.json`, `data/arabic.json`, `data/sections.json` or `data/photos.json`) or `unread` (refused, empty, an old copy, or no price in riyals). `gone` only when the page is live and says that the offer or the product is over. Another colour or size, or a price that only a new member gets, is not another price.
 4. An offer in a `care/*.txt` file is corrected in that file too, or it comes back.
 5. If two offers of the same shop are wrong in the same way, the updater probably reads that shop wrongly: look at two more of it, correct them, and say in the message which shop needs a change in the program.
-6. Items of flyers are not in this list. They have their own check: `care/FLYER-CHECK.md`.
+6. Items of flyers are not in this list. They are another part of the full check: `care/FLYER-CHECK.md`.
 
 **White logos**: a logo that is white on nothing cannot be seen in the app. Write `#dark` after its address in `data/logos.json` and the app (from version 1.7) draws it in black.
 
