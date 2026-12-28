@@ -15,9 +15,11 @@ from datetime import date
 
 import numpy as np
 
+from .dates import item_end, item_info, page_info, settle
+
 WIDE = 1900
 FINE = 3400  # for the small Arabic letters
-VERSION = 12
+VERSION = 13
 LATER = {}  # shops whose reading changed after that  # raise it to have every flyer read again
 BY_HAND = {"Othaim", "Chiffon Salon", "Nahdi Pharmacy"}  # their items are read by eye
 UNIT = re.compile(r"\d ?(?:g|gm|gr|gms|kg|kgs|ml|l|ltr|lt|pcs|pc|cm|m|mtr|inch|w|s|'s|oz|sheets|tabs|caps)\b", re.I)
@@ -222,6 +224,7 @@ def give_names(ts, ns, tall, side, foot=9):
 
 
 def tidy(name):
+    name = re.sub(r"(?i)\bval\w* un\S* ?\d\d/\S+|\b\d\d/\d\d/?20\d\d\b|\b(?:only )?for loyal\S*(?: cust\S*)?|\bloya[li]\S*(?: cust\S*)?", " ", name)  # words of a badge
     name = re.sub(r"\s+", " ", plain(name).replace("|", "/")).strip(" .,-–:;*'\"")
     name = re.sub(r"(?<=[a-z])(?=[A-Z][a-z])", " ", name)
     letters = [c for c in name if c.isalpha()]
@@ -921,34 +924,6 @@ def good_arabic(text, sure, name, words=frozenset()):
     return text
 
 
-MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
-
-
-def page_dates(ts, ends):
-    """Some pages are for fewer days than their flyer. Returns (last day or None, "4 days only" as 4 or None)."""
-    text = " ".join(t.s for t in ts)
-    few = re.search(r"(?i)\b(\d) ?days? only|only (\d) ?days", text) or (re.search(r"(?i)available for", text) and re.search(r"(?i)days only", text) and re.match("()", ""))
-    days = []
-    last = date.fromisoformat(ends) if ends else None
-    for a, b in re.findall(r"(?i)\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? ?(\d{1,2})\b(?! ?\d)", text) + [(b, a) for a, b in re.findall(r"(?i)\b(\d{1,2})(?:st|nd|rd|th)? ?(?:of )?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)", text)]:
-        days.append((MONTHS[a.lower()], int(b)))
-    if last and not days:
-        for t in ts:
-            if str(last.year) in t.s:
-                days += [(last.month, int(d)) for d in re.findall(r"(?<!\d)(\d{1,2})(?!\d)", t.s) if int(d) <= last.day]
-    out = None
-    if last and days:
-        found = []
-        for m, d in days:
-            try:
-                x = date(last.year, m, d)
-            except ValueError:
-                continue
-            if 0 <= (last - x).days < 20:
-                found.append(x)
-        if found and max(found) < last:
-            out = max(found).isoformat()
-    return out, (next((int(g) for g in few.groups() if g), 0)) if few else None
 
 
 def places_of(im, got):
@@ -1028,8 +1003,27 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
             continue
         ar, sure = arabic_name(ara, im if fine is None else fine, i["part"], every) if i["part"] else ("", 0)
         box = [round(float(v), 3) for v in (x0, y0 / high, x1 - x0, (y1 - y0) / high)]
-        out.append([*box, i["name"], good_arabic(ar, sure, i["name"], words), i["now"] or 0, i["was"] or 0, int(bool(i.get("east"))), f"{ar} {sure:.2f} {i.get('votes')} {i.get('olds')} card {i.get('card')} labels {i.get('tags')}", i.get("card") or 0, i.get("clear") or 0])
-    return out, page_dates(ts, ends)
+        out.append([*box, i["name"], good_arabic(ar, sure, i["name"], words), i["now"] or 0, i["was"] or 0, int(bool(i.get("east"))), f"{ar} {sure:.2f} {i.get('votes')} {i.get('olds')} card {i.get('card')} labels {i.get('tags')}", i.get("card") or 0, i.get("clear") or 0, item_info(ts, (x0, y0, x1, y1), shop in CLUBS)])
+    if shop in CLUBS:
+        club_panel(im, out)
+    return out, page_info(ts)
+
+
+def club_panel(im, out):
+    """City Flower's offers for members stand in one blue column. An item in it whose sticker was not read is for members too."""
+    told = [g for g in out if "club" in g[12]]
+    if not told:
+        return
+    H, W = im.shape[:2]
+
+    def blue(g):
+        c = im[int(g[1] * H):int((g[1] + g[3]) * H), int(g[0] * W):int((g[0] + g[2]) * W)].astype(int)
+        return float(((c[..., 0] > 110) & (c[..., 2] < 90) & (c[..., 0] > c[..., 2] + 60) & (c[..., 0] > c[..., 1] + 30)).mean()) if c.size else 0
+    column = [g for g in told if blue(g) > .2]
+    for g in out:
+        mid = g[0] + g[2] / 2
+        if column and "club" not in g[12] and blue(g) > .2 and any(o[0] < mid < o[0] + o[2] and abs(o[0] - g[0]) < .08 for o in column):
+            g[12]["club"] = max(o[12]["club"] for o in column)
 
 
 def print_of(im):
@@ -1054,24 +1048,51 @@ def read_flyer(eng, ara, f, bot, seen, only=None, loud=False, words=frozenset())
                 same = read_page(eng, im, None, f["shop"], f.get("ends"), ara, words, fine)
             except Exception as e:
                 print(f"  page {n}: {str(e)[:120]}")
-                same = ([], (None, None))
+                same = ([], {"ranges": [], "until": None, "few": None})
             seen.append((mark, same))
-        got, (last, few) = same
+        got, notes[n] = same
         if got:
-            out[str(n)] = [[*g[:8], *(["", g[10], g[11]] if g[11] and g[6] else ["", g[10]] if g[10] else [])] for g in got]
-        if last or few is not None:
-            notes[str(n)] = [last or 0, few or 0]
+            out[str(n)] = [row(g) for g in got]
         if got and sum(g[8] for g in got) >= max(2, len(got) * .15):
             east.append(n)
         if loud:
-            print(f"--- {f['shop']} page {n}: {len(got)} items, own dates {last}, days only {few}")
+            print(f"--- {f['shop']} page {n}: {len(got)} items, prints {notes[n]}")
             for g in got:
-                print("   ", g[4], "|", g[9], "|", g[6], "was", g[7], g[:4])
+                print("   ", g[4], "|", g[9], "|", g[6], "was", g[7], g[:4], {k: str(v) for k, v in g[12].items()} or "")
     if len(east) > len(out) * .2:  # a flyer with Arabic digits: none of its numbers is said
         for page in out.values():
             for g in page:
                 g[6] = g[7] = 0
-    return out, notes
+    first, last, own = settle(notes, f.get("starts"), f.get("ends"))
+    clubs = [g[-1] for p in out.values() for g in p if "club" in g[-1]]
+    for c in clubs:  # the sticker was seen, but not its number: as on the others
+        c["club"] = c["club"] or max(o["club"] for o in clubs)
+    for page in out.values():
+        for g in page:
+            close(g, first, last)
+    return out, own, [first, last]
+
+
+CLUBS = ("City Flower",)  # some of its offers are only for members of its club who spend enough; a sticker beside the item says so
+
+
+def row(g):
+    """An item as it is kept: place, name, Arabic name, now, was, section, price for card holders, how clear the price was, and for the moment what stands beside it."""
+    return [*g[:8], "", g[10] if g[6] else 0, g[11] if g[6] else 0, g[12]]
+
+
+def close(g, first, last):
+    """The item's own last day (11), and for members only (12: the least they must spend, 1 when that was not read). A price for members is not the price:
+    it goes where the price for card holders is, and the item has none."""
+    info = g.pop()
+    end, club = item_end(info, first, last), info.get("club")
+    if club is not None:
+        g[9], g[6], g[7], g[10] = g[6], 0, 0, 0
+        g += [end, club or 1]
+    elif end:
+        g += [end]
+    while g and len(g) > 8 and not g[-1]:
+        g.pop()
 
 
 ELECTRIC = re.compile(r"\b(?:tv|television|smart ?watch|headphones?|headset|ear ?buds|earphones?|speaker|power ?bank|charger|usb|laptop|iphone|galaxy [asz]\d|smart ?phone|refrigerator|freezer|washing machine|"
@@ -1083,7 +1104,7 @@ WEAR = re.compile(r"\b(?:t-?shirts?|shirts?|trousers?|pants|jeans|jackets?|hoodi
 
 
 SPELLING = pathlib.Path(__file__).resolve().parent.parent / "data" / "spelling.txt"
-NOT_NAME = re.compile(r"(?i)^(?:\W*\d+ ?['x*×] ?\d+ ?(?:small|med(?:ium)?|large)?\W*$|\W*\d+ ?(?:pcs?|pieces?)(?: ?[sš]ets?)?|.*offers? ?(?:valid|avail?able).*|items over limited.*|limited stock.*|.*parking available.*|.*mega ?mall.*|.*(?:buraydah|jubail|jizan|yarmouk|khaldiah).*|(?:sun|mon|tues|wednes|thurs|fri|satur)day\b.*|offers? available.*|pay in \d.*|also available|only on selected.*|onlyon.*|net (?:weight|wetght).*|size \d.*|tizen.*|whiter teeth.*|booklet.*|anniversary.*|.*conditions? apply.*|.*\bstreet\b.*|.*driving school.*|.*offe?rs? from \d.*|"
+NOT_NAME = re.compile(r"(?i)^(?:.*unlock these.*|.*exclusive rewards?.*|.*shop for sar.*|\W*\d+ ?['x*×] ?\d+ ?(?:small|med(?:ium)?|large)?\W*$|\W*\d+ ?(?:pcs?|pieces?)(?: ?[sš]ets?)?|.*offers? ?(?:valid|avail?able).*|items over limited.*|limited stock.*|.*parking available.*|.*mega ?mall.*|.*(?:buraydah|jubail|jizan|yarmouk|khaldiah).*|(?:sun|mon|tues|wednes|thurs|fri|satur)day\b.*|offers? available.*|pay in \d.*|also available|only on selected.*|onlyon.*|net (?:weight|wetght).*|size \d.*|tizen.*|whiter teeth.*|booklet.*|anniversary.*|.*conditions? apply.*|.*\bstreet\b.*|.*driving school.*|.*offe?rs? from \d.*|"
                       r"while stock.*|(?:one|two|three) p[il]+e?ce.*|best price|better value.*|made in.*|.*installments?.*|.*\bos updates|free gift|gift inside|new arrivals?|special price|hot deals?|big deals?|assorted.{0,6}|pack.{0,4})$")
 LOOKS = str.maketrans("OSIlBTZ", "0511812")
 
@@ -1248,6 +1269,7 @@ def finish(have, flyers, good=(), good_ar=frozenset()):
             for r in page:
                 card = r[9] if len(r) > 9 else 0
                 clear = len(r) > 10 and r[10]  # the size of its digits was seen: 4.99 is not 499
+                more = r[11:]  # its own last day, members only
                 r = list(r[:8])
                 r[4] = spell(tidy_name(r[4]))
                 if not re.search(r"[A-Za-z]{4}", r[4]) or re.search(r"(?i)^(?:item|offer|price|days?)$", r[4]):
@@ -1265,7 +1287,10 @@ def finish(have, flyers, good=(), good_ar=frozenset()):
                     s = "Electronics" if ELECTRIC.search(r[4]) else "Home" if HOUSE.search(r[4]) else "Clothes" if WEAR.search(r[4]) and not re.search(r"pampers|baby|diaper", r[4], re.I) else cat[i]
                 r[6], r[7] = sure(r[4], r[6], r[7], s, clear)
                 own = s if s != cat[i] else ""
-                rows.append(r + ([own, card if r[6] else 0, clear] if clear else [own, card] if card and r[6] else [own] if own else []))
+                r += [own, card if r[6] or len(more) > 1 else 0, clear or 0, *more]
+                while len(r) > 8 and not r[-1]:
+                    r.pop()
+                rows.append(r)
             v["pages"][n] = rows
     # The same item at the same price in the flyers of other branches: the old price that most of them show.
     from collections import defaultdict
@@ -1278,14 +1303,14 @@ def finish(have, flyers, good=(), good_ar=frozenset()):
     same = defaultdict(list)
     for i, v in have.items():
         for r in (r for p in v["pages"].values() for r in p):
-            if shop[i] in LABELS and r[6] % 1 == 0 and len(r) < 11 and r[6] >= (1000 if len(r) > 8 and r[8] or cat[i] != "Grocery" else 150) and not DEAR.search(r[4]):
+            if shop[i] in LABELS and r[6] % 1 == 0 and not (len(r) > 10 and r[10]) and r[6] >= (1000 if len(r) > 8 and r[8] or cat[i] != "Grocery" else 150) and not DEAR.search(r[4]):
                 r[6] = r[7] = 0  # 1299 for a thing that cannot cost that: the point was not seen
             if shop[i] in LABELS and r[4] and r[6]:
                 same[r[4]].append(r)
     for rows in same.values():
         cents = {int(r[6]) for r in rows if r[6] % 1}
         for r in rows:
-            if r[6] % 1 == 0 and r[6] in cents and len(r) < 11:  # 12 here and 12.99 at another branch: the halalas were not seen
+            if r[6] % 1 == 0 and r[6] in cents and not (len(r) > 10 and r[10]):  # 12 here and 12.99 at another branch: the halalas were not seen
                 r[6] = r[7] = 0
         rows = [r for r in rows if r[6]]
         if not rows:
@@ -1294,7 +1319,7 @@ def finish(have, flyers, good=(), good_ar=frozenset()):
         top, n = seen.most_common(1)[0]
         tie = any(not .6 < p / top < 1.67 and k * 2 > n for p, k in seen.items())
         for r in rows:
-            if len(r) < 11 and (tie or not .6 < r[6] / top < 1.67):
+            if not (len(r) > 10 and r[10]) and (tie or not .6 < r[6] / top < 1.67):
                 r[6] = r[7] = 0
     for rows in group.values():
         votes = Counter(r[7] for r in rows if r[7] > 0).most_common(2)
@@ -1307,6 +1332,18 @@ def finish(have, flyers, good=(), good_ar=frozenset()):
         for r in rows:
             r[7] = best
     return have
+
+
+def flyer_days(flyers, have):
+    """The days that a flyer prints, where the shop's website does not say them. True when something was added."""
+    new = False
+    for f in flyers:
+        first, last = have.get(f["id"], {}).get("valid") or (None, None)
+        if last and not f.get("ends"):
+            f["ends"], new = last, True
+        if first and not f.get("starts") and f.get("ends") == last:
+            f["starts"], new = first, True
+    return new
 
 
 def main(argv):
@@ -1341,13 +1378,13 @@ def main(argv):
         for f in todo:
             if f["shop"] == argv[1] and time.time() - start < 150 * 60:
                 try:
-                    pages, notes = read_flyer(eng, ara, f, BOT, seen, words=words)
+                    pages, notes, valid = read_flyer(eng, ara, f, BOT, seen, words=words)
                 except Exception as e:
                     print(f"{f['shop']}, {f['title']}: not read: {str(e)[:200]}")
                     continue
                 n = [i for p in pages.values() for i in p]
                 print(f"{f['id']}: {len(n)} items on {len(pages)} pages, {sum(bool(i[6]) for i in n)} with a price, {sum(bool(i[7]) for i in n)} with an old price, {sum(bool(i[5]) for i in n)} with an Arabic name, {round(time.time() - start)} s", flush=True)
-                out[f["id"]] = {"v": LATER.get(f["shop"], VERSION), "pages": pages, **({"days": notes} if notes else {})}
+                out[f["id"]] = {"v": LATER.get(f["shop"], VERSION), "pages": pages, **({"days": notes} if notes else {}), **({"valid": valid} if valid[1] else {})}
         pathlib.Path(argv[2]).write_text(json.dumps(out, ensure_ascii=False), "utf-8")
     elif argv[0] == "join":
         for p in argv[1:]:
@@ -1357,11 +1394,19 @@ def main(argv):
         have = finish(have, data["flyers"], [o["name"] for o in data["offers"]], words | arabic_words())
         from .doubts import MOST, correct, doubts
         have = correct(have)
+        today = date.today().isoformat()
+        for v in have.values():
+            for r in (r for p in v["pages"].values() for r in p):
+                if len(r) > 11 and r[11] and r[11] < today:  # this item's own days are over
+                    r[6] = r[7] = r[9] = 0
         look = doubts(have, data["flyers"])
         file.with_name("doubts.json").write_text("[" + ",\n".join(json.dumps(d, ensure_ascii=False) for d in look[:MOST]) + "]\n", "utf-8")
         print(len(look), "different pages that need a look")
         file.write_text("{" + ",\n".join(json.dumps(i) + ":" + json.dumps(v, ensure_ascii=False, separators=(",", ":")) for i, v in have.items()) + "}\n", "utf-8")
         print(len(have), "flyers with items")
+        if flyer_days(data["flyers"], have):
+            from .run import pack
+            OUT.write_text(pack(data), "utf-8")
 
 
 if __name__ == "__main__":

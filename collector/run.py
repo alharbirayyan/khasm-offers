@@ -102,6 +102,10 @@ def main():
         except Exception as e:  # never lose the offers because of the photos
             print(f"photos were not read: {e}")
         browser.close()
+    from .items import flyer_days
+    read = OUT.with_name("items.json")
+    if read.exists():
+        flyer_days(data["flyers"], json.loads(read.read_text("utf-8")))
     add_areas(data["flyers"], BOT)
     try:
         mark(data["flyers"])
