@@ -1,7 +1,7 @@
 """data/news.json: the little that a phone needs to tell somebody about something new, without loading all offers.
 
     flyers:  [id, shop, Arabic shop, cities or 0, last day or 0, minute it was first seen]
-    offers:  [minute it came or got cheaper, name, Arabic name, price, shop, Arabic shop, cities or 0, section, last day or 0, words, words of the thing itself]
+    offers:  [minute it came or got cheaper, name, Arabic name, price, shop, Arabic shop, cities or 0, section, last day or 0, words, words of the thing itself, discount in percent]
 
 The words are written as the app's own shopping list does it (plainAr and words2 in the app), so that "milk" finds milk and not milk chocolate.
 Minutes are counted from 1970. What is older than HOURS is left out: a phone looks a few times a day.
@@ -37,7 +37,7 @@ def rows(data, items):
         shops = {}
     out = {}
 
-    def add(name, arabic_name, now, shop, cities, cat, ends):
+    def add(name, arabic_name, now, was, shop, cities, cat, ends):
         if not name or not now or ends and ends < today:
             return
         key = f"{shop}|{name}|{now:g}"
@@ -46,9 +46,9 @@ def rows(data, items):
             old[5] = sorted({*old[5], *cities}) if old[5] and cities else 0
             old[7] = max(old[7], ends) if old[7] and ends else 0
             return
-        out[key] = [name, arabic_name or "", now, shop, shops.get(shop, ""), cities or 0, cat, ends or 0, *words(name, arabic_name)]
+        out[key] = [name, arabic_name or "", now, shop, shops.get(shop, ""), cities or 0, cat, ends or 0, *words(name, arabic_name), int((1 - now / was) * 100 + 1e-9) if was and was > now else 0]
     for o in data["offers"]:
-        add(o["name"], o.get("ar"), o["now"], o["shop"], o.get("cities"), o["cat"], o.get("ends"))
+        add(o["name"], o.get("ar"), o["now"], o.get("was"), o["shop"], o.get("cities"), o["cat"], o.get("ends"))
     hand = {f"{o['flyer']}|{o['page']}" for o in data["offers"] if o.get("flyer") and o.get("page")}
     for f in data["flyers"]:
         e = items.get(f["id"])
@@ -60,7 +60,7 @@ def rows(data, items):
                 own = r[11] if len(r) > 11 else 0
                 if len(r) > 12 or few and not own and not last:
                     continue
-                add(r[4], r[5], r[6], f["shop"], f.get("cities"), (r[8] if len(r) > 8 else "") or f.get("cat") or "Grocery", own or last or f.get("ends"))
+                add(r[4], r[5], r[6], r[7], f["shop"], f.get("cities"), (r[8] if len(r) > 8 else "") or f.get("cat") or "Grocery", own or last or f.get("ends"))
     return out
 
 

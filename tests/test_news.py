@@ -43,3 +43,9 @@ def test_flyers_and_their_items():
 
 def test_words_like_the_app():
     assert news.words("Almarai Fresh Milk, 1 L", "حليب طازج المراعي") == ("almarai fresh milk, 1 l حليب طازج المراعي", " milk حليب طازج ")
+
+
+def test_discount_in_percent():
+    a = step(data(offer("Milk 1 L", 5)), {})
+    n = step(data(offer("Milk 1 L", 5), offer("Pan", 60, was=100), offer("Cup", 9, was=0)), a, NOW + timedelta(hours=1))
+    assert {o[1]: o[11] for o in n["offers"]} == {"Pan": 40, "Cup": 0}
