@@ -40,7 +40,7 @@ SOURCES = {
     "Papa Johns": (["https://www.papajohns.sa/stores"], "ld"),
     "Reef Perfumes": (["https://sa.reefperfumes.com/ar/locations/page-617273563"], "links"),
     "Decathlon": (["https://decathlon.com.sa/pages/stores"], "decathlon"),
-    "Domino's": (["https://store.dominos.sa/ar/gmyaa-almtagr", "https://store.dominos.sa/"], "ld"),
+    "Domino's": (["https://store.dominos.sa/ar/gmyaa-almtagr"], "ld"),
     "Farm Superstores": (["https://www.farm.com.sa/ar/Locations/1"], "farm"),
     "Innova Pharmacy": (["https://innovapharmacy.com/branches"], "links"),
     "Faces": (["https://www.faces.sa/en/stores"], "demandware"),
@@ -84,7 +84,13 @@ def capture(browser, urls, how, bot):
 
         def heard(r):
             try:
-                if "json" in (r.headers.get("content-type") or "") and len(got["lists"]) < 30:
+                kind = r.headers.get("content-type") or ""
+                if "javascript" in kind and r.url.split("/")[2] == urls[0].split("/")[2]:  # a site that keeps the list in its own program
+                    t = r.text()
+                    at = [m.start() for m in re.finditer(r"\blat(?:itude)?[\"']?:\s*[\"']?\d\d\.\d", t)]
+                    if len(at) > 4:
+                        got["lists"].append([r.url[:300], t[max(0, at[0] - 3000):at[-1] + 3000]])
+                if "json" in kind and len(got["lists"]) < 30:
                     t = r.text()
                     if 300 < len(t) < 8000000 and re.search(r'"(?:lat|latitude|lat_long|coordinates|location_lat|geo)\w*"', t, re.I):
                         got["lists"].append([r.url[:300], t])
@@ -116,6 +122,17 @@ def capture(browser, urls, how, bot):
             got["html"].append(page.content()[:4000000])
             if how == "chiffon" and u == urls[0]:
                 todo += sorted({x for x in page.evaluate("() => [...document.querySelectorAll('a[href]')].map(a => a.href)") if re.search(r"/branches/[\w-]+\.html$", x)})
+            more = []
+            if how == "farm":  # a page for each branch
+                more = [re.sub(r"\d+$", v, urls[0]) for v in page.evaluate("() => [...document.querySelectorAll('#currentLocation option')].map(o => o.value)") if v not in ("", "1")]
+            if how == "ld" and "dominos" in u and u == urls[0]:  # a page for each city
+                more = sorted({x for x in page.evaluate("() => [...document.querySelectorAll('a[href]')].map(a => a.href.split('#')[0])") if x.startswith("https://store.dominos.sa/ar/") and len(x.split("/")) == 6})
+            for x in more[:120]:
+                if rules[home].can_fetch(x, bot):
+                    res = ctx.request.get(x, timeout=30000)
+                    if res.ok:
+                        got["html"].append(f"<!-- {x} -->\n" + res.text()[:1500000])
+                    page.wait_for_timeout(700)
             if how == "press":  # one map link at a time: the list has a button for each branch
                 buttons = page.get_by_text("عرض الخريطة")
                 for i in range(min(buttons.count(), 60)):
@@ -143,3 +160,264 @@ def capture(browser, urls, how, bot):
     finally:
         ctx.close()
     return got
+
+
+# --- reading -----------------------------------------------------------------------------------------------------------
+
+MORE = {"الهفوف": "Al Ahsa", "المبرز": "Al Ahsa", "الاحساء": "Al Ahsa", "العيون الاحساء": "Al Ahsa", "محايل": "Muhayil Asir", "Mohayel Aseer": "Muhayil Asir", "Muhail": "Muhayil Asir", "جيزان": "Jazan", "Dere'iyeh": "Diriyah", "Dereiyah": "Diriyah",
+        "Qurayyat": "Al Qurayyat", "القريات": "Al Qurayyat", "Aqiq Riyadh": "Riyadh", "الرياض": "Riyadh", "Mubaraz": "Al Ahsa", "Khamis Mushayt": "Khamis Mushait", "خميس مشيط": "Khamis Mushait", "Hafer Al Batin": "Hafr Al Batin", "Hafar Al Batin": "Hafr Al Batin",
+        "Buraida": "Buraidah", "Buraydah": "Buraidah", "Unayzah": "Unaizah", "Onaizah": "Unaizah", "Bukeiriah": "Al Bukayriyah", "Dawadmi": "Al Dawadmi", "Zulfi": "Al Zulfi", "Baha": "Al Baha", "Sakakah": "Sakaka", "Sekaka": "Sakaka",
+        "Al Khobr": "Al Khobar", "Khafji": "Al Khafji", "Wadi Dawasir": "Wadi Al Dawasir", "Majmaah": "Al Majmaah", "المدينه المنوره": "Madinah", "المدينة المنوورة": "Madinah", "المدينة": "Madinah", "مكة": "Makkah", "Medinah": "Madinah", "Al Madinah": "Madinah", "Makka": "Makkah", "Jeddha": "Jeddah", "Tabouk": "Tabuk", "Yanbo": "Yanbu", "Al Jubail": "Jubail", "Skaka": "Sakaka", "Mahayel Aseer": "Muhayil Asir", "Mahayel": "Muhayil Asir", "محائل": "Muhayil Asir", "مهد الذهب": "Al Mahd", "التثليث": "Tathlith", "الخماسين": "Wadi Al Dawasir", "اللدام": "Wadi Al Dawasir", "Howtat Bani Tamim": "Hotat Bani Tamim", "Muzahimiyah": "Al Muzahimiyah", "Al Majma'ah": "Al Majmaah", "Al Ula": "AlUla", "Neom": "NEOM", "حدا": ""}
+STREET = r"(?:rd|road|st|str|street|branch road|highway|gate)\b"
+
+
+def plain(s):
+    s = re.sub("[\u064b-\u0652\u0640\u200b-\u200f]", "", (s or "").lower())
+    s = s.translate(str.maketrans("أإآةىؤئ", "اااهيوي"))
+    return re.sub(r"\s+", " ", re.sub(r"[-_/.()|:]+", " ", re.sub(r"[,،\n]", " , ", s))).strip()
+
+
+def names():
+    from . import cities
+    regions = {plain(r) for r in cities.REGIONS} | {plain(v[0]) for v in cities.REGIONS.values()}
+    out = {plain(k): v for k, v in {**{k: v for k, v in cities.ANY.items() if v in cities.CITY}, **{k: v for k, v in MORE.items() if v in cities.CITY}}.items()}
+    out.update({k.replace("al ", "al", 1): v for k, v in list(out.items()) if k.startswith("al ")})
+    return {k: v for k, v in out.items() if k and k not in regions}
+
+
+NAMES = names()
+FIND = re.compile(r"(?<![\w])(?:ب|في )?(" + "|".join(re.escape(k) for k in sorted(NAMES, key=len, reverse=True)) + r")(?![\w])")
+
+
+def city_in(text, sure=False):
+    """The city that a line names. "Makkah Road" and "طريق المدينة" are streets. sure: the text is a city field."""
+    p = plain(text)
+    if sure:
+        return NAMES.get(p) or NAMES.get(re.sub(r"^(al |ال)", "", p)) or NAMES.get("al " + p) or NAMES.get("ال" + p) or city_in(text)
+    hits = [m for m in FIND.finditer(p) if not re.match(r" (?:المالي|الصناعي|الرقمي|الجامعي|الطبي)", p[m.end():]) and not re.match(r"\s*" + STREET, p[m.end():]) and not re.search(r"(?:طريق|شارع|حي|جسر|دوار)\s+(?:\w+\s+)?$", p[:m.start()])]
+    return NAMES[hits[-1][1]] if hits else None
+
+
+def point(url):
+    """(lat, lng) out of a map link, or None for a short link."""
+    from urllib.parse import unquote
+    u = unquote(url)
+    for r in (r"^geo:(-?[\d.]+),\s*(-?[\d.]+)", r"!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)", r"(?:destination|query|q|ll|daddr)=(-?\d+\.\d+),\s*\+?(-?\d+\.\d+)", r"/dir//(-?\d+\.\d+),(-?\d+\.\d+)", r"/place/(-?\d+\.\d+),\s*(-?\d+\.\d+)", r"/@(-?\d+\.\d+),(-?\d+\.\d+)"):
+        m = re.search(r, u)
+        if m:
+            return float(m[1]), float(m[2])
+    m = re.search(r"(\d+)°(\d+)'([\d.]+)\"N[ +]*(\d+)°(\d+)'([\d.]+)\"E", u)
+    if m:
+        a = [float(x) for x in m.groups()]
+        return a[0] + a[1] / 60 + a[2] / 3600, a[3] + a[4] / 60 + a[5] / 3600
+    m = re.search(r"!2d(-?\d+\.\d+)!3d(-?\d+\.\d+)", u)  # an embedded map
+    return (float(m[2]), float(m[1])) if m else None
+
+
+def far(a, b):
+    """Kilometres."""
+    x = math.radians(b[1] - a[1]) * math.cos(math.radians((a[0] + b[0]) / 2))
+    return 6371 * math.hypot(x, math.radians(b[0] - a[0]))
+
+
+def row(name, lat=None, lng=None, link="", city="", addr="", sure=False, ar=""):
+    try:
+        at = (float(lat), float(lng)) if lat not in (None, "") and lng not in (None, "") else None
+    except ValueError:
+        at = None
+    if at and not (16 < at[0] < 33 and 34 < at[1] < 56):
+        at = None if re.search(r"goo\.gl|share\.google", link or "") and at[0] < 1 else False  # 0,0 = not filled in; else abroad
+    return {"name": re.sub(r"\s+", " ", H.unescape(str(name or ""))).strip(" -–—|:،,📍"), "ar": ar or "", "at": at, "link": re.sub(r"[?&](utm_\w+|g_st)=[^&]*", "", link or "").rstrip("?&"), "city": city or "", "sure": sure, "addr": re.sub(r"\s+", " ", str(addr or "")).strip()}
+
+
+def strings(h, start, end="]"):
+    """A JSON list that stands in a page, from its first bracket."""
+    i = h.index(start) + len(start)
+    i = h.index("[", i - 1) if h[i - 1] != "[" else i - 1
+    return json.JSONDecoder().raw_decode(h[i:])[0]
+
+
+BUTTON = re.compile(r"(?i)^(directions?|get directions|open map|call|google maps.*|open in google maps|view .*map.*|الاتجاهات.*|اتجاهات|احصل على الاتجاهات|تفاصيل|الوصول|عرض.*|.*انقر هنا|📞.*|🗺.*|☎.*|daily.*|open.*|sat.*:.*|fri.*:.*|اليوم.*|ساعات العمل.*|مفتوح.*|hypermarket|department store|address:?|timings:?|phone:?|[\d\s:+apm.–-]+)$")
+
+
+def read_links(got, shop):
+    for x in got["links"]:
+        lines = [l for l in x["lines"] if not BUTTON.match(l.strip())]
+        m = re.match(r"^(.*?)\s*:?\s*للوصول لعنوان المعرض انقر هنا", x["lines"][0]) if x["lines"] else None
+        if m:
+            lines = [m[1]] if m[1] else []
+        name = lines[0] if lines else x["head"]
+        rest = " , ".join(lines[1:4])
+        yield row(name, *(point(x["to"]) or (None, None)), link="" if x["to"].startswith("geo:") or "embed" in x["to"] else x["to"], addr=rest + " | " + x["head"] if lines else x["head"], city=city_in(lines[1]) if len(lines) > 1 and len(lines[1]) < 25 and city_in(lines[1]) else "")
+
+
+def ld(h):
+    """Places with coordinates out of schema.org data."""
+    for t in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', h, re.S):
+        try:
+            d = json.loads(t)
+        except ValueError:
+            continue
+        stack = [d]
+        while stack:
+            x = stack.pop()
+            if isinstance(x, list):
+                stack += x
+            elif isinstance(x, dict):
+                if isinstance(x.get("geo"), dict) and x["geo"].get("latitude"):
+                    yield x
+                stack += [v for v in x.values() if isinstance(v, (dict, list))]
+
+
+def parse(shop, got, how):
+    h = "\n".join(got["html"])
+    lists = lambda word: [json.loads(t) for u, t in got["lists"] if word in u]
+    if how == "ld":
+        for x in ld(h):
+            a = x.get("address") or {}
+            a = a if isinstance(a, dict) else {"streetAddress": str(a)}
+            if (a.get("addressCountry") or "SA") not in ("SA", "Saudi Arabia", "KSA"):
+                continue
+            town = a.get("addressLocality") or (a.get("addressRegion") if shop == "Papa Johns" else "") or ""
+            yield row(re.sub(r"^Papa Johns |\s+(RUH|JED|DMM|HAS|MED|MKK)$", "", x.get("name") or ""), x["geo"]["latitude"], x["geo"]["longitude"], city=city_in(town, True), addr=a.get("streetAddress"), sure=True)
+    elif how == "press" or how == "blackbox" or how == "almanea":  # the same shop software: a list of places in the page
+        seen = set()
+        flat = h.replace('\\\\\\"', "'").replace('\\"', '"')
+        for m in re.finditer(r'"(?:address)":"([^"]*)"(?:(?!"address":).)*?"city":"([^"]*)"(?:(?!"address":).)*?"lat":"([\d.]+)","lng":"([\d.]+)"(?:(?!"address":).)*?"name":"([^"]*)"((?:(?!"address":).){0,6000})|"name":"([^"]*)","country":"SA","city":"([^"]*)","zip":"?[^"]*"?,"address":"([^"]*)","status":"1","lat":"([\d.]+)","lng":"([\d.]+)"(.{0,400})', flat, re.S):
+            if m[5]:
+                addr, town, lat, lng, name, rest = m[1], m[2], m[3], m[4], m[5], ""
+            else:
+                name, town, addr, lat, lng, rest = m[7], m[8], m[9], m[10], m[11], m[12]
+            if (name, lat) in seen:
+                continue
+            seen.add((name, lat))
+            link = re.search(r'"website":"(https://(?:maps\.app\.goo\.gl|goo\.gl/maps)/[\w-]+)', rest)
+            yield row(name, lat, lng, link[1] if link else "", city_in(town, True), addr, True)
+    elif how == "chiffon":
+        for x in got["links"]:
+            if "تواصل" in "".join(x["lines"][-1:]) or x["lines"] and "الرئيسية /" in x["lines"][0]:
+                name = next((l for l in x["lines"] if l.startswith("شيفون ")), "")
+                yield row(name.replace("شيفون ", "فرع "), link=x["to"], city=city_in(name) or city_in(x["lines"][1]), addr=" ".join(x["lines"][1:2]))
+    elif how == "bh":
+        for d in lists("commerce/locations"):
+            for x in d["data"]:
+                yield row(x["name"], x["lat"], x["lng"], city=city_in(x["city"], True) or city_in(x["name"]), addr=x.get("address"), sure=True)
+    elif how == "aldo":
+        for d in lists("store-locator"):
+            for x in (l["fields"] for l in d["locations"]):
+                yield row(x["name"], x["latitude"], x["longitude"], city=city_in(x["city"], True), addr=x["address1"], sure=True)
+    elif how == "mithaly":
+        for d in lists("branches/nearest"):
+            for x in d["data"]:
+                if x["is_active"] and (x.get("country") or {}).get("cc_iso") == "sa":
+                    a = x["address"].get("map_address") or ""
+                    t = x.get("name") or x.get("title") or x["slug"].replace("-", " ").title()
+                    yield row(re.sub(r"(?i)alwazn almithaly( the)? ?|الوزن المثالي", "", t), x["location"]["latitude"], x["location"]["longitude"], x["location"].get("map_link") or "", city_in(x["city"]["name"], True), a, True)
+    elif how == "lumi":
+        for d in lists("detailed-list")[:1]:
+            for x in d["data"]:
+                yield row(x["name"]["en"], x["latitude"] if x["latitude"] != "0.0" else None, x["longitude"], x.get("directions") if str(x.get("directions")).startswith("http") else "", city_in(x["name"]["en"]) or city_in(x["city"]["name"]["en"], True), x["city"]["name"]["en"], True, ar=x["name"].get("ar"))
+    elif how == "decathlon":
+        for m in re.finditer(r'name: "([^"]+)",\s*address: "([^"]*)".*?lat: ([\d.]+),\s*lng: ([\d.]+)', h, re.S):
+            yield row(m[1], m[3], m[4], addr=m[2])
+    elif how == "demandware":
+        m = re.search(r'data-locations="(.*?)"', h, re.S)
+        for x in json.loads(H.unescape(m[1])) if m else []:
+            yield row(re.sub(r"^(?:SSS|FACES|Faces)\s*-\s*", "", x["name"]), x["latitude"], x["longitude"], city=city_in(x.get("city") or "", True) if x.get("city") else city_in(x["name"]), sure=bool(x.get("city")))
+    elif how == "danube":
+        towns = dict(re.findall(r'<div class="tab[^"]*" data-city="(\d+)">\s*([^<]+?)\s*</div>', h))
+        for n, block in re.findall(r'<ul class="city-list[^"]*" data-city="(\d+)"[^>]*>(.*?)</ul>', h, re.S):
+            for m in re.finditer(r'<li[^>]*data-lat="([\d.]*)" data-lng="([\d.]*)"[^>]*?data-location="([^"]*)"[^>]*>\s*(.*?)\s*</li>', block, re.S):
+                yield row(m[4], m[1], m[2], m[3] if "goo" in m[3] else "", city_in(towns.get(n, ""), True), towns.get(n), True)
+    elif how == "tamimi":
+        for town, block in re.findall(r'<optgroup label="([^"]*)">(.*?)</optgroup>', h, re.S):
+            for m in re.finditer(r'data-name="([^"]*)"[^>]*data-lat="([\d.]*)" data-lon="([\d.]*)"[^>]*data-address="([^"]*)"', block):
+                yield row(m[1], m[2], m[3], city=city_in(town, True) or city_in(m[4]), addr=m[4])
+    elif how == "whites":
+        for d in lists("retail_store"):
+            for x in d["results"]:
+                if x["is_active"]:
+                    yield row(x["name"], x["latitude"], x["longitude"], city=city_in(x["township"]["city"]["name"], True), addr=x["address"], sure=True)
+    elif how == "extra":
+        for d in lists("auto-suggestions"):
+            for x in d if isinstance(d, list) else []:
+                if isinstance(x.get("country"), dict) and x["country"]["isocode"] == "SA":
+                    yield row(x["displayName"], x["latitude"], x["longitude"], city=(city_in(x["city"]["name"], True) if x["city"] else None) or city_in(x["displayName"]), sure=True)
+    else:
+        yield from read_links(got, shop)
+
+
+# --- the list ----------------------------------------------------------------------------------------------------------
+
+def hand():
+    """care/branches.txt: Shop|branch|Arabic name|city|map link of the shop or lat,lng|the page that says so|day it was looked at."""
+    out = []
+    for n, line in enumerate(HAND.read_text("utf-8").splitlines() if HAND.exists() else [], 1):
+        if line.strip() and not line.startswith("#"):
+            c = [x.strip() for x in line.split("|")]
+            if len(c) != 7 or not city_in(c[3], True) or not (re.match(r"^\d\d\.\d+,\d\d\.\d+$", c[4]) or c[4].startswith("https://")):
+                raise ValueError(f"care/branches.txt, line {n}: {line[:80]}")
+            at = c[4].split(",") if not c[4].startswith("http") else point(c[4]) or (None, None)
+            out.append((c[0], {**row(c[1], *at, link=c[4] if c[4].startswith("http") else "", city=city_in(c[3], True), sure=True, ar=c[2]), "src": c[5], "seen": c[6]}))
+    return out
+
+
+# Where each city is (from GeoNames; small towns by hand). Only to check a shop's point against the city it names.
+CENTRE = {"Abha": (18.22, 42.51), "Abqaiq": (25.93, 49.67), "Abu Arish": (16.97, 42.83), "Ad Darb": (17.72, 42.25), "Afif": (23.91, 42.92), "Ahad Rafidah": (18.21, 42.84), "Al Aflaj": (22.28, 46.73), "Al Ahsa": (25.36, 49.59), "Al Badai": (25.98, 43.73), "Al Baha": (20.01, 41.47), "Al Bukayriyah": (26.14, 43.66), "Al Dawadmi": (24.51, 44.39), "Al Dilam": (23.99, 47.16), "Al Jumum": (21.62, 39.7), "Al Khafji": (28.44, 48.49), "Al Kharj": (24.16, 47.33), "Al Khobar": (26.28, 50.21), "Al Khurmah": (21.91, 42.05), "Al Lith": (20.15, 40.27), "Al Mahd": (23.49, 40.86), "Al Majaridah": (19.12, 41.91), "Al Majmaah": (25.91, 45.36), "Al Makhwah": (19.77, 41.43), "Al Mithnab": (25.86, 44.22), "Al Muzahimiyah": (24.47, 46.27), "Al Qunfudhah": (19.13, 41.08), "Al Qurayyat": (31.33, 37.34), "Al Quwayiyah": (24.05, 45.27), "Al Rass": (25.87, 43.5), "Al Wajh": (26.25, 36.45), "Al Zulfi": (26.3, 44.82), "AlUla": (26.61, 37.92), "An Namas": (19.15, 42.12), "An Nuayriyah": (27.47, 48.49), "Arar": (30.98, 41.04), "As Sulayyil": (20.46, 45.58), "Badr": (23.78, 38.79), "Bahrah": (21.4, 39.46), "Baish": (17.37, 42.54), "Baljurashi": (19.86, 41.57), "Bariq": (18.93, 41.93), "Bisha": (20, 42.61), "Buraidah": (26.33, 43.97), "Dammam": (26.43, 50.1), "Dhahran": (26.29, 50.11), "Dhahran Al Janub": (17.67, 43.51), "Diriyah": (24.74, 46.57), "Duba": (27.35, 35.69), "Dumat Al Jandal": (29.81, 39.87), "Farasan": (16.7, 42.12), "Hafr Al Batin": (28.43, 45.97), "Hail": (27.52, 41.69), "Haql": (29.29, 34.94), "Hotat Bani Tamim": (23.52, 46.84), "Huraymila": (25.13, 46.12), "Jazan": (16.89, 42.55), "Jeddah": (21.49, 39.19), "Jubail": (27.02, 49.62), "Khamis Mushait": (18.3, 42.73), "Khaybar": (25.69, 39.29), "Khulais": (22.15, 39.33), "King Abdullah Economic City": (22.4, 39.09), "Madinah": (24.47, 39.61), "Makkah": (21.43, 39.83), "Marat": (25.07, 45.46), "Muhayil Asir": (18.55, 42.05), "NEOM": (28, 35.2), "Najran": (17.49, 44.13), "Qatif": (26.57, 50.01), "Rabigh": (22.8, 39.03), "Rafha": (29.63, 43.5), "Ranyah": (21.25, 42.85), "Ras Tanura": (26.71, 50.06), "Riyadh": (24.69, 46.72), "Rumah": (25.56, 47.16), "Sabya": (17.15, 42.63), "Safwa": (26.65, 49.96), "Saihat": (26.48, 50.05), "Sajir": (25.18, 44.6), "Sakaka": (29.97, 40.21), "Samtah": (16.6, 42.94), "Sarat Abidah": (18.17, 43), "Shaqra": (25.25, 45.25), "Sharurah": (17.49, 47.11), "Tabarjal": (30.5, 38.22), "Tabuk": (28.4, 36.57), "Taif": (21.27, 40.42), "Tanomah": (27.1, 44.13), "Tathlith": (19.53, 43.5), "Tayma": (27.63, 38.55), "Thuwal": (22.28, 39.1), "Turaif": (31.67, 38.66), "Umluj": (25.02, 37.27), "Unaizah": (26.09, 43.96), "Wadi Al Dawasir": (20.49, 44.8), "Yanbu": (24.09, 38.06)}
+
+
+BIG = ("Riyadh", "Jeddah", "Dammam", "Al Khobar", "Makkah", "Madinah", "Taif", "Al Ahsa", "Tabuk", "Buraidah", "Hail", "Al Kharj", "Jazan", "Yanbu", "Jubail")
+SKIP = re.compile(r"(?i)coming soon|قريب[اً]+|upcoming|الإمارات|dubai|البحرين|bahrain|kuwait|الكويت|qatar|قطر|العنوان$|مستودع|warehouse|compound|compund|residents only|^bae$|^0?$|^aramco$")
+CLEAN = [(r"(?i)^eyewa\s*-\s*ksa\s*-\s*", ""), (r"(?i)\s+ksa\s*-\s*.*$", ""), (r"(?i)^alrugaib furniture\s*[—-]\s*", ""), (r"(?i)^saudi german hospital\s*-\s*", ""), (r"^فرع\s*-\s*", ""), (r"^ديكاتلون\s+", ""), (r"\s*:?\s*انقر هنا.*$", ""), (r"\s+SSS$", ""), (r"\s{2,}", " ")]
+
+
+def settle(found):
+    """{shop: [[branch, Arabic name, city, map link, lat, lng]]}, and what was left out and why."""
+    mid, out, bad = CENTRE, {}, []
+    for shop, rows in found.items():
+        keep = []
+        for r in rows:
+            name = r["name"]
+            for a, b in CLEAN:
+                name = re.sub(a, b, name).strip()
+            if not name or SKIP.search(name + " " + r["addr"][:40]) or r["at"] is False or not r["at"] and not r["link"]:
+                continue
+            head = r["addr"].rpartition("|")[2].strip()
+            told = [c for c in (r["city"], city_in(name) if city_in(name) != "Badr" else None, city_in(r["addr"].partition("|")[0]), None if "خارج" in head else city_in(re.sub(r"^داخل ", "", head))) if c]
+            if r["at"]:
+                near = min(mid, key=lambda c: far(mid[c], r["at"]))
+                own = city_in(name)
+                if own in mid and own != "Badr" and far(mid[own], r["at"]) > 60:
+                    told = [own]  # the branch's name is the surest word
+                city = next((c for c in told if c in mid and far(mid[c], r["at"]) < 50), None)
+                if not city and told and told[0] not in mid and (not near or far(mid[near], r["at"]) > 25):
+                    city = told[0]  # a small town that no other shop has
+                named = told[0] if (r["city"] or city_in(name)) and told and told[0] in mid else None
+                if not city and not named:
+                    big = min(BIG, key=lambda c: far(mid[c], r["at"]))
+                    city = near if far(mid[near], r["at"]) < 12 else big if far(mid[big], r["at"]) < 35 else None
+                elif not city:
+                    bad.append(f"{shop}: {name}: the point is {far(mid[told[0]], r['at']):.0f} km from {told[0]}")
+                    if not re.search(r"goo\.gl|share\.google", r["link"]):
+                        continue
+                    r["at"], city = None, told[0]  # the shop's own short link counts, not its point
+            else:
+                city = told[0] if told else None
+            if not city:
+                bad.append(f"{shop}: {name}: no city")
+                continue
+            link = r["link"] if re.search(r"goo\.gl|share\.google|g\.page|/maps/place/[^/]*[A-Za-z%]{3}", r["link"]) or not r["at"] else ""
+            place = re.search(r"!1s0x[0-9a-f]+(?::|%3A)(0x[0-9a-f]+)", link)
+            if place:
+                link = "https://maps.google.com/?cid=%d" % int(place[1], 16)
+            if not link:
+                link = "https://www.google.com/maps/search/?api=1&query=%s,%s" % tuple(f"{x:.6f}".rstrip("0").rstrip(".") for x in r["at"])
+            same = next((k for k in keep if k[3] == link or r["at"] and k[4] and k[2] == city and far((k[4], k[5]), r["at"]) < .12), None)
+            if same:
+                if "goo" in link and "goo" not in same[3]:
+                    same[3] = link
+                continue
+            keep.append([name[:70], r["ar"], city, link, *(map(lambda x: round(x, 6), r["at"]) if r["at"] else (0, 0))])
+        if keep:
+            out[shop] = sorted(keep, key=lambda k: (k[2], k[0]))
+    return out, bad
