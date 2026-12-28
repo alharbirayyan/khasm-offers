@@ -38,6 +38,8 @@ def labels(im, box, colour="red"):
         return []
     if colour == "red":
         masks = [cv2.morphologyEx(((cut[..., 2] > 185) & (cut[..., 1] < 100) & (cut[..., 0] < 100)).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))]
+    elif colour == "blue":  # "reward customer"
+        masks = [cv2.morphologyEx(((cut[..., 0] > 110) & (cut[..., 2] < 70) & (cut[..., 1] < 125) & (cut[..., 0] > cut[..., 1] + 30)).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))]
     else:  # it can touch a dark picture: the stricter colour first
         masks = [((cut.max(2) < q) & (cut[..., 0] > cut[..., 2] + 8)).astype(np.uint8) for q in (80, 100)]
     out = []

@@ -17,7 +17,7 @@ import numpy as np
 
 WIDE = 1900
 FINE = 3400  # for the small Arabic letters
-VERSION = 11
+VERSION = 12
 LATER = {}  # shops whose reading changed after that  # raise it to have every flyer read again
 BY_HAND = {"Othaim", "Chiffon Salon", "Nahdi Pharmacy"}  # their items are read by eye
 UNIT = re.compile(r"\d ?(?:g|gm|gr|gms|kg|kgs|ml|l|ltr|lt|pcs|pc|cm|m|mtr|inch|w|s|'s|oz|sheets|tabs|caps)\b", re.I)
@@ -587,6 +587,8 @@ def by_shelf(eng, im, ts, got, tall, told):
             if not on(i["p"], b) and not any(on(i["p"], B(x)) for x in ls):  # its number stood in a picture (5:55 on a watch)
                 t = T(*map(float, b), "", 0)
                 i.update(n={"t": t, "now": 0.0, "near": []}, p=t, now=0.0, sure=False, whole=None, old=None, was=None, new=True)
+        elif not part and not told[q]:  # something red without a name and without a number
+            continue
         else:
             t = T(*map(float, b), "", 0)
             i = {"n": {"t": t, "now": 0.0, "near": []}, "part": part, "name": name if part else "", "now": 0.0, "sure": False, "whole": None, "old": None, "was": None, "p": t, "side": "right", "new": True}
@@ -630,6 +632,70 @@ def unseen(eng, im, got, high, told):
         out.append({"n": {"t": t, "now": told[q][0], "near": []}, "part": [], "name": "", "now": told[q][0], "sure": True, "whole": None, "old": None, "was": None, "p": t, "side": "right", "new": True, "clear": 2,
                     "core": (t.x0, t.y0, t.x1, t.y1)})
     return out
+
+
+def by_pair(eng, im, items, boxes, ts, told):
+    """Appliances of Nesto and Alwafa: the blue label over the name is the price for card holders. The price for everybody is on a small red label on the
+    picture, at the left of the blue one and a little higher. They belong together when the red price is a little more than the blue one."""
+    from . import digits
+    W, page = im.shape[1], (0, 0, 1, im.shape[0] / im.shape[1])
+    in_ = lambda t, q: q[0] - 4 <= t.xc * W <= q[0] + q[2] + 4 and q[1] - 4 <= t.yc * W <= q[1] + q[3] + 4
+    navy = []
+    for q in digits.labels(im, page, "blue") + digits.labels(im, page, "navy"):
+        said = sorted((t for t in ts if in_(t, q) and re.fullmatch(r"\D{0,2}[1-9]\d{1,3}\D?", t.s) and t.p > .6), key=lambda t: -t.h)
+        if said and said[0].h * W > q[3] * .3:
+            navy.append((q, float(re.sub(r"\D", "", said[0].s))))
+    if len(navy) < 2:
+        return items
+    red = []
+    for q in digits.tags(im, page):
+        if q not in told:
+            told[q] = digits.tag_price(eng, im, q)
+        if told[q] and told[q][0] >= 20 and not any(abs(o[0] - q[0]) < q[2] * .5 and abs(o[1] - q[1]) < q[3] * .5 for o in red):
+            red.append(q)
+    for t in ts:  # the label touches something dark on the picture, but its number was read
+        m = re.fullmatch(r"\D{0,2}([1-9]\d{1,3})", t.s)
+        if m and t.p > .85 and not any(in_(t, q) for q in red) and ground(im, t) == "red" and not any(in_(t, q) for q, _ in navy):
+            q = (int(t.x0 * W), int(t.y0 * W), int((t.x1 - t.x0) * W), int(t.h * W))
+            told[q] = (float(m[1]), 0, False)
+            red.append(q)
+    pairs = []
+    for n, c in navy:
+        under = [i for i in items if n[0] <= i["p"].xc * W <= n[0] + n[2] and n[1] <= i["p"].yc * W <= n[1] + n[3]] or sorted(
+            (i for i in items if i["part"] and -.01 < min(t.y0 for t in i["part"]) - (n[1] + n[3]) / W < .06 and abs(max(t.x1 for t in i["part"]) - (n[0] + n[2]) / W) < .06), key=lambda i: min(t.y0 for t in i["part"]))
+        if not under:
+            continue
+        for q in red:
+            dx, dy = (n[0] + n[2] / 2 - q[0] - q[2] / 2) / W, (n[1] + n[3] / 2 - q[1] - q[3] / 2) / W
+            if .02 < dx < .3 and -.05 < dy < .2 and c < told[q][0] <= c * 1.45:
+                pairs.append((dx + abs(dy), id(under[0]), q, under[0], c))
+    done, used, owns = {}, set(), {}
+    for _, k, q, i, c in sorted(pairs, key=lambda x: x[0]):
+        if k in done or q in used:
+            continue
+        used.add(q)
+        owns[k] = q
+        done[k] = told[q][0]
+        i.update(now=told[q][0], was=-1, card=c, clear=1, east=False, paired=True)
+        t = old_line(ts, {"p": T(q[0] / W, q[1] / W, (q[0] + q[2]) / W, (q[1] + q[3]) / W, "", 1), "part": i["part"]})
+        if t:
+            i["was"] = olds(eng, im, t, told[q][0], True)[0] or -1
+    whose = {q: k for k, q in owns.items()}
+    for n, i in enumerate(items):
+        if id(i) in done or not i["now"]:
+            continue
+        q = next((q for q in used if told[q][0] == i["now"] and not i["part"] and in_(i["p"], q)), None)
+        if q:  # the red label alone was taken for an item
+            k = next(k for k, o in enumerate(items) if id(o) == whose[q])
+            a, b = boxes[n], boxes[k]
+            if min(a[2], b[2]) - max(a[0], b[0]) > (a[2] - a[0]) * .6:
+                boxes[k] = (min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3]))
+            i["gone"] = True
+        elif i["part"] and any(told[q][0] == i["now"] for q in used) and not any(in_(i["p"], q) for q in red):  # its neighbour's
+            i.update(now=None, was=None)
+    boxes[:] = [b for i, b in zip(items, boxes) if not i.get("gone")]
+    items[:] = [i for i in items if not i.get("gone")]
+    return items
 
 
 def by_card(ts, got, tall, high, every):
@@ -913,7 +979,9 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
         for i in got:  # 382.25 a month is not the price
             if i["p"].s and any(abs(t.xc - i["p"].xc) < .08 and abs(t.yc - i["p"].yc) < .04 for t in pay) and ground(im, i["p"]) == "side":
                 i["now"], i["sure"], i["p"] = 0.0, False, T(i["p"].x0, i["p"].y0, i["p"].x1, i["p"].y1, "", 0)
-        got = by_shelf(eng, im, ts, got, tall or name_height([ts]), told)
+        from .digits import labels
+        if len(labels(im if fine is None else fine, (0, 0, 1, high), "navy")) < 2:  # with card prices, the small red labels stand on the pictures
+            got = by_shelf(eng, im, ts, got, tall or name_height([ts]), told)
     elif ts and got:
         got = unseen(eng, im, got, high, told)
     if shop == "Danube" and ts:
@@ -925,6 +993,9 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
         by_label(eng, im, im if fine is None else fine, got, boxes, ts)
     if got:
         by_tag(eng, im, got, boxes, ts, shop, told)
+    if shop in LABELS and got:
+        boxes = list(boxes)
+        by_pair(eng, im, got, boxes, ts, told)
     if shop in LABELS:  # a television: the price for everybody stands on its picture, beside words of the picture
         big = lambda i: bool(DEAR.search(i["name"]) or BIG.search(i["name"]) or re.search(r"(?i)uhd.*\bsm\w*rt\b", i["name"]))
         usual = float(np.median([i["tall"] for i in got if i.get("tall")] or [0]))  # that label is smaller than the others
