@@ -19,6 +19,7 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO = "alharbirayyan/khasm-offers"
 MOST = 20
+LEAVE = ("othaimmarkets.com", "othaimmarkets.sa", "othaim.com")  # its permission is still to be asked
 
 
 def sort(asked, data):
@@ -29,7 +30,7 @@ def sort(asked, data):
         i, _, n = a.rpartition(":")
         if i in known and n.isdigit():
             flyers.setdefault(i, []).append(int(n))
-        elif a.startswith("https://") and a in urls:
+        elif a.startswith("https://") and a in urls and not a.split("/")[2].endswith(LEAVE):
             pages.append(a)
         else:
             print("not in the app's data:", a[:200])
