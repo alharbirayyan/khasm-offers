@@ -97,6 +97,19 @@ def main(urls):
             if url.startswith("look:"):  # a shop's website: does it open, what does its rules file say, and which pages speak of offers
                 look(browser, url[5:])
                 continue
+            if url == "parts:all":  # can the app load one page of a flyer without the whole file?
+                import json
+                import urllib.request
+                for f in json.load(open("data/offers.json"))["flyers"]:
+                    if f.get("pdf"):
+                        try:
+                            r = urllib.request.urlopen(urllib.request.Request(f["pdf"], headers={"Range": "bytes=0-65535", "User-Agent": BOT}), timeout=60)
+                            b = r.read(65536)
+                            size = int((r.headers.get("Content-Range") or "/0").split("/")[1]) or int(r.headers.get("Content-Length") or 0)
+                            print("  PART", f["shop"], f["id"], r.status, f"{size / 1e6:.1f} MB", "linear" if b"/Linearized" in b[:2000] else "", b[:8])
+                        except Exception as e:
+                            print("  PART", f["shop"], f["id"], str(e)[:80])
+                continue
             if url.startswith("flyers:"):  # the flyers of one shop of the app, such as flyers:Nesto
                 entry = next(f for f in FLYERS if f["name"].replace(" ", "-") == url[7:])
                 flyers = entry.get("find", find)(browser, entry, BOT)
@@ -126,4 +139,4 @@ def main(urls):
 
 
 if __name__ == "__main__":
-    main([u for u in " ".join(sys.argv[1:]).split() if u.startswith(("https://", "names:https://", "flyers:", "look:https://", "pdf:https://"))][:60])
+    main([u for u in " ".join(sys.argv[1:]).split() if u.startswith(("https://", "names:https://", "parts:all", "flyers:", "look:https://", "pdf:https://"))][:60])
