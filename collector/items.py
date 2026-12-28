@@ -1005,25 +1005,39 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
         box = [round(float(v), 3) for v in (x0, y0 / high, x1 - x0, (y1 - y0) / high)]
         out.append([*box, i["name"], good_arabic(ar, sure, i["name"], words), i["now"] or 0, i["was"] or 0, int(bool(i.get("east"))), f"{ar} {sure:.2f} {i.get('votes')} {i.get('olds')} card {i.get('card')} labels {i.get('tags')}", i.get("card") or 0, i.get("clear") or 0, item_info(ts, (x0, y0, x1, y1), shop in CLUBS)])
     if shop in CLUBS:
-        club_panel(im, out)
-    return out, page_info(ts)
+        club_panel(im, out, ts, high)
+
+    def closer(x0, y0, x1, y1, tall=420):
+        import cv2
+        big = im if fine is None else fine
+        w = big.shape[1]
+        a, b = max(0, x0), max(0, y0)
+        c = big[int(b * w):int(y1 * w), int(a * w):int(x1 * w)]
+        if min(c.shape[:2]) < 8:
+            return []
+        k = min(max(tall / c.shape[0], 1), 1900 / c.shape[1])
+        got = lines(eng, cv2.resize(c, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC))
+        size = c.shape[1] / w
+        return [T(a + t.x0 * size, b + t.y0 * size, a + t.x1 * size, b + t.y1 * size, t.s, t.p) for t in got]
+    return out, page_info(ts, closer)
 
 
-def club_panel(im, out):
-    """City Flower's offers for members stand in one blue column. An item in it whose sticker was not read is for members too."""
-    told = [g for g in out if "club" in g[12]]
-    if not told:
-        return
+def club_panel(im, out, ts, high):
+    """City Flower's offers for members stand in one blue column, under "Exclusive Rewards Member Offers. Shop for SAR 100 or more".
+    An item in it whose sticker was not read is for members too."""
     H, W = im.shape[:2]
 
     def blue(g):
         c = im[int(g[1] * H):int((g[1] + g[3]) * H), int(g[0] * W):int((g[0] + g[2]) * W)].astype(int)
         return float(((c[..., 0] > 110) & (c[..., 2] < 90) & (c[..., 0] > c[..., 2] + 60) & (c[..., 0] > c[..., 1] + 30)).mean()) if c.size else 0
-    column = [g for g in told if blue(g) > .2]
+    heads = [t for t in ts if re.search(r"(?i)rewards? mem|unlock these|exclusive rew|shop for sar", t.s) and t.x1 - t.x0 < .35]
+    spend = next((int(m[1]) for m in (re.search(r"(?i)sar ?(\d{2,3})\b", t.s) for t in heads) if m), 0)
+    column = [(g[0], g[0] + g[2]) for g in out if "club" in g[12] and blue(g) > .2] + [(t.x0, t.x1) for t in heads]
+    top = min([t.y1 / high for t in heads] or [0])
     for g in out:
         mid = g[0] + g[2] / 2
-        if column and "club" not in g[12] and blue(g) > .2 and any(o[0] < mid < o[0] + o[2] and abs(o[0] - g[0]) < .08 for o in column):
-            g[12]["club"] = max(o[12]["club"] for o in column)
+        if "club" not in g[12] and blue(g) > .2 and g[1] + g[3] * .6 > top and any(a < mid < b for a, b in column):
+            g[12]["club"] = spend
 
 
 def print_of(im):
@@ -1104,7 +1118,7 @@ WEAR = re.compile(r"\b(?:t-?shirts?|shirts?|trousers?|pants|jeans|jackets?|hoodi
 
 
 SPELLING = pathlib.Path(__file__).resolve().parent.parent / "data" / "spelling.txt"
-NOT_NAME = re.compile(r"(?i)^(?:.*unlock these.*|.*exclusive rewards?.*|.*shop for sar.*|\W*\d+ ?['x*×] ?\d+ ?(?:small|med(?:ium)?|large)?\W*$|\W*\d+ ?(?:pcs?|pieces?)(?: ?[sš]ets?)?|.*offers? ?(?:valid|avail?able).*|items over limited.*|limited stock.*|.*parking available.*|.*mega ?mall.*|.*(?:buraydah|jubail|jizan|yarmouk|khaldiah).*|(?:sun|mon|tues|wednes|thurs|fri|satur)day\b.*|offers? available.*|pay in \d.*|also available|only on selected.*|onlyon.*|net (?:weight|wetght).*|size \d.*|tizen.*|whiter teeth.*|booklet.*|anniversary.*|.*conditions? apply.*|.*\bstreet\b.*|.*driving school.*|.*offe?rs? from \d.*|"
+NOT_NAME = re.compile(r"(?i)^(?:.*unlock these.*|.*offers? begins?.*|.*exclusive rewards?.*|.*shop for sar.*|\W*\d+ ?['x*×] ?\d+ ?(?:small|med(?:ium)?|large)?\W*$|\W*\d+ ?(?:pcs?|pieces?)(?: ?[sš]ets?)?|.*offers? ?(?:valid|avail?able).*|items over limited.*|limited stock.*|.*parking available.*|.*mega ?mall.*|.*(?:buraydah|jubail|jizan|yarmouk|khaldiah).*|(?:sun|mon|tues|wednes|thurs|fri|satur)day\b.*|offers? available.*|pay in \d.*|also available|only on selected.*|onlyon.*|net (?:weight|wetght).*|size \d.*|tizen.*|whiter teeth.*|booklet.*|anniversary.*|.*conditions? apply.*|.*\bstreet\b.*|.*driving school.*|.*offe?rs? from \d.*|"
                       r"while stock.*|(?:one|two|three) p[il]+e?ce.*|best price|better value.*|made in.*|.*installments?.*|.*\bos updates|free gift|gift inside|new arrivals?|special price|hot deals?|big deals?|assorted.{0,6}|pack.{0,4})$")
 LOOKS = str.maketrans("OSIlBTZ", "0511812")
 

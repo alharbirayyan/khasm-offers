@@ -13,6 +13,8 @@ The updater reads the flyers by itself and makes mistakes. This check looks at t
    - **place**: the box must hold the item's own photo, name and price and nothing of its neighbour. Work out a box from the picture: (x - left edge of the page) / page width, and the same for the height.
    - **missed item**: give a box and a point inside it. **Not an item** (a heading, a badge, the shop's logo): `"drop": true`.
    - **price**: the price everybody pays, not the one for card holders, not an instalment, not the crossed-out one. Arabic digits ٠١٢٣٤٥٦٧٨٩ = 0123456789. The small digits are the halalas.
+   - **members only** (City Flower: "Exclusive Rewards Member Offers", "Only for loyalty customer", the small card "Offer 150 and more purchasing customer"): it is not the normal price. Write `"members": 150, "card": 3.95, "now": 0` (the least they must spend, then their price).
+   - **own last day** ("4 days only, valid until 26/12/2026" on one item): `"ends": "2026-12-26"`. The days of the whole flyer and of a whole page are read by the program.
    - **old price**: the crossed-out one. It is always higher.
    - **English and Arabic name**: as printed, without spelling mistakes, with brand and size.
 5. Write only what is different to `data/fixes.json`: `{"<flyer>": {"<page>": [{"at": [0.4, 0.388], "now": 12.99, "was": 26.95}, {"at": [0.1, 0.9], "box": [0.0, 0.8, 0.3, 0.19], "name": "Tea 100 Bags", "ar": "شاي 100 كيس", "now": 11}]}}`. Keep what is already there. A price that is not clear in the enlarged picture is not written.

@@ -61,3 +61,14 @@ def test_a_price_for_members_is_not_the_price():
 def test_flyers_get_the_printed_days():
     f = [{"id": "x", "ends": None, "starts": None}, {"id": "y", "ends": "2026-01-02"}]
     assert items.flyer_days(f, {"x": {"valid": ["2026-01-01", "2026-01-05"]}}) and f[0]["starts"] == "2026-01-01" and f[0]["ends"] == "2026-01-05"
+
+
+def test_a_correction_keeps_the_last_day_and_members():
+    from collector.doubts import correct
+    row = [0, 0, .5, .5, "Oil", 0, 0, 0, "", 3.95, 0, 0, 150]
+    have = lambda: {"x": {"pages": {"1": [list(row)]}}}
+    fix = lambda **f: correct(have(), {"x": {"1": [{"at": [.2, .2], "drop": True}, {"at": [.2, .2], "box": [0, 0, .5, .5], "name": "Al Waha Oil", "ar": "زيت", **f}]}})["x"]["pages"]["1"][0]
+    assert fix()[6:] == [0, 0, "", 3.95, 0, 0, 150]
+    assert fix(now=9.5)[6:8] == [9.5, 0] and len(fix(now=9.5)) < 13
+    r = correct({"x": {"pages": {"1": [[0, 0, .5, .5, "Oil", 0, 3.95, 0]]}}}, {"x": {"1": [{"at": [.2, .2], "members": 150, "card": 3.95}]}})["x"]["pages"]["1"][0]
+    assert r[6:] == [0, 0, "", 3.95, 0, 0, 150]

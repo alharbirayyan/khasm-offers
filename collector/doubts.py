@@ -1,7 +1,7 @@
 """Looks for mistakes in what was read from the flyers, and keeps the corrections made by hand.
 
 data/doubts.json: the pages that most need a look, with the reasons, the worst first.
-data/fixes.json: {flyer: {page: [{"at": [x, y], "name": ..., "ar": ..., "now": ..., "was": ..., "box": [x, y, w, h], "drop": true}]}}
+data/fixes.json: {flyer: {page: [{"at": [x, y], "name": ..., "ar": ..., "now": ..., "was": ..., "box": [x, y, w, h], "drop": true, "ends": "2026-12-26", "members": 150, "card": 3.95}]}}
 "at" is a point inside the item, in parts of the page's width and height. A box where no item is makes a new item.
 """
 import json
@@ -27,6 +27,7 @@ def correct(have, fix=None):
             rows = have.get(i, {}).get("pages", {}).get(n)
             if rows is None:
                 continue
+            before = [list(r) for r in rows]
             for f in todo:
                 x, y = f["at"]
                 r = next((r for r in rows if r[0] <= x < r[0] + r[2] and r[1] <= y < r[1] + r[3]), None)
@@ -37,12 +38,28 @@ def correct(have, fix=None):
                     if not f.get("box"):
                         continue
                     r = [*f["box"], "", 0, 0, 0]
+                    b = f["box"]  # its own last day and "members only" stay, as they were read at this place
+                    old = next((q for q in before if len(q) > 11 and b[0] < q[0] + q[2] / 2 < b[0] + b[2] and b[1] < q[1] + q[3] / 2 < b[1] + b[3]), None)
+                    if old:
+                        r += ["", 0 if f.get("now") else old[9], 0, *old[11:]]
                     rows.append(r)
                 if f.get("box"):
                     r[:4] = f["box"]
                 for k, key in ((4, "name"), (5, "ar"), (6, "now"), (7, "was")):
                     if key in f:
                         r[k] = f[key]
+                more = {11: f.get("ends"), 12: f.get("members"), 9: f.get("card")}
+                if any(v is not None for v in more.values()):  # members: the least they must spend (1 = not said). Their price goes in "card", and "now" is 0
+                    r += ["", 0, 0, 0, 0][max(0, len(r) - 8):]
+                    for k, v in more.items():
+                        if v is not None:
+                            r[k] = v
+                    while len(r) > 8 and not r[-1]:
+                        r.pop()
+                    if f.get("members"):
+                        r[6] = r[7] = 0
+                if len(r) > 12 and r[6] and "now" in f:  # a person saw the price for everybody
+                    del r[12:]
                 if "name" in f and "ar" not in f:
                     from .translate import arabic
                     r[5] = arabic(f["name"], full=True) or arabic(f["name"])
@@ -209,7 +226,7 @@ def check(fix):
         for n, l in pages.items():
             for f in l:
                 where = f"{i} page {n} {f}"
-                known = {"at", "name", "ar", "now", "was", "box", "drop"}
+                known = {"at", "name", "ar", "now", "was", "box", "drop", "ends", "members", "card"}
                 if set(f) - known or not all(0 <= v <= 1 for v in f.get("at", [9])):
                     sys.exit("Not right: " + where)
                 if "box" in f and not (len(f["box"]) == 4 and all(0 <= v <= 1 for v in f["box"]) and f["box"][0] + f["box"][2] < 1.01 and f["box"][1] + f["box"][3] < 1.01 and min(f["box"][2:]) > .03):

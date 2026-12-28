@@ -52,9 +52,17 @@ def found(ts):
     return out
 
 
-def page_info(ts):
-    """What one page prints about its days: {"ranges": [[first, last]], "until": last or None, "few": 4 or None}."""
+def page_info(ts, closer=None):
+    """What one page prints about its days: {"ranges": [[first, last]], "until": last or None, "few": 4 or None}.
+    closer(x0, y0, x1, y1): reads a part of the page again, enlarged, for small print."""
     ds, ranges = found(ts), []
+    if closer and len({d for d, *_ in ds}) < 2:
+        near = [t for t in ts if re.search(r"(?i)offer va|promo\w* va|valid (?:from|unt)", t.s) and not re.search(r"\d\d/\d\d", t.s)][:2]
+        for t in near:
+            more = found(closer(t.x0 - .03, t.y0 - .02, max(t.x1, t.x0 + .3) + .05, t.y1 + .09))
+            if len({d for d, *_ in more}) > 1:
+                ds += more
+                break
     for k, (a, x, y, _) in enumerate(ds):
         for b, x2, y2, _ in ds[k + 1:]:
             if a != b and abs(x - x2) < .35 and abs(y - y2) < .06 and abs((a - b).days) < 62:
@@ -75,6 +83,12 @@ def page_info(ts):
             elif re.search(r"(?i)days? only", t.s):
                 n = [o for o in ts if re.fullmatch(r"\D?\d\D?", o.s.strip()) and abs(o.yc - t.yc) < .02 and 0 < t.xc - o.xc < .16]
                 few = int(re.search(r"\d", min(n, key=lambda o: t.xc - o.xc).s)[0]) if n else few or 0
+                if not few and closer:  # the number stands on a badge between the words
+                    for left in (.3, .12, .06):
+                        m = re.search(r"(?i)([2-9])\W*days? ?only", " ".join(o.s for o in sorted(closer(t.x0 - left, t.y0 - t.h * .8, t.x1 + .01, t.y1 + t.h * .8), key=lambda o: o.x0)))
+                        if m:
+                            few = int(m[1])
+                            break
     return {"ranges": ranges, "until": until, "few": few}
 
 
@@ -109,7 +123,7 @@ def settle(infos, starts, ends):
             if (last is None or b == last) and a - timedelta(days=5) <= now <= b + timedelta(days=5) and (b - a).days < 45:
                 votes[a, b] += 3 if n == min(infos) else 1
     if votes:
-        a, b = max(votes, key=lambda r: (votes[r], r[1]))
+        a, b = max(votes, key=lambda r: (votes[r], r[1], r[1] - r[0]))
         first, last = first or a, last or b
     pages = {}
     for n, i in infos.items():
@@ -137,5 +151,5 @@ def item_end(info, first, last):
     if own and (a and own < a or b and own > b):
         own = None
     if not own and info.get("few") and a:
-        own = a + timedelta(days=info["few"] - 1)
+        own = a + timedelta(days=info["few"] - 1) if info["few"] > 1 else None
     return own.isoformat() if own and (b is None or own < b) else 0
