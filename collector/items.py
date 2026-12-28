@@ -634,17 +634,24 @@ def unseen(eng, im, got, high, told):
     return out
 
 
+def card_prices(im, ts):
+    """The blue labels with the price for card holders: [(label, price)]. A dark packet has no big number on it."""
+    from . import digits
+    W, page, out = im.shape[1], (0, 0, 1, im.shape[0] / im.shape[1]), []
+    for q in digits.labels(im, page, "blue") + digits.labels(im, page, "navy"):
+        said = sorted((t for t in ts if q[0] - 4 <= t.xc * W <= q[0] + q[2] + 4 and q[1] - 4 <= t.yc * W <= q[1] + q[3] + 4 and re.fullmatch(r"\D{0,2}[1-9]\d{1,3}\D?", t.s) and t.p > .6), key=lambda t: -t.h)
+        if said and said[0].h * W > q[3] * .3:
+            out.append((q, float(re.sub(r"\D", "", said[0].s))))
+    return out
+
+
 def by_pair(eng, im, items, boxes, ts, told):
     """Appliances of Nesto and Alwafa: the blue label over the name is the price for card holders. The price for everybody is on a small red label on the
     picture, at the left of the blue one and a little higher. They belong together when the red price is a little more than the blue one."""
     from . import digits
     W, page = im.shape[1], (0, 0, 1, im.shape[0] / im.shape[1])
     in_ = lambda t, q: q[0] - 4 <= t.xc * W <= q[0] + q[2] + 4 and q[1] - 4 <= t.yc * W <= q[1] + q[3] + 4
-    navy = []
-    for q in digits.labels(im, page, "blue") + digits.labels(im, page, "navy"):
-        said = sorted((t for t in ts if in_(t, q) and re.fullmatch(r"\D{0,2}[1-9]\d{1,3}\D?", t.s) and t.p > .6), key=lambda t: -t.h)
-        if said and said[0].h * W > q[3] * .3:
-            navy.append((q, float(re.sub(r"\D", "", said[0].s))))
+    navy = card_prices(im, ts)
     if len(navy) < 2:
         return items
     red = []
@@ -979,8 +986,7 @@ def read_page(eng, im, tall, shop, ends, ara=None, words=frozenset(), fine=None)
         for i in got:  # 382.25 a month is not the price
             if i["p"].s and any(abs(t.xc - i["p"].xc) < .08 and abs(t.yc - i["p"].yc) < .04 for t in pay) and ground(im, i["p"]) == "side":
                 i["now"], i["sure"], i["p"] = 0.0, False, T(i["p"].x0, i["p"].y0, i["p"].x1, i["p"].y1, "", 0)
-        from .digits import labels
-        if len(labels(im if fine is None else fine, (0, 0, 1, high), "navy")) < 2:  # with card prices, the small red labels stand on the pictures
+        if len(card_prices(im, ts)) < 2:  # with card prices, the small red labels stand on the pictures
             got = by_shelf(eng, im, ts, got, tall or name_height([ts]), told)
     elif ts and got:
         got = unseen(eng, im, got, high, told)
