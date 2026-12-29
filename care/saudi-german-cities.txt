@@ -14,6 +14,10 @@ Silver blood test package|222||https://madinah.saudigermanhealth.com/en/offer/si
 Platinum blood test package with family doctor visit|822||https://madinah.saudigermanhealth.com/en/offer/platinum-package
 Vitamin D and calcium test|149||https://madinah.saudigermanhealth.com/en/offer/vitamin-d-calcium
 Dental visit, cleaning, polishing and panoramic X-ray|399||https://madinah.saudigermanhealth.com/en/offer/dental-follow-bundle
+Laser hair removal, face|220||https://madinah.saudigermanhealth.com/en/offer/facial-laser-hair-removal
+Laser hair removal, mustache area|200||https://madinah.saudigermanhealth.com/en/offer/laser-hair-removal-mustache
+Laser hair removal, underarm|199||https://madinah.saudigermanhealth.com/en/offer/underarm-laser-hair-removal
+Laser hair removal, bikini area|285||https://madinah.saudigermanhealth.com/en/offer/laser-hair-removal-bikini-area
 @Saudi German Hospital|Health care|Makkah|https://makkah.saudigermanhealth.com/en/offers||
 Osteoporosis check-up with rheumatology visit|799||https://makkah.saudigermanhealth.com/en/offer/osteoporosis-checkup-rheumatology-consultation
 Stomach botox injection session|4999||https://makkah.saudigermanhealth.com/en/offer/stomach-botox-injection-session-weight-loss
@@ -28,6 +32,27 @@ HydraFacial session|349||https://makkah.saudigermanhealth.com/en/offer/hydrafaci
 Varicose veins treatment with radio waves|12599||https://makkah.saudigermanhealth.com/en/offer/varicose-vein-radio-frequency-ablation-rfa
 Under-eye whitening, 2 sessions|449||https://makkah.saudigermanhealth.com/en/offer/2-session-under-eye-whitening
 Tooth filling|249||https://makkah.saudigermanhealth.com/en/offer/tooth-filling-offer
+Gastric sleeve surgery, laparoscopic|13499||https://makkah.saudigermanhealth.com/en/offer/laparoscopic-gastric-sleeve
+Smart stomach capsule for weight loss, no surgery|9999||https://makkah.saudigermanhealth.com/en/offer/smart-stomach-capsule-no-pain-no-surgery
+Fractional laser session for scars, with doctor visit|444||https://makkah.saudigermanhealth.com/en/offer/fractional-laser-session-scars-free-examination
+Botox session with free doctor visit|888||https://makkah.saudigermanhealth.com/en/offer/botox-injection-session-free-examination
+Filler, 1 ml, with free doctor visit|888||https://makkah.saudigermanhealth.com/en/offer/filler-injection-session-free-examination
+Derma PRP (plasma) with free doctor visit|555||https://makkah.saudigermanhealth.com/en/offer/derma-prp-free-examination
+Hair removal, full body, 2 sessions with touch-up and doctor visit|555||https://makkah.saudigermanhealth.com/en/offer/full-body-hair-removal-2-sessions-free-examination
+Hair removal, full body, 1 session with touch-up and doctor visit|333||https://makkah.saudigermanhealth.com/en/offer/full-body-hair-removal-1-session-free-examination
+Hair removal, sensitive area, with touch-up and doctor visit|266||https://makkah.saudigermanhealth.com/en/offer/hair-removal-sensitive-area-free-examination
+Facial hair removal with free doctor visit|111||https://makkah.saudigermanhealth.com/en/offer/facial-hair-removal-free-examination
+Veneer, 1 tooth, with dentist visit|699||https://makkah.saudigermanhealth.com/en/offer/veneers-offer-1-tooth
+Zirconia crown|555||https://makkah.saudigermanhealth.com/en/offer/zircon-crown-offer
+Teeth cleaning session|159||https://makkah.saudigermanhealth.com/en/offer/dental-scaling-session
+Cataract surgery (phaco)|5999||https://makkah.saudigermanhealth.com/en/offer/phaco-offer
+Repeat cesarean delivery, after the 3rd|15999||https://makkah.saudigermanhealth.com/en/offer/repeated-caesarian-delivery-after-3rd
+Heart check for smokers: visit, stress test, ECG, 2 blood tests|899||https://makkah.saudigermanhealth.com/en/offer/cardiology-check-smokers
+Fertility check for men: visit, semen and hormone tests|899||https://makkah.saudigermanhealth.com/en/offer/men-fertility-check-package
+Erectile dysfunction package: visit, urine, sugar, fats, hormones|799||https://makkah.saudigermanhealth.com/en/offer/erectile-dysfunction-package
+Prostate check: urine, creatinine, PSA, ultrasound|555||https://makkah.saudigermanhealth.com/en/offer/prostate-check-package
+Urinary stones check: urine, uric acid, creatinine, X-ray, ultrasound|466||https://makkah.saudigermanhealth.com/en/offer/urinary-stones-check-package
+Urinary infection check: urine, culture, blood count, ultrasound|699||https://makkah.saudigermanhealth.com/en/offer/urinary-tract-infection-uti-package-0
 @Saudi German Hospital|Health care|Khamis Mushait,Abha|https://aseer.saudigermanhealth.com/en/offers||
 Laser hair removal, full body, 1 session with touch-up|500||https://aseer.saudigermanhealth.com/en/offer/full-body-laser-hair-removal-session-touch
 Prostate early check package|624||https://aseer.saudigermanhealth.com/en/offer/prostatic-early-screening-package
@@ -55,6 +80,28 @@ Scarlet with plasma (PRP), 2 sessions of each|1250||https://aseer.saudigermanhea
 Urine leak check: 2 doctor visits, urine test, pelvic ultrasound|599||https://aseer.saudigermanhealth.com/en/offer/urinary-incontinence-cons
 Urine leak check: urine and kidney tests, pelvic ultrasound|524||https://aseer.saudigermanhealth.com/en/offer/urinary-incontinence-package
 Fertility check for men: semen and hormone tests, ultrasound|824||https://aseer.saudigermanhealth.com/en/offer/fertility-offer-g
+Physiotherapy, 6 sessions|600||https://aseer.saudigermanhealth.com/en/offer/6-sessions-physiotherapy
+Physiotherapy, 1 session|150||https://aseer.saudigermanhealth.com/en/offer/session-physiotherapy-1
+Laser hair removal, 3 sessions|1000||https://aseer.saudigermanhealth.com/en/offer/3-sessions-laser-hair-removal
+Laser hair removal, full body, 1 session with retouch|450||https://aseer.saudigermanhealth.com/en/offer/full-body-laser-hair-removal-retouch-1-session
+Laser hair removal, body without belly and back, 1 session with retouch|350||https://aseer.saudigermanhealth.com/en/offer/full-body-laser-hair-removal-retouch-without-abdomen-and-back-1-session
+Laser hair removal, 2 areas|150||https://aseer.saudigermanhealth.com/en/offer/laser-hair-removal-2-areas
+Heart stress test (ECG)|499||https://aseer.saudigermanhealth.com/en/offer/stress-ecg
+Heart ECG test|250||https://aseer.saudigermanhealth.com/en/offer/ecg
+Heart ultrasound (echo)|1200||https://aseer.saudigermanhealth.com/en/offer/echocardiogram
+Heart rhythm monitor (Holter), 24 to 48 hours|800||https://aseer.saudigermanhealth.com/en/offer/24-48-hour-holter-monitoring
+Blood pressure monitor, 24 hours|1200||https://aseer.saudigermanhealth.com/en/offer/24-hour-ambulatory-blood-pressure-monitoring
+Contraceptive coil (IUD) insertion|390||https://aseer.saudigermanhealth.com/en/offer/iud-insertion
+Implanon contraceptive implant insertion|849||https://aseer.saudigermanhealth.com/en/offer/implanon-insertion
+Pregnancy follow-up, 3 months: 4 ultrasounds and blood and urine tests|990||https://aseer.saudigermanhealth.com/en/offer/pregnancy-follow
+Smart stomach capsule|8888||https://aseer.saudigermanhealth.com/en/offer/smart-capsule-2
+IUMA injection|1200||https://aseer.saudigermanhealth.com/en/offer/iuma-injection
+Bikini area filler|2999||https://aseer.saudigermanhealth.com/en/offer/bikini-filler
+Ingrown toenail removal|1500||https://aseer.saudigermanhealth.com/en/offer/ingrown-toenail-removal
+Tonsils removal|3099||https://aseer.saudigermanhealth.com/en/offer/tonsillectomy-0
+Nose septum surgery (septoplasty)|5999||https://aseer.saudigermanhealth.com/en/offer/septoplasty-0
+Appendix or gallbladder removal, laparoscopic|8000||https://aseer.saudigermanhealth.com/en/offer/laparoscopic-appendectomy-or-cholecystectomy
+Umbilical hernia surgery|6000||https://aseer.saudigermanhealth.com/en/offer/umbilical-hernia-repair-surgery
 @Saudi German Hospital|Health care|Hail|https://hail.saudigermanhealth.com/en/offers||
 NeoFound injection|1199||https://hail.saudigermanhealth.com/en/offer/neofound-injection
 Profhilo injection|1199||https://hail.saudigermanhealth.com/en/offer/profhilo-injection
