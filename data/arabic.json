@@ -4049,11 +4049,7 @@
 "Theeb car rental, education staff": "ذيب لتأجير السيارات، لمنسوبي التعليم",
 "Hyatt House Jeddah Sari Street": "حياة هاوس جدة شارع صاري",
 "Marriott Jabal Omar Makkah": "ماريوت جبل عمر مكة",
-"Red Sea Beach": "ريد سي بيتش",
-"Theeb car rental, Etizaz program": "ذيب لتأجير السيارات، لبرنامج اعتزاز",
-"Lumi car rental, pick-up trucks": "لومي، سيارات البيك أب",
-"Lumi car rental, northern branches": "لومي، فروع الشمال",
-"Lumi car rental, economy cars in the north": "لومي، السيارات الاقتصادية في الشمال"
+"Red Sea Beach": "ريد سي بيتش"
 },
 "notes": {
 "Al Rayan branch, Saturday to Wednesday. Women only": "فرع الريان، من السبت إلى الأربعاء. للنساء فقط",
@@ -4199,9 +4195,6 @@
 "Voucher sold by Cobone. The card itself costs 5 SAR more there": "قسيمة تُباع عبر كوبون. البطاقة نفسها بـ 5 ريالات إضافية هناك",
 "Voucher sold by Cobone. Daily except Friday, 8 am to 8 pm": "قسيمة تُباع عبر كوبون. يوميًا ما عدا الجمعة، من 8 صباحًا إلى 8 مساءً",
 "Show proof of your work at the branch": "أظهر إثبات العمل في الفرع",
-"Military staff in the Etizaz program. Show proof at the branch": "لمنسوبي القطاعات العسكرية في برنامج اعتزاز. أظهر الإثبات في الفرع",
-"Selected trucks, western branches. Copy the code on the offers page": "سيارات بيك أب مختارة في فروع الغربية. انسخ الرمز من صفحة العروض",
-"All cars, with free unlimited kilometres. Copy the code on the offers page": "جميع السيارات مع كيلومترات مفتوحة مجانًا. انسخ الرمز من صفحة العروض",
-"Economy cars, northern branches. Copy the code on the offers page": "السيارات الاقتصادية في فروع الشمال. انسخ الرمز من صفحة العروض"
+"All cars at northern branches, with free unlimited kilometres. Copy the code on the offers page": "جميع السيارات في فروع الشمال مع كيلومترات مفتوحة مجانًا. انسخ الرمز من صفحة العروض"
 }
 }
