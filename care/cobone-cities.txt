@@ -132,3 +132,21 @@ Gel nail extension with design and manicure|320|400|https://www.cobone.com/en/de
 Eyebrow bleaching and dyeing|50|60|https://www.cobone.com/en/deals/beauty-spa-jeddah/bleaching-and-dyeing-of-eyebrows/185392|
 @Braira Hotel Al Ahsa|Kids|Al Ahsa|https://www.cobone.com/en/deals/activities-dammam||Voucher sold by Cobone. Book first
 Pool entry, 1 person, every day|59|89|https://www.cobone.com/en/deals/activities-dammam/1-braira-pool-adult/220099|
+@Holiday Inn Al Khobar|Dining|Al Khobar|https://www.cobone.com/en/deals/activities-dammam||Voucher sold by Cobone. Book first, daily 10 am to 5:30 pm, 3 hours
+Pool and set meal, 1 adult|89|150|https://www.cobone.com/en/deals/activities-dammam/1-meal-pool-access-holiday-inn-alkhobar/194425|
+Pool and set meal, 1 child aged 6 to 12|59|75|https://www.cobone.com/en/deals/activities-dammam/1-meal-pool-access-holiday-inn-alkhobar/194425|
+@Radisson Blu Resort Dammam|Dining|Al Khobar|https://www.cobone.com/en/deals/activities-dammam||Voucher sold by Cobone. Families only, Saturday to Wednesday, 10 am to 6 pm. Book first. Burkini for women
+Beach, pool and a meal, 1 adult|149|190|https://www.cobone.com/en/deals/activities-dammam/1-beach-pool-meal-radisson-blu-resort/184317|
+Beach, pool and a meal, 1 child aged 6 to 12|75|100|https://www.cobone.com/en/deals/activities-dammam/1-beach-pool-meal-radisson-blu-resort/184317|
+@Dana Rayhaan by Rotana Dammam|Dining|Dammam|https://www.cobone.com/en/deals/activities-dammam||Voucher sold by Cobone. Book first, daily 8 am to 5 pm
+Pool, a meal and a soft drink, 1 adult|99|150|https://www.cobone.com/en/deals/activities-dammam/1-pool-meal-rotana-corniche-dammam/225805|
+Pool, a meal and juice, 1 child aged 6 to 10|59|75|https://www.cobone.com/en/deals/activities-dammam/1-pool-meal-rotana-corniche-dammam/225805|
+@Mena Holiday Beach Resort, Half Moon Bay|Dining|Dhahran|https://www.cobone.com/en/deals/activities-dammam||Voucher sold by Cobone. Families only, daily 11 am to 10 pm. Book first
+Lunch or dinner with pool and beach, 1 adult|189|275|https://www.cobone.com/en/deals/activities-dammam/1-holiday-inn-half-moon-meal-pool/125389|
+Lunch or dinner with pool and beach, 1 child aged 6 to 12|89|135|https://www.cobone.com/en/deals/activities-dammam/1-holiday-inn-half-moon-meal-pool/125389|
+@Aloft Dhahran|Gyms|Dhahran|https://www.cobone.com/en/deals/activities-dammam||Voucher sold by Cobone. Women only, daily 9 am to 2 pm. Book first
+Pool, jacuzzi, steam room and gym, 1 day, 1 woman|85|130|https://www.cobone.com/en/deals/activities-dammam/1-aloft-hotel-entry-to-swimming-pool-women/218432|
+Pool, 1 day, 1 girl aged 6 to 10|50|65|https://www.cobone.com/en/deals/activities-dammam/1-aloft-hotel-entry-to-swimming-pool-women/218432|
+@Aloft Dhahran|Gyms|Dhahran|https://www.cobone.com/en/deals/activities-dammam||Voucher sold by Cobone. Men only, daily 3 pm to 9 pm. Book first
+Pool, jacuzzi, steam room and gym, 1 day, 1 man|85|130|https://www.cobone.com/en/deals/activities-dammam/1-aloft-hotel-entry-to-the-swimming-pool-man/218434|
+Pool, 1 day, 1 child aged 6 to 10, men's hours|50|65|https://www.cobone.com/en/deals/activities-dammam/1-aloft-hotel-entry-to-the-swimming-pool-man/218434|

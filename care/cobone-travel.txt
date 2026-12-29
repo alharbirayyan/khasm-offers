@@ -29,3 +29,7 @@ Hotel stay|399|550|https://www.cobone.com/en/deals/travels-sa/1-stay-golden-tuli
 Romantic suite stay|499|750|https://www.cobone.com/en/deals/travels-sa/romantic-stay-wyndham-garden-dammam/202917
 @Holiday Inn Al Khobar|Travel|Al Khobar|https://www.cobone.com/en/deals/global/travels-sa||Voucher sold by Cobone
 1 night with breakfast and dinner|425|772|https://www.cobone.com/en/deals/travels-sa/1-ksa-half-board-stay-holiday-inn-khobar/202897
+@Mercure Riyadh Al Anoud|Travel|Riyadh|https://www.cobone.com/en/deals/global/travels-sa||Voucher sold by Cobone. Book first
+1 night with breakfast, King Privilege room, 2 adults|396|616|https://www.cobone.com/en/deals/travels-sa/stay-breakfast-mercure-al-anoud-hotel-king/221683|
+@voco Riyadh Hotel|Travel|Riyadh|https://www.cobone.com/en/deals/global/travels-sa||Voucher sold by Cobone. For stays from 31 December to 2 January. Breakfast is not included. Book first
+1 night with dinner buffet and 30 minute massage, 2 adults|919|2520|https://www.cobone.com/en/deals/travels-sa/festive-staycation-5-voco-riyadh-hotel/226751|2027-01-02
