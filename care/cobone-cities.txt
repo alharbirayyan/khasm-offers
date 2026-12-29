@@ -125,3 +125,5 @@ Full day access, 1 child, Aziz Mall|79|88|https://www.cobone.com/en/deals/rest-k
 @Braira Hotel Al Rass|Dining|Al Rass|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone. Book first, daily 9 am to 6 pm
 Pool and set lunch, 1 adult|110|150|https://www.cobone.com/en/deals/rest-ksa/1-family-summer-package-by-braira-al-rass-hotel/210878
 Pool and set lunch, 1 child aged 5 to 11|60|110|https://www.cobone.com/en/deals/rest-ksa/1-family-summer-package-by-braira-al-rass-hotel/210878
+@Braira Hotel Abha|Dining|Abha|https://www.cobone.com/en/deals/rest-ksa/||Voucher sold by Cobone
+Seafood dinner buffet, every Friday, 7 pm to 11 pm, 1 adult|99|115|https://www.cobone.com/en/deals/food-dining-jeddah/1-friday-seafood-night-buffet-braira-hotel-abha/210310|

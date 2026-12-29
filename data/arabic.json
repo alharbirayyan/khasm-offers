@@ -3453,7 +3453,7 @@
 "Philips OneUp Electric Mop, 5000 Series, Cordless, 281 ml, 70 min Battery, Blue - XV5113/01": "فيليبس ون أب ممسحة كهربائية سلسلة 5000، لاسلكية، 281 مل، بطارية 70 دقيقة، أزرق - XV5113/01",
 "Philips PerfectCare Steam Generator 2700W, 1.5L, 155g Steam Boost, Black - PSG7300/26": "فيليبس بيرفكت كير مولد بخار 2700 واط، 1.5 لتر، دفعة بخار 155 جم، أسود - PSG7300/26",
 "Arabic and international breakfast buffet, 1 adult": "بوفيه إفطار عربي وعالمي، شخص بالغ",
-"Breakfast buffet, 1 adult": "بوفيه إفطار، شخص بالغ",
+"Breakfast buffet, 1 adult": "بوفيه إفطار، بالغ واحد",
 "Lunch buffet, 1 adult": "بوفيه غداء، شخص بالغ",
 "Breakfast buffet, 1 child aged 6 to 11": "بوفيه إفطار، طفل من 6 إلى 11 سنة",
 "Full day access, 1 child, Al Sanabel Mall": "دخول يوم كامل، طفل واحد، السنابل مول",
@@ -3608,7 +3608,23 @@
 "Colonoscopy": "منظار القولون",
 "High blood pressure check-up": "فحص ارتفاع ضغط الدم",
 "Cardiac profile check": "باقة فحص القلب",
-"Prostate enlargement check": "فحص تضخم البروستاتا"
+"Prostate enlargement check": "فحص تضخم البروستاتا",
+"New Year's Eve dinner buffet, 1 adult, 7 pm to 12 am": "بوفيه عشاء ليلة رأس السنة، بالغ واحد، 7 إلى 12 مساءً",
+"New Year's Eve dinner buffet, 1 child aged 6 to 12": "بوفيه عشاء ليلة رأس السنة، طفل من 6 إلى 12 سنة",
+"New Year's Eve late dinner buffet, 1 adult, 10:30 pm to 1 am": "بوفيه عشاء متأخر ليلة رأس السنة، بالغ واحد، 10:30 مساءً إلى 1 صباحًا",
+"New Year's Day brunch with a camel experience, 1 adult, 1 pm to 5 pm": "برانش يوم رأس السنة مع تجربة الإبل، بالغ واحد، 1 إلى 5 مساءً",
+"New Year's Day brunch with a camel experience, 1 child aged 6 to 11": "برانش يوم رأس السنة مع تجربة الإبل، طفل من 6 إلى 11 سنة",
+"New Year's Day barbecue dinner, 1 adult, 7 pm to 11 pm": "عشاء شواء يوم رأس السنة، بالغ واحد، 7 إلى 11 مساءً",
+"New Year's Day barbecue dinner, 1 child aged 6 to 11": "عشاء شواء يوم رأس السنة، طفل من 6 إلى 11 سنة",
+"Grill night buffet, every Thursday and Saturday, 6 pm to 11 pm, 1 adult": "بوفيه ليلة المشويات كل خميس وسبت، 6 إلى 11 مساءً، بالغ واحد",
+"3 mini burgers or shawarma, fries, salad and a drink": "3 ميني برجر أو شاورما مع بطاطس وسلطة ومشروب",
+"Seafood dinner buffet, every Thursday, 7 pm to 11 pm, 1 adult": "بوفيه عشاء مأكولات بحرية كل خميس، 7 إلى 11 مساءً، بالغ واحد",
+"Seafood dinner buffet, every Friday, 7 pm to 11 pm, 1 adult": "بوفيه عشاء مأكولات بحرية كل جمعة، 7 إلى 11 مساءً، بالغ واحد",
+"3M ceramic window tint with film on headlights, door handles and edges": "تظليل حراري سيراميك 3M مع فيلم حماية للأنوار ومقابض وأطراف الأبواب",
+"Monthly payment: Hyundai Stargazer 2026, no down payment": "القسط الشهري: هيونداي ستارجيزر 2026، بدون دفعة أولى",
+"Monthly payment: Hyundai Palisade 2026, no down payment": "القسط الشهري: هيونداي باليسيد 2026، بدون دفعة أولى",
+"Monthly payment: Hyundai Creta Grand 2026, no down payment": "القسط الشهري: هيونداي كريتا جراند 2026، بدون دفعة أولى",
+"Contraceptive coil (IUD) insertion": "تركيب اللولب"
 },
 "shops": {
 "1000 Burger": "1000 برجر",
@@ -4195,6 +4211,8 @@
 "Voucher sold by Cobone. The card itself costs 5 SAR more there": "قسيمة تُباع عبر كوبون. البطاقة نفسها بـ 5 ريالات إضافية هناك",
 "Voucher sold by Cobone. Daily except Friday, 8 am to 8 pm": "قسيمة تُباع عبر كوبون. يوميًا ما عدا الجمعة، من 8 صباحًا إلى 8 مساءً",
 "Show proof of your work at the branch": "أظهر إثبات العمل في الفرع",
-"All cars at northern branches, with free unlimited kilometres. Copy the code on the offers page": "جميع السيارات في فروع الشمال مع كيلومترات مفتوحة مجانًا. انسخ الرمز من صفحة العروض"
+"All cars at northern branches, with free unlimited kilometres. Copy the code on the offers page": "جميع السيارات في فروع الشمال مع كيلومترات مفتوحة مجانًا. انسخ الرمز من صفحة العروض",
+"Voucher sold by Cobone. Book first": "قسيمة تُباع عبر كوبون. احجز أولًا",
+"Voucher sold by Cobone. Closed on Fridays": "قسيمة تُباع عبر كوبون. مغلق يوم الجمعة"
 }
 }

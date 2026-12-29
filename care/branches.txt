@@ -20,3 +20,7 @@ IKEA|IKEA Qassim|ايكيا القصيم|Unaizah|https://www.google.com/maps/sea
 IKEA|IKEA Tabuk|ايكيا تبوك|Tabuk|28.4287,36.5742|https://www.ikea.com/sa/en/stores/tabuk/|2026-12-28
 IKEA|IKEA Abha, Al Rashid Mall|ايكيا أبها، الراشد مول|Abha|https://www.google.com/maps/search/?api=1&query=IKEA&query_place_id=ChIJN3DvQgCr_BURRFeXCdLwVR8|https://www.ikea.com/sa/en/stores/abha/|2026-12-28
 IKEA|IKEA Jazan, Al Rashid Mall|ايكيا جازان، الراشد مول|Jazan|https://www.google.com/maps/search/?api=1&query=IKEA&query_place_id=ChIJJ6SyJgDjBxYR8AWYYm3QtGI|https://www.ikea.com/sa/en/stores/jazan/|2026-12-28
+Refine Clinics|Al Safeer Road, Al Manar|طريق السفير، حي المنار|Unaizah|26.0945293,44.0120393|https://refine.sa/|2026-12-29
+Abraj Hypermarket|Al Zaidy|الزايدي|Makkah|https://maps.app.goo.gl/C13wrLxFdEW8PjT18|https://abrajhypermarket.com/|2026-12-29
+Abraj Hypermarket|Ar Rashidiyyah, Arafat Road|الراشدية، طريق عرفات|Makkah|https://maps.app.goo.gl/f5DAdn96uLQNBAZG8|https://abrajhypermarket.com/|2026-12-29
+Abraj Hypermarket|Al Haram, Clock Tower, 4th floor|الحرم، برج الساعة، الدور 4|Makkah|https://maps.app.goo.gl/Grss2QwyvebA6qi98|https://abrajhypermarket.com/|2026-12-29

@@ -20,6 +20,7 @@ Teeth cleaning with fluoride|199|350||
 Hollywood smile, 8 teeth|6099|10000||
 Zirconia crown, 1 tooth|649|1200||
 E.max crown, 1 tooth|849|1400||
+Contraceptive coil (IUD) insertion|210|300||
 @Al Nukhba Dental Center|Health care|Buraidah|https://n-c.sa/december-2026|2026-12-31|
 Teeth cleaning|96|||
 Tooth filling, 1 surface|160|||

@@ -167,3 +167,24 @@ Grill night buffet, every Thursday, 6 pm to 10 pm, 1 adult|99|129|https://www.co
 Dinner buffet, every Friday and Saturday, 6 pm to 10 pm, 1 adult|69|119|https://www.cobone.com/en/deals/food-dining-dammam/1-hilton-garden-inn-king-fahd-causewey/219901|
 @Hyatt House Jeddah Sari Street|Dining|Jeddah|https://www.cobone.com/en/deals/food-dining-jeddah||Voucher sold by Cobone
 Arabic and international breakfast buffet, 1 adult|59|138|https://www.cobone.com/en/deals/food-dining-jeddah/1-breakfast-buffet-hyatt-house-jeddah/146463|
+@DoubleTree Riyadh Financial District|Dining|Riyadh|https://www.cobone.com/en/deals/food-dining-riyadh||Voucher sold by Cobone
+New Year's Eve dinner buffet, 1 adult, 7 pm to 12 am|175|250|https://www.cobone.com/en/deals/food-dining-riyadh/1-nye-dinner-buffet-doubletree-financial-district/225183|2026-12-31
+New Year's Eve dinner buffet, 1 child aged 6 to 12|88|125|https://www.cobone.com/en/deals/food-dining-riyadh/1-nye-dinner-buffet-doubletree-financial-district/225183|2026-12-31
+@DoubleTree Riyadh Al Muroj|Dining|Riyadh|https://www.cobone.com/en/deals/food-dining-riyadh||Voucher sold by Cobone
+New Year's Eve late dinner buffet, 1 adult, 10:30 pm to 1 am|185|265|https://www.cobone.com/en/deals/food-dining-riyadh/1-festive-dinner-buffet-doubletree-hilton/224775|2026-12-31
+@Nofa Riyadh Resort|Dining|Riyadh|https://www.cobone.com/en/deals/food-dining-riyadh||Voucher sold by Cobone. Book first
+New Year's Day brunch with a camel experience, 1 adult, 1 pm to 5 pm|249|299|https://www.cobone.com/en/deals/food-dining-riyadh/1-new-years-day-brunch-riyadh-radisson-collection/226205|2027-01-01
+New Year's Day brunch with a camel experience, 1 child aged 6 to 11|129|199|https://www.cobone.com/en/deals/food-dining-riyadh/1-new-years-day-brunch-riyadh-radisson-collection/226205|2027-01-01
+New Year's Day barbecue dinner, 1 adult, 7 pm to 11 pm|249|299|https://www.cobone.com/en/deals/food-dining-riyadh/1-new-year-bbq-nofa-riyadh-radisson-collection/226206|2027-01-01
+New Year's Day barbecue dinner, 1 child aged 6 to 11|129|199|https://www.cobone.com/en/deals/food-dining-riyadh/1-new-year-bbq-nofa-riyadh-radisson-collection/226206|2027-01-01
+@Novotel Riyadh Al Anoud|Dining|Riyadh|https://www.cobone.com/en/deals/food-dining-riyadh||Voucher sold by Cobone. Book first
+Grill night buffet, every Thursday and Saturday, 6 pm to 11 pm, 1 adult|119|199|https://www.cobone.com/en/deals/food-dining-riyadh/1-chill-grill-night-buffet-novotel-alanoud/225831|
+@Mercure Riyadh Al Anoud|Dining|Riyadh|https://www.cobone.com/en/deals/food-dining-riyadh||Voucher sold by Cobone. Book first
+Breakfast buffet, 1 adult|49|95|https://www.cobone.com/en/deals/food-dining-riyadh/1-international-breakfast-buffet-mercure-al-anoud/205785|
+Breakfast buffet, 1 child aged 6 to 12|20|49|https://www.cobone.com/en/deals/food-dining-riyadh/1-international-breakfast-buffet-mercure-al-anoud/205785|
+@Hilton Riyadh Olaya|Dining|Riyadh|https://www.cobone.com/en/deals/food-dining-riyadh||Voucher sold by Cobone. Book first
+3 mini burgers or shawarma, fries, salad and a drink|49|120|https://www.cobone.com/en/deals/food-dining-riyadh/all-in-one-at-hilton-olaya/216510|
+@Crowne Plaza Riyadh Al Takhassusi|Dining|Riyadh|https://www.cobone.com/en/deals/food-dining-riyadh||Voucher sold by Cobone. Book first
+Breakfast buffet, 1 adult|99|140|https://www.cobone.com/en/deals/food-dining-riyadh/1-international-breakfast-crowne-plaza-takhussusi/218007|
+@Braira Hotel Olaya|Dining|Riyadh|https://www.cobone.com/en/deals/food-dining-riyadh||Voucher sold by Cobone. Book first
+Seafood dinner buffet, every Thursday, 7 pm to 11 pm, 1 adult|99|119|https://www.cobone.com/en/deals/food-dining-riyadh/1-seafood-dinner-buffet-braira-olaya/210856|
