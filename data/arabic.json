@@ -3638,7 +3638,32 @@
 "Classic Moroccan bath": "حمام مغربي كلاسيكي",
 "Moroccan bath with herbs": "حمام مغربي بالأعشاب",
 "African bath": "حمام أفريقي",
-"Aromatic bath": "حمام عطري"
+"Aromatic bath": "حمام عطري",
+"REBUNE Hair Dryer 2200 W, Quick Heat, Overheat Protection, Black - RE-2079": "ريبون مجفف شعر 2200 واط، تسخين سريع، حماية من الحرارة الزائدة، أسود - RE-2079",
+"REBUNE Rechargeable Hair Clipper Corded & Cordless, 900mAh Battery, Black - RE-7710-B": "ريبون ماكينة حلاقة شعر قابلة للشحن، سلكية ولاسلكية، بطارية 900 مللي أمبير، أسود - RE-7710-B",
+"Beter 12023 Styler Comb": "بيتر مشط تصفيف الشعر 12023",
+"Budweiser Zero Malt Can, 330ml": "بدوايزر زيرو شراب شعير، علبة 330 مل",
+"Apanie - Slip Ons": "حذاء سهل الارتداء Apanie",
+"Agrocan - Aviator Sunglasses": "نظارة شمسية أفياتور Agrocan",
+"Pampers Ultimate Comfort Diapers Size 2 46Pieces": "بامبرز حفاضات الراحة القصوى مقاس 2، 46 حبة",
+"Pampers Ultimate Comfort Diapers Size 3 62Pieces": "بامبرز حفاضات الراحة القصوى مقاس 3، 62 حبة",
+"Bioderma Pigmentbio Sensitive Cream 75 ML": "بيوديرما بيجمنت بيو كريم للمناطق الحساسة 75 مل",
+"Garnier Color Naturals Permanent Hair Color Cream 10 Ultra Light Blonde": "غارنييه كولور ناتشورالز صبغة شعر كريمية دائمة 10 أشقر فاتح جداً",
+"Ksa Coriander Green Leaves": "كزبرة خضراء سعودية",
+"Ksa Green Jerjer Leaves": "جرجير سعودي",
+"Ksa Green Molokhiya": "ملوخية خضراء سعودية",
+"Ksa Green Onions": "بصل أخضر سعودي",
+"Ksa Green Parsley Leaves": "بقدونس سعودي",
+"Ksa Green Pepper, 500g": "فلفل أخضر سعودي، 500 جم",
+"Ksa Mint Green Leaves": "نعناع سعودي",
+"Ksa Onion Yellow, 250g": "بصل أصفر سعودي، 250 جم",
+"Ksa Potato, 500g": "بطاطس سعودية، 500 جم",
+"Ksa Red Onion Bag, 1.2kg": "كيس بصل أحمر سعودي، 1.2 كجم",
+"Ksa Spinach": "سبانخ سعودية",
+"Ksa Tomato, 500g": "طماطم سعودية، 500 جم",
+"Peru Blueberry, 125g": "توت أزرق من بيرو، 125 جم",
+"Italy Apple Pink Lady, 500g": "تفاح بينك ليدي إيطالي، 500 جم",
+"Yaumi Fresh White Tortilla 240G": "يومي تورتيلا بيضاء طازجة 240 جم"
 },
 "shops": {
 "1000 Burger": "1000 برجر",
@@ -4079,7 +4104,10 @@
 "Theeb car rental, education staff": "ذيب لتأجير السيارات، لمنسوبي التعليم",
 "Hyatt House Jeddah Sari Street": "حياة هاوس جدة شارع صاري",
 "Marriott Jabal Omar Makkah": "ماريوت جبل عمر مكة",
-"Red Sea Beach": "ريد سي بيتش"
+"Red Sea Beach": "ريد سي بيتش",
+"Lumi car rental, economy and mid-size cars": "لومي لتأجير السيارات، الاقتصادية والمتوسطة",
+"Lumi car rental, economy cars": "لومي لتأجير السيارات، الاقتصادية",
+"Lumi car rental, pick-up trucks": "لومي لتأجير السيارات، البيك أب"
 },
 "notes": {
 "Al Rayan branch, Saturday to Wednesday. Women only": "فرع الريان، من السبت إلى الأربعاء. للنساء فقط",
@@ -4229,6 +4257,10 @@
 "Voucher sold by Cobone. Book first": "قسيمة تُباع عبر كوبون. احجز أولًا",
 "Voucher sold by Cobone. Closed on Fridays": "قسيمة تُباع عبر كوبون. مغلق يوم الجمعة",
 "Voucher sold by Cobone. Women only. Book first": "قسيمة تُباع عبر كوبون. للنساء فقط. احجزي أولًا",
-"Voucher sold by Cobone. Women only, every day except Friday, 8 pm to 1 am. Book first": "قسيمة تُباع عبر كوبون. للنساء فقط، يوميًا ما عدا الجمعة، 8 مساءً إلى 1 صباحًا. احجزي أولًا"
+"Voucher sold by Cobone. Women only, every day except Friday, 8 pm to 1 am. Book first": "قسيمة تُباع عبر كوبون. للنساء فقط، يوميًا ما عدا الجمعة، 8 مساءً إلى 1 صباحًا. احجزي أولًا",
+"Welcome 2027 with Mega Deals": "استقبل 2027 بعروض ضخمة",
+"20% at central and southern branches, 15% at the others. Copy the code on the offers page": "20% في فروع الوسطى والجنوب و15% في الفروع الأخرى. انسخ الرمز من صفحة العروض",
+"Economy cars at northern branches. Copy the code on the offers page": "السيارات الاقتصادية في فروع الشمال. انسخ الرمز من صفحة العروض",
+"Selected pick-up trucks at western branches. Copy the code on the offers page": "سيارات بيك أب مختارة في فروع الغرب. انسخ الرمز من صفحة العروض"
 }
 }
