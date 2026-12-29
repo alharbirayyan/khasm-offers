@@ -52,6 +52,9 @@ Scarlet session with stem cells|699||https://aseer.saudigermanhealth.com/en/offe
 Scarlet session with mesotherapy session|599||https://aseer.saudigermanhealth.com/en/offer/scarlet-session-mesotherapy-session
 Scarlet with plasma (PRP), 3 sessions of each|1799||https://aseer.saudigermanhealth.com/en/offer/3-scarlet-sessions-3-prp-sessions
 Scarlet with plasma (PRP), 2 sessions of each|1250||https://aseer.saudigermanhealth.com/en/offer/2-scarlet-sessions-2-prp-sessions
+Urine leak check: 2 doctor visits, urine test, pelvic ultrasound|599||https://aseer.saudigermanhealth.com/en/offer/urinary-incontinence-cons
+Urine leak check: urine and kidney tests, pelvic ultrasound|524||https://aseer.saudigermanhealth.com/en/offer/urinary-incontinence-package
+Fertility check for men: semen and hormone tests, ultrasound|824||https://aseer.saudigermanhealth.com/en/offer/fertility-offer-g
 @Saudi German Hospital|Health care|Hail|https://hail.saudigermanhealth.com/en/offers||
 NeoFound injection|1199||https://hail.saudigermanhealth.com/en/offer/neofound-injection
 Profhilo injection|1199||https://hail.saudigermanhealth.com/en/offer/profhilo-injection
@@ -60,3 +63,6 @@ Kidney stones check with CT scan|799||https://hail.saudigermanhealth.com/en/offe
 Fertility check package for men|999||https://hail.saudigermanhealth.com/en/offer/fertility-package-men
 Urinary pain check: tests and ultrasound|549||https://hail.saudigermanhealth.com/en/offer/urinary-tract-pain-investigations
 Kidney stones check with X-ray and ultrasound|699||https://hail.saudigermanhealth.com/en/offer/stones-investigations
+Kidney stones first check: urine, creatinine, X-ray, ultrasound|599||https://hail.saudigermanhealth.com/en/offer/stones-examination-test
+Men's hormone check: hormones, HbA1c, triglycerides, Doppler|799||https://hail.saudigermanhealth.com/en/offer/sexual-ability-men-investigations-package
+Infection check: HIV, syphilis, hepatitis and urine tests|799||https://hail.saudigermanhealth.com/en/offer/sexual-diseases-investigations-package
