@@ -3624,7 +3624,23 @@
 "Monthly payment: Hyundai Stargazer 2026, no down payment": "القسط الشهري: هيونداي ستارجيزر 2026، بدون دفعة أولى",
 "Monthly payment: Hyundai Palisade 2026, no down payment": "القسط الشهري: هيونداي باليسيد 2026، بدون دفعة أولى",
 "Monthly payment: Hyundai Creta Grand 2026, no down payment": "القسط الشهري: هيونداي كريتا جراند 2026، بدون دفعة أولى",
-"Contraceptive coil (IUD) insertion": "تركيب اللولب"
+"Contraceptive coil (IUD) insertion": "تركيب اللولب",
+"Gel nail extension with design and manicure": "تركيب أظافر جل مع رسم ومانيكير",
+"Eyebrow bleaching and dyeing": "تشقير وصبغ الحواجب",
+"Pool entry, 1 person, every day": "دخول المسبح، شخص واحد، يوميًا",
+"Year-end offer: Moroccan bath with blow-dry": "عرض نهاية العام: حمام مغربي مع استشوار",
+"Face and skin care package": "باقة العناية بالوجه والبشرة",
+"Full beauty package": "باقة الجمال الشاملة",
+"Facial, eyebrow waxing and gold mask": "تنظيف وجه وشمع حواجب وماسك الذهب",
+"Hair cut, blow-dry, manicure, pedicure and eyebrow bleaching": "قص شعر واستشوار ومانيكير وباديكير وتشقير حواجب",
+"Scalp cleaning with blow-dry and argan serum": "تنظيف فروة الرأس مع استشوار وسيروم الأرغان",
+"Full make-up and hairstyle": "مكياج كامل مع تسريحة",
+"Hair protein treatment with green caviar": "بروتين للشعر بالكافيار الأخضر",
+"Massage package, choose 1 kind (hot stone, Thai, Swedish and more)": "باقة مساج، نوع واحد من اختيارك (أحجار ساخنة، تايلندي، سويدي وغيرها)",
+"Classic Moroccan bath": "حمام مغربي كلاسيكي",
+"Moroccan bath with herbs": "حمام مغربي بالأعشاب",
+"African bath": "حمام أفريقي",
+"Aromatic bath": "حمام عطري"
 },
 "shops": {
 "1000 Burger": "1000 برجر",
@@ -4213,6 +4229,8 @@
 "Show proof of your work at the branch": "أظهر إثبات العمل في الفرع",
 "All cars at northern branches, with free unlimited kilometres. Copy the code on the offers page": "جميع السيارات في فروع الشمال مع كيلومترات مفتوحة مجانًا. انسخ الرمز من صفحة العروض",
 "Voucher sold by Cobone. Book first": "قسيمة تُباع عبر كوبون. احجز أولًا",
-"Voucher sold by Cobone. Closed on Fridays": "قسيمة تُباع عبر كوبون. مغلق يوم الجمعة"
+"Voucher sold by Cobone. Closed on Fridays": "قسيمة تُباع عبر كوبون. مغلق يوم الجمعة",
+"Voucher sold by Cobone. Women only. Book first": "قسيمة تُباع عبر كوبون. للنساء فقط. احجزي أولًا",
+"Voucher sold by Cobone. Women only, every day except Friday, 8 pm to 1 am. Book first": "قسيمة تُباع عبر كوبون. للنساء فقط، يوميًا ما عدا الجمعة، 8 مساءً إلى 1 صباحًا. احجزي أولًا"
 }
 }

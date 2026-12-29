@@ -48,3 +48,20 @@ Serene spa package for women, 120 minutes|650|1000|https://www.cobone.com/en/dea
 Renewal spa package for women, 150 minutes|850|1400|https://www.cobone.com/en/deals/beauty-spa-dammam/1-spa-package-women-kempinski-alothman-hotel/217017
 @Radisson Blu Resort Dammam|Lady care|Dammam|https://www.cobone.com/en/deals/beauty-spa-dammam||Voucher sold by Cobone
 Ladies spa session with pool|225|300|https://www.cobone.com/en/deals/beauty-spa-dammam/1-spa-beach-pool-radisson-blu-resort/217531
+@Magic Care Spa|Lady care|Riyadh|https://www.cobone.com/en/deals/beauty-spa-riyadh||Voucher sold by Cobone. Women only, every day except Friday, 8 pm to 1 am. Book first
+Year-end offer: Moroccan bath with blow-dry|99|350|https://www.cobone.com/en/deals/beauty-spa-riyadh/moroccan-bath-year-end-magic-care/226358|2026-12-31
+@Lamsat Zamank Salon|Lady care|Jeddah|https://www.cobone.com/en/deals/beauty-spa-jeddah||Voucher sold by Cobone. Women only. Book first
+Face and skin care package|98|799|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lamsat-zamank-beauty-packages/222541|
+Full beauty package|99|950|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lamsat-zamank-beauty-packages/222541|
+Facial, eyebrow waxing and gold mask|69|385|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lamsat-zamank-face-packages/222543|
+Hair cut, blow-dry, manicure, pedicure and eyebrow bleaching|119|599|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lamsat-zamank-face-packages/222543|
+Scalp cleaning with blow-dry and argan serum|129|649|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lamsat-zamank-face-packages/222543|
+Full make-up and hairstyle|199|799|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lamsat-zamank-face-packages/222543|
+Hair protein treatment with green caviar|399|894|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lamsat-zamank-face-packages/222543|
+@Lava Salon and Spa|Lady care|Jeddah|https://www.cobone.com/en/deals/beauty-spa-jeddah||Voucher sold by Cobone. Women only. Book first
+Relaxing massage|299|400|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-relaxing-massage-packages-at-lava-salon-and-spa/198252|
+Massage package, choose 1 kind (hot stone, Thai, Swedish and more)|399|500|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-relaxing-massage-packages-at-lava-salon-and-spa/198252|
+Classic Moroccan bath|299|400|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-bath-packages-at-lava-salon-spa-women/198248|
+Moroccan bath with herbs|399|500|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-bath-packages-at-lava-salon-spa-women/198248|
+African bath|399|500|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-bath-packages-at-lava-salon-spa-women/198248|
+Aromatic bath|399|500|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-bath-packages-at-lava-salon-spa-women/198248|
