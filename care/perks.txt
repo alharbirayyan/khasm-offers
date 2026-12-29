@@ -85,5 +85,4 @@ Theeb car rental|Cars||20%|||2027-07-23|Show the Sahseh app at the branch. Daily
 Theeb car rental, visitors in Jeddah|Cars|Jeddah|15%|||2027-08-09|Show the Roznamet Jeddah app at the branch. Daily, weekly and monthly rates|https://www.theebonline.com/offers-theeb/
 Theeb car rental, education staff|Cars||20%|||2027-12-31|Show proof of your work at the branch|https://www.theebonline.com/offers-theeb/
 Lumi car rental|Cars||10%|||2026-12-31|All cars at northern branches, with free unlimited kilometres. Copy the code on the offers page|https://lumirental.com/en/offers
-Lumi car rental|Cars||20%|||2026-12-31|Economy cars at northern branches. Copy the code on the offers page|https://lumirental.com/en/offers
-Lumi car rental|Cars||20%|||2026-12-31|Selected pick-up trucks at western branches. Copy the code on the offers page|https://lumirental.com/en/offers
+Lumi car rental|Cars||20%|||2026-12-31|Economy cars at northern branches, selected pick-up trucks at western branches. Copy the code on the offers page|https://lumirental.com/en/offers
