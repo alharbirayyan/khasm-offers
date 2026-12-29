@@ -51,8 +51,6 @@ Ladies spa session with pool|225|300|https://www.cobone.com/en/deals/beauty-spa-
 @Magic Care Spa|Lady care|Riyadh|https://www.cobone.com/en/deals/beauty-spa-riyadh||Voucher sold by Cobone. Women only, every day except Friday, 8 pm to 1 am. Book first
 Year-end offer: Moroccan bath with blow-dry|99|350|https://www.cobone.com/en/deals/beauty-spa-riyadh/moroccan-bath-year-end-magic-care/226358|2026-12-31
 @Lamsat Zamank Salon|Lady care|Jeddah|https://www.cobone.com/en/deals/beauty-spa-jeddah||Voucher sold by Cobone. Women only. Book first
-Face and skin care package|98|799|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lamsat-zamank-beauty-packages/222541|
-Full beauty package|99|950|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lamsat-zamank-beauty-packages/222541|
 Facial, eyebrow waxing and gold mask|69|385|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lamsat-zamank-face-packages/222543|
 Hair cut, blow-dry, manicure, pedicure and eyebrow bleaching|119|599|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lamsat-zamank-face-packages/222543|
 Scalp cleaning with blow-dry and argan serum|129|649|https://www.cobone.com/en/deals/beauty-spa-jeddah/1-lamsat-zamank-face-packages/222543|
