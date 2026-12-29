@@ -1,4 +1,4 @@
-{"v":1,"at":29975343,"flyers":[
+{"v":1,"at":29975524,"flyers":[
 ["alwafa-20261229-7615449","Alwafa Hypermarket","هايبر الوفاء",["Riyadh"],"2026-12-29",29974157],
 ["alwafa-20261229-4308001","Alwafa Hypermarket","هايبر الوفاء",["Dammam"],"2026-12-29",29974157],
 ["alwafa-20261229-7472432","Alwafa Hypermarket","هايبر الوفاء",["Dammam"],"2026-12-29",29974157],
@@ -57,6 +57,21 @@
 ["muntazah-markets-a62154a384","Muntazah Markets","أسواق المنتزه",["Eastern Region"],"2026-12-29",29974400],
 ["muntazah-markets-052fb5a1a3","Muntazah Markets","أسواق المنتزه",["Eastern Region"],"2026-12-29",29974400]
 ],"offers":[
+[29975524,"Pool entry, 1 person, every day","دخول المسبح، شخص واحد، يوميًا",59,"Braira Hotel Al Ahsa","فندق بريرا الأحساء",["Al Ahsa"],"Kids",0,"pool entry, 1 person, every day دخول المسبح، شخص واحد، يوميا"," entry دخول المسبح ",33],
+[29975524,"Facial, eyebrow waxing and gold mask","تنظيف وجه وشمع حواجب وماسك الذهب",69,"Lamsat Zamank Salon","صالون لمسة زمانك",["Jeddah"],"Lady care",0,"facial, eyebrow waxing and gold mask تنظيف وجه وشمع حواجب وماسك الذهب"," facial تنظيف وجه ",82],
+[29975524,"Full make-up and hairstyle","مكياج كامل مع تسريحة",199,"Lamsat Zamank Salon","صالون لمسة زمانك",["Jeddah"],"Lady care",0,"full make-up and hairstyle مكياج كامل مع تسريحه"," hairstyle مكياج كامل ",75],
+[29975524,"Hair cut, blow-dry, manicure, pedicure and eyebrow bleaching","قص شعر واستشوار ومانيكير وباديكير وتشقير حواجب",119,"Lamsat Zamank Salon","صالون لمسة زمانك",["Jeddah"],"Lady care",0,"hair cut, blow-dry, manicure, pedicure and eyebrow bleaching قص شعر واستشوار ومانيكير وباديكير وتشقير حواجب"," cut قص شعر ",80],
+[29975524,"Hair protein treatment with green caviar","بروتين للشعر بالكافيار الأخضر",399,"Lamsat Zamank Salon","صالون لمسة زمانك",["Jeddah"],"Lady care",0,"hair protein treatment with green caviar بروتين للشعر بالكافيار الاخضر"," treatment بروتين للشعر ",55],
+[29975524,"Scalp cleaning with blow-dry and argan serum","تنظيف فروة الرأس مع استشوار وسيروم الأرغان",129,"Lamsat Zamank Salon","صالون لمسة زمانك",["Jeddah"],"Lady care",0,"scalp cleaning with blow-dry and argan serum تنظيف فروه الراس مع استشوار وسيروم الارغان"," cleaning تنظيف فروه ",80],
+[29975524,"African bath","حمام أفريقي",399,"Lava Salon and Spa","لافا صالون وسبا",["Jeddah"],"Lady care",0,"african bath حمام افريقي"," bath حمام افريقي ",20],
+[29975524,"Aromatic bath","حمام عطري",399,"Lava Salon and Spa","لافا صالون وسبا",["Jeddah"],"Lady care",0,"aromatic bath حمام عطري"," bath حمام عطري ",20],
+[29975524,"Classic Moroccan bath","حمام مغربي كلاسيكي",299,"Lava Salon and Spa","لافا صالون وسبا",["Jeddah"],"Lady care",0,"classic moroccan bath حمام مغربي كلاسيكي"," bath حمام مغربي ",25],
+[29975524,"Massage package, choose 1 kind (hot stone, Thai, Swedish and more)","باقة مساج، نوع واحد من اختيارك (أحجار ساخنة، تايلندي، سويدي وغيرها)",399,"Lava Salon and Spa","لافا صالون وسبا",["Jeddah"],"Lady care",0,"massage package, choose 1 kind (hot stone, thai, swedish and more) باقه مساج، نوع واحد من اختيارك (احجار ساخنه، تايلندي، سويدي وغيرها)"," package باقه مساج ",20],
+[29975524,"Moroccan bath with herbs","حمام مغربي بالأعشاب",399,"Lava Salon and Spa","لافا صالون وسبا",["Jeddah"],"Lady care",0,"moroccan bath with herbs حمام مغربي بالاعشاب"," bath حمام مغربي ",20],
+[29975524,"Relaxing massage","مساج استرخاء",299,"Lava Salon and Spa","لافا صالون وسبا",["Jeddah"],"Lady care",0,"relaxing massage مساج استرخاء"," massage مساج استرخاء ",25],
+[29975524,"Year-end offer: Moroccan bath with blow-dry","عرض نهاية العام: حمام مغربي مع استشوار",99,"Magic Care Spa","ماجيك كير سبا",["Riyadh"],"Lady care","2026-12-31","year-end offer: moroccan bath with blow-dry عرض نهايه العام: حمام مغربي مع استشوار"," bath عرض نهايه ",71],
+[29975524,"Eyebrow bleaching and dyeing","تشقير وصبغ الحواجب",50,"Wella Rose Salon Makkah","صالون ويلا روز مكة",["Makkah"],"Lady care",0,"eyebrow bleaching and dyeing تشقير وصبغ الحواجب"," dyeing تشقير وصبغ ",16],
+[29975524,"Gel nail extension with design and manicure","تركيب أظافر جل مع رسم ومانيكير",320,"Wella Rose Salon Makkah","صالون ويلا روز مكة",["Makkah"],"Lady care",0,"gel nail extension with design and manicure تركيب اظافر جل مع رسم ومانيكير"," extension تركيب اظافر ",20],
 [29975338,"Seafood dinner buffet, every Friday, 7 pm to 11 pm, 1 adult","بوفيه عشاء مأكولات بحرية كل جمعة، 7 إلى 11 مساءً، بالغ واحد",99,"Braira Hotel Abha","فندق بريرا أبها",["Abha"],"Dining",0,"seafood dinner buffet, every friday, 7 pm to 11 pm, 1 adult بوفيه عشاء ماكولات بحريه كل جمعه، 7 الي 11 مساء، بالغ واحد"," buffet بوفيه عشاء ",13],
 [29975338,"Seafood dinner buffet, every Thursday, 7 pm to 11 pm, 1 adult","بوفيه عشاء مأكولات بحرية كل خميس، 7 إلى 11 مساءً، بالغ واحد",99,"Braira Hotel Olaya","فندق بريرا العليا",["Riyadh"],"Dining",0,"seafood dinner buffet, every thursday, 7 pm to 11 pm, 1 adult بوفيه عشاء ماكولات بحريه كل خميس، 7 الي 11 مساء، بالغ واحد"," buffet بوفيه عشاء ",16],
 [29975338,"Breakfast buffet, 1 adult","بوفيه إفطار، بالغ واحد",99,"Crowne Plaza Riyadh Al Takhassusi","كراون بلازا الرياض التخصصي",["Riyadh"],"Dining",0,"breakfast buffet, 1 adult بوفيه افطار، بالغ واحد"," buffet بوفيه افطار ",29],
