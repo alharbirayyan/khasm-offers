@@ -64,6 +64,14 @@ Vitamin D check-up|249||https://dammam.saudigermanhealth.com/en/offer/vitamin-d-
 Thyroid check-up|299||https://dammam.saudigermanhealth.com/en/offer/thyroid-dysfunction-check
 Diabetes check-up|550||https://dammam.saudigermanhealth.com/en/offer/diabetes-check
 Children's general check-up package|399||https://dammam.saudigermanhealth.com/en/offer/pediatric-general-check-package-0
+Urinary stones check: clinic visit, urine tests, X-ray, ultrasound|555||https://dammam.saudigermanhealth.com/en/offer/urinary-stones-check
+Fertility check for men: urology visit, semen and hormone tests|599||https://dammam.saudigermanhealth.com/en/offer/men-fertility-check
+Knee plasma (PRP) injection for osteoarthritis|700||https://dammam.saudigermanhealth.com/en/offer/knee-prp-injection-osteoarthritis
+Pregnancy care program I: blood and urine tests, 3 ultrasounds|3499||https://dammam.saudigermanhealth.com/en/offer/antenatal-care-program-i
+Colonoscopy|2222||https://dammam.saudigermanhealth.com/en/offer/colonoscopy-0
+High blood pressure check-up|333||https://dammam.saudigermanhealth.com/en/offer/hypertension-check
+Cardiac profile check|599||https://dammam.saudigermanhealth.com/en/offer/cardiac-profile
+Prostate enlargement check|666||https://dammam.saudigermanhealth.com/en/offer/benign-prostate-hyperplasia-screening
 @Saudi German Hospital|Health care|Riyadh|https://riyadh.saudigermanhealth.com/en/offers||
 Repeat cesarean delivery|12999||https://riyadh.saudigermanhealth.com/en/offer/repeated-caesarian-delivery-1
 Delivery with epidural|7799||https://riyadh.saudigermanhealth.com/en/offer/delivery-epidural-anesthesia-0

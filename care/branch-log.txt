@@ -1,1 +1,10 @@
 # When each shop's branches were last compared with its own page: Shop|day|what was seen
+BlackBox|2026-12-29|All 6 branches are on its page with the same points
+BH Store|2026-12-29|All 79 branches are on its page with the same points
+Tamimi Markets|2026-12-29|All 87 branches are on its page with the same points
+eXtra|2026-12-29|All 63 branches are on its page with the same points
+Saudi German Hospital|2026-12-29|All 10 places in the Kingdom are on its page with the same points
+IKEA|2026-12-29|Abha, Thumamah and Qassim are open, same address and city
+INGCO Salama|2026-12-29|Its website names no branch
+Alwsam Gold|2026-12-29|Its website names no branch
+Fahad Tools|2026-12-29|Its website names no branch
