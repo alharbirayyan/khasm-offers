@@ -1,4 +1,4 @@
-{"v":1,"at":29978742,"flyers":[
+{"v":1,"at":29978843,"flyers":[
 ["nahdi-beauty-dad6808d","Nahdi Pharmacy","صيدلية النهدي",0,"2026-12-31",29974157],
 ["nahdi-pc-af328ee9","Nahdi Pharmacy","صيدلية النهدي",0,"2026-12-31",29974157],
 ["nahdi-wellness-1037e6a3","Nahdi Pharmacy","صيدلية النهدي",0,"2026-12-31",29974157],
@@ -56,8 +56,7 @@
 ["danube-500df9df59","Danube","الدانوب",["Tabuk"],"2027-01-05",29977300],
 ["muntazah-markets-e40510c4f7","Muntazah Markets","أسواق المنتزه",["Eastern Region"],"2027-01-05",29977300],
 ["muntazah-markets-8c72cec441","Muntazah Markets","أسواق المنتزه",["Eastern Region"],"2027-01-01",29977300],
-["layan-hyper-71864497","Layan Hyper","لايان هايبر",["Dammam"],"2027-01-05",29977300],
-["farm-1524-20261228","Farm Superstores","أسواق المزرعة",["Makkah Region","Madinah Region"],0,29978742]
+["layan-hyper-71864497","Layan Hyper","لايان هايبر",["Dammam"],"2027-01-05",29977300]
 ],"offers":[
 [29978742,"العناية الشخصية","العناية الشخصية",15.75,"Al Hussain Top Up","الحسين توب أب",0,"Perfume",0,"العنايه الشخصيه العنايه الشخصيه"," الشخصيه العنايه الشخصيه ",37],
 [29978742,"Applied Nutrition Critical Whey Advanced Protein, Frappuccino, 825 g","",143.91,"Al Mithaly","الوزن المثالي",0,"Sports",0,"applied nutrition critical whey advanced protein, frappuccino, 825 g "," protein  ",30],
@@ -2139,7 +2138,7 @@
 [29977482,"Kraft Cheese 20 Pcs 400 g","جبنة كرافت 20 حبة، 400 جم",17.95,"Muntazah Markets","أسواق المنتزه",["Eastern Region"],"Grocery","2027-01-05","kraft cheese 20 pcs 400 g جبنه كرافت 20 حبه، 400 جم"," cheese جبنه كرافت ",18],
 [29977482,"Kraft Full Fat Cheddar Cheese 6X100 g","جبنة شيدر كاملة الدسم كرافت 6 × 100 جم",29.95,"Muntazah Markets","أسواق المنتزه",["Eastern Region"],"Grocery","2027-01-05","kraft full fat cheddar cheese 6x100 g جبنه شيدر كامله الدسم كرافت 6 × 100 جم"," cheese جبنه شيدر ",25],
 [29977482,"La Vache Qui Rit Triangle Cheese 4X8 Portions 480 g","",13.95,"Muntazah Markets","أسواق المنتزه",["Eastern Region"],"Grocery","2027-01-05","la vache qui rit triangle cheese 4x8 portions 480 g "," cheese  ",24],
-[29977482,"Labneh Zatar","",24.95,"Muntazah Markets","أسواق المنتزه",["Eastern Region"],"Grocery","2027-01-05","labneh zatar "," zatar  ",0],
+[29977482,"Labneh Zatar","لبنة بالزعتر",24.95,"Muntazah Markets","أسواق المنتزه",["Eastern Region"],"Grocery","2027-01-05","labneh zatar لبنه بالزعتر"," zatar لبنه بالزعتر ",0],
 [29977482,"Lamb Weston Air Fryer FRISE750 g","قلاية هوائية لامب ويستون",16.95,"Muntazah Markets","أسواق المنتزه",["Eastern Region"],"Electronics","2027-01-05","lamb weston air fryer frise750 g قلايه هواييه لامب ويستون"," frise قلايه هواييه ",17],
 [29977482,"Lamb Weston Hash Browns 1 kg","",18.95,"Muntazah Markets","أسواق المنتزه",["Eastern Region"],"Grocery","2027-01-05","lamb weston hash browns 1 kg "," browns  ",23],
 [29977482,"Lamb Weston Original Fries 2.5 kg","بطاطس مقلية أصلي لامب ويستون 2.5 كجم",19.95,"Muntazah Markets","أسواق المنتزه",["Eastern Region"],"Grocery","2027-01-05","lamb weston original fries 2.5 kg بطاطس مقليه اصلي لامب ويستون 2.5 كجم"," fries بطاطس مقليه ",59],
@@ -3523,7 +3522,7 @@
 [29975985,"Chicken Burger","برجر دجاج",21.5,"Farm Superstores","أسواق المزرعة",["Al Baha Region","Al Jouf Region","Asir Region","Eastern Region","Hail Region","Jazan Region","Najran Region","Northern Borders","Riyadh Region","Tabuk Region"],"Grocery","2027-01-05","chicken burger برجر دجاج"," burger برجر دجاج ",25],
 [29975985,"Chocolate Cake","كيك شوكولاتة",44.99,"Farm Superstores","أسواق المزرعة",["Al Baha Region","Al Jouf Region","Asir Region","Eastern Region","Hail Region","Jazan Region","Najran Region","Northern Borders","Riyadh Region","Tabuk Region"],"Grocery","2027-01-05","chocolate cake كيك شوكولاته"," cake كيك شوكولاته ",25],
 [29975985,"Chupa Chups Daisymallow Vanilla / Strawberry 140 g/COLAFLAVOUR 120 g","فانيليا / فراولة تشوبا تشوبس 140 جم، 120 جم",7.99,"Farm Superstores","أسواق المزرعة",["Al Baha Region","Al Jouf Region","Asir Region","Eastern Region","Hail Region","Jazan Region","Najran Region","Northern Borders","Riyadh Region","Tabuk Region"],"Grocery","2027-01-05","chupa chups daisymallow vanilla / strawberry 140 g/colaflavour 120 g فانيليا / فراوله تشوبا تشوبس 140 جم، 120 جم"," strawberry فانيليا / ",20],
-[29975985,"Classico Pasta Sauce Fire Roasted Tomato & Garlic 24 Oz","",19.99,"Farm Superstores","أسواق المزرعة",["Al Baha Region","Al Jouf Region","Asir Region","Eastern Region","Hail Region","Jazan Region","Najran Region","Northern Borders","Riyadh Region","Tabuk Region"],"Grocery","2027-01-05","classico pasta sauce fire roasted tomato & garlic 24 oz "," garlic  ",20],
+[29975985,"Classico Pasta Sauce Fire Roasted Tomato & Garlic 24 Oz","صلصة مكرونة كلاسيك محمصة بالطماطم بالثوم 24 أونصة",19.99,"Farm Superstores","أسواق المزرعة",["Al Baha Region","Al Jouf Region","Asir Region","Eastern Region","Hail Region","Jazan Region","Najran Region","Northern Borders","Riyadh Region","Tabuk Region"],"Grocery","2027-01-05","classico pasta sauce fire roasted tomato & garlic 24 oz صلصه مكرونه كلاسيك محمصه بالطماطم بالثوم 24 اونصه"," garlic صلصه مكرونه ",20],
 [29975985,"Close Up Mouthwash Cool Breeze / red Hot 300 ml","غسول فم / أحمر حار كلوز أب 300 مل",15.99,"Farm Superstores","أسواق المزرعة",["Al Baha Region","Al Jouf Region","Asir Region","Eastern Region","Hail Region","Jazan Region","Najran Region","Northern Borders","Riyadh Region","Tabuk Region"],"Beauty","2027-01-05","close up mouthwash cool breeze / red hot 300 ml غسول فم / احمر حار كلوز اب 300 مل"," hot غسول فم ",30],
 [29975985,"Close Up Toothpaste Blue/red / Green 120 ml","معجون أسنان أزرق / أحمر / أخضر كلوز أب 120 مل",10.99,"Farm Superstores","أسواق المزرعة",["Al Baha Region","Al Jouf Region","Asir Region","Eastern Region","Hail Region","Jazan Region","Najran Region","Northern Borders","Riyadh Region","Tabuk Region"],"Beauty","2027-01-05","close up toothpaste blue/red / green 120 ml معجون اسنان ازرق / احمر / اخضر كلوز اب 120 مل"," green معجون اسنان ",0],
 [29975985,"Coca Cola / SPRITE10+2*150 ml","كوكا كولا 2 × 150 مل",17.99,"Farm Superstores","أسواق المزرعة",["Al Baha Region","Asir Region","Eastern Region","Jazan Region","Najran Region","Riyadh Region"],"Grocery","2027-01-05","coca cola / sprite10+2*150 ml كوكا كولا 2 × 150 مل"," sprite كوكا كولا ",12],
