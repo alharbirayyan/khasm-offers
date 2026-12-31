@@ -42,3 +42,11 @@ Papa Johns|2026-12-31|All 69 branches are on its page with the same points
 Abaya Sadeem|2026-12-31|One place in Riyadh on its website, same link
 Al Nukhba Dental Center|2026-12-31|One place in Buraidah on its website, same link
 Meead|2026-12-31|Its website names no branch
+Camel Step|2026-12-31|All 23 branches are on its page with the same links
+City Flower|2026-12-31|All 21 branches are on its page; 20 with the same points, Al Kharj has a short link there
+Danube|2026-12-31|All 63 branches are on its page with the same links
+Domino's|2026-12-31|All 168 branches are on its page with the same points
+Al Yarmouk Clinic|2026-12-31|One place in Riyadh on its website, same district
+Haval and Tank ADMC|2026-12-31|All 7 showrooms are on its page with the same links
+KFC|2026-12-31|Its own website did not open
+Pizza Hut|2026-12-31|Its own website did not open

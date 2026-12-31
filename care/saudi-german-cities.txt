@@ -19,6 +19,21 @@ Laser hair removal, face|220||https://madinah.saudigermanhealth.com/en/offer/fac
 Laser hair removal, mustache area|200||https://madinah.saudigermanhealth.com/en/offer/laser-hair-removal-mustache
 Laser hair removal, underarm|199||https://madinah.saudigermanhealth.com/en/offer/underarm-laser-hair-removal
 Laser hair removal, bikini area|285||https://madinah.saudigermanhealth.com/en/offer/laser-hair-removal-bikini-area
+Dental crown|666||https://madinah.saudigermanhealth.com/en/offer/dental-crown
+Dental crystal|99||https://madinah.saudigermanhealth.com/en/offer/dental-crystal
+Composite tooth filling, simple|250||https://madinah.saudigermanhealth.com/en/offer/composite-filling-simple
+Irritable bowel (IBS) check: doctor visit, stool and blood tests, ultrasound|650||https://madinah.saudigermanhealth.com/en/offer/ibs-diagnosis-package-0
+Stomach and bowel check: doctor visit, liver test, ultrasound|599||https://madinah.saudigermanhealth.com/en/offer/gastroentritis-package
+Osteoporosis check: bone doctor visit, calcium and 2 blood tests|299||https://madinah.saudigermanhealth.com/en/offer/osteoporosis-package-0
+Low back pain check: bone doctor visit, 2 blood tests, spine X-ray|499||https://madinah.saudigermanhealth.com/en/offer/low-back-pain-examination-package
+Alzheimer's tests: blood count, urine, creatinine, HbA1c, calcium|699||https://madinah.saudigermanhealth.com/en/offer/alzheimers-tests-package
+Urinary infection check: doctor visit, blood, urine culture, ultrasound|650||https://madinah.saudigermanhealth.com/en/offer/urinary-tract-infection
+Kidney stones tests: urine, uric acid, creatinine|699||https://madinah.saudigermanhealth.com/en/offer/renal-stones-tests-package
+Roaccutane blood test|450||https://madinah.saudigermanhealth.com/en/offer/roaccutane-blood-test
+Cold peel session|750||https://madinah.saudigermanhealth.com/en/offer/cold-peel
+Filler threads for the face, 4 threads|800||https://madinah.saudigermanhealth.com/en/offer/filler-threads-4
+Skin rejuvenation threads, 10 threads|1000||https://madinah.saudigermanhealth.com/en/offer/10-rejuvenating-threads
+Thread lift, 4 threads|1050||https://madinah.saudigermanhealth.com/en/offer/thread-lift-4
 @Saudi German Hospital|Health care|Makkah|https://makkah.saudigermanhealth.com/en/offers||
 Osteoporosis check-up with rheumatology visit|799||https://makkah.saudigermanhealth.com/en/offer/osteoporosis-checkup-rheumatology-consultation
 Stomach botox injection session|4999||https://makkah.saudigermanhealth.com/en/offer/stomach-botox-injection-session-weight-loss
@@ -105,6 +120,13 @@ Appendix or gallbladder removal, laparoscopic|8000||https://aseer.saudigermanhea
 Umbilical hernia surgery|6000||https://aseer.saudigermanhealth.com/en/offer/umbilical-hernia-repair-surgery
 Erectile dysfunction package: HbA1c, hormones, blood fats|724||https://aseer.saudigermanhealth.com/en/offer/erectile-dysfunction-pakge
 Erectile dysfunction with diabetes: hormones, HbA1c, sugar|724||https://aseer.saudigermanhealth.com/en/offer/erectile-dysfunction-diabetic-patients-g
+Teeth cleaning with treatment plan and free lip brightening|99||https://aseer.saudigermanhealth.com/en/offer/dental-scaling-offer-treatment-plan-free-lip-blushing
+Tooth decay removal with cosmetic filling|150||https://aseer.saudigermanhealth.com/en/offer/caries-removal-cosmetic-filling
+Zirconia crown, full ceramic|699||https://aseer.saudigermanhealth.com/en/offer/full-ceramic-zirconia-crown
+Dentist visit, treatment plan and panoramic X-ray|199||https://aseer.saudigermanhealth.com/en/offer/examination-treatment-plan-panoramic-dental-x-ray
+Heart doctor visit with ECG|299||https://aseer.saudigermanhealth.com/en/offer/cardiology-examination-ecg
+Basic nutrition check: 7 blood tests and free nutrition clinic visit|299||https://aseer.saudigermanhealth.com/en/offer/basic-health-nutrition
+Laser hair removal, one area, with retouch|99||https://aseer.saudigermanhealth.com/en/offer/laser-hair-removal-one-area-retouch
 @Saudi German Hospital|Health care|Hail|https://hail.saudigermanhealth.com/en/offers||
 NeoFound injection|1199||https://hail.saudigermanhealth.com/en/offer/neofound-injection
 Profhilo injection|1199||https://hail.saudigermanhealth.com/en/offer/profhilo-injection
