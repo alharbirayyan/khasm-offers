@@ -3,8 +3,6 @@ BlackBox|2026-12-29|All 6 branches are on its page with the same points
 BH Store|2026-12-29|All 79 branches are on its page with the same points
 Tamimi Markets|2026-12-29|All 87 branches are on its page with the same points
 eXtra|2026-12-29|All 63 branches are on its page with the same points
-Saudi German Hospital|2026-12-29|All 10 places in the Kingdom are on its page with the same points
-IKEA|2026-12-29|Abha, Thumamah and Qassim are open, same address and city
 INGCO Salama|2026-12-29|Its website names no branch
 Alwsam Gold|2026-12-29|Its website names no branch
 Fahad Tools|2026-12-29|Its website names no branch
@@ -59,3 +57,9 @@ Nahdi Pharmacy|2027-01-01|All 801 branches are on its page with the same points
 Drip On|2027-01-01|Its website names no branch
 Naseem|2027-01-01|Its website names no branch
 Burgerizzr|2027-01-01|Its website says 120+ branches but gives no list
+Farm Superstores|2027-01-01|All 75 branches are on its page with the same links
+Muntazah Markets|2027-01-01|All 10 branches are on its page with the same points
+Diet Center|2027-01-01|All 27 branches are on its page with the same links
+Saudi German Hospital|2027-01-01|All 10 places in the Kingdom are on its page with the same points
+IMC Hospital|2027-01-01|Its offers page names the main hospital in Jeddah and no other address for it
+IKEA|2027-01-01|Tabuk, Hofuf and Yasmin Mall are open, same address and city
