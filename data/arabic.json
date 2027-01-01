@@ -3892,7 +3892,15 @@
 "Urinary infection check: doctor visit, urine and blood tests, ultrasound": "فحص التهاب المسالك البولية: كشف وتحاليل بول ودم وأشعة صوتية",
 "Fertility check for men: doctor visit, semen and hormone tests": "فحص الخصوبة للرجال: كشف وتحليل السائل المنوي والهرمونات",
 "Thyroid check-up: family doctor visit and thyroid tests": "فحص الغدة الدرقية: زيارة طبيب الأسرة وتحاليل الغدة",
-"Varicocele surgery": "عملية دوالي الخصية"
+"Varicocele surgery": "عملية دوالي الخصية",
+"Early diabetes check: sugar tests, HbA1c, creatinine": "الكشف المبكر عن السكري: تحاليل السكر والتراكمي والكرياتينين",
+"Vitamin D and calcium check": "فحص فيتامين د والكالسيوم",
+"Thyroid check: Doppler ultrasound and TSH test": "فحص الغدة الدرقية: أشعة دوبلر وتحليل TSH",
+"Anemia check for adults: blood count, iron, ferritin and other tests": "فحص فقر الدم للكبار: صورة دم وحديد وفيريتين وتحاليل أخرى",
+"Tiredness check: iron, vitamin D, thyroid, sugar, blood count": "فحص الإرهاق والتعب: حديد وفيتامين د والغدة والسكر وصورة دم",
+"Osteoporosis check, age over 50: bone scan (DEXA) and 2 tests": "فحص هشاشة العظام لمن فوق 50 سنة: قياس كثافة العظام (DEXA) وتحليلان",
+"Obesity health check: blood count, thyroid, HbA1c, blood fats": "فحص السمنة: صورة دم والغدة والتراكمي والدهون",
+"Kidney health check: Doppler ultrasound, urine and blood tests": "فحص صحة الكلى: أشعة دوبلر وتحاليل بول ودم"
 },
 "shops": {
 "1000 Burger": "1000 برجر",
