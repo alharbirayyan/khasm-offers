@@ -74,6 +74,13 @@ Colonoscopy|2222||https://dammam.saudigermanhealth.com/en/offer/colonoscopy-0
 High blood pressure check-up|333||https://dammam.saudigermanhealth.com/en/offer/hypertension-check
 Cardiac profile check|599||https://dammam.saudigermanhealth.com/en/offer/cardiac-profile
 Prostate enlargement check|666||https://dammam.saudigermanhealth.com/en/offer/benign-prostate-hyperplasia-screening
+Stomach balloon for weight loss|8888||https://dammam.saudigermanhealth.com/en/offer/intragastric-balloon-insertion
+Tonsils and adenoids removal, with anesthesia and private room for 1 day|5000||https://dammam.saudigermanhealth.com/en/offer/adenotonsillectomy
+Liposuction, with anesthesia and private room for 1 day|9999||https://dammam.saudigermanhealth.com/en/offer/liposuction
+Porcelain and metal crown, with check-up|888||https://dammam.saudigermanhealth.com/en/offer/porcelain-metal-crown
+Porcelain crown, with check-up|1399||https://dammam.saudigermanhealth.com/en/offer/porcelain-crown
+Hemorrhoids removal, laser|8999||https://dammam.saudigermanhealth.com/en/offer/laser-hemorrhoidectomy
+Urinary infection (UTI) offer|499||https://dammam.saudigermanhealth.com/en/offer/urinary-tract-infection-uti
 @Saudi German Hospital|Health care|Riyadh|https://riyadh.saudigermanhealth.com/en/offers||
 Repeat cesarean delivery|12999||https://riyadh.saudigermanhealth.com/en/offer/repeated-caesarian-delivery-1
 Delivery with epidural|7799||https://riyadh.saudigermanhealth.com/en/offer/delivery-epidural-anesthesia-0
@@ -104,3 +111,14 @@ Multivitamins bundle|750||https://jeddah.saudigermanhealth.com/en/offer/multivit
 Virus profile|500||https://jeddah.saudigermanhealth.com/en/offer/virus-profile
 Hair loss bundle|400||https://jeddah.saudigermanhealth.com/en/offer/hair-loss-bundle
 After gastric sleeve bundle|250||https://jeddah.saudigermanhealth.com/en/offer/post-gastric-sleeve-surgery-bundle-0
+Bone pain bundle: blood count, ferritin, vitamin D, calcium and other tests|250||https://jeddah.saudigermanhealth.com/en/offer/bone-pain-bundle
+First cesarean delivery|14500||https://jeddah.saudigermanhealth.com/en/offer/caesarian-section-first-time-only
+Cataract surgery|6500||https://jeddah.saudigermanhealth.com/en/offer/cataract-extraction-surgery
+PRK eye laser procedure|3500||https://jeddah.saudigermanhealth.com/en/offer/prk-procedure
+General check-up: blood tests and family doctor visit|722||https://jeddah.saudigermanhealth.com/en/offer/general-check-1
+Gallbladder removal, laparoscopic|14000||https://jeddah.saudigermanhealth.com/en/offer/laparoscopic-cholecystectomy
+Prostate enlargement check: doctor visit, tests, ultrasound|999||https://jeddah.saudigermanhealth.com/en/offer/benign-prostate-hyperplasia-screening-package
+Urinary infection check: doctor visit, urine and blood tests, ultrasound|999||https://jeddah.saudigermanhealth.com/en/offer/urinary-tract-infection-uti-package
+Fertility check for men: doctor visit, semen and hormone tests|999||https://jeddah.saudigermanhealth.com/en/offer/men-fertility-checkup-1
+Thyroid check-up: family doctor visit and thyroid tests|150||https://jeddah.saudigermanhealth.com/en/offer/thyroid-check-bundle
+Varicocele surgery|6000||https://jeddah.saudigermanhealth.com/en/offer/varicocelectomy

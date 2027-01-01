@@ -50,3 +50,12 @@ Al Yarmouk Clinic|2026-12-31|One place in Riyadh on its website, same district
 Haval and Tank ADMC|2026-12-31|All 7 showrooms are on its page with the same links
 KFC|2026-12-31|Its own website did not open
 Pizza Hut|2026-12-31|Its own website did not open
+Popeyes|2027-01-01|All 84 branches are on its page with the same points
+Alwafa Hypermarket|2027-01-01|All 14 branches are on its page with the same points
+SAG Spa|2027-01-01|One place in Riyadh on its website, same link
+Munch Bakery|2027-01-01|All 22 branches are on its page with the same points
+Saadeddin|2027-01-01|All 108 branches are on its page with the same links; An Nabhaniyah shows another link to the same town
+Nahdi Pharmacy|2027-01-01|All 801 branches are on its page with the same points
+Drip On|2027-01-01|Its website names no branch
+Naseem|2027-01-01|Its website names no branch
+Burgerizzr|2027-01-01|Its website says 120+ branches but gives no list
