@@ -2,12 +2,6 @@
 INGCO Salama|2026-12-29|Its website names no branch
 Alwsam Gold|2026-12-29|Its website names no branch
 Fahad Tools|2026-12-29|Its website names no branch
-Refine Clinics|2026-12-29|One place in Unaizah on its website, added
-Abraj Hypermarket|2026-12-29|Three places in Makkah on its website, added
-Al Rugaib Furniture|2026-12-29|All 9 stores are on its page with the same points
-Innova Pharmacy|2026-12-29|All 281 branches are on its page with the same points
-Al Mithaly|2026-12-29|All 163 stores are on its page with the same links
-Arabian Oud|2026-12-29|All 578 stores are on its page with the same points
 Al Hussain Top Up|2026-12-29|Its website names no branch
 Darussalam|2026-12-29|Its website names no branch
 Almanea|2026-12-30|All 39 branches are on its page with the same links
@@ -64,3 +58,12 @@ Alkhunaizan|2027-01-02|All 10 branches are on its page with the same points
 eXtra|2027-01-02|All 63 branches are on its page with the same points
 Sun & Sand Sports|2027-01-02|All 31 branches are on its page with the same points
 Nesto|2027-01-02|Its website gives no map links of its branches
+Al Rugaib Furniture|2027-01-02|All 9 branches are on its page with the same points
+Innova Pharmacy|2027-01-02|All 283 branches are on its page with the same points
+Al Mithaly|2027-01-02|All 163 branches are on its page with the same links
+Arabian Oud|2027-01-02|All 578 branches are on its page with the same points
+Refine Clinics|2027-01-02|Its website refuses GitHub: waits for check now
+Abraj Hypermarket|2027-01-02|Its website refuses GitHub: waits for check now
+Krispy Kreme|2027-01-02|Its own website did not open
+Wardh|2027-01-02|Only offers in the Ninja app, no website of its own is known
+Burger King|2027-01-02|Its own website gives no map links; its offers are in the Ninja app
