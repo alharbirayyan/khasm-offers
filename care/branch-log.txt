@@ -1,17 +1,11 @@
 # When each shop's branches were last compared with its own page: Shop|day|what was seen
-BlackBox|2026-12-29|All 6 branches are on its page with the same points
-BH Store|2026-12-29|All 79 branches are on its page with the same points
-Tamimi Markets|2026-12-29|All 87 branches are on its page with the same points
-eXtra|2026-12-29|All 63 branches are on its page with the same points
 INGCO Salama|2026-12-29|Its website names no branch
 Alwsam Gold|2026-12-29|Its website names no branch
 Fahad Tools|2026-12-29|Its website names no branch
 Refine Clinics|2026-12-29|One place in Unaizah on its website, added
 Abraj Hypermarket|2026-12-29|Three places in Makkah on its website, added
-Alkhunaizan|2026-12-29|All 10 branches are on its page with the same points
 Al Rugaib Furniture|2026-12-29|All 9 stores are on its page with the same points
 Innova Pharmacy|2026-12-29|All 281 branches are on its page with the same points
-Sun & Sand Sports|2026-12-29|All 31 stores are on its page with the same points
 Al Mithaly|2026-12-29|All 163 stores are on its page with the same links
 Arabian Oud|2026-12-29|All 578 stores are on its page with the same points
 Al Hussain Top Up|2026-12-29|Its website names no branch
@@ -63,3 +57,10 @@ Diet Center|2027-01-01|All 27 branches are on its page with the same links
 Saudi German Hospital|2027-01-01|All 10 places in the Kingdom are on its page with the same points
 IMC Hospital|2027-01-01|Its offers page names the main hospital in Jeddah and no other address for it
 IKEA|2027-01-01|Tabuk, Hofuf and Yasmin Mall are open, same address and city
+Tamimi Markets|2027-01-02|All 87 branches are on its page with the same points
+BH Store|2027-01-02|All 79 branches are on its page with the same points
+BlackBox|2027-01-02|All 6 branches are on its page with the same points
+Alkhunaizan|2027-01-02|All 10 branches are on its page with the same points
+eXtra|2027-01-02|All 63 branches are on its page with the same points
+Sun & Sand Sports|2027-01-02|All 31 branches are on its page with the same points
+Nesto|2027-01-02|Its website gives no map links of its branches
