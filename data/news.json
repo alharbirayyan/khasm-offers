@@ -1,4 +1,4 @@
-{"v":1,"at":29981884,"flyers":[
+{"v":1,"at":29981891,"flyers":[
 ["panda-leaflet","Panda","بنده",0,0,29974157],
 ["carrefour-deals","Carrefour","كارفور",0,0,29974157],
 ["al-raya-leaflet","Al Raya","الراية",0,0,29974157],
@@ -54,6 +54,9 @@
 ["alwafa-20270105-7006619","Alwafa Hypermarket","هايبر الوفاء",["Dammam"],"2027-01-05",29980901],
 ["nesto-20270105-1211960","Nesto","نستو",["Al Kharj","Riyadh"],"2027-01-05",29981609]
 ],"offers":[
+[29981891,"Book: A Brief Illustrated Guide to Understanding Islam (English)","كتاب: دليل موجز مصور لفهم الإسلام (بالإنجليزية)",9.78,"Darussalam","دار السلام",0,"Books",0,"book: a brief illustrated guide to understanding islam (english) كتاب: دليل موجز مصور لفهم الاسلام (بالانجليزيه)"," (english) كتاب: دليل ",14],
+[29981891,"Book: The Book of Tawheed by Saleh al-Fozan (English)","كتاب التوحيد للشيخ صالح الفوزان (بالإنجليزية)",24.44,"Darussalam","دار السلام",0,"Books",0,"book: the book of tawheed by saleh al-fozan (english) كتاب التوحيد للشيخ صالح الفوزان (بالانجليزيه)"," (english) كتاب التوحيد ",14],
+[29981891,"Books: Fiqh According to the Quran & Sunnah, 2 volumes (English)","كتاب الفقه وفق القرآن والسنة، مجلدان (بالإنجليزية)",103,"Darussalam","دار السلام",0,"Books",0,"books: fiqh according to the quran & sunnah, 2 volumes (english) كتاب الفقه وفق القران والسنه، مجلدان (بالانجليزيه)"," sunnah كتاب الفقه ",10],
 [29981884,"Banana 1 kg","موز 1 كجم",3.99,"City Flower","سيتي فلاور",["Riyadh"],"Grocery","2027-01-02","banana 1 kg موز 1 كجم"," banana موز  ",42],
 [29981884,"CF Fishing Rod with Roller, big","مجموعة صنارات صيد السمك",59,"City Flower","سيتي فلاور",["Abha","Hafr Al Batin"],"Home","2027-01-02","cf fishing rod with roller, big مجموعه صنارات صيد السمك"," rod مجموعه صنارات ",24],
 [29981884,"CF Granite Coating Cookware, set of 6","طقم أواني طهي بطلاء الجرانيت 6 قطع",44,"City Flower","سيتي فلاور",["Jubail"],"Home","2027-01-02","cf granite coating cookware, set of 6 طقم اواني طهي بطلاء الجرانيت 6 قطع"," cookware طقم اواني ",36],
@@ -92,7 +95,7 @@
 [29981884,"Fittonia Window plant garden in a pot","حديقة الفيتونيا ويندو",207,"Nabataty","نباتاتي",0,"Flowers & gifts",0,"fittonia window plant garden in a pot حديقه الفيتونيا ويندو"," garden حديقه الفيتونيا ",40],
 [29981884,"Large Dieffenbachia plant in a white self-watering pot","نبتة ديفنباخيا كبيرة في حوض ري ذاتي أبيض",368,"Nabataty","نباتاتي",0,"Flowers & gifts",0,"large dieffenbachia plant in a white self-watering pot نبته ديفنباخيا كبيره في حوض ري ذاتي ابيض"," plant نبته ديفنباخيا ",20],
 [29981884,"AA Children's Fashion / Sports Shoes, assorted","أحذية أطفال رياضية / حديثة منوعة",39,"Nesto","نستو",["Riyadh"],"Grocery","2027-01-05","aa children's fashion / sports shoes, assorted احذيه اطفال رياضيه / حديثه منوعه"," shoes احذيه اطفال ",43],
-[29981884,"Capella Fleece Print Blanket 200 x 220 cm","كابيلا بطانية صوفية 200 × 220 سم",39,"Nesto","نستو",["Riyadh"],"Grocery","2027-01-05","capella fleece print blanket 200 x 220 cm كابيلا بطانيه صوفيه 200 × 220 سم"," blanket كابيلا بطانيه ",33],
+[29981884,"Capella Fleece Print Blanket 200 x 220 cm","كابيلا بطانية صوفية 200 × 220 سم",39,"Nesto","نستو",["Riyadh"],"Home","2027-01-05","capella fleece print blanket 200 x 220 cm كابيلا بطانيه صوفيه 200 × 220 سم"," blanket كابيلا بطانيه ",33],
 [29981884,"GT PP Trolley Bag, set of 3 (20, 24 and 28 inch also sold alone)","طقم حقائب سفر بعجلات 3 قطع (تباع أيضًا منفردة 20 و24 و28 إنش)",229,"Nesto","نستو",["Riyadh"],"Grocery","2027-01-05","gt pp trolley bag, set of 3 (20, 24 and 28 inch also sold alone) طقم حقايب سفر بعجلات 3 قطع (تباع ايضا منفرده 20 و24 و28 انش)"," bag طقم حقايب ",54],
 [29981884,"HFY EVA Trolley Bag, set of 7","طقم حقائب سفر بعجلات 7 قطع",249,"Nesto","نستو",["Riyadh"],"Grocery","2027-01-05","hfy eva trolley bag, set of 7 طقم حقايب سفر بعجلات 7 قطع"," bag طقم حقايب ",50],
 [29981884,"Homex 3D Carpet 190 x 290 cm","هوميكس سجاد 190 × 290 سم",79.95,"Nesto","نستو",["Riyadh"],"Grocery","2027-01-05","homex 3d carpet 190 x 290 cm هوميكس سجاد 190 × 290 سم"," homex هوميكس سجاد ",42],
