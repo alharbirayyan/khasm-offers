@@ -1,4 +1,4 @@
-{"v":1,"at":29981023,"flyers":[
+{"v":1,"at":29981024,"flyers":[
 ["panda-leaflet","Panda","بنده",0,0,29974157],
 ["carrefour-deals","Carrefour","كارفور",0,0,29974157],
 ["al-raya-leaflet","Al Raya","الراية",0,0,29974157],
@@ -1550,7 +1550,7 @@
 [29977482,"Apple Royal Gala / kg","تفاح رويال جالا / كيلو",5.99,"Danube","الدانوب",["Eastern Region"],"Grocery","2027-01-05","apple royal gala / kg تفاح رويال جالا / كيلو"," kg تفاح رويال ",0],
 [29977482,"Ariel Platinum Calen Powder 5.5Kg / 6Kg","بودرة أريال 5.5 كجم، 6 كجم",59.99,"Danube","الدانوب",["Al Baha Region","Asir Region","Eastern Region","Jazan Region","Madinah Region","Makkah Region","Najran Region","Qassim Region","Riyadh Region","Tabuk"],"Grocery","2027-01-05","ariel platinum calen powder 5.5kg / 6kg بودره اريال 5.5 كجم، 6 كجم"," powder بودره اريال ",31],
 [29977482,"Ariel Power Gel 2x3.2Ltr","باور جل أريال 2 × 3.2 لتر",59.99,"Danube","الدانوب",["Al Baha Region","Asir Region","Eastern Region","Jazan Region","Madinah Region","Makkah Region","Najran Region","Qassim Region","Riyadh Region","Tabuk"],"Grocery","2027-01-05","ariel power gel 2x3.2ltr باور جل اريال 2 × 3.2 لتر"," gel باور جل ",32],
-[29977482,"Assorted Al Jawal","عصر الجوال",479.0,"Danube","الدانوب",["Al Baha Region","Asir Region","Eastern Region","Jazan Region","Madinah Region","Makkah Region","Najran Region","Qassim Region","Riyadh Region","Tabuk"],"Grocery","2027-01-05","assorted al jawal عصر الجوال"," jawal عصر الجوال ",4],
+[29977482,"Assorted Al Jawal","",479.0,"Danube","الدانوب",["Al Baha Region","Asir Region","Eastern Region","Jazan Region","Madinah Region","Makkah Region","Najran Region","Qassim Region","Riyadh Region","Tabuk"],"Grocery","2027-01-05","assorted al jawal "," jawal  ",4],
 [29977482,"Assorted Bread Sticks","أصابع خبز متنوعة",5.5,"Danube","الدانوب",["Al Baha Region","Asir Region","Eastern Region","Jazan Region","Madinah Region","Makkah Region","Najran Region","Qassim Region","Riyadh Region","Tabuk"],"Grocery","2027-01-05","assorted bread sticks اصابع خبز متنوعه"," sticks اصابع خبز ",0],
 [29977482,"Assorted Dates Cake","كيك تمر متنوع",10.99,"Danube","الدانوب",["Al Baha Region","Asir Region","Eastern Region","Jazan Region","Madinah Region","Makkah Region","Najran Region","Qassim Region","Riyadh Region","Tabuk"],"Grocery","2027-01-05","assorted dates cake كيك تمر متنوع"," cake كيك تمر ",8],
 [29977482,"Automatic Water Dispenser","برادة ماء أوتوماتيك",25.0,"Danube","الدانوب",0,"Home","2027-01-12","automatic water dispenser براده ماء اوتوماتيك"," dispenser براده ماء ",28],
@@ -1890,7 +1890,7 @@
 [29977482,"Guava/Box","جوافة / صندوق",9.99,"Danube","الدانوب",["Eastern Region"],"Grocery","2027-01-05","guava/box جوافه / صندوق"," guava/box جوافه / ",0],
 [29977482,"Gulfmaid Jumbo Sufra","",24.99,"Danube","الدانوب",["Al Baha Region","Asir Region","Eastern Region","Jazan Region","Madinah Region","Makkah Region","Najran Region","Qassim Region","Riyadh Region","Tabuk"],"Grocery","2027-01-05","gulfmaid jumbo sufra "," sufra  ",24],
 [29977482,"HB Sliced Green Olives / Olives With Chilli 325g","زيتون أخضر شرائح / زيتون فلفل حار 325 جم",12.99,"Danube","الدانوب",["Al Baha Region","Asir Region","Eastern Region","Jazan Region","Madinah Region","Makkah Region","Najran Region","Qassim Region","Riyadh Region","Tabuk"],"Grocery","2027-01-05","hb sliced green olives / olives with chilli 325g زيتون اخضر شرايح / زيتون فلفل حار 325 جم"," olives زيتون اخضر ",27],
-[29977482,"HONOR CHOICE Watch 6i Assorted Al Jawal","عصر الجوال هونر تشويز ساعة ذكية أي",129.0,"Danube","الدانوب",["Al Baha Region","Asir Region","Eastern Region","Jazan Region","Madinah Region","Makkah Region","Najran Region","Qassim Region","Riyadh Region","Tabuk"],"Grocery","2027-01-05","honor choice watch 6i assorted al jawal عصر الجوال هونر تشويز ساعه ذكيه اي"," watch عصر الجوال ",50],
+[29977482,"HONOR CHOICE Watch 6i Assorted Al Jawal","ساعة متنوعة هونر",129.0,"Danube","الدانوب",["Al Baha Region","Asir Region","Eastern Region","Jazan Region","Madinah Region","Makkah Region","Najran Region","Qassim Region","Riyadh Region","Tabuk"],"Grocery","2027-01-05","honor choice watch 6i assorted al jawal ساعه متنوعه هونر"," watch ساعه متنوعه ",50],
 [29977482,"HONOR X5c Plus","جوال هونر بلس",549.0,"Danube","الدانوب",0,"Home","2027-01-12","honor x5c plus جوال هونر بلس"," x جوال هونر ",0],
 [29977482,"Hajdu Kashkawane Cow Cheese / Kg","",49.99,"Danube","الدانوب",["Tabuk"],"Grocery","2027-01-05","hajdu kashkawane cow cheese / kg "," kg  ",30],
 [29977482,"Halawa Plain / Kg","حلاوة طحينية سادة / كيلو",13.99,"Danube","الدانوب",["Riyadh Region","Qassim Region"],"Grocery","2027-01-05","halawa plain / kg حلاوه طحينيه ساده / كيلو"," kg حلاوه طحينيه ",29],
