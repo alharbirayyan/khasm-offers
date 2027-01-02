@@ -9,7 +9,7 @@ Add a line for each shop that you try, with the date, so that it is not tried ag
 No new shop is shown in the app before it gave its permission. Find it, test it and write it here under "Waiting for permission", but the app shows it only after `python3 -m collector.allow "Name"`, and that only when the owner said yes or marked it "Approved" on the owner's own list. No e-mail address of a shop is ever written in this public repository.
 
 ## Waiting for permission
-(nobody yet)
+Found on 2027-01-02, on the owner's list: Essence Clinics (Buraidah), Rawaat Al Masah Medical Complex (Al Baha and Baljurashi), Tammar Dates (online).
 
 ## In the app
 IKEA, eXtra, Panda, Tamimi Markets, BlackBox, Almanea, Alkhunaizan, Whites Pharmacy, Faces, Arabian Oud, Reef Perfumes, Decathlon, Sun & Sand Sports, Burger King, Papa Johns, Othaim (flyers sent by the user), IMC Hospital, First Clinic, Saudi German Hospital, Mazaya Clinics, Al Yarmouk Clinic, SAG Spa, Chiffon Salon, the salons, restaurants and kids' places on Cobone, Farm Superstores, Nahdi, Alwafa Hypermarket, Mumzworld and eyewa. As cards that open the shop's own page: Panda, Al Raya and Carrefour. New sections: Petzone, Alwsam Gold, Aziz Jewelry, flyadeal, Mobily, stc, Gold's Gym Jeddah, car dealers on Motory. Added on 2026-12-26, chosen by the user: Aldo, Baylasan, Alshiaka, Abaya Sadeem, Electroon, Meead, Qava and Dar Al Inayah Clinic.
@@ -75,3 +75,15 @@ Carrefour, Noon, Subway, Manuel, Al Raya, Mark & Save, Sarawat, Midas, Abdul Sam
 - **No prices could be read:** Budget Saudi (discounts only), Total Tools (sold-out marks on every card), Maktabi, eduestorebu.com, Decathlon's nutrition page (no discounts).
 - **Few offers:** Delta Fitness (3, long texts for names), Al Rwad (3).
 - **Did not open, or another country:** iyelo.com, homesrus.sa, Danube Home (opens the Emirates), Midas (opens Kuwait).
+
+## Tried on 2027-01-02, weekly search
+- **Waiting for permission:** Essence Clinics (https://essence-clinics.com/offers, 12 offers), Rawaat Al Masah Medical Complex (its offers page has about 16 prices, no old prices, and the updater reads none of them: by eye), Tammar Dates (https://tammar-dates.com/offers, 17 offers; two names are read from the description and need a reader; the cities of its delivery are not named on the page that was read).
+- **Good, but not on the owner's list yet, because a public business address still has to be looked for (contact, about or privacy page):** Almassa Mall (almassamall.com, home appliances, Khamis Mushait, Abha, Muhayil and Bisha, about 90 offers), Ainy Ainak (https://ainyainak.sa/offers, glasses and lenses, 46), Eyen Optics (https://eyen.sa/offers, 15), Adel Pharmacies (https://adel-online.com/en/offers, 45), Outlet Pharmacy (outletpharmacyonline.sa, 16), The Playroom (theplayroom.sa, wooden toys, 9), Iris Spa (iris-spa-taif.com, Taif, packages with prices).
+- **Salla shops:** the words "Out of stock" stand hidden in every card of Adel and Outlet; they do not mean that the item is sold out.
+- **Still to be looked at:** Cosmoline Clinics Jazan (its own shop cosmolinejstore.com/offers), Al Nukhba Medical (alnukhbamc.com/offers, Najran by the search, not checked), Sama Clinic Hail (samasclinic.com/laser-offers, did not open for the updater), B Mark Clinics (b-mark.sa, Abha and Khamis Mushait, about 75 prices, did not open for the updater, currency not written), Al Kaif (alkaif.com.sa/en/offers, coffee and oud, 9 offers; look first if it sells tobacco or shisha).
+- **Flyers as pictures, by branch:** Makhazin Hypermarket (https://mkhzin.com/offers: Tabuk, Buraidah, Hafr Al Batin, Riyadh, Jeddah). All flyers ended on 2 January 2027 or before, and the prices in the pictures were not read. Look every week.
+- **Refused the updater:** Almoosa Health Group (Al Khobar; its offers also ended on 31 December 2026).
+- **No prices could be read:** Mina Dental Jazan (only the amounts saved), Al Kadi Medical Group (Tabuk), Qottof Al Manahel honey, Ben Saleh honey.
+- **Few or ended offers:** Quick Lane (discounts without prices), Al Bazai (Toyota service, ended in September 2026).
+- **Did not open, or a wrong address:** Hayat National Hospitals in Khamis Mushait and Unaizah, Procare Complex, Lamasat Salon Madinah.
+- **Left out:** Bloom Eyewear (prices in euros when opened from abroad).
